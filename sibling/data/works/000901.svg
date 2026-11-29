@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g id="stack-base"><rect x="4" y="36" width="56" height="24" rx="2"/></g><g id="heavy-top"><polyline points="8,28 24,12 56,12"/></g><g id="leaning-frame"><line x1="8" y1="28" x2="56" y2="32"/></g><g id="the-dot"><ellipse cx="32" cy="20" rx="16" ry="10"/></g></svg>
