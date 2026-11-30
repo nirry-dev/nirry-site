@@ -1,9 +1,9 @@
 // The viewer: what it is doing right now, its whole journey, who it has become, and the letter box.
-import { createAtlas } from './atlas.js?v=20261130021823';
-import { verifyChain } from './lib/seal.js?v=20261130021823';
-import { cleanSvg } from './lib/svgclean.js?v=20261130021823';
-import { createPresence, moodColor } from './presence.js?v=20261130021823';
-import { createWalk } from './world.js?v=20261130021823';
+import { createAtlas } from './atlas.js?v=20261130050512';
+import { verifyChain } from './lib/seal.js?v=20261130050512';
+import { cleanSvg } from './lib/svgclean.js?v=20261130050512';
+import { createPresence, moodColor } from './presence.js?v=20261130050512';
+import { createWalk } from './world.js?v=20261130050512';
 
 // ---------- tiny DOM helpers ----------
 
