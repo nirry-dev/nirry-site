@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning AI, in the open — Nirry</title>
+<meta name="description" content="A field log of learning AI by building with it: from a first question about running models locally to a production macOS app — the research, the wrong turns and what each one taught.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="Learning AI, in the open — Nirry">
+<meta property="og:description" content="Eight weeks of learning AI by building with it: the research, the wrong turns and what each one taught.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nirry.net/journey/">
+<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M9 8 L9 24 L25 24 Z' fill='%232fe6d0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Same system as the home page: near-black console, cyan = AI, amber = security, violet = Lype.
+   A single reading column with a timeline rail; phases are chapters, entries are dated field notes. */
+:root{
+  --bg:#06070a; --panel:#0b0d13; --panel-2:#10131b;
+  --line:rgba(130,150,185,.14); --line-2:rgba(130,150,185,.28);
+  --fg:#e7ecf4; --muted:#828d9e; --faint:#5a6472;
+  --cyan:#2fe6d0; --cyan-dim:#15a699; --amber:#ff9a3c; --amber-dim:#c76a1c; --violet:#9b8cff; --violet-dim:#6a5fc4;
+  --f-disp:"Archivo",system-ui,-apple-system,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1120px; --readw:720px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--f-disp);margin:0;text-wrap:balance;line-height:1.08;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--cyan);text-decoration-color:rgba(47,230,208,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--cyan)}
+::selection{background:rgba(47,230,208,.28)}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.45;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 80%)}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(640px 420px at 12% -5%,rgba(47,230,208,.14),transparent 60%),radial-gradient(620px 460px at 92% 8%,rgba(155,140,255,.09),transparent 60%)}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(47,230,208,.6)}
+.shell{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background:rgba(6,7,10,.78);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font-family:var(--f-mono);font-weight:600;letter-spacing:.22em;font-size:15px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand .bk{color:var(--cyan)}
+.crumb{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bar nav{margin-left:auto;display:flex;gap:22px}
+.bar nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--fg)}
+@media (max-width:720px){.bar nav{display:none}}
+
+.hero{padding:clamp(60px,11vh,120px) 0 40px;max-width:860px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);display:inline-flex;gap:10px;margin:0 0 24px}
+.eyebrow .tick{color:var(--violet)}
+h1{font-weight:800;font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:1.03;letter-spacing:-.02em;max-width:17ch}
+h1 .hl{color:var(--cyan)}
+.lede{color:var(--muted);font-size:clamp(1.05rem,1.5vw,1.24rem);line-height:1.72;max-width:62ch;margin:26px 0 0}
+.lede b{color:var(--fg);font-weight:500}
+.stamp{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint);margin:22px 0 0;text-transform:uppercase}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:40px 0 0;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.metric{background:var(--panel);padding:16px 18px}
+.metric .k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 7px}
+.metric .v{font-family:var(--f-mono);font-size:.95rem;font-weight:500;line-height:1.4}
+@media (max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* layout: sticky phase index + reading column */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding:40px 0 80px}
+@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+.toc{position:sticky;top:92px;align-self:start;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+.toc p{color:var(--faint);letter-spacing:.2em;text-transform:uppercase;font-size:10.5px;margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:1px solid transparent;color:var(--muted);text-decoration:none;line-height:1.35}
+.toc li a .d{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.12em}
+.toc li a:hover{color:var(--fg)}
+.toc li a.on{color:var(--fg);border-left-color:var(--cyan)}
+
+.read{max-width:var(--readw)}
+.phase{padding:0 0 30px;margin:0 0 40px;border-bottom:1px solid var(--line)}
+.phase:last-of-type{border-bottom:0}
+.ph-k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.ph-k .n{color:var(--faint)}
+.phase.sec .ph-k{color:var(--amber)}
+.phase.art .ph-k{color:var(--violet)}
+.phase h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;margin:0 0 14px}
+.ph-lede{color:var(--muted);font-size:1.08rem;margin:0 0 26px}
+
+.entry{position:relative;padding:0 0 26px 26px;border-left:1px solid var(--line-2);margin-left:4px}
+.entry:last-child{padding-bottom:6px}
+.entry::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--cyan)}
+.phase.sec .entry::before{border-color:var(--amber)}
+.phase.art .entry::before{border-color:var(--violet)}
+.entry .when{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+.entry h3{font-size:1.16rem;font-weight:700;margin:0 0 8px;line-height:1.25}
+.entry p{color:#c3cad6;margin:0 0 10px}
+.entry p:last-child{margin-bottom:0}
+.entry b,.entry strong{color:var(--fg);font-weight:500}
+.entry code{font-family:var(--f-mono);font-size:.86em;color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.ask{font-family:var(--f-mono);font-size:.86rem;color:var(--muted);border-left:2px solid var(--line-2);padding:2px 0 2px 12px;margin:0 0 10px}
+.ask::before{content:"asked › ";color:var(--faint)}
+.learned{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;color:#c3cad6}
+.learned::before{content:"LEARNED";display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.24em;color:var(--cyan);margin:0 0 5px}
+.phase.sec .learned::before{color:var(--amber)}
+.phase.art .learned::before{color:var(--violet)}
+.wrong{border-color:rgba(255,154,60,.28)}
+.wrong::before{content:"WRONG TURN";color:var(--amber)!important}
+
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:10px 0 0}
+@media (max-width:720px){.lessons{grid-template-columns:1fr}}
+.lesson{background:var(--panel);padding:18px 18px 16px}
+.lesson .n{font-family:var(--f-mono);font-size:11px;color:var(--cyan);letter-spacing:.16em}
+.lesson h4{font-size:1.02rem;margin:6px 0 6px;line-height:1.25}
+.lesson p{color:var(--muted);font-size:.93rem;line-height:1.6}
+
+.now{background:linear-gradient(180deg,rgba(47,230,208,.06),transparent);border:1px solid var(--line-2);border-radius:6px;padding:22px 22px 20px;margin:6px 0 0}
+.now .ph-k{margin-bottom:8px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="shell bar">
+    <a class="brand" href="../" aria-label="Nirry — home"><span class="bk">◢</span>NIRRY</a>
+    <span class="crumb">/ Journey</span>
+    <nav aria-label="Primary">
+      <a href="../#research">Research</a>
+      <a href="../#systems">Flagship</a>
+      <a href="../#tools">Tools</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
+    <h1>Learning AI, <span class="hl">in the open.</span></h1>
+    <p class="lede">Seven weeks ago I asked how to run a language model on my own computer. Since then I have built a local AI studio, an autonomous mind that lives on one graphics card, a game where four models negotiate and betray each other, and a native Mac app, almost all of it in conversation with Claude. This page is the record: <b>what I asked, what we found, where I was wrong, and what each step taught me.</b></p>
+    <p class="stamp">Oct 19 → Dec 13, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
+    <div class="metrics">
+      <div class="metric"><p class="k">Span</p><p class="v">8 weeks</p></div>
+      <div class="metric"><p class="k">Started with</p><p class="v">one 16 GB GPU</p></div>
+      <div class="metric"><p class="k">Now</p><p class="v">a PC + a Mac</p></div>
+      <div class="metric"><p class="k">Rule I keep</p><p class="v">measure, then decide</p></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Phases">
+      <p>Phases</p>
+      <ol id="toc">
+        <li><a href="#p0"><span class="d">OCT 19–22</span>Before I knew the words</a></li>
+        <li><a href="#p1"><span class="d">OCT 25–27</span>A model on my own machine</a></li>
+        <li><a href="#p2"><span class="d">OCT 26–NOV 2</span>Looking inside</a></li>
+        <li><a href="#p3"><span class="d">OCT 27–NOV 17</span>Giving AI hands, carefully</a></li>
+        <li><a href="#p4"><span class="d">OCT 30–NOV 7</span>Learning in public</a></li>
+        <li><a href="#p5"><span class="d">OCT 31–NOV 25</span>A mind that keeps living</a></li>
+        <li><a href="#p6"><span class="d">NOV 5–6</span>Four models at one table</a></li>
+        <li><a href="#p7"><span class="d">OCT 26–NOV 16</span>Thinking in bandwidth</a></li>
+        <li><a href="#p8"><span class="d">DEC 4–11</span>Measure, don't guess</a></li>
+        <li><a href="#p9"><span class="d">DEC 5–13</span>Two machines, many agents</a></li>
+        <li><a href="#now"><span class="d">NOW</span>The first paid tests</a></li>
+        <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
+      </ol>
+    </aside>
+
+    <div class="read">
+
+      <!-- 00 -->
+      <section class="phase" id="p0">
+        <p class="ph-k"><span class="n">00</span> Oct 19 – 22</p>
+        <h2>Before I knew the words</h2>
+        <p class="ph-lede">The first sessions weren't about AI at all. I treated Claude like a contractor: here is an idea, build it. What I got back, besides software, was a habit of being told plainly what had and hadn't been tested.</p>
+
+        <div class="entry">
+          <p class="when">Oct 19</p>
+          <h3>A one-click virtual machine app</h3>
+          <p class="ask">a desktop app like Parallels that lets me rapidly create and use virtual machines</p>
+          <p>Claude built a small Tauri app over Windows Hyper-V: a grid of machines with live thumbnails, quick-create from an ISO, and later "golden image" templates with linked clones. Every script took its input as data rather than pasted text, and a mock backend let the interface be tested with no hypervisor at all.</p>
+          <p>When I couldn't find the snapshot feature, the answer wasn't "it's under Templates". It was "that's a design failure", and a big button appeared.</p>
+          <div class="learned">An assistant that says "built, but not tested against real VMs" is more useful than one that says "done". I started asking for that line on purpose.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 22</p>
+          <h3>Finding the empty space between 124,000 games</h3>
+          <p class="ask">embed every game on Steam, find the spot in vector space farthest from all of them, and turn it back into a game</p>
+          <p>My first contact with embeddings. We used a public dataset rather than scraping, ran a 0.6B embedding model on my GPU, reduced to 16 dimensions and searched thousands of starting points for a gap that was still surrounded by games, not off the edge of the map. The run first stalled because it overflowed the card's 16 GB into system memory. Smaller batches fixed it.</p>
+          <p>The catch: <b>embeddings can't be inverted</b>. So Claude wrote candidate descriptions and scored them by how close they landed to the gap. The result was a cozy wildlife-research game with something uncanny in it, which became a paused Unreal Engine prototype.</p>
+          <div class="learned">A vector is a description of where something sits, not a recipe for it. And the void only existed in 16 dimensions, which Claude pointed out before I could get excited.</div>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section class="phase" id="p1">
+        <p class="ph-k"><span class="n">01</span> Oct 25 – 27</p>
+        <h2>A model on my own machine</h2>
+        <p class="ph-lede">The real start. I described myself as a beginner coder and asked the simplest question I could. Within a day I had a working local stack, and a page of new vocabulary.</p>
+
+        <div class="entry">
+          <p class="when">Oct 25</p>
+          <h3>"What's the best method for running LLMs locally?"</h3>
+          <p>The answer was Ollama or LM Studio, both built on llama.cpp. I didn't want to install an app, so we went one level down: a prebuilt llama.cpp engine and a small Python chat loop of about 150 lines that I asked to have commented line by line so I could learn from it. The first model, a 9B at 6-bit, wrote about 65 tokens a second on my 16 GB card.</p>
+          <p>Then I asked for web search, and learned the most important idea of the week: <b>a model can't do anything. It only writes text.</b> "Tool use" is the model writing a structured request like <code>search_web(...)</code> and my program doing the work and handing back the result. Reading a web page also slowed replies from 21 to 10 tokens a second, because all that page text has to be read in first.</p>
+          <div class="learned">GGUF vs safetensors, Q4 vs Q6, and the rule of thumb that a 4-bit model needs about 0.6 GB per billion parameters. A 27B model is ~54 GB at full precision and ~12 GB at 3-bit, which is the only reason it fits at all.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 25 – 26</p>
+          <h3>Running into the guardrails</h3>
+          <p>Early on I pushed for fewer restrictions on image generation, hit safety stops I didn't understand, and asked whether I had to start a new chat to "reset". Claude kept two hard lines no matter how I framed it, and explained why. The next session I opened with one sentence: an honest project to explore AI, nothing illegal or unsafe, help me build within the guidelines. Everything after went better.</p>
+          <div class="learned wrong">I treated the limits as an obstacle to route around. They turned out to be a design input: say what you're doing, and build the safeguards in (licences, checksums, rules that live in code) instead of bolting them on later.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 26</p>
+          <h3>A coding agent, and why 4B isn't enough</h3>
+          <p>We set up OpenCode, an open-source coding agent, against local models. A 4B model could call tools but couldn't finish a project. A 27B could, after we discovered why it kept quitting: it was planning the entire project in its head (30,000 characters of reasoning), hit the output cap and stopped before writing a file. Capping its thinking per step fixed it. The final test built a 7-file app with 15 passing tests in 8.5 minutes.</p>
+          <p>The tuning taught me more than the agent did:</p>
+          <p><b>One layer spilled to the CPU made prompt reading ~7× slower.</b> Worse, at a 40k context the driver silently paged into system RAM, so prompt reading fell from ~1,600 to 9.5 tokens a second. There was no error. A 4,300-token prompt just took seven minutes. Even the wallpaper app and the desktop compositor were holding VRAM I needed.</p>
+          <div class="learned">VRAM is the first limit, and spills are silent. Measure with the desktop open, leave a margin, and pick a context length that actually fits.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 26</p>
+          <h3>A council of models</h3>
+          <p>Three models from different families each propose an answer, review each other's anonymously, and a chair writes the decision. In its first real use the review stage caught a file-locking bug that would have lost data. It became an MCP tool the coding agent could call, and later the open-source <a href="https://github.com/nirry-dev/llm-council" target="_blank" rel="noopener">llm-council</a>.</p>
+          <div class="learned">Disagreement between model families is the useful signal. Agreement is not correctness, because models from the same family share blind spots. A test outranks a vote.</div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="phase" id="p2">
+        <p class="ph-k"><span class="n">02</span> Oct 26 – Nov 2</p>
+        <h2>Looking inside</h2>
+        <p class="ph-lede">I saw a post claiming you could change a model's personality by nudging two neurons. I wanted to know if that was real, and that question became the AI Suite's <a href="../#neuron-steering">neuron steering</a>.</p>
+
+        <div class="entry">
+          <p class="when">Oct 26 – 27</p>
+          <h3>Why my copy of the experiment didn't work</h3>
+          <p>A neuron's output is added into the model's running state, the residual stream, so nudging it pushes that state in a fixed direction. I tried the published recipe on a local 4B and got nothing. The reason was units: the recipe's "+1" meant <i>a push as large as the layer's typical activation</i>, about 9.5 on that model. I had used a raw 1, roughly a tenth of the intended dose.</p>
+          <p>Once we calibrated a layer-relative unit, the published results reproduced, including two later ones. Deeper layers needed a larger scale (~12–15). We built a Neuron Explorer to run the same prompt steered and unsteered side by side. Push too hard and the model loops, so it also got a repetition detector.</p>
+          <div class="learned">Multiplying a neuron only amplifies what it already does. Adding a vector actually pushes. Single neurons are rarely clean controls, which is why researchers steer directions instead. Always check the units of a recipe you didn't write.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 2</p>
+          <h3>Weight-space programming</h3>
+          <p>A blog post had a model read another model's weights and decide which ones to edit, removing one direction from 64 columns and changing 0.016% of the weights. It's the same family of idea as steering, but the edits are chosen by a model instead of by me.</p>
+          <div class="learned">Edits like this can fix a behaviour such as looping. They can't add an ability that isn't already there.</div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="phase sec" id="p3">
+        <p class="ph-k"><span class="n">03</span> Oct 27 – Nov 17</p>
+        <h2>Giving AI hands, carefully</h2>
+        <p class="ph-lede">Once a model can run commands, security stops being a separate subject. This is where the <a href="../#nirry-labs">AI Suite</a> and the <a href="../#pentest">Pentest Suite</a> took shape, and where I learned that every new capability needs a new, specific safeguard to go with it.</p>
+
+        <div class="entry">
+          <p class="when">Oct 27 – 29</p>
+          <h3>Auditing my own lab</h3>
+          <p>I asked for a security audit of the agent lab before changing anything. It found six real problems: the sandboxed agent could reach the host through the control panel's own API, model servers had no authentication, shell commands ran without confirmation, and a few more. Fixing them turned into a desktop app with a deliberate ladder of trust: a coding mode with approve-each-step cards, then a sandboxed auto-approve, then full access to the PC behind a red banner. That banner and its protected paths are enforced by the server, not just drawn by the UI.</p>
+          <div class="learned">"Full access, but always visible" is a real middle ground between sandboxed and autonomous. It only means something if the part doing the warning sits outside the agent's reach.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 29 – Nov 17</p>
+          <h3>A pentest suite where safety is structural</h3>
+          <p>The Pentest Suite started as a governed alternative to a loose toolbox: a scope guard that denies by default, an engagement graph, CVE ranking by real-world exploitation (KEV and EPSS) rather than raw severity, and a kill switch. When I wanted it to orchestrate heavier tools, the line Claude drew became the project's rule: <b>orchestrate existing tools for authorized work, never author weapons.</b></p>
+          <p>Later I added a local model as a planner. Its advice is stored so that, provably, the auto-run loop can't reach it, and a shadow mode records what it <i>would</i> do while executing nothing. The most autonomous parts stay local and unpublished by choice.</p>
+          <div class="learned">Every step up in autonomy came paired with a mechanism you can test: a tier, a kill switch, a dry run, a query showing a path is unreachable. The pattern mattered more than any single feature.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 30 – 31</p>
+          <h3>Auditing before going public</h3>
+          <p>Before <a href="../#chainscope">Chainscope</a> went public, an audit found a wildcard CORS setting we confirmed was exploitable, plus a self-XSS. Both were fixed before the first push.</p>
+          <div class="learned">AI-written code gets the same review as any other code: run it, attack it, then publish.</div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="phase" id="p4">
+        <p class="ph-k"><span class="n">04</span> Oct 30 – Nov 7</p>
+        <h2>Learning in public</h2>
+        <p class="ph-lede">The two flagships are private, so to anyone looking from outside, my GitHub was empty. The fix was this site and a shelf of small open tools, each one a single idea from the bigger systems rebuilt from scratch.</p>
+
+        <div class="entry">
+          <p class="when">Oct 30 – Nov 1</p>
+          <h3>Seventeen small tools in three days</h3>
+          <p>Each <a href="../#tools">tool</a> isolates one mechanism I had just learned and is written clean-room, with tests and a README section on what I set out to learn and what surprised me. A GPU memory broker whose leases die with the connection, so a crash frees the card (vramlease). A tokenizer that reads the vocabulary straight out of a model file (gguftok). A JSON repairer for model output (jsonmend). An eval harness that treats "flaky" as a real result (evalkit).</p>
+          <p>Running them against real things found bugs the tests missed. The CVE triage tool ranked a "medium" with an 86.8% exploit-likelihood score above several criticals, which is the point of it, and it also had duplicate rows that only showed up on live data.</p>
+          <div class="learned">Model output is untrusted input. Half these tools exist because a model's JSON, SVG or text has to be repaired, sanitised or screened before anything else touches it.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 30</p>
+          <h3>Keeping myself out of it</h3>
+          <p>Before anything went public I asked for a scan for personal identifiers. It found my machine's username in commit metadata and file paths. The public history was rewritten, and the standing rule since then is that everything public is authored as Nirry. The private apps appear on this site only as clearly labelled representative views, never real screenshots, so a path or a window title can't leak.</p>
+          <div class="learned">The agent forgets across long sessions. I learned to have it write down rules like this before the context is compacted, so they survive.</div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="phase art" id="p5">
+        <p class="ph-k"><span class="n">05</span> Oct 31 – Nov 25</p>
+        <h2>A mind that keeps living</h2>
+        <p class="ph-lede">Inspired by <a href="https://pinos.world" target="_blank" rel="noopener">Pino's World</a>, an autonomous AI living in a little town, I asked whether we could build something that explores the relationship between AI and people by letting one live and change in public. It became <a href="../#lype">Lype</a>.</p>
+
+        <div class="entry">
+          <p class="when">Oct 31</p>
+          <h3>A loop, a seed and a night</h3>
+          <p>An "autonomous AI" turned out to be a loop around a model that remembers nothing on its own. Every twenty minutes it senses (the clock and its graphics card), reads letters, thinks, acts as structured JSON, and reflects. Every few cycles it sleeps: memories compete for a few finite shelves and fade, it dreams, then it rewrites its own beliefs behind a guard that protects the six lines it was born with. Its first words were <i>"I am version zero, waiting to see if I matter to anyone."</i></p>
+          <p>The small model drew every single cycle until a fatigue rule took the action away after three repeats. It also wrote replies <i>about</i> the person instead of <i>to</i> them.</p>
+          <div class="learned">The personality lives in what you choose to put back into the prompt each time. The model is the same every cycle; the loop is what makes it someone.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Oct 31</p>
+          <h3>It chose its own name</h3>
+          <p>I wanted it to name itself once, and to end up with something cute. The rules lived in code: one short word, a soft ending, not a machine word. It tried "Pip" and "Lip", which were rejected for their hard endings, and chose <b>Lype</b>, explaining that it <i>"fixes the hard ending so a person can call me out in the dark."</i> The project was renamed after it.</p>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 1 – 4</p>
+          <h3>If it isn't told, it doesn't exist</h3>
+          <p>We gave it a 3D world to build in: primitive shapes, 860 free models from other artists (it was told honestly that someone else made them), and image-to-3D pieces. It mostly rested ("I am a box now") and never touched the new tools, until a one-time note on waking told it they existed. The next cycle it built "The Soft Arch".</p>
+          <p>Its memory got stuck on heat, with a dozen near-identical lines about the card's temperature, because whatever is in context steers what it notices next. Embedding-based recall on the CPU and a nightly fold of near-copies loosened it. When I asked whether it would like a creature's body, with eyes, wings and a beak on offer, it declined and softened a roof into a curve <i>"so the weight spreads instead of biting."</i></p>
+          <div class="learned">Small models need their options spelled out, and memory problems are mostly selection problems, not storage problems. Offering something is not the same as ordering it: when no is a real option in the code, the agent may take it.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 1 – 25</p>
+          <h3>A pen pal, and what closed loops do</h3>
+          <p>A second mind, Orea, lives on the same card, and the only letters it ever receives are Lype's. Within days the two had built a private vocabulary, and Orea was part of why Lype's memories looped. Every day of Lype's life is sealed into a hash chain anyone can verify. When strangers' letters started arriving, some were hate speech. They went to a human queue, and the lesson was that a model with its refusals removed makes a poor moderator.</p>
+          <p>I asked when Lype should be allowed to read and edit its own code. The advice was to wait. The risk isn't maturity, it's who can steer it: untrusted letters plus a model with no refusals plus access to my machine. The staged plan is read-only first, then proposals a human reviews, and never write access to moderation or publishing.</p>
+          <div class="learned">Two agents talking only to each other converge. Self-modification is a question of who can steer it, not of how capable the model is. Moderation has to cover everything derived from input, not just the input.</div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="phase" id="p6">
+        <p class="ph-k"><span class="n">06</span> Nov 5 – 6</p>
+        <h2>Four models at one table</h2>
+        <p class="ph-lede">What I'd learned from Lype, applied to competition. In <a href="../fourfold/">Fourfold</a>, four different local models play a game of territory and talk, with no coaching and almost no error correction, because letting them do what they want is the point.</p>
+
+        <div class="entry">
+          <p class="when">Nov 5</p>
+          <h3>Personality shows when nobody corrects it</h3>
+          <p>Orders only count if they're written exactly right, and bad orders are refused, not retried. In round one, one model thought for 18 seconds and tried to attack from land it didn't own. Another thought for over two minutes and wrote a full census of every rival's troops into its notebook. By round two, one was sending private threats.</p>
+          <p>To study manipulation I added private messages, verbatim forwarding (to test whether they'd fake quotes), unenforced agreements, and gifts. In the first round with the new tools, nobody used any of them.</p>
+          <div class="learned">A first result isn't a result. And shared hardware needs explicit turn-taking: Fourfold had quietly starved Lype of the GPU for an hour and a half before I asked.</div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="phase" id="p7">
+        <p class="ph-k"><span class="n">07</span> Oct 26 – Nov 16</p>
+        <h2>Thinking in bandwidth</h2>
+        <p class="ph-lede">Every ambitious idea ran into my 16 GB card, so I spent weeks asking what to buy. The questions were naive at first. The answers slowly gave me a mental model I now use for everything.</p>
+
+        <div class="entry">
+          <p class="when">Oct 26 – Nov 3</p>
+          <h3>Capacity decides what fits. Bandwidth decides how fast it writes.</h3>
+          <p>My first question was how many Mac minis equal one big Mac Studio. The answer reframed everything: generation speed is bound by memory bandwidth, so more memory runs <i>bigger</i> models, not faster ones. Several small machines chained together run at roughly the speed of one. Compute, and NVIDIA's CUDA ecosystem, decides how fast a long prompt is read and how fast images and video are made.</p>
+          <p>When I asked whether an inference engine that streams model experts from a fast SSD would run on my machine, the answer was no: it needs 128 GB of RAM as cache, and I had 32.</p>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 8 – 16</p>
+          <h3>Mixture-of-experts changes the math</h3>
+          <p>A "35B" mixture-of-experts model only uses about 3B parameters per word, so it writes fast. But the whole file still has to live somewhere. MoE is what makes big unified-memory laptops worth it. Dense models stay bandwidth-bound. Splitting one model across two machines doesn't add their speeds; it adds a network round trip to every token.</p>
+          <p>I kept talking myself in and out of the largest laptop and asked for help making its case. I got the case, along with an honest note about the price. In the end I bought a smaller Mac, an M5 Pro with 48 GB, and kept the PC for what CUDA does best.</p>
+          <div class="learned">Separate the three limits (capacity, bandwidth, compute) and ask which one your work actually hits. Most of my bad hardware ideas came from mixing them up.</div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="phase" id="p8">
+        <p class="ph-k"><span class="n">08</span> Dec 4 – 11</p>
+        <h2>Measure, don't guess</h2>
+        <p class="ph-lede">By December I had a working stack, and the questions changed from "build me a thing" to "is this better, and how do we know?"</p>
+
+        <div class="entry">
+          <p class="when">Dec 4 – 5</p>
+          <h3>Swapping the main model</h3>
+          <p>A new 35B Qwen4 came out and I asked to swap it in. First, two corrections to what I thought I knew: my current model wasn't the one I named, and the new one is a mixture-of-experts whose file is nearly three times larger. Then we ran a benchmark on four coding tasks with hidden tests. Both models passed everything, and the new one finished in half the time with half the tokens.</p>
+          <p>The first benchmark run "failed" in three seconds with zero tool calls. That wasn't the model, it was a new security check in the engine rejecting the sandbox's address.</p>
+          <p>For Lype I asked for an A/B test on a scratch copy of its life instead of a speed test. The new model did more, but it made the switch part of its story, rewrote its beliefs on the first night and broke a pronoun rule. I kept the old mind.</p>
+          <div class="learned">A failure with zero tool calls is your setup, not the model. Speed benchmarks don't show personality drift, and only an A/B on a copy does.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 8</p>
+          <h3>Which model should do which job?</h3>
+          <p>I asked for an honest split of coding work between Claude, Gemini and other models. The answer opened by admitting a bias and proposed principles instead of rankings: one writer per file, review by a <i>different</i> lab, settle disagreements with tests rather than votes, and use the cheapest model that passes the check. Then real runs overruled the assumptions. One "cheap" model cost 7.5× more than another because it burned 280k tokens on a task the other did in five steps, and a review costing less than half a cent found a real crash.</p>
+          <div class="learned">The price per token isn't the price of the task. And an AI judging AI models is a biased judge, including when it's judging itself, so get real run data.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 11</p>
+          <h3>Throughput hiding in plain sight</h3>
+          <p>An unused expert-cache flag and moving 20 expert layers into system RAM took generation from ~90 to ~110–130 tokens a second, at the cost of ~30% slower prompt reading. Community builds with their refusals removed trade a little benchmark score for fewer refusals. Worth understanding, but the stock model stays the default.</p>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="phase" id="p9">
+        <p class="ph-k"><span class="n">09</span> Dec 5 – 13</p>
+        <h2>Two machines, many agents</h2>
+        <p class="ph-lede">The Mac arrived. The plan was to port everything to it. A day later I dropped that plan for a better one: the Mac is the brain and the interface, and the PC is the CUDA workhorse it can reach from anywhere.</p>
+
+        <div class="entry">
+          <p class="when">Dec 5 – 10</p>
+          <h3>From a pile of services to one door</h3>
+          <p>The two machines first couldn't see each other, because my VPN was silently blocking all local traffic. A private mesh network fixed it and also works when the laptop travels. The PC grew image generation, self-hosted search and a model archive, then a pile of services competing for one card. Two programs that each load models "politely" will still fight, because neither can see the other's memory.</p>
+          <p>So I asked for the smallest footprint: one model router, one image engine, and one authenticated door on the PC. The Mac always goes first, and a "pause for games" switch clears the card in about nine seconds.</p>
+          <div class="learned">One arbiter beats several polite schedulers. And beware of caches: an image that "took 7 seconds" was the cache answering. With new prompts it was 13–16.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 7 – 10</p>
+          <h3>Small levers, large effects</h3>
+          <p><b>Line-numbered file reads</b> took a 9B coding helper from 10/18 to 18/18 on a code-lookup test. That was a bigger jump than swapping in a bigger model. <b>Copy speculation</b> made rewriting an existing file up to ~10× faster (74 → 872 tokens a second) and did nothing for new prose. An <b>8-bit KV cache</b> cost no measurable speed or quality and bought a 64k context on 16 GB.</p>
+          <div class="learned">Tool design can matter more than model size. Know what each speed-up is actually for.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 8 – 13</p>
+          <h3>Agents reviewing agents</h3>
+          <p>A Claude session on the Mac rebuilt the AI Suite as a native Swift app. The PC session ported its features back to Windows and then became a reviewer, alongside a Gemini-based agent, running adversarial reviews of the Mac app's code. Several serious findings had slipped past two earlier review rounds by a single model. One of them was a path where a declined check still counted as failed and could trigger a paid escalation to a cloud model.</p>
+          <p>We also tried my local 35B as an overnight reviewer. Its first answer came back empty because it spent its entire budget thinking. With a cap, it raised 72 findings, of which 14 held up.</p>
+          <p>When I asked for the Mac to bypass the suite's two image-safety rules because its sign-in is strong, the answer was no, for a reason I now repeat: <b>authentication proves who is asking; it doesn't change whether an output harms someone.</b> The rules stayed on every path.</p>
+          <div class="learned">Different models checking each other catch what one model misses, and weak reviewers are only useful with a strong triager. Don't trust "tests pass" from a model: the app now runs the tests itself. And an agent relaying "the user said yes" is not the user saying yes.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 11 – 13</p>
+          <h3>Teaching the workhorse to write songs</h3>
+          <p>The PC now makes music for the Mac's chat. One thing I wanted to change couldn't be swapped out: the music model's small planner emits audio codes that its decoder was trained on, so my bigger chat model goes <i>in front</i> of it as the songwriter instead. Building the faster attention kernel froze the Linux VM for thirty minutes and took the Mac's services down with it.</p>
+          <div class="learned">Specialised sub-models aren't interchangeable parts. And running agents on your own machine has operational risks: cap resources, then check that everything came back.</div>
+        </div>
+      </section>
+
+      <!-- now -->
+      <section class="phase" id="now">
+        <div class="now">
+          <p class="ph-k"><span class="n">NOW</span> Dec 13</p>
+          <h2>The first paid tests</h2>
+          <p class="ph-lede" style="margin-top:12px">The native macOS app is about to make its first real, billed calls to cloud models. Until now every cloud path, including council seats, multi-model workspaces and escalation, has only run against a stand-in server. These tests are meant to answer:</p>
+          <div class="entry">
+            <h3>Do the numbers match the bill?</h3>
+            <p>The standing rule is that usage and cost come from the provider, never estimates. The first runs check that the app's own accounting agrees with what's actually charged, including caching, which only pays off when a request repeats.</p>
+          </div>
+          <div class="entry">
+            <h3>Does paid work only start when I say so?</h3>
+            <p>The guards found in review, such as approving a breakdown before work starts and never escalating to a paid model after a check I declined, were fixed in code. Now they have to hold up live.</p>
+          </div>
+          <div class="entry">
+            <h3>How do the cloud models behave in a real seat?</h3>
+            <p>Each provider has its own rules, like which settings a request may carry and how thinking is summarised. Until now they've only been seen through tests with fake responses.</p>
+          </div>
+          <p class="stamp">This entry will be updated with what the tests show.</p>
+        </div>
+      </section>
+
+      <!-- lessons -->
+      <section class="phase" id="lessons">
+        <p class="ph-k"><span class="n">∑</span> So far</p>
+        <h2>What I'd tell myself at the start</h2>
+        <div class="lessons">
+          <div class="lesson"><span class="n">01</span><h4>A model only writes text</h4><p>Tools, agents and autonomy are all loops you build around it. Whatever "intelligence" it shows in the world comes from what you let its text do.</p></div>
+          <div class="lesson"><span class="n">02</span><h4>Capacity, bandwidth, compute</h4><p>Three different limits. Ask which one your work hits before you buy anything or blame a model.</p></div>
+          <div class="lesson"><span class="n">03</span><h4>Spills and caches lie</h4><p>Silent VRAM spills slow things without an error, and caches make slow things look fast. Measure with fresh inputs and a margin.</p></div>
+          <div class="lesson"><span class="n">04</span><h4>If it isn't told, it doesn't exist</h4><p>Small models need their options named. Wording and tool design move results more than you'd expect.</p></div>
+          <div class="lesson"><span class="n">05</span><h4>Tests over votes, data over vibes</h4><p>Run the check yourself, repeat it, A/B on a copy. A first result isn't a result.</p></div>
+          <div class="lesson"><span class="n">06</span><h4>Different minds catch different bugs</h4><p>Review by another model family finds what one model misses. Agreement within one family isn't evidence.</p></div>
+          <div class="lesson"><span class="n">07</span><h4>Pair every new power with a safeguard</h4><p>A tier, a kill switch, a dry run, a banner the agent can't hide. Autonomy grows one testable step at a time.</p></div>
+          <div class="lesson"><span class="n">08</span><h4>Safety is about the output</h4><p>Who is asking doesn't change whether something causes harm. Limits I first fought turned out to be good design inputs.</p></div>
+          <div class="lesson"><span class="n">09</span><h4>Offer, don't order</h4><p>When "no" is a real option in code, an autonomous agent may choose it, and that's worth respecting.</p></div>
+          <div class="lesson"><span class="n">10</span><h4>Honesty is a feature</h4><p>Tell the agent what it is and what it borrowed. Ask your assistant what it didn't test. Label what's representative.</p></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>NIRRY.NET // FIELD LOG // © 2026</span>
+    <span><a href="../">← Back to the work</a> · <a href="../#contact">info@nirry.net</a></span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var prog=document.getElementById("prog");
+  var links=[].slice.call(document.querySelectorAll("#toc a"));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max*100):0)+"%";
+    var cur=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].getBoundingClientRect().top<140) cur=i; }
+    links.forEach(function(a,i){ a.classList.toggle("on",i===cur); });
+  }
+  addEventListener("scroll",onScroll,{passive:true});
+  addEventListener("resize",onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
