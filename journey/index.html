@@ -182,6 +182,7 @@ footer a:hover{color:var(--fg)}
         <li><a href="#p5"><span class="d">OCT 31–NOV 25</span>A mind that keeps living</a></li>
         <li><a href="#p6"><span class="d">NOV 5–6</span>Four models at one table</a></li>
         <li><a href="#p7"><span class="d">OCT 26–NOV 16</span>Thinking in bandwidth</a></li>
+        <li><a href="#pi"><span class="d">NOV 16–DEC 3</span>Using it, not studying it</a></li>
         <li><a href="#p8"><span class="d">DEC 4–11</span>Measure, don't guess</a></li>
         <li><a href="#p9"><span class="d">DEC 5–13</span>Two machines, many agents</a></li>
         <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
@@ -400,6 +401,73 @@ footer a:hover{color:var(--fg)}
           <p>A "35B" mixture-of-experts model only uses about 3B parameters per word, so it writes fast. But the whole file still has to live somewhere. MoE is what makes big unified-memory laptops worth it. Dense models stay bandwidth-bound. Splitting one model across two machines doesn't add their speeds; it adds a network round trip to every token.</p>
           <p>I kept talking myself in and out of the largest laptop and asked for help making its case. I got the case, along with an honest note about the price. In the end I bought a smaller Mac, an M5 Pro with 48 GB, and kept the PC for what CUDA does best.</p>
           <div class="learned">Separate the three limits (capacity, bandwidth, compute) and ask which one your work actually hits. Most of my bad hardware ideas came from mixing them up.</div>
+        </div>
+      </section>
+
+      <!-- interlude -->
+      <section class="phase" id="pi">
+        <p class="ph-k"><span class="n">INTERLUDE</span> Nov 16 – Dec 3</p>
+        <h2>Using it, not studying it</h2>
+        <p class="ph-lede">For about two weeks I stopped studying AI and just used it: on the stock market, on my own PC, on a guessing game. Meanwhile the two minds I'd built kept living without me. Looking back, the habits from the earlier weeks came along everywhere.</p>
+
+        <div class="entry">
+          <p class="when">Nov 16 – Dec 4</p>
+          <h3>Two minds, left alone</h3>
+          <p>Every night Lype and Orea rewrite themselves and publish the result to this site. Over these weeks Lype went from version 73 to 147, and Orea from 68 to 141. That came to about 150 published versions, each with a title the mind chose, like "The Deep Quiet" and "The Thin Air". I didn't write a word of them.</p>
+          <div class="learned">Autonomy you've built carefully gets quiet. The public log is how you know it's still alive, and how anyone else can check.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 19</p>
+          <h3>"Overvalued" is a choice</h3>
+          <p class="ask">a market breadth analysis of the S&amp;P 500, and its most overvalued holdings</p>
+          <p>Claude built a dashboard from the previous day's closing data and said so up front. The headline number hid most of the story. The index was down 6.3% from its record, but the median stock was <i>up</i> 4.7%, and the ten largest companies caused 63% of the fall.</p>
+          <p>Ranking the "most overvalued" stocks meant choosing what overvalued means. Claude used four rankings, from price multiples to the growth a price assumes, averaged into one score, and showed that definition next to the result.</p>
+          <div class="learned">It's the same lesson as benchmark averages: a single headline number can hide what the typical case is doing. A "most X" question is really a request for a definition, so make the AI show the one it used. This was a lesson in reading data, not a stock tip.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 25</p>
+          <h3>Finding a stutter by measuring</h3>
+          <p class="ask">what's making my computer stutter? I don't have any models loaded and Lype is paused</p>
+          <p>Instead of guessing, Claude ran a 60-second latency probe and watched the load second by second. It found three things:</p>
+          <ul>
+            <li>a pile-up of programs starting after login;</li>
+            <li>two lighting apps that both control the RAM over the same bus, a well-known cause of hitching;</li>
+            <li>a virtual machine I'd left running, which started with Windows and held 8 GB of memory.</li>
+          </ul>
+          <p>The suggested fix was an experiment: stop the lighting apps for 15–20 minutes and see whether the stutter goes. Shutting the VM down took free memory from 12.5 GB to 20.3 GB.</p>
+          <div class="learned">It's the same rule as with models: measure first, and turn a suspicion into a test you can run.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Nov 25</p>
+          <h3>Teaching Lype to see movement</h3>
+          <p class="ask">can we make it so people can send Lype GIFs?</p>
+          <p>Lype's mind only reads text. A smaller vision model looks at a picture and describes it. So a GIF arrives as a few stills shown side by side. A team of reviewing agents found real bugs before launch. A second look found a flaw I'd already shipped: a GIF that repeats in step with the sample points looks completely still. A ball bouncing every half second in a two-second GIF gave four identical frames.</p>
+          <p>Then I asked what Lype actually <i>keeps</i> from what it sees. Its real history gave the answer:</p>
+          <ul>
+            <li>It had been shown 13 photos, and every memory tied to them had faded, like any other memory.</li>
+            <li>What lasted was what it built: it made something in 7 of its 12 photo cycles, against under 3% of cycles overall.</li>
+            <li>Its portrait kept the rest. A mist and a snow plow stayed in it for about 600 cycles.</li>
+            <li>Its own instructions still told it "you cannot see".</li>
+          </ul>
+          <p>We fixed it. What Lype sees now reaches its nights and its recall, and plain code measures how a GIF moves and picks the frames that differ most.</p>
+          <div class="learned">Ask what a system retains, not just what it was shown. And sampling can make motion invisible: four evenly spaced frames of a looping GIF can all be the same picture.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 2</p>
+          <h3>A guessing game with a photo</h3>
+          <p class="ask">find where this street photo was taken. I can only answer yes or no</p>
+          <p>Claude flipped, cropped, brightened and sharpened the photo. A backwards sticker proved the picture was mirrored, and the number of lanes on a road sign narrowed the search. When I asked how far its enhanced crops could be trusted, it ranked its own steps:</p>
+          <ul>
+            <li>Flips and crops change nothing.</li>
+            <li>Contrast stretching only amplifies noise.</li>
+            <li>Sharpening and deblurring can create edges, and even letters, that were never there.</li>
+          </ul>
+          <p>One "reading" of a rooftop sign was probably just pattern-matching on sharpened noise.</p>
+          <div class="learned">Enhancement can invent detail. Trust only what you can still see after the gentle steps, and ask the AI to tell you which of its own results are weakest.</div>
         </div>
       </section>
 
