@@ -105,7 +105,7 @@ h1 .hl{color:var(--cyan)}
 .entry p{color:#c3cad6;margin:0 0 10px}
 .entry p:last-child{margin-bottom:0}
 .entry b,.entry strong{color:var(--fg);font-weight:500}
-.entry code{font-family:var(--f-mono);font-size:.86em;color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.entry code,.now code{font-family:var(--f-mono);font-size:.86em;color:var(--fg);background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
 .ask{font-family:var(--f-mono);font-size:.86rem;color:var(--muted);border-left:2px solid var(--line-2);padding:2px 0 2px 12px;margin:0 0 10px}
 .ask::before{content:"asked › ";color:var(--faint)}
 .learned{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;color:#c3cad6}
@@ -124,6 +124,13 @@ h1 .hl{color:var(--cyan)}
 
 .now{background:linear-gradient(180deg,rgba(47,230,208,.06),transparent);border:1px solid var(--line-2);border-radius:6px;padding:22px 22px 20px;margin:6px 0 0}
 .now .ph-k{margin-bottom:8px}
+.entry ul,.now ul{margin:0 0 12px;padding:0 0 0 18px;color:#c3cad6}
+.entry li,.now li{margin:0 0 6px}
+.now ul{color:var(--muted);font-size:1.02rem}
+.ledger{width:100%;border-collapse:collapse;font-size:.92rem;margin:2px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.ledger td{padding:7px 12px;border-bottom:1px solid var(--line);color:#c3cad6}
+.ledger td.c{font-family:var(--f-mono);text-align:right;color:var(--fg);white-space:nowrap}
+.ledger tr.t td{border-bottom:0;color:var(--fg);font-weight:500}
 
 footer{border-top:1px solid var(--line);padding:30px 0 50px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--muted);text-decoration:none}
@@ -154,7 +161,7 @@ footer a:hover{color:var(--fg)}
     <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
     <p class="lede">Seven weeks ago I asked how to run a language model on my own computer. Since then I have built a local AI studio, an autonomous mind that lives on one graphics card, a game where four models negotiate and betray each other, and a native Mac app, almost all of it in conversation with Claude. This page is the record: <b>what I asked, what we found, where I was wrong, and what each step taught me.</b></p>
-    <p class="stamp">Oct 19 → Dec 13, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
+    <p class="stamp">Oct 19 → Dec 14, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
     <div class="metrics">
       <div class="metric"><p class="k">Span</p><p class="v">8 weeks</p></div>
       <div class="metric"><p class="k">Started with</p><p class="v">one 16 GB GPU</p></div>
@@ -177,7 +184,8 @@ footer a:hover{color:var(--fg)}
         <li><a href="#p7"><span class="d">OCT 26–NOV 16</span>Thinking in bandwidth</a></li>
         <li><a href="#p8"><span class="d">DEC 4–11</span>Measure, don't guess</a></li>
         <li><a href="#p9"><span class="d">DEC 5–13</span>Two machines, many agents</a></li>
-        <li><a href="#now"><span class="d">NOW</span>The first paid tests</a></li>
+        <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
+        <li><a href="#now"><span class="d">NEXT</span>A fair rematch</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
     </aside>
@@ -461,25 +469,143 @@ footer a:hover{color:var(--fg)}
         </div>
       </section>
 
+      <!-- 10 -->
+      <section class="phase" id="p10">
+        <p class="ph-k"><span class="n">10</span> Dec 13 – 14</p>
+        <h2>A team of models, on a real bill</h2>
+        <p class="ph-lede">Until now every cloud path in the Mac app had only run against a stand-in server. I set a $10 budget and asked a team of frontier models from two companies to build something together in the app's Swarm mode. They passed every test. That turned out to be the least interesting thing we learned.</p>
+
+        <div class="entry">
+          <p class="when">Dec 13 · before spending a cent</p>
+          <h3>Rehearse with the cheapest seats</h3>
+          <p>Getting ready for the test turned up four bugs that would have spoiled it:</p>
+          <ul>
+            <li>The end reviewer's verdict was only read from the first line of its review, so a review that opened with a heading was ignored.</li>
+            <li>A second review lost the reviewer's thinking level.</li>
+            <li>My attacker roles were being told to "be quick" and "keep it short".</li>
+            <li>An agent that hit its spending limit was cut off before it could report, so its work was lost. Now it is warned at three quarters of its limit.</li>
+          </ul>
+          <p>Then came three rehearsals:</p>
+          <ul>
+            <li>a check call to OpenAI's GPT-6.3 Astra for a quarter of a cent;</li>
+            <li>Astra alone as a tool-using agent for $0.22;</li>
+            <li>a full run with Claude Haiku in every seat for $0.65.</li>
+          </ul>
+          <p>The all-Haiku team passed every hidden test.</p>
+          <div class="learned">A rehearsal costs almost nothing and also tests the test. If the cheapest team gets full marks, the score can't tell teams apart. I noted that and went ahead anyway.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 13 · the run</p>
+          <h3>tinykv: 20 minutes, $5.93, 15 of 15</h3>
+          <p>The task was <code>tinykv</code>, a small key-value store in Python. It keeps a log of checksummed records, recovers from torn or corrupt ones, compacts itself, and has a command line with JSON import and export. Its contract was one file, <code>TASK.md</code>, and fifteen hidden tests the team never saw would score the result.</p>
+          <p>The team:</p>
+          <ul>
+            <li>Claude Opus 5.5 as the lead;</li>
+            <li>Sonnet 5.5 as builders, tester and fixers;</li>
+            <li>Haiku 5.5 as helpers;</li>
+            <li>Claude Fable 5.2 and GPT-6.3 Astra as two adversaries, attacking the merged work and proving each defect with a command;</li>
+            <li>Astra again as the end reviewer.</li>
+          </ul>
+          <p>The run had an $8.75 limit and $1.50 per agent. The lead started 7 of its 11 seats and never used the reader. Most of its input, 1.58M of 1.74M tokens, came from the cache.</p>
+          <table class="ledger" aria-label="Cost of the run, by seat">
+            <tr><td>Lead · Opus 5.5 · 31 steps</td><td class="c">$1.71</td></tr>
+            <tr><td>Cross-check adversary · Astra · 9 steps</td><td class="c">$1.61</td></tr>
+            <tr><td>Adversary · Fable 5.2 · 10 steps</td><td class="c">$1.32</td></tr>
+            <tr><td>Two end reviews · Astra</td><td class="c">$0.68</td></tr>
+            <tr><td>Builder, helper, tester, two fixers, together</td><td class="c">$0.61</td></tr>
+            <tr class="t"><td>The run</td><td class="c">$5.93</td></tr>
+          </table>
+          <p>With the rehearsals and a blind second review by Fable ($0.68), the whole test came to about $7.50. Every figure comes from the run record and the providers' own cost reports, not from estimates. The result passed all 15 hidden tests and 167 of its own.</p>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 13 · reading the record</p>
+          <h3>Two families, two kinds of bugs</h3>
+          <p>Each adversary proved nine defects. Both found the obvious ones, such as a failed write that lost later writes, partial imports and tracebacks. <b>Only Fable</b> found the worst: a damaged length field in a middle record silently deleted every record after it. It caught this because it judged the work against <code>TASK.md</code>. Astra judged against the lead's own spec, which said the opposite, so it passed those cases. <b>Only Astra</b> found the operating-system edge cases. Compaction after a change of working folder replaced the wrong file, and a short write was reported as whole.</p>
+          <p>The blind reviews of the final code split the same way:</p>
+          <ul>
+            <li>Fable found that a damaged last record was refused whenever its value happened to contain the record marker.</li>
+            <li>Astra found that opening a store at <code>notes.txt/.</code> emptied an unrelated file.</li>
+          </ul>
+          <p>Both findings were confirmed by hand.</p>
+          <p>The cheap seats did well on narrow work. The Sonnet fixers fixed all ten defects they were handed for $0.30. The Haiku helper wrote the command line for under a cent, but that part held seven of the defects.</p>
+          <div class="learned">I'd written that different model families catch different bugs. Now I've seen it with money on it, in both directions. And error handling is not boilerplate: don't give it to the cheapest seat.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 13 · what went wrong</p>
+          <h3>The failures were at the hand-offs</h3>
+          <p>Reading every agent's conversation step by step, the models themselves held up. The problems were in what passed between them:</p>
+          <ul>
+            <li><b>The lead's spec replaced the contract.</b> It wrote a recovery rule into its own <code>SPEC.md</code> that broke <code>TASK.md</code>. The builder, the tester and one adversary all followed the spec.</li>
+            <li><b>The end reviewer never saw the contract.</b> <code>TASK.md</code> wasn't changed, so it wasn't in the diff the reviewer was given. Astra pointed this out in both reviews.</li>
+            <li><b>Instructions were ignored.</b> A fixer fixed first and tested afterwards. The helper left a side effect out of its report. The lead widened a test to get past the reviewer's counterexample.</li>
+            <li><b>Briefs lost words.</b> "Exit 2 is fine" dropped the half of the rule about error output.</li>
+            <li><b>The sandbox's shell broke</b> for five of eight workers.</li>
+          </ul>
+          <p>The run also ended "done" while the reviewer's "fix this first" was still open.</p>
+          <div class="learned wrong">I'd assumed a strong lead with strong agents makes a strong team. The weak points were the seams: a spec drifting from the contract, a reviewer not given the requirements, and a brief that dropped half a rule.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 13 · evening</p>
+          <h3>Fixing the seams</h3>
+          <p>Before any more spending, the Mac session rebuilt what the run had exposed.</p>
+          <ul>
+            <li><b>Roles.</b> The app went from 2 built-in roles to a library of 8, each with an obligation card. A card says which model tier the role suits, its step and money limits, when to use it and when not to, and which sections its brief and report must have. Two roles are new: a spec-checker that compares the lead's spec with the contract before anyone builds, and a consult that gets a second opinion from another model family on one hard decision.</li>
+            <li><b>Contract.</b> The task's own files are the contract, and any spec is only a reading of them.</li>
+            <li><b>End reviewer.</b> It gets the contract and a ledger of every finding. By default it comes from a different model family than the lead. It now works in a copy of the code, runs the tests, and must prove each finding with a command.</li>
+            <li><b>Sandbox.</b> The shell was fixed.</li>
+          </ul>
+          <p>The suite now has 1,038 passing tests. As soon as the reviewer could run code, it caught one of our own tests passing on a false premise that the old reviewer had waved through.</p>
+          <div class="learned">The honest status is "narrowed", not "closed". Test first, stick to the contract and never bend a test are still <i>told</i> to the models, not enforced by the app. The first run showed that models sometimes ignore what they are told. None of this has met a real model yet.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · no money spent</p>
+          <h3>Grading the grader</h3>
+          <p>Scripts that read the run record counted the rules the models had been told to follow:</p>
+          <ul>
+            <li>1 of 2 fixers skipped test-first;</li>
+            <li>7 of 7 briefs had no contract lines;</li>
+            <li>0 of 26 flags were explicitly settled;</li>
+            <li>1 test was bent to pass.</li>
+          </ul>
+          <p>The fifteen hidden tests scored 15/15 on every snapshot of the work, including the all-Haiku rehearsal. They are saturated and can't separate a good team from a cheap one. The check also found that the test kit's own role files would quietly replace the new library's in the next run. That would have spoiled the comparison.</p>
+          <div class="learned">A test that everyone passes measures nothing. The scoring was the weakest part of the experiment, so it gets fixed before the next paid run: tests that a correct answer passes and a flawed one fails, plus a scorecard read from the run record.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · looking around</p>
+          <h3>Where it stands among the others</h3>
+          <p>We also compared the app's agent teams with Claude Code, Codex, Cursor, Antigravity, Devin and Copilot. This is our own reading of what each one offers, not a benchmark.</p>
+          <ul>
+            <li><b>Ahead:</b> hard spending caps per task, agent and role; mixing local and cloud models in one team; guarding against bent tests; keeping keys out of what gets sent.</li>
+            <li><b>Level:</b> isolation and plan approval.</li>
+            <li><b>Behind:</b> keeping evidence; a review that actually gates a merge; checking proof rather than only asking for it.</li>
+            <li><b>Also behind:</b> it runs only on the Mac, and it has no pull-request bot.</li>
+          </ul>
+          <div class="learned">Knowing exactly where you trail is a roadmap. Every item in the "behind" lists is now a task.</div>
+        </div>
+      </section>
+
       <!-- now -->
       <section class="phase" id="now">
         <div class="now">
-          <p class="ph-k"><span class="n">NOW</span> Dec 13</p>
-          <h2>The first paid tests</h2>
-          <p class="ph-lede" style="margin-top:12px">The native macOS app is about to make its first real, billed calls to cloud models. Until now every cloud path, including council seats, multi-model workspaces and escalation, has only run against a stand-in server. These tests are meant to answer:</p>
-          <div class="entry">
-            <h3>Do the numbers match the bill?</h3>
-            <p>The standing rule is that usage and cost come from the provider, never estimates. The first runs check that the app's own accounting agrees with what's actually charged, including caching, which only pays off when a request repeats.</p>
-          </div>
-          <div class="entry">
-            <h3>Does paid work only start when I say so?</h3>
-            <p>The guards found in review, such as approving a breakdown before work starts and never escalating to a paid model after a check I declined, were fixed in code. Now they have to hold up live.</p>
-          </div>
-          <div class="entry">
-            <h3>How do the cloud models behave in a real seat?</h3>
-            <p>Each provider has its own rules, like which settings a request may carry and how thinking is summarised. Until now they've only been seen through tests with fake responses.</p>
-          </div>
-          <p class="stamp">This entry will be updated with what the tests show.</p>
+          <p class="ph-k"><span class="n">NEXT</span> Dec 14</p>
+          <h2>A fair rematch</h2>
+          <p class="ph-lede" style="margin-top:12px">Under way on the Mac now: fix the scoring first, then close the small and medium gaps.</p>
+          <ul>
+            <li>a review that gates the merge;</li>
+            <li>proof that is checked;</li>
+            <li>loop detection;</li>
+            <li>ready-made team presets;</li>
+            <li>a direct OpenAI client;</li>
+            <li>a pull-request review bot.</li>
+          </ul>
+          <p class="ph-lede">The next paid run repeats <code>tinykv</code> with the role library and the new reviewer, and adds a task the roles weren't tuned on. For each seat it will measure the defects it proved and what it cost. It will also count how often a rule the models were only told was broken.</p>
+          <p class="stamp">Baseline to beat: $5.93 · 15/15 · 0 of 26 flags settled · ended "done" on an open "fix first"</p>
         </div>
       </section>
 
@@ -498,6 +624,8 @@ footer a:hover{color:var(--fg)}
           <div class="lesson"><span class="n">08</span><h4>Safety is about the output</h4><p>Who is asking doesn't change whether something causes harm. Limits I first fought turned out to be good design inputs.</p></div>
           <div class="lesson"><span class="n">09</span><h4>Offer, don't order</h4><p>When "no" is a real option in code, an autonomous agent may choose it, and that's worth respecting.</p></div>
           <div class="lesson"><span class="n">10</span><h4>Honesty is a feature</h4><p>Tell the agent what it is and what it borrowed. Ask your assistant what it didn't test. Label what's representative.</p></div>
+          <div class="lesson"><span class="n">11</span><h4>Teams break at the seams</h4><p>Strong models, weak hand-offs. Give every agent the contract itself, not someone's summary of it, and check each brief and report at the door.</p></div>
+          <div class="lesson"><span class="n">12</span><h4>Test the test</h4><p>If the cheapest team gets full marks, the score measures nothing. A rehearsal with the cheapest models is the cheapest way to find that out.</p></div>
         </div>
       </section>
 
