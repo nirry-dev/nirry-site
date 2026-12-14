@@ -187,6 +187,7 @@ footer a:hover{color:var(--fg)}
         <li><a href="#p9"><span class="d">DEC 5–13</span>Two machines, many agents</a></li>
         <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
         <li><a href="#p11"><span class="d">DEC 14</span>Giving the agents hands</a></li>
+        <li><a href="#p12"><span class="d">DEC 14</span>How a model learns</a></li>
         <li><a href="#now"><span class="d">NEXT</span>The rematch</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
@@ -757,6 +758,73 @@ footer a:hover{color:var(--fg)}
         </div>
       </section>
 
+      <!-- 12 -->
+      <section class="phase" id="p12">
+        <p class="ph-k"><span class="n">12</span> Dec 14</p>
+        <h2>How a model learns</h2>
+        <p class="ph-lede">Eight weeks of running models, steering them and building teams out of them, and I'd never seen one being made. So late on the 14th I asked the question underneath all of it: how is a model actually trained, and could mine train themselves?</p>
+
+        <div class="entry">
+          <p class="when">Dec 14 · late evening</p>
+          <h3>Can a model teach itself?</h3>
+          <p class="ask">is locally hosting a model on this machine with recursive self improvement possible?</p>
+          <p>Yes and no. A model that keeps making itself smarter, with no end, is something nobody has built, including the big labs. What does work, even on one graphics card, is a smaller loop:</p>
+          <ul>
+            <li>the model tries a batch of problems;</li>
+            <li>something <i>outside</i> the model checks the answers: tests that run, a maths answer key, a game score;</li>
+            <li>the model is trained on the answers that passed;</li>
+            <li>repeat.</li>
+          </ul>
+          <p>It gets better at that one narrow skill, then levels off, because it can only reinforce things it already gets right now and then. Take away the outside check and let the model mark its own work, and it slowly learns its own mistakes.</p>
+          <div class="learned">The check does the teaching. A model that grades itself doesn't get smarter, just more sure of itself.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · late evening</p>
+          <h3>What training actually is</h3>
+          <p>Under the vocabulary, it's one loop repeated millions of times. The model makes a guess. A score says how wrong the guess was. Then comes a step that works out how much each number in the model was to blame. Finally every number is nudged a tiny bit in the direction that would have made the guess less wrong.</p>
+          <p>The LoRAs I kept hearing about are a cheap version of that last step. One layer of a model is a grid of numbers, maybe 4,096 by 4,096. Instead of changing all 16 million, you freeze the grid and train two thin strips whose product is the change. That's well under one percent of the numbers, and it can still change how the model behaves a lot.</p>
+          <p>I asked what researchers use to watch the weights change. There's no single app for it, because one number out of billions doesn't mean much on its own. People watch the score fall and look at charts of how each layer's numbers spread out over time, in tools like TensorBoard or Weights &amp; Biases. To build a feel for it, there's <a href="https://playground.tensorflow.org" target="_blank" rel="noopener">TensorFlow Playground</a>, where a tiny network's weights change live in the browser.</p>
+          <div class="learned">A model is a very large pile of numbers that has been nudged a very large number of times. Training doesn't write rules into it. It moves numbers, and what the numbers add up to is the behaviour.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · late evening</p>
+          <h3>Why my biggest models can't go back to school</h3>
+          <p>My first thought was to train the 27B and 35B Qwen models I already run every day. The PC's Claude checked the files first, and it couldn't be done, for two reasons. First, my copies are compressed for <i>running</i>, not training. Training needs the original files, about 54 GB and 70 GB. Second, even squeezed to 4 bits, their weights alone take about 14 and 19 GB, and the card has 16, with nothing left for the training itself. A 9B model fits. The bigger ones would need the Mac's larger memory or a rented card for a few hours.</p>
+          <div class="learned">Running a model and training it are different budgets. Training needs the original weights plus room to work, which is why the models I run aren't the ones I can teach.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · night</p>
+          <h3>A helper of my own</h3>
+          <p class="ask">would it be possible to train the smaller models on boilerplate tasks like what Haiku is good for?</p>
+          <p>For narrow jobs, yes, and the plan we wrote builds on things already in place: the free 9B helper on the PC, the service that runs tasks there and records every step, checks that run the tests with the original tests put back, and a training setup from an earlier project. The rules matter more than the tools:</p>
+          <ul>
+            <li><b>Only runs that passed a real check</b> become training examples.</li>
+            <li><b>The tests are kept apart.</b> The swarm's test tasks, and a new set of twenty small jobs, are never trained on. A test you've trained on stops measuring anything.</li>
+            <li><b>Three runs per task</b>, before and after. The same model took 7 minutes once and 39 the next.</li>
+            <li><b>Local teachers only.</b> The bigger local models show the way on tasks the small one can't do yet.</li>
+          </ul>
+          <p>When I asked how long it would take, the answer surprised me. Training itself should be one overnight run of a few hours, an estimate until we time a short test on the card. Collecting about 500 good examples should take two to four days of card time, because each run takes minutes and about half fail the check. Training might also be how the helper finally loses its habit of looking for a <code>/testbed</code> folder that doesn't exist here.</p>
+          <div class="learned">Good examples are the expensive part, not the training. And a narrow skill with a clear pass or fail is exactly where a small model can catch up with a big one.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · night</p>
+          <h3>Eureka: a fixer that knows our bugs</h3>
+          <p class="ask">what if we train a model on our errors faced thus far in the Nirry app building and staging, and insert it into our swarm as the local "error handler" agent</p>
+          <p>Claude liked the idea and changed it in one important way. Training is good at teaching a <i>way of working</i> and poor at storing facts, especially facts that change every time the code does. So the plan splits in two:</p>
+          <ul>
+            <li><b>The bugs themselves go in a bug book</b>: symptom, cause, fix. Any model can look things up in it, and it's up to date the day a bug is found.</li>
+            <li><b>Training teaches the debugging habit</b>: reproduce the bug first, read the real error, write a test that fails, make the smallest fix, never bend a test, and hand the bug on when unsure.</li>
+          </ul>
+          <p>The best part is that our own history is the training material. Of the project's 542 saved changes, 110 are fixes that came with a test. Each one can be replayed: go back to just before the fix, show the model the symptom, and count it only if the fix's own test passes. To be fair, the final test uses bugs from <i>after</i> a cut-off date, so the model can't pass by remembering.</p>
+          <p>The honest part: in the first paid swarm run, the cloud fixers fixed ten defects for thirty cents. A local fixer won't save much money. What it offers is a fixer that works offline, costs nothing per try, can be run a hundred times, and learns this project's habits. Error handling still isn't boilerplate, so it acts as a first responder and passes the hard ones up.</p>
+          <div class="learned">Put facts where a model can look them up, and train the habits. Every bug we've already fixed, with its test, is a lesson we can replay.</div>
+        </div>
+      </section>
+
       <!-- now -->
       <section class="phase" id="now">
         <div class="now">
@@ -769,6 +837,7 @@ footer a:hover{color:var(--fg)}
             <li>for each team member, the defects it proved and what it cost;</li>
             <li>how often a rule the models were only told was broken.</li>
           </ul>
+          <p class="ph-lede">And on the side, at no cost: time a short training test on the PC's card, then give the 9B helper twenty small jobs it will never train on, three times each, to get the baseline any trained version has to beat.</p>
           <p class="stamp">Baseline to beat: $5.93 · 15/15 · 0 of 26 raised problems marked as dealt with · ended "done" on an open "fix first"</p>
         </div>
       </section>
@@ -792,6 +861,7 @@ footer a:hover{color:var(--fg)}
           <div class="lesson"><span class="n">12</span><h4>Test the test</h4><p>If the cheapest team gets full marks, the score measures nothing. A rehearsal with the cheapest models is the cheapest way to find that out.</p></div>
           <div class="lesson"><span class="n">13</span><h4>Unattended means amplified</h4><p>Hours of work with nobody watching turn small leaks into big ones. Give freedom one step at a time, and make every step visible and undoable.</p></div>
           <div class="lesson"><span class="n">14</span><h4>Write the contract down</h4><p>Agents working together need a document they both build to, not a conversation. And a guard that says no should always say why.</p></div>
+          <div class="lesson"><span class="n">15</span><h4>The check is the teacher</h4><p>A model only gets better at what something outside it can check. Train habits, look facts up, and never train on the test.</p></div>
         </div>
       </section>
 
