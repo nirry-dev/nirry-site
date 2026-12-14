@@ -187,7 +187,7 @@ footer a:hover{color:var(--fg)}
         <li><a href="#p9"><span class="d">DEC 5–13</span>Two machines, many agents</a></li>
         <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
         <li><a href="#p11"><span class="d">DEC 14</span>Giving the agents hands</a></li>
-        <li><a href="#now"><span class="d">NEXT</span>A round trip, then a rematch</a></li>
+        <li><a href="#now"><span class="d">NEXT</span>The rematch</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
     </aside>
@@ -730,15 +730,40 @@ footer a:hover{color:var(--fg)}
           <p>The safety rule was right, but the app only said "the check fails". It now says which files it put back and why, and how to write a check that avoids the trap.</p>
           <div class="learned">A free local model can do a real, small job well. Write checks that run the tests, not the thing being changed. And when a guard says no, it should say why, or it just looks broken.</div>
         </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · night · cost $0</p>
+          <h3>Same model, same job, five times slower</h3>
+          <p>With the clearer message in place, the same task went to the same model a third time, now with a check that ran the test kit's own tests. This time it took 39 minutes, not 7, and I stopped it before it finished.</p>
+          <ul>
+            <li>It put its new code inside another function by mistake, so the code never ran. Then it spent a long stretch trying to fix the indentation, and its edits kept missing because it didn't copy the text exactly.</li>
+            <li>Once that was fixed, the code was right: it listed all 28 hidden tests in their three groups.</li>
+            <li>Its own test expected 33 lines where there are 31: 3 headings plus 28 tests. A sum, not a coding problem.</li>
+          </ul>
+          <div class="learned">One run of a small model is an anecdote. The same model on the same job took 7 minutes once and 39 the next. Before I judge a model, I need several runs, and I need to watch for long loops on small mistakes.</div>
+        </div>
+
+        <div class="entry">
+          <p class="when">Dec 14 · night · cost $0</p>
+          <h3>The first round trip</h3>
+          <p>The Mac's half of the PC service is done: "Run on the PC". A task leaves the Mac with the project's history, runs on the PC, sends its log back as it goes, and comes home as a branch I can review. Before it went in, a review found 13 problems, and all of them got fixed. Three I'd never have thought of:</p>
+          <ul>
+            <li>the card asking me to approve a command showed only its first two lines, so I could approve something I hadn't fully seen;</li>
+            <li>after a pause and a resume, the PC numbered its questions from 1 again, so a late "yes" could land on a different question;</li>
+            <li>my rules about which commands an agent may run weren't going with the task to the PC, so a run there would have ignored them.</li>
+          </ul>
+          <p>Then the real test, on the free model: a tiny practice project, with one function to add and a test for it. Six minutes from the Mac to the PC and back. The check passed with the original tests put back, the work arrived as a branch, and the project I was working in didn't change at all.</p>
+          <div class="learned">The boring result is the goal. A round trip where nothing surprising happens is what all the reviews were for. And the riskiest gaps weren't crashes; they were places where I'd say yes to something I couldn't see.</div>
+        </div>
       </section>
 
       <!-- now -->
       <section class="phase" id="now">
         <div class="now">
           <p class="ph-k"><span class="n">NEXT</span> Dec 14</p>
-          <h2>A round trip, then a rematch</h2>
-          <p class="ph-lede" style="margin-top:12px">Under way on the Mac now: "Run on the PC", the Mac's side of the PC service. A task goes to the PC, runs there while the Mac sleeps, asks me its questions on the Mac, and comes back as a branch to review. It is being tested against a stand-in first. Then comes the first real round trip on a free local model.</p>
-          <p class="ph-lede">After that, the paid rematch, when I say go:</p>
+          <h2>The rematch</h2>
+          <p class="ph-lede" style="margin-top:12px">The agents can now work on their own for hours, on the Mac or on the PC, and hand their work back as branches to review. Next, the PC closes two small gaps the last review found. A test that sometimes fails under load gets a look.</p>
+          <p class="ph-lede">Then the paid rematch, when I say go:</p>
           <ul>
             <li><code>tinykv</code> again and <code>tinyledger</code> for the first time, with the role library and the reviewer that runs code;</li>
             <li>for each team member, the defects it proved and what it cost;</li>
