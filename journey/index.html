@@ -823,6 +823,21 @@ footer a:hover{color:var(--fg)}
           <p>The honest part: in the first paid swarm run, the cloud fixers fixed ten defects for thirty cents. A local fixer won't save much money. What it offers is a fixer that works offline, costs nothing per try, can be run a hundred times, and learns this project's habits. Error handling still isn't boilerplate, so it acts as a first responder and passes the hard ones up.</p>
           <div class="learned">Put facts where a model can look them up, and train the habits. Every bug we've already fixed, with its test, is a lesson we can replay.</div>
         </div>
+        <div class="entry">
+          <p class="when">Dec 14 · night</p>
+          <h3>A free moderator, and what an oracle really is</h3>
+          <p class="ask">is this what other companies and users call an "oracle" role?</p>
+          <p>My idea was a seat on the team for a local model that does nothing but watch: read what the agents are doing, and step in when one goes wrong. On my own hardware it costs time, not money, so it felt like a free moderator. I assumed that was what people meant by an "oracle".</p>
+          <p>It's close to the opposite. In coding tools an oracle is a <i>stronger</i>, slower, pricier model that the main agent asks for advice when it chooses to. It never watches on its own. Anthropic offers the same thing as an "advisor", and won't let the advisor be weaker than the model it advises. What I described goes by other names: a monitor, a critic, an inspector. Six research agents went looking for what people have actually measured, and two more checked every number against its source.</p>
+          <ul>
+            <li><b>It can work.</b> In one 2026 study, a small critic of 4 to 8 billion parameters read a coding agent's progress every few steps and gave advice only, never actions. It raised the share of real bugs fixed by 6 to 16 points, at a fifth to a sixth of what a top cloud critic cost.</li>
+            <li><b>Hand-offs are the place to watch.</b> In another, a small model sat where one agent passes work to the next and asked a question only when something was unclear. It added up to about 5% accuracy for under 10% extra time and cost. That's exactly where my first swarm test broke.</li>
+            <li><b>But the winners were trained for the job.</b> An untrained small critic made one agent worse. And nobody has yet tested a small watcher over a team led by a frontier model.</li>
+            <li><b>Blame is hard.</b> Even strong reasoning models found the step that caused a team's failure only 14% of the time. A watcher should ask, not overrule.</li>
+          </ul>
+          <p>So the plan now has two seats: an oracle that my local agents can call on a strong cloud model, and a watcher that sends short questions to the team's lead, never orders to the agents, and keeps a log of which notes helped. That log is what a trained watcher would one day learn from. First, a free test: replay the recorded swarm run through an untrained local watcher and see what it would have caught, and how often it would have cried wolf.</p>
+          <div class="learned">An oracle is the smart one you ask; a watcher is the cheap one who notices. And a helper that speaks up too often makes a team worse, so its bar for interrupting has to be high.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -837,7 +852,7 @@ footer a:hover{color:var(--fg)}
             <li>for each team member, the defects it proved and what it cost;</li>
             <li>how often a rule the models were only told was broken.</li>
           </ul>
-          <p class="ph-lede">And on the side, at no cost: time a short training test on the PC's card, then give the 9B helper twenty small jobs it will never train on, three times each, to get the baseline any trained version has to beat.</p>
+          <p class="ph-lede">And on the side, at no cost: time a short training test on the PC's card, then give the 9B helper twenty small jobs it will never train on, three times each, to get the baseline any trained version has to beat. And replay the first swarm run through a local watcher, to see what it would have caught.</p>
           <p class="stamp">Baseline to beat: $5.93 · 15/15 · 0 of 26 raised problems marked as dealt with · ended "done" on an open "fix first"</p>
         </div>
       </section>
