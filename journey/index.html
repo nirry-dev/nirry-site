@@ -1476,6 +1476,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we tried <button type="button" class="jt ev" data-card="stopone">stopping just one of two answers</button>. If I’ve seen enough from one model, I’d still like to read what the other one has to say.</p>
           <div class="learned">We can give the app an empty test profile. We still need to watch someone set it up on a computer we’ve never touched.</div>
         </div>
+        <div class="entry" id="missing-receipt">
+          <p class="when">Dec 16 · morning</p>
+          <h3>What did the half answer cost?</h3>
+          <p>Imagine the first answer costs a penny. The second gets halfway down the screen and the app closes. When I come back, there’s still a penny on the screen. Is that the whole bill?</p>
+          <p>We built a <button type="button" class="jt ev" data-card="halfanswer">stand-in that stops talking</button> just before it tells us how much work it did. Then we opened the saved task again. Nirry could show the penny, flag the missing figures and stop another request from going out under a limit it couldn’t check.</p>
+          <p>We tried a different kind of interruption, too. Sometimes I want the Council to look at one paragraph while the rest of my draft and its attachment stay in Chat. We tried that on Mac and Windows. I can look over the words and the list of models before anyone gets the question.</p>
+          <div class="learned">There’s a difference between “I spent a penny” and “I can account for a penny.” I want the app to tell me which one it means.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1676,6 +1684,16 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p>Requests counted at a stand-in server. It accepted the job and closed the connection before sending its reply. A fresh copy of the video screen’s state recovered the saved reference.</p>
     <div data-viz="boatresume"></div>
     <p>The recovered MP4 matched the original 10,473 bytes. We simulated reopening inside the same process. We didn’t interrupt the live render.</p>
+  </template>
+
+  <template id="jc-halfanswer" data-title="The missing figures" data-kicker="Dec 16 · A rehearsal">
+    <p>We made up the penny. No provider charged us for this test. On the Mac, the first reply reported 100 tokens in, 10 out and a cost of $0.01. The next reply sent some text and never supplied its figures.</p>
+    <ul>
+      <li>With a spending limit, Resume left the request count at two.</li>
+      <li>With a token limit, it also stayed at two.</li>
+      <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
+    </ul>
+    <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
   </template>
 
   <template id="jc-stopone" data-title="One question, two answers" data-kicker="Dec 16 · The test">
