@@ -1326,6 +1326,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>I’d like to lay that out on screen, have a separate service keep track of what’s finished if I close the lid, and choose which machines are allowed to do the work. I haven’t tried that on a farm. The song only proves the trip between my own Mac and PC.</p>
           <div class="learned">The question I want the screen to answer before I press Start is simple. Where will my work go, what can it cost me and how do I stop it?</div>
         </div>
+
+        <div class="entry">
+          <p class="when">Dec 15 · late evening</p>
+          <h3>What happens if I press it again?</h3>
+          <p>I put Images and Video on the Mac beside the other tools. For a picture I can pick a PC I’ve set up or a service I pay for. For a video I can choose a cloud model. I have to choose where it goes and approve a paid request before Nirry sends the description.</p>
+          <p>During review we found a nasty little gap. Suppose I ask for a video, then lose the connection before I get a receipt. I don’t know if the company started work. If I press the button again I might pay twice.</p>
+          <p>We tried breaking the connection on purpose with a pretend provider. With a receipt, Nirry could go back and fetch the result. Without one it warned me to check my account first. <button type="button" class="jt ev" data-card="mediacheck">The recovery test made 1 submission and 3 retrieval requests</button>. I haven’t bought a picture or a video through these tabs yet.</p>
+          <div class="learned">I want “check my order” and “place another order” to be different buttons.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1522,6 +1531,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-mediacheck" data-title="Did I order the video twice?" data-kicker="Dec 15 · The data">
+    <p>A local stand-in recorded the requests. It returned a job reference, then reported the job was still running. We interrupted the wait and created a fresh copy of the screen’s saved state using the same disposable settings. The next status check said the job was ready.</p>
+    <div data-viz="mediacheck"></div>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>We simulated a lost receipt separately. Neither check involved a provider account, a real movie, a full restart of the Mac or a bill. The file in the recovery test was a small stand-in for a download.</p></div>
+  </template>
+
   <template id="jc-directcheck" data-title="Could I actually send?" data-kicker="Dec 15 · The data">
     <p>The Mac asked the provider for its list and got 48 entries. The chart counts only the short live text requests that followed.</p>
     <div data-viz="directcheck"></div>
@@ -2467,7 +2482,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck":{"rows":[["Submitted",1],["Status checks",2],["Downloaded",1]]},"directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
