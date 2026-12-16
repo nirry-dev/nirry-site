@@ -1344,6 +1344,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We tried the interruption with each video service. <button type="button" class="jt ev" data-card="pairedmedia">Every case stayed at 1 order, even after the interruption</button>. The Mac could also pick up a picture from the new service. The Windows version still needs that part.</p>
           <div class="learned">The useful part of building together was agreeing on what we should be able to break, then checking what survived.</div>
         </div>
+
+        <div class="entry">
+          <p class="when">Dec 15 · late evening</p>
+          <h3>A paper boat and a red kite</h3>
+          <p>After I installed the update on the Mac, I tried a paper boat for a picture and a red kite for a video. I kept switching tabs. I wanted to see which description would turn up when the app asked me to pay.</p>
+          <p>Each description turned up in the right place. I pressed Cancel and could still edit what I’d written. The Windows preview went through the same exercise. <button type="button" class="jt ev" data-card="cancelmedia">We cancelled all 4 orders at the review screen</button>.</p>
+          <p>On Windows we also closed the app with a pretend receipt, opened it offline and cancelled the offer to check the order. The receipt was still there. I could come back to it later.</p>
+          <div class="learned">I want to be able to say “maybe later” without losing the work I’ve already done.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1540,6 +1549,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-cancelmedia" data-title="Stopping before payment" data-kicker="Dec 15 · The data">
+    <p>One picture and one video review per app. Each showed its own draft. We chose Cancel every time. The Mac used the installed app. The peer ran the packaged Windows preview with a disposable profile.</p>
+    <div data-viz="cancelmedia"></div>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>No paid request was approved. We checked the controls and the drafts. This exercise tells us nothing about the quality of a finished clip or the amount a provider would charge.</p></div>
+  </template>
+
   <template id="jc-pairedmedia" data-title="Orders after an interruption" data-kicker="Dec 15 · The data">
     <p>Each row is a separate simulated video order, including the original submission and the recovery. We counted requests that could start work. Checking the job and collecting the result used only reads. A missing receipt was tested separately and blocked another order.</p>
     <div data-viz="pairedmedia"></div>
@@ -2497,7 +2512,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
