@@ -1399,6 +1399,16 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>When I saved the picture, <button type="button" class="jt ev" data-card="desktopboat">the Mac file was smaller than the Windows original</button>. Had I lost detail? We unpacked both pictures and compared the colours, pixel by pixel. They matched exactly.</p>
           <div class="learned">I could ask for a picture on my Mac, have my PC draw it and save it back on the Mac. Now I want to see how much help someone else needs to set that up.</div>
         </div>
+
+        <div class="entry" id="sailboat-video">
+          <p class="when">Dec 16 · early morning</p>
+          <h3>Could I make the boat move?</h3>
+          <p>I opened Video on the Mac and found a menu full of paid services. My PC already had the tools to make a clip. What I’d missed was the connection between them.</p>
+          <p>We gave the Mac a window into the pictures on the PC. I could pick the yellow sail by its thumbnail and ask for ripples without sending the picture back across the network.</p>
+          <p>First we tried losing the reply on purpose. The Mac had written down a job number before asking for the clip. When we reopened the video screen in the test, it could use that number to <button type="button" class="jt ev" data-card="boatresume">get the clip back without starting the work twice</button>.</p>
+          <p>Then we tried the real boat. The Mac said the PC was ready. It started turning the picture into video, but <button type="button" class="jt ev" data-card="boatoom">after 166 seconds I still had no clip</button>. The graphics card had run out of memory during the first step of drawing the frames. I left the boat still and went back to the readiness check.</p>
+          <div class="learned">I’d asked whether the PC could start the job. I needed a much better idea of whether it could finish.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1595,6 +1605,19 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-boatresume" data-title="Recovering a missing reply" data-kicker="Dec 16 · The data">
+    <p>Requests counted at a stand-in server. It accepted the job and closed the connection before sending its reply. A fresh copy of the video screen’s state recovered the saved reference.</p>
+    <div data-viz="boatresume"></div>
+    <p>The recovered MP4 matched the original 10,473 bytes. We simulated reopening inside the same process. We didn’t interrupt the live render.</p>
+  </template>
+
+  <template id="jc-boatoom" data-title="What the graphics card had left" data-kicker="Dec 16 · The data">
+    <p>The bars show memory in MB at the failed allocation, as reported by the renderer. This was one local request for a silent 640 × 384 clip of 22 frames at 24 frames per second.</p>
+    <div data-viz="boatoom"></div>
+    <p>The PC logged a failure at the first of 8 sampling steps. The Mac still showed step 0 before reporting the failure. Windows recorded one job and no finished video. There was no retry.</p>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>This run doesn’t tell me how much free memory would guarantee success. I still need to test a smaller workload.</p></div>
+  </template>
+
   <template id="jc-desktopboat" data-title="Same pixels, different file sizes" data-kicker="Dec 16 · The data">
     <p>PNG file sizes in bytes. One click in the installed Mac app produced one new picture on Windows Preview. No cloud service drew it.</p>
     <div data-viz="desktopboat"></div>
@@ -2585,7 +2608,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
