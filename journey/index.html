@@ -1484,6 +1484,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We tried a different kind of interruption, too. Sometimes I want the Council to look at one paragraph while the rest of my draft and its attachment stay in Chat. We tried that on Mac and Windows. I can look over the words and the list of models before anyone gets the question.</p>
           <div class="learned">There’s a difference between “I spent a penny” and “I can account for a penny.” I want the app to tell me which one it means.</div>
         </div>
+        <div class="entry" id="one-word">
+          <p class="when">Dec 16 · morning</p>
+          <h3>Which computer answered?</h3>
+          <p>We gave the Mac a tiny job. Ask a model on the Windows PC to reply with just the word PINE. Back came PINE.</p>
+          <p>That word could have come from anywhere. So we <button type="button" class="jt ev" data-card="pine">checked both ends</button>. The PC had received one request. We’d used a model already running there, without sending the question to a cloud service.</p>
+          <p>Then we asked it to count to fifty in words. As soon as the first bit of text came back, the Mac stopped listening. No more words arrived in the reader. Did the PC stop counting at that exact moment? The Mac alone can’t tell us.</p>
+          <div class="learned">We knew how to connect these two computers. The next person to try this has to find their own way through setup.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1694,6 +1702,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
     </ul>
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
+  </template>
+
+  <template id="jc-pine" data-title="Following one word home" data-kicker="Dec 16 · Two computers">
+    <p>We tested the chat code from Mac build 840 directly, with the Windows model already loaded. The Mac measured 5.66 seconds for the complete reply. The Windows gateway recorded a single successful chat request for that test. One run tells us very little about speed.</p>
+    <p>The counting test was a separate request. About 0.36 seconds in, the reader got its first text and cancelled just that request. The Mac confirmed the request was cancelled. We left the network running.</p>
+    <p>We still need to try the whole thing through the app on a fresh pair of computers and see what happens when the connection disappears unexpectedly.</p>
   </template>
 
   <template id="jc-stopone" data-title="One question, two answers" data-kicker="Dec 16 · The test">
