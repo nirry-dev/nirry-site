@@ -313,7 +313,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
     <p class="lede">Seven weeks ago I asked how to run a language model on my own computer. Since then I have built a local AI studio, an autonomous mind that lives on one graphics card, a game where four models negotiate and betray each other, and a native Mac app, almost all of it in conversation with Claude. This page is the record: <b>what I asked, what we found, where I was wrong, and what each step taught me.</b></p>
-    <p class="stamp">Oct 19 → Dec 15, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
+    <p class="stamp">Oct 19 → Dec 16, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
     <div class="metrics">
       <div class="metric"><p class="k">Span</p><p class="v">8 weeks</p></div>
       <div class="metric"><p class="k">Started with</p><p class="v">one 16 GB GPU</p></div>
@@ -340,7 +340,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
         <li><a href="#p11"><span class="d">DEC 14–15</span>Giving the agents hands</a></li>
         <li><a href="#p12"><span class="d">DEC 14</span>How a model learns</a></li>
-        <li><a href="#p13"><span class="d">DEC 15</span>Away from my desk</a></li>
+        <li><a href="#p13"><span class="d">DEC 15–16</span>Away from my desk</a></li>
         <li><a href="#now"><span class="d">NEXT</span>A fresh start</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
@@ -1267,7 +1267,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
       <!-- 13 -->
       <section class="phase" id="p13">
-        <p class="ph-k"><span class="n">13</span> Dec 15</p>
+        <p class="ph-k"><span class="n">13</span> Dec 15–16</p>
         <h2>Away from my desk</h2>
         <p class="ph-lede">I knew how to get Nirry working on my machines. Then I started thinking about inviting a few people to try it. What would happen the first time somebody typed a message and hit Send?</p>
 
@@ -1375,12 +1375,20 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We made a pretend PC come online and then change which Windows app was answering just as I asked for another picture. <button type="button" class="jt ev" data-card="readyboat">The first request went through and the second stopped on the Mac</button>. My description was still there.</p>
           <div class="learned">I want the app to remember my choice and tell me when it can’t honour it.</div>
         </div>
+
+        <div class="entry" id="preview-boat">
+          <p class="when">Dec 16 · early morning</p>
+          <h3>Could I close the old app?</h3>
+          <p>The first paper boat had left me with a question. How much of the old setup was still doing the work? We closed the original Windows app and pointed the connection at the preview. This time the Mac could ask which app was answering.</p>
+          <p>I used the new Mac build’s command-line test tool and asked for the same red boat. <button type="button" class="jt ev" data-card="previewboat">The PC reported 45.1 seconds for the picture</button>. The original app stayed closed. We unpacked the picture at each end and the colours matched, pixel for pixel.</p>
+          <div class="learned">Closing the old app answered a question that looking at the picture never could. I still want to try the whole trip from the new Mac window.</div>
+        </div>
       </section>
 
       <!-- now -->
       <section class="phase" id="now">
         <div class="now">
-          <p class="ph-k"><span class="n">NEXT</span> Dec 15</p>
+          <p class="ph-k"><span class="n">NEXT</span> Dec 16</p>
           <h2>A fresh start</h2>
           <p class="ph-lede" style="margin-top:12px">Next I want someone to open Nirry on a machine I’ve never set up, see what they can use, choose where a message goes and get a reply. Then try the same job with a second machine they control, pull the connection and see what they can recover.</p>
           <p class="ph-lede">The paid rematch is still on hold. I wrote down the spending caps and what would count as better before spending anything. Here’s what I’ll compare when I give it the go-ahead.</p>
@@ -1571,6 +1579,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-previewboat" data-title="The paper boat through Windows Preview" data-kicker="Dec 16 · The data">
+    <p>Two readiness checks identified the preview. The Mac sent one local request for a 1,024 × 1,024 picture in 8 steps. The peer verified that the original app stayed closed. The image engine started cold. The PC reported 45.1 seconds. The bars count pictures at each end of the same transfer.</p>
+    <div data-viz="previewboat"></div>
+    <p>Checksums of the 3,145,728 decoded colour bytes matched on both computers.</p>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>This was a single run through the Mac test tool on my own network. We didn’t control machine load or measure typical speed. The desktop controls were checked separately.</p></div>
+  </template>
+
   <template id="jc-readyboat" data-title="Which requests reached the generator?" data-kicker="Dec 15 · The data">
     <p>A stand-in on the Mac first reported the service down. It then advertised the Windows preview with the standard generator and an alternative. We kept the original selection. The chart counts requests to make a picture, excluding checks of availability.</p>
     <div data-viz="readyboat"></div>
@@ -2547,7 +2562,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
