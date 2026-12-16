@@ -1467,6 +1467,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We made a test clip with sound only in the right ear, right at the end. Another had a soundtrack full of zeros. A third had no soundtrack at all. I wanted the app to tell those apart, and to say when it couldn’t finish checking a damaged file.</p>
           <div class="learned">Now I can play a clip before I save it. The meter can tell me there’s a sound. I still have to listen to find out whether it’s water.</div>
         </div>
+
+        <div class="entry" id="whose-machine">
+          <p class="when">Dec 16 · morning</p>
+          <h3>What if it’s your computer?</h3>
+          <p>It was easy to forget how much of my setup Nirry already knew. A model name in a menu looked like a choice. On someone else’s machine it could be the name of something they’d never installed.</p>
+          <p>On a fresh Mac setup, Nirry now leaves that choice open. If you already run a local model server, you can check which models it offers before choosing it. On Windows we tried an empty folder, a model still being copied and a file the app couldn’t read.</p>
+          <p>Then we tried <button type="button" class="jt ev" data-card="stopone">stopping just one of two answers</button>. If I’ve seen enough from one model, I’d still like to read what the other one has to say.</p>
+          <div class="learned">We can give the app an empty test profile. We still need to watch someone set it up on a computer we’ve never touched.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1667,6 +1676,16 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p>Requests counted at a stand-in server. It accepted the job and closed the connection before sending its reply. A fresh copy of the video screen’s state recovered the saved reference.</p>
     <div data-viz="boatresume"></div>
     <p>The recovered MP4 matched the original 10,473 bytes. We simulated reopening inside the same process. We didn’t interrupt the live render.</p>
+  </template>
+
+  <template id="jc-stopone" data-title="One question, two answers" data-kicker="Dec 16 · The test">
+    <p>On the Mac we used a stand-in that counted chat requests. We saved each conversation and opened it again. Each one had a single copy of the question.</p>
+    <ul>
+      <li>Stop the second answer while it waits. One request went out and the first answer finished.</li>
+      <li>Stop the second answer after both started. Two requests went out and the first answer finished.</li>
+      <li>Stop the whole chat. Two requests went out and both answers were marked stopped.</li>
+    </ul>
+    <p>We repeated these checks ten times alongside the account and reconnect tests. No provider received a prompt. With a real service, stopping a reply on screen can still leave a bill for work already sent.</p>
   </template>
 
   <template id="jc-boataudio" data-title="Two quiet soundtracks" data-kicker="Dec 16 · The data">
