@@ -1335,6 +1335,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We tried breaking the connection on purpose with a pretend provider. With a receipt, Nirry could go back and fetch the result. Without one it warned me to check my account first. <button type="button" class="jt ev" data-card="mediacheck">The recovery test made 1 submission and 3 retrieval requests</button>. I haven’t bought a picture or a video through these tabs yet.</p>
           <div class="learned">I want “check my order” and “place another order” to be different buttons.</div>
         </div>
+
+        <div class="entry">
+          <p class="when">Dec 15 · late evening</p>
+          <h3>Same job, different machines</h3>
+          <p>I wanted the Mac and Windows versions built together. So we gave both the same little problem. Start a pretend video order, lose the connection, open it again offline and ask where the video went.</p>
+          <p>Each app had to remember which service had taken the order. Otherwise I could end up handing the wrong company a key. That mattered again at the end. The place that made the clip sent back a link to a different place to collect it. The download worked in our test without handing that place the key.</p>
+          <p>We tried the interruption with each video service. <button type="button" class="jt ev" data-card="pairedmedia">Every case stayed at 1 order, even after the interruption</button>. The Mac could also pick up a picture from the new service. The Windows version still needs that part.</p>
+          <div class="learned">The useful part of building together was agreeing on what we should be able to break, then checking what survived.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1531,6 +1540,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-pairedmedia" data-title="Orders after an interruption" data-kicker="Dec 15 · The data">
+    <p>Each row is a separate simulated video order, including the original submission and the recovery. We counted requests that could start work. Checking the job and collecting the result used only reads. A missing receipt was tested separately and blocked another order.</p>
+    <div data-viz="pairedmedia"></div>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>The Mac tests rebuilt the job state from disposable settings. The peer reported Windows tests with simulated replies and a separate packaged restart check. These runs didn’t exercise actual provider billing, real movie playback or a power failure.</p></div>
+  </template>
+
   <template id="jc-mediacheck" data-title="Did I order the video twice?" data-kicker="Dec 15 · The data">
     <p>A local stand-in recorded the requests. It returned a job reference, then reported the job was still running. We interrupted the wait and created a fresh copy of the screen’s saved state using the same disposable settings. The next status check said the job was ready.</p>
     <div data-viz="mediacheck"></div>
@@ -2482,7 +2497,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck":{"rows":[["Submitted",1],["Status checks",2],["Downloaded",1]]},"directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
