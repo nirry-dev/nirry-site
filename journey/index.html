@@ -1492,6 +1492,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we asked it to count to fifty in words. As soon as the first bit of text came back, the Mac stopped listening. No more words arrived in the reader. Did the PC stop counting at that exact moment? The Mac alone can’t tell us.</p>
           <div class="learned">We knew how to connect these two computers. The next person to try this has to find their own way through setup.</div>
         </div>
+        <div class="entry" id="whose-copy">
+          <p class="when">Dec 16 · morning</p>
+          <h3>How would you know it came from us?</h3>
+          <p>Suppose I sent you the same app I’d just tested on my Mac. You open it and your computer can’t tell you who made it. Would you take my word for it?</p>
+          <p>We made <button type="button" class="jt ev" data-card="copies">eleven deliberately changed copies</button> of our Mac package. One had an extra file. One had different network settings. Another had a single byte changed inside the program. Our checks turned away all eleven.</p>
+          <p>Then we gave the unchanged copy to the check for sending it out. That one stopped too. We can check our own work here, but we still need a signature your computer can verify. The Windows build reached the same stopping point.</p>
+          <div class="learned">If the first instruction I have to give a tester is how to get around a security warning, the app stays here.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1702,6 +1710,11 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
     </ul>
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
+  </template>
+
+  <template id="jc-copies" data-title="What we changed" data-kicker="Dec 16 · The test">
+    <p>We made each change on a separate copy and left the original alone. We tested who could write to the files, whether the program could run, a link in place of a file, extra and repeated entries, a different icon, four changes to the app’s settings or build information and one change to the program itself.</p>
+    <p>The original Mac copy passed the checks for use in our workshop. It carries a local signature. The copy we give someone else needs a verified publisher, Apple’s notarization and a trial on a clean Mac. We still need to watch someone install, use and remove it there.</p>
   </template>
 
   <template id="jc-pine" data-title="Following one word home" data-kicker="Dec 16 · Two computers">
