@@ -1418,6 +1418,16 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We replayed those readings on the Mac. It kept my prompt and showed what was short. We also tried a pretend PC that had enough room when I picked the picture and too little when I pressed Generate. The request stopped there. The real boat is still waiting.</p>
           <div class="learned">How hard a computer is working and how much room it has for the next job are different questions.</div>
         </div>
+
+        <div class="entry" id="boat-quote">
+          <p class="when">Dec 16 · morning</p>
+          <h3>What would it cost to move the boat?</h3>
+          <p>My PC was short on memory. I still wanted to see the paper sailboat bob on the lake, so I looked up the price of renting someone else’s computer for a few seconds.</p>
+          <p>On the Mac I picked the same picture I’d made on Windows. In the price list, changing only the resolution <button type="button" class="jt ev" data-card="boatquote">nearly tripled the video estimate</button>. I’d been thinking about how long the clip would run. I hadn’t given the size of the picture much thought.</p>
+          <p>Now I can see the frame that would leave my computer and check the price before I send it. We changed the price during a rehearsal. Both apps stopped the order. For the real thing I chose the smaller size and sent the picture once. The service reported <button type="button" class="jt ev" data-card="boatclip">just under seven cents</button>.</p>
+          <p>The ripples moved and the paper kept its folds. I’d asked the camera to stay still. Instead it started so close that the tip of the sail and the bottom of the boat were cut off, then pulled back until I could see the whole thing.</p>
+          <div class="learned">I’d checked the square picture. Next time I want to see what fits inside the wide frame before I pay to move it.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1618,6 +1628,19 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p>Requests counted at a stand-in server. It accepted the job and closed the connection before sending its reply. A fresh copy of the video screen’s state recovered the saved reference.</p>
     <div data-viz="boatresume"></div>
     <p>The recovered MP4 matched the original 10,473 bytes. We simulated reopening inside the same process. We didn’t interrupt the live render.</p>
+  </template>
+
+  <template id="jc-boatclip" data-title="What came back from the lake" data-kicker="Dec 16 · The data">
+    <p>One picture, one short prompt and one paid request. The bars compare the estimate and the cost the service reported, in US cents. They match to the precision returned. Future clips may cost more.</p>
+    <div data-viz="boatclip"></div>
+    <p>I started with a square 1,024 × 1,024 picture from the Windows PC. The Mac saved a widescreen video. All 72 frames decoded at 640 × 360 and 24 frames a second, with stereo sound. The camera moved even though I asked it to stay still.</p>
+    <p>The remote service made the clip. Rendering it on my own PC is still an open question.</p>
+  </template>
+
+  <template id="jc-boatquote" data-title="The same three seconds" data-kicker="Dec 16 · The data">
+    <p>Estimated US cents for three seconds of widescreen video with sound. The bars show the video portion only. Each estimate uses the public catalog rate for that resolution, multiplied by three.</p>
+    <div data-viz="boatquote"></div>
+    <p>The lower setting fit inside my 15-cent budget on paper. The higher one already exceeded it. The service could charge separately for inputs. The request had no hard spending limit. Only the smaller setting was sent for generation.</p>
   </template>
 
   <template id="jc-compactroom" data-title="How much more room would it take?" data-kicker="Dec 16 · The data">
@@ -2624,7 +2647,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}, "compactroom": {"rows": [["Graphics", 1084], ["RAM", 7900], ["Commit", 5827]], "cols": ["MiB", "Free", "Minimum"], "table": [["Graphics", "13,252", "14,336"], ["RAM", "16,676", "24,576"], ["Commit", "26,941", "32,768"]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}, "compactroom": {"rows": [["Graphics", 1084], ["RAM", 7900], ["Commit", 5827]], "cols": ["MiB", "Free", "Minimum"], "table": [["Graphics", "13,252", "14,336"], ["RAM", "16,676", "24,576"], ["Commit", "26,941", "32,768"]]}, "boatclip": {"rows": [["Estimate", 6.95], ["Reported", 6.95]], "cols": ["Cost", "USD"], "table": [["Estimate", "$0.069516"], ["Reported", "$0.069516"]]}, "boatquote": {"rows": [["360p", 6.95], ["720p", 20.85]], "cols": ["Size", "USD per second", "USD for 3 s"], "table": [["360p", "$0.023172", "$0.069516"], ["720p", "$0.069504", "$0.208512"]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
