@@ -1271,6 +1271,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <h2>Away from my desk</h2>
         <p class="ph-lede">I knew how to get Nirry working on my machines. Then I started thinking about inviting a few people to try it. What would happen the first time somebody typed a message and hit Send?</p>
 
+        <div class="entry" id="claude-to-astra">
+          <p class="when">Dec 15</p>
+          <h3>Claude hands the lead to Astra</h3>
+          <p>Claude had helped me build Nirry for my own desk. When I asked Astra to take the lead, Claude left a record of what was running, what still needed a test and what I’d put on hold. One detail stuck with me. We’d measured a tool for checking commands, but it hadn’t made it into the app. I could easily have mistaken a page of results for a feature I could use.</p>
+          <p>I kept Claude’s shared notes going. Astra on the Mac and Astra on Windows could each write down what they’d seen at their end. I wanted Claude to be able to come back, review the changes and see where we still had doubts.</p>
+          <div class="learned">The most useful line in a handover might be the one that says what hasn’t happened yet.</div>
+        </div>
+
         <div class="entry">
           <p class="when">Dec 15 · afternoon</p>
           <h3>A long list and no reply</h3>
@@ -1382,6 +1390,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>The first paper boat had left me with a question. How much of the old setup was still doing the work? We closed the original Windows app and pointed the connection at the preview. This time the Mac could ask which app was answering.</p>
           <p>I used the new Mac build’s command-line test tool and asked for the same red boat. <button type="button" class="jt ev" data-card="previewboat">The PC reported 45.1 seconds for the picture</button>. The original app stayed closed. We unpacked the picture at each end and the colours matched, pixel for pixel.</p>
           <div class="learned">Closing the old app answered a question that looking at the picture never could. I still want to try the whole trip from the new Mac window.</div>
+        </div>
+
+        <div class="entry" id="desktop-boat">
+          <p class="when">Dec 16 · early morning</p>
+          <h3>A yellow sail this time</h3>
+          <p>I installed the new Mac app and opened Images. It told me Windows Preview was ready. I asked for a yellow paper sailboat so I’d know at a glance if the old red boat came back. The original Windows app stayed closed.</p>
+          <p>When I saved the picture, <button type="button" class="jt ev" data-card="desktopboat">the Mac file was smaller than the Windows original</button>. Had I lost detail? We unpacked both pictures and compared the colours, pixel by pixel. They matched exactly.</p>
+          <div class="learned">I could ask for a picture on my Mac, have my PC draw it and save it back on the Mac. Now I want to see how much help someone else needs to set that up.</div>
         </div>
       </section>
 
@@ -1579,6 +1595,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-desktopboat" data-title="Same pixels, different file sizes" data-kicker="Dec 16 · The data">
+    <p>PNG file sizes in bytes. One click in the installed Mac app produced one new picture on Windows Preview. No cloud service drew it.</p>
+    <div data-viz="desktopboat"></div>
+    <p>The files differed, but the checksums matched after each computer decoded its picture into 1,024 × 1,024 pixels with 3 colour values per pixel.</p>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>This tested the desktop controls on my own machines. We didn’t time the round trip or try a fresh setup.</p></div>
+  </template>
+
   <template id="jc-previewboat" data-title="The paper boat through Windows Preview" data-kicker="Dec 16 · The data">
     <p>Two readiness checks identified the preview. The Mac sent one local request for a 1,024 × 1,024 picture in 8 steps. The peer verified that the original app stayed closed. The image engine started cold. The PC reported 45.1 seconds. The bars count pictures at each end of the same transfer.</p>
     <div data-viz="previewboat"></div>
@@ -2562,7 +2585,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
