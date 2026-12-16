@@ -1409,6 +1409,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we tried the real boat. The Mac said the PC was ready. It started turning the picture into video, but <button type="button" class="jt ev" data-card="boatoom">after 166 seconds I still had no clip</button>. The graphics card had run out of memory during the first step of drawing the frames. I left the boat still and went back to the readiness check.</p>
           <div class="learned">I’d asked whether the PC could start the job. I needed a much better idea of whether it could finish.</div>
         </div>
+
+        <div class="entry" id="compact-video">
+          <p class="when">Dec 16 · early morning</p>
+          <h3>The PC looked idle</h3>
+          <p>After the sailboat stalled, I wanted to try a smaller frame. We made a Compact setting that gives the graphics card less of the model to hold at once. The catch is that some of that work moves into the PC’s main memory.</p>
+          <p>When we checked again, <button type="button" class="jt ev" data-card="compactroom">the graphics card was only 4% busy</button>. I’d have guessed it had room. The new check showed a shortfall in graphics memory, main memory and the extra memory Windows could promise to programs.</p>
+          <p>We replayed those readings on the Mac. It kept my prompt and showed what was short. We also tried a pretend PC that had enough room when I picked the picture and too little when I pressed Generate. The request stopped there. The real boat is still waiting.</p>
+          <div class="learned">How hard a computer is working and how much room it has for the next job are different questions.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1609,6 +1618,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p>Requests counted at a stand-in server. It accepted the job and closed the connection before sending its reply. A fresh copy of the video screen’s state recovered the saved reference.</p>
     <div data-viz="boatresume"></div>
     <p>The recovered MP4 matched the original 10,473 bytes. We simulated reopening inside the same process. We didn’t interrupt the live render.</p>
+  </template>
+
+  <template id="jc-compactroom" data-title="How much more room would it take?" data-kicker="Dec 16 · The data">
+    <p>One Windows readiness check reported 4% GPU use. The bars show the shortfall in MiB against the provisional minimums for a 384 × 256 clip. Each row is a separate constraint. The amounts don’t add up to a single memory requirement.</p>
+    <div data-viz="compactroom"></div>
+    <p>“Commit” is how much more memory Windows can promise to programs using RAM and its paging files. The 8 GiB graphics target covers model weights and working buffers. Drawing frames needs additional space.</p>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>We tested the decision to stop. We haven’t rendered a Compact clip or measured its peak memory use. We chose these limits as a precaution.</p></div>
   </template>
 
   <template id="jc-boatoom" data-title="What the graphics card had left" data-kicker="Dec 16 · The data">
@@ -2608,7 +2624,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}, "compactroom": {"rows": [["Graphics", 1084], ["RAM", 7900], ["Commit", 5827]], "cols": ["MiB", "Free", "Minimum"], "table": [["Graphics", "13,252", "14,336"], ["RAM", "16,676", "24,576"], ["Commit", "26,941", "32,768"]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
