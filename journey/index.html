@@ -1353,6 +1353,19 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>On Windows we also closed the app with a pretend receipt, opened it offline and cancelled the offer to check the order. The receipt was still there. I could come back to it later.</p>
           <div class="learned">I want to be able to say “maybe later” without losing the work I’ve already done.</div>
         </div>
+
+        <div class="entry">
+          <p class="when">Dec 15 · late evening</p>
+          <h3>This time I let the boat float</h3>
+          <p>I picked my own PC on the Mac and asked for a red paper boat on a mountain lake. The generator was right there in the menu. When we checked, the service was off. I had the Windows preview open, and my Mac was still talking to the original app.</p>
+          <p>We opened the original alongside the preview. The Mac got a fresh list. Generate was greyed out until I picked what looked like the very same name again. This time it worked. The <button type="button" class="jt ev" data-card="boatpixels">PC took 15 seconds to make the picture</button> and it came back to the Mac.</p>
+          <figure style="margin:1.25rem 0">
+            <img src="./paper-boat.png" loading="lazy" width="1024" height="1024" style="display:block;width:100%;max-width:32rem;height:auto;border-radius:12px" alt="Red origami boat reflected in a turquoise lake, with ripples, pine trees and snowy peaks at sunrise.">
+            <figcaption>The picture I saved on the Mac. My PC did the drawing.</figcaption>
+          </figure>
+          <p>The saved file was smaller. I wondered what I’d lost. We unpacked both files and checked the colours in order across every row. They matched exactly.</p>
+          <div class="learned">I want the menu to tell me which machines can take a job right now. Seeing a familiar name gave me more confidence than it should have.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1549,6 +1562,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   </template>
 
   <!-- evidence: data cards -->
+  <template id="jc-boatpixels" data-title="Same picture, different file sizes" data-kicker="Dec 15 · The data">
+    <p>The PC recorded one local image at 1,024 × 1,024 pixels in 8 steps. Its 15 seconds cover rendering only. The chart compares PNG file sizes in bytes before and after the Mac saved the picture.</p>
+    <div data-viz="boatpixels"></div>
+    <p>We decoded both files as red, green and blue bytes from top to bottom. The SHA-256 checksums of all 3,145,728 colour bytes matched. The Mac wrote a new PNG when saving.</p>
+    <div class="jc-sec no"><h3>What’s still open</h3><p>This test used the original Windows app on my own machines. It didn’t verify that the Windows preview could serve the Mac on its own or measure typical rendering speed.</p></div>
+  </template>
+
   <template id="jc-cancelmedia" data-title="Stopping before payment" data-kicker="Dec 15 · The data">
     <p>One picture and one video review per app. Each showed its own draft. We chose Cancel every time. The Mac used the installed app. The peer ran the packaged Windows preview with a disposable profile.</p>
     <div data-viz="cancelmedia"></div>
@@ -2512,7 +2532,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   };
 })();
 </script>
-  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}}</script>
+  <script type="application/json" id="jc-evening-data">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}}</script>
   <script>
   (function(){
     var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
@@ -2520,7 +2540,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       J.viz[key]=function(el){
         var card=cards[key];
         J.bars(el,card.rows.map(function(row){
-          return {label:row[0],segs:[{v:row[1]}],text:String(row[1])+(key==="songspan"?" s":"")};
+          return {label:row[0],segs:[{v:row[1]}],text:row[1].toLocaleString("en-US")+(key==="songspan"?" s":"")};
         }),{label:document.getElementById("jc-"+key).dataset.title});
         if(card.cols) el.appendChild(J.table(card.cols.map(function(t,i){return {t:t,n:i>0};}),card.table));
       };
