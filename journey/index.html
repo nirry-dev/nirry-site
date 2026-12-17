@@ -1560,6 +1560,16 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We don’t know what the programmer did. A response came back, but Nirry saved only its digital fingerprint. We couldn’t read it back or tell exactly where the handoff failed. Nirry stopped before either reviewer got a turn. We <button type="button" class="jt ev" data-card="six-jobs">traced the four calls</button> and left the repair open.</p>
           <div class="learned">Next time I want to check the tester’s answers against the original request before a programmer builds anything from them.</div>
         </div>
+
+        <div class="entry" id="nirry-check-the-tester">
+          <p class="when">Dec 17 · checking the tester</p>
+          <h3>Who checks the tester?</h3>
+          <p>Imagine the assignment is to find headings missing from a document. The document contains one line, <strong>Check</strong>. The only required heading is <strong>Check</strong>. What should go on the list?</p>
+          <p>Nothing. An empty list is the right answer. In our first team run the tester put <strong>Check</strong> on that list. If the programmer trusted the test, it could break a feature that already worked.</p>
+          <p>We tried that mistake again in an offline rehearsal. This time Nirry stopped before it even prepared the programmer’s request. We gave it a correct set of answers and all six jobs finished. We also <button type="button" class="jt ev" data-card="tester-controls">tested what happens when a reply gets rejected</button>.</p>
+          <p>I’d been wondering if the team needed a bigger budget. One thing we could change straight away was how much material each person on the team gets. A tester working from the assignment alone has less to read and gets to form an opinion before seeing anyone’s proposed fix.</p>
+          <div class="learned">We’ve shown we can catch a mistake we already know about. The next question is whether Nirry can do better on an unfamiliar task with the same resources.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1785,6 +1795,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-tester-controls" data-title="What we could check without another paid run" data-kicker="Dec 17 · Mac and Windows">
+    <div class="jc-sec"><h3>What did the tester see?</h3><p>The assignment, the function’s name and inputs, and examples to reason through. Nirry checked the answers against nine public cases and two more chosen by the tester. We kept the separate exam questions private.</p></div>
+    <div class="jc-sec"><h3>What if a message is too long?</h3><p>Each job has a limit. We tried messages with Japanese text, emoji and line breaks. At the limit, the complete message survived. One byte over, the request stopped. Cutting off the end could remove the very instruction we needed.</p></div>
+    <div class="jc-sec"><h3>Can we recover a rejected reply?</h3><p>On both systems we recovered a simulated reply from an encrypted copy. Changing the saved bytes made the check fail. The earlier reply was never saved that way, so we still can’t read it.</p></div>
+    <div class="jc-sec no"><h3>What did we spend?</h3><p>We sent no new paid requests. The earlier records accounted for three of four attempts. We left the fourth charge unknown and kept the reservation in place. A limit on the size of a message can’t guarantee the final bill.</p></div>
   </template>
 
   <template id="jc-six-jobs" data-title="Six roles, four calls, three usable replies" data-kicker="Dec 17 · Following the handoff">
