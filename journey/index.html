@@ -1500,6 +1500,20 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we gave the unchanged copy to the check for sending it out. That one stopped too. We can check our own work here, but we still need a signature your computer can verify. The Windows build reached the same stopping point.</p>
           <div class="learned">If the first instruction I have to give a tester is how to get around a security warning, the app stays here.</div>
         </div>
+
+        <div class="entry" id="nirry-builds-nirry">
+          <p class="when">Dec 16 · evening</p>
+          <h3>Could Nirry improve Nirry?</h3>
+          <div class="ask">
+            <p class="who">I asked</p>
+            <blockquote><p>Could we benefit from a "scheduler" role that triggers scheduled tasks based on things it reads? like "failed" or "rewrite" etc?</p></blockquote>
+          </div>
+          <p>It sounded simple until I looked at two words a test can print when everything went right. <code>0 failed</code>. I could have given the team a reason to start fixing something that worked.</p>
+          <p>Then I remembered <code>tinykv</code>. The team passed all 15 hidden tests. Fable still found a way for one damaged record to wipe out everything after it. It went back to what I’d asked for. Astra had checked the team leader’s interpretation, which said the opposite.</p>
+          <p>That changed my question. What if I gave Nirry a spare copy of its own code and asked it to fix one of its own problems? One agent could show me the bug. Another could fix it. A third could challenge the fix against my original request. The scheduler could show me what needed attention and why. I’d decide what went into the app.</p>
+          <p>This is the first time I’ve had a concrete way to think about recursive self-improvement. Getting Nirry to make one good patch would be a start. <button type="button" class="jt ev" data-card="selftest">Would that patch help it do the next job better?</button> We haven’t shown that yet.</p>
+          <div class="learned">I want to keep the test that caught the mistake, even if it’s my favourite version of the app that fails it.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1508,6 +1522,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p class="ph-k"><span class="n">NEXT</span> Dec 16</p>
           <h2>A fresh start</h2>
           <p class="ph-lede" style="margin-top:12px">Next I want someone to open Nirry on a machine I’ve never set up, see what they can use, choose where a message goes and get a reply. Then try the same job with a second machine they control, pull the connection and see what they can recover.</p>
+          <p class="ph-lede">For the <a href="#nirry-builds-nirry">experiment with Nirry’s own code</a>, I want to see which checks failed, build in a spare copy, try the controls on screen and compare what the Mac and PC saw.</p>
           <p class="ph-lede">The paid rematch is still on hold. I wrote down the spending caps and what would count as better before spending anything. Here’s what I’ll compare when I give it the go-ahead.</p>
           <ul>
             <li><code>tinykv</code> again and <code>tinyledger</code> for the first time, with the role library and the reviewer that runs code;</li>
@@ -1710,6 +1725,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
     </ul>
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
+  </template>
+
+  <template id="jc-selftest" data-title="The second job" data-kicker="Dec 16 · An experiment to try">
+    <p>Keep the old app. Give a team working in a disposable copy a real problem with the way Nirry assigns or checks work. Ask them to reproduce it, fix it, build the app and show the change working on screen. Keep a separate set of tests out of their reach. A person reviews the patch.</p>
+    <p>Then give both versions the same new task neither has seen, with the same models, permissions and spending limit. Count the defects an independent reviewer can reproduce, how often I have to step in, how long it takes and what it costs. Record when agents actually worked together. Five names on a screen could mean five agents waiting their turn.</p>
+    <p>Repeat with other tasks. A lucky run won’t settle it. We’re changing how the software organises the work. The models themselves stay the same.</p>
   </template>
 
   <template id="jc-copies" data-title="What we changed" data-kicker="Dec 16 · The test">
