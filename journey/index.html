@@ -1633,6 +1633,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Even the two right answers couldn’t go straight to the next team member. The model returned plain Swift and left out the field our test reader needed to find the code. <button type="button" class="jt ev" data-card="six-role-screen">How did we score the six jobs?</button></p>
           <div class="learned">We kept the $10 limit. I’d try the model again for a small draft. I’d want a different reviewer and a check the computer can repeat before trusting the change.</div>
         </div>
+        <div class="entry" id="nirry-eight-envelopes">
+          <p class="when">Dec 17 · Eight answers</p>
+          <h3>What if we gave the model a form to fill in?</h3>
+          <p>Last time, the free NVIDIA model gave us two promising pieces of code and left out the label Nirry needed to read them. We tried four fresh problems twice. In one version we asked for a piece of code in a field called <strong>method</strong>. In the other version we gave it a form with just that field. We took turns with which version went first.</p>
+          <p>All eight replies had the right label. In each group, two of four drafts met the rules of the exercise. On one problem the plain answer got every permission decision backwards. The form got all eight decisions right.</p>
+          <p>Then Nirry threw out every form. The service repeated its “finished” signal when it sent the usage figures. We’d taught Nirry to recognize that pattern for text. The part that reads a request to use a tool was stricter. <button type="button" class="jt ev" data-card="eight-envelopes">How did we isolate the problem?</button></p>
+          <div class="learned">The next change I’d test is in our reader. It needs to tell a repeated ending from a second request, without ever running a tool twice.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1858,6 +1866,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-eight-envelopes" data-title="Where the useful answers went" data-kicker="Dec 17 · A paired test">
+    <div class="jc-sec"><h3>What was the form?</h3><p>The free route didn’t list a way to enforce a JSON schema directly. It did support asking for a specific tool by name. We described a tool with one field and gave it no working parts. The model could fill in the field. Nothing could run. Both versions used the same instructions and asked for reasoning to be off.</p></div>
+    <div class="jc-sec"><h3>Did either version write better code?</h3><p>Each had one win the other missed. Both solved the ordering problem. Both used a shortcut we had excluded for counting packs, even though the arithmetic worked. Four problems are too few to pick a winner. No generated code was run.</p></div>
+    <div class="jc-sec"><h3>What changed on replay?</h3><p>We replayed the answers offline on the Mac. In a simulated stream, attaching the usage figures to an empty list of answers let Nirry read all four forms. Repeating the final signal made it reject all four. We also checked that a changed identifier, extra content or a second copy of the final message still failed. The app itself stayed unchanged.</p></div>
+    <div class="jc-sec"><h3>Who checked the results?</h3><p>The live requests came from the Mac. The PC team checked the drafts separately. All eight replies reported zero cost. We matched one to a separate record showing zero. The other seven lookups returned HTTP 404. The pilot budget stayed at $10.</p></div>
   </template>
 
   <template id="jc-six-role-screen" data-title="Two comparisons, six different jobs" data-kicker="Dec 17 · A free model under review">
