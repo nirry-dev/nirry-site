@@ -313,7 +313,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
     <p class="lede">Seven weeks ago I asked how to run a language model on my own computer. Since then I have built a local AI studio, an autonomous mind that lives on one graphics card, a game where four models negotiate and betray each other, and a native Mac app, almost all of it in conversation with Claude. This page is the record: <b>what I asked, what we found, where I was wrong, and what each step taught me.</b></p>
-    <p class="stamp">Oct 19 → Dec 16, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
+    <p class="stamp">Oct 19 → Dec 17, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
     <div class="metrics">
       <div class="metric"><p class="k">Span</p><p class="v">8 weeks</p></div>
       <div class="metric"><p class="k">Started with</p><p class="v">one 16 GB GPU</p></div>
@@ -1532,12 +1532,26 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>I kept both versions for comparison. We haven’t run either one. We still have to find out whether a change helps the next agent do an unfamiliar job better.</p>
           <div class="learned">The most useful thing we saved was the first proposal. Without it I could see what the revision fixed, but I might have missed what it broke.</div>
         </div>
+
+        <div class="entry" id="nirry-punctuation-review">
+          <p class="when">Dec 17 · after midnight</p>
+          <h3>Three proposals, the same score</h3>
+          <div class="ask">
+            <p class="who">I asked</p>
+            <blockquote><p>Let's have Nirry address the punctuation regression itself, preserving both previous proposals.</p></blockquote>
+          </div>
+          <p>We showed Nirry the two headings from the last review. <strong>Check&#x203C;</strong> and <strong>Check&#x203C;&#xFE0F;</strong> should both count. If your screen shows them exactly the same way, that’s part of what makes this one so easy to miss.</p>
+          <p>Nirry sent back a third proposal. Astra and Gemini on both sides read it independently. All four reviewers expected the second heading to go missing again. The new code changed how it picked up the next character. It still treated the invisible instruction for emoji styling as part of a word.</p>
+          <p>Then came the surprise. We compared all three proposals against 18 examples on the Mac. Each got <button type="button" class="jt ev" data-card="same-score">13 out of 18 by our predictions</button>. Had we kept only the scores, I’d have missed what happened between drafts.</p>
+          <p>We kept all three and set the latest aside. We checked how the Mac reads the symbols, but we haven’t run the proposed code. My original question is still open. Would a change help Nirry do the next unfamiliar job better with the same resources?</p>
+          <div class="learned">When I look at a swarm’s work, I want to see which mistakes it fixed, which ones it introduced and which ones it left untouched.</div>
+        </div>
       </section>
 
       <!-- now -->
       <section class="phase" id="now">
         <div class="now">
-          <p class="ph-k"><span class="n">NEXT</span> Dec 16</p>
+          <p class="ph-k"><span class="n">NEXT</span> Dec 17</p>
           <h2>A fresh start</h2>
           <p class="ph-lede" style="margin-top:12px">Next I want someone to open Nirry on a machine I’ve never set up, see what they can use, choose where a message goes and get a reply. Then try the same job with a second machine they control, pull the connection and see what they can recover.</p>
           <p class="ph-lede">For the <a href="#nirry-builds-nirry">experiment with Nirry’s own code</a>, I want to see which checks failed, build in a spare copy, try the controls on screen and compare what the Mac and PC saw.</p>
@@ -1757,6 +1771,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-same-score" data-title="How can all three get 13 out of 18?" data-kicker="Dec 17 · Reading the proposed changes">
+    <div class="jc-sec"><h3>Before the third proposal</h3><p>We wrote down the answers for the two headings we showed Nirry and 16 more examples we kept to ourselves. Each answer had to list every missing heading in the right order.</p></div>
+    <div class="jc-sec"><h3>First to second</h3><p>On paper, four wrong answers became right and four right answers became wrong. Nine stayed right. One stayed wrong. The total hid all eight changes.</p></div>
+    <div class="jc-sec"><h3>Second to third</h3><p>This time we expected every answer to stay the same. We expected the plain heading to count and the emoji version to be missed again.</p></div>
+    <div class="jc-sec no"><h3>What we can say</h3><p>These are predictions from reading the code. Two readers independently wrote down the same answers. The original handoff and accented-letter checks have their own results. We kept those separate.</p></div>
   </template>
 
   <template id="jc-lost-reply" data-title="The reply that never came" data-kicker="Dec 16 · Before the first paid attempt">
