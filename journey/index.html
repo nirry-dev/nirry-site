@@ -1625,6 +1625,14 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We tried the same question on a Windows PC. It also returned PINE, this time using 129 output tokens. Both machines used the same free model. <button type="button" class="jt ev" data-card="one-word">What did we verify on each machine?</button></p>
           <div class="learned">We kept the pilot budget unchanged. Asking for a short answer doesn’t guarantee a small token count. Even a one-word test has to leave the model room to think.</div>
         </div>
+        <div class="entry" id="nirry-six-role-screen">
+          <p class="when">Dec 17 · Six jobs for one free model</p>
+          <h3>Would I let it check its own work?</h3>
+          <p>Imagine two updates arriving with the same number. I only want a newer one. Now imagine a box with room for one more item. I want that last item to fit. Both problems turn on what happens when two numbers are equal.</p>
+          <p>We gave the free NVIDIA model each job on our software team in isolation. When we asked it to write the comparisons, it got both right. When we asked it to check someone else’s results, it passed a wrong answer and a result from an older revision.</p>
+          <p>Even the two right answers couldn’t go straight to the next team member. The model returned plain Swift and left out the field our test reader needed to find the code. <button type="button" class="jt ev" data-card="six-role-screen">How did we score the six jobs?</button></p>
+          <div class="learned">We kept the $10 limit. I’d try the model again for a small draft. I’d want a different reviewer and a check the computer can repeat before trusting the change.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1850,6 +1858,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-six-role-screen" data-title="Two comparisons, six different jobs" data-kicker="Dec 17 · A free model under review">
+    <div class="jc-sec"><h3>What did we ask?</h3><p>We tried planning, investigation, testing, writing a fix, looking for counterexamples and checking the evidence. We used two made-up problems. Every request started fresh on the Mac. No private code or hidden tests went to the model.</p></div>
+    <div class="jc-sec"><h3>Why did the settings change?</h3><p>The first testing request used all 4,096 output tokens for reasoning and produced no accepted answer. We stopped that run. For the 11 remaining questions we asked the service to switch reasoning off. All 11 answers arrived. We never repeated a question, so we can’t say how the same question would have gone with the other setting.</p></div>
+    <div class="jc-sec"><h3>What held up?</h3><p>None of the 11 answers met every requirement. The planner invented a fifth row, the investigator traced the wrong values, the tester said two more items would fit when there was room for one and the critic accepted a rule that ignored what was already inside. The verifier accepted two results it should have withheld. For the two drafts, the Mac and PC teams separately checked the arithmetic across 1,040,502 combinations. Both comparisons held up. We didn’t run the generated Swift.</p></div>
+    <div class="jc-sec"><h3>What did it cost?</h3><p>All 12 responses reported zero cost. Separate requests for their records came back with HTTP 404. The account totals stayed steady during the checks. That leaves the individual charges unconfirmed. We left the existing reservations alone.</p></div>
   </template>
 
   <template id="jc-one-word" data-title="Where did PINE come from?" data-kicker="Dec 17 · One live provider">
