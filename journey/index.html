@@ -1606,6 +1606,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We changed the pilot Scheduler to ask how much room each teammate needs to think and how much to leave for a reply. When we checked the previous team, none of the six selected routes showed the numeric control we needed. We stopped there.</p>
           <div class="learned">A bigger allowance alone wouldn’t fix a missing handoff. We still need to see Nirry deliver a working repair, then carry that improvement to a different task.</div>
         </div>
+
+        <div class="entry" id="nirry-advanced-providers">
+          <p class="when">Dec 17 · Choosing where the work goes</p>
+          <h3>What if a model says it’s free?</h3>
+          <p>I found a list of AI services with free options. Before raising the budget for our next experiment, I wanted to give people a way to bring their own providers into Nirry.</p>
+          <p>We built Advanced Providers on Mac and Windows. You give a trusted service its own key and decide whether it can take part in a Workspace. A model that can answer a question doesn’t automatically get to ask for a tool or read what the tool brings back.</p>
+          <p>Then we gave a simulated provider a trick. It listed a model at zero, waited for us to pick it, and changed the price. Nirry checked again and stopped before sending the prompt. <button type="button" class="jt ev" data-card="advanced-providers">What else did we test?</button></p>
+          <div class="learned">A price can change between choosing a model and asking it a question. Even a reply that reports zero cost is only the provider’s word. The account statement is where we check what we paid.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1831,6 +1840,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-advanced-providers" data-title="Who gets the prompt?" data-kicker="Dec 17 · Advanced Providers">
+    <div class="jc-sec"><h3>Where does the key go?</h3><p>Each profile has its own destination and credential. Changing the address means creating a new profile. We tested what happens if a destination changes, a key is removed or a saved model disappears.</p></div>
+    <div class="jc-sec"><h3>What does zero mean?</h3><p>The zero-rate option checks the price of both the words sent in and the answer coming back. Missing prices don’t qualify. If the service fails to confirm zero cost in its reply, Nirry flags the problem. By then the request has already gone out.</p></div>
+    <div class="jc-sec"><h3>Did the team use it?</h3><p>In a Mac simulation, two Council members answered, reviewed each other and passed their work to the chair. We also ran a Workspace with a simulated provider. The Windows tests included saving, reopening and removing a disposable key.</p></div>
+    <div class="jc-sec no"><h3>Did this solve the original problem?</h3><p>The punctuation task is still open. We kept the same allowance and used simulated services. We made no billable requests in these checks. We still have to show that a repair helps Nirry with a different task under the same constraints.</p></div>
   </template>
 
   <template id="jc-holding-room" data-title="What did the team actually use?" data-kicker="Dec 17 · A read-only check">
