@@ -1585,8 +1585,17 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <h3>The provider finished. Where was our answer?</h3>
           <p>We opened the provider’s log and found a request that matched our missing one down to the second. It showed a normal finish. On our side, we had kept a fingerprint of the reply, but we couldn’t read the reply itself. We still couldn’t tell whether the proposed change worked.</p>
           <p>While setting up local signing, we tried something we couldn’t do yesterday. We asked one build to save an encrypted practice reply and a different build to open it. Then we reversed the order. <button type="button" class="jt ev" data-card="two-builds">Both read the exact same bytes.</button></p>
-          <p>One more question came up. If the model checking the work became unavailable, could Nirry keep the check independent without spending more? Its local coordinator ranked a fresh team. Moving investigation to another model family left the verifier independent of every other role. The new team fit the existing limit on paper. We haven’t run it yet.</p>
+          <p>One more question came up. If the model checking the work became unavailable, could Nirry keep the check independent without spending more? Its local coordinator ranked a fresh team. Moving investigation to another model family left the verifier independent of every other role. The new team fit the existing limit on paper. The next step was to try it.</p>
           <div class="learned">A completed request, a readable answer and a change that passes its tests are three different things. We need evidence for each.</div>
+        </div>
+
+        <div class="entry" id="nirry-room-to-answer">
+          <p class="when">Dec 17 · The second team run</p>
+          <h3>How much room did we leave for an answer?</h3>
+          <p>We gave Nirry the same tiny bug. A heading ending in <code>Check‼</code> should still count when the punctuation asks to be shown as an emoji. Nirry’s planner sent two teammates to work at the same time. One read the code. The other worked out what the program should do without seeing the code.</p>
+          <p>The tester got all eleven examples right. The investigator ran out of room. Of its 2,048 output tokens, the provider counted 2,040 as reasoning. <button type="button" class="jt ev" data-card="room-to-answer">What happened to the answer?</button></p>
+          <p>Nirry waited for both reports before letting the next teammate write a fix. Only one report was usable, so it stopped. This time we could reopen all three encrypted replies and see exactly where the handoff broke. The punctuation bug is still open.</p>
+          <div class="learned">We had budgeted for a short report. We hadn’t measured how much of that allowance the investigator would use before it could deliver one.</div>
         </div>
       </section>
 
@@ -1813,6 +1822,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-room-to-answer" data-title="What happened to the answer?" data-kicker="Dec 17 · Following the handoff">
+    <div class="jc-sec"><h3>What did the tester get right?</h3><p>It predicted which headings should be reported missing for nine required examples and two it picked. The examples included both ways of displaying the punctuation. No new code existed to run those checks against.</p></div>
+    <div class="jc-sec"><h3>Did the investigator send eight words?</h3><p>We can’t infer that. The counts leave eight tokens outside the reasoning total. Tokens are pieces of text, and the provider marked the reply incomplete. Nirry rejected it.</p></div>
+    <div class="jc-sec"><h3>Did all six teammates run?</h3><p>Three requests went out. The planner and tester delivered usable replies. The investigator reached its limit. Implementation and both reviews stayed on hold. We kept the reservation and didn’t retry.</p></div>
+    <div class="jc-sec no"><h3>What did we fix ourselves?</h3><p>When we read the records back, our accounting tool turned a saved decimal into a slightly different number. We rebuilt the request using the exact agreed rates and compared it byte for byte. The record checked out. That fixed our reader and left the original replies untouched.</p></div>
   </template>
 
   <template id="jc-two-builds" data-title="Would an update strand the reply?" data-kicker="Dec 17 · Local development test">
