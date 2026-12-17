@@ -1570,6 +1570,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>I’d been wondering if the team needed a bigger budget. One thing we could change straight away was how much material each person on the team gets. A tester working from the assignment alone has less to read and gets to form an opinion before seeing anyone’s proposed fix.</p>
           <div class="learned">We’ve shown we can catch a mistake we already know about. The next question is whether Nirry can do better on an unfamiliar task with the same resources.</div>
         </div>
+
+        <div class="entry" id="nirry-restart-test">
+          <p class="when">Dec 17 · before the next paid attempt</p>
+          <h3>Could we still read the reply tomorrow?</h3>
+          <p>On the last paid attempt, we couldn’t recover the reply we needed to inspect. This time we saved an encrypted practice reply, closed the program that wrote it and asked two freshly started programs to read it. We wanted to know whether the key would still be there.</p>
+          <p>Windows recovered the exact reply twice. On the Mac, the same build could read the reply using the login Keychain, but a rebuilt copy couldn’t. The device-only storage option we chose for the pilot refused to create a key because our test build lacked a signing permission.</p>
+          <p>We also checked what a team could cost before sending any work. The price of a million tokens tells you the rate. You still need to know how many tokens a provider could accept. We <button type="button" class="jt ev" data-card="restart-proof">checked the limits and the keys</button> before making another attempt.</p>
+          <div class="learned">The most useful result was a stop. We found a problem with the key and a route that failed our availability check without paying for another answer.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1795,6 +1804,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-restart-proof" data-title="What survived a restart?" data-kicker="Dec 17 · Two machines, one question">
+    <div class="jc-sec"><h3>What did we compare?</h3><p>We used disposable keys and practice replies. On both platforms we checked the actual bytes after starting a new process. Changing even one bit in the protected reply made the check fail.</p></div>
+    <div class="jc-sec"><h3>Why try a different build?</h3><p>An update can change how the computer identifies a program. In the Mac test the original program could still read the reply after the rebuilt copy was refused. We need to repeat the test with the identity we intend to ship.</p></div>
+    <div class="jc-sec"><h3>How much input can each role use?</h3><p>We compare two public listings. If a route lists a smaller limit for incoming text, we can use it in the calculation. When both listings explicitly show no separate limit, we allow for the whole context window. Conflicting limits stop the run. We budget for the answer as well.</p></div>
+    <div class="jc-sec no"><h3>Did the team try the repair again?</h3><p>No. Five routes matched when we checked. One failed the availability check. Nirry stopped before handing out any work. The old reservation stayed in place. We still need a fair test on an unfamiliar problem.</p></div>
   </template>
 
   <template id="jc-tester-controls" data-title="What we could check without another paid run" data-kicker="Dec 17 · Mac and Windows">
