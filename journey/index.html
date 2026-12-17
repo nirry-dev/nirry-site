@@ -1512,6 +1512,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then I remembered <code>tinykv</code>. The team passed all 15 hidden tests. Fable still found a way for one damaged record to wipe out everything after it. It went back to what I’d asked for. Astra had checked the team leader’s interpretation, which said the opposite.</p>
           <p>That changed my question. What if I gave Nirry a spare copy of its own code and asked it to fix one of its own problems? One agent could show me the bug. Another could fix it. A third could challenge the fix against my original request. The scheduler could show me what needed attention and why. I’d decide what went into the app.</p>
           <p>This is the first time I’ve had a concrete way to think about recursive self-improvement. Getting Nirry to make one good patch would be a start. <button type="button" class="jt ev" data-card="selftest">Would that patch help it do the next job better?</button> We haven’t shown that yet.</p>
+          <p>We tried a <button type="button" class="jt ev" data-card="count-rehearsal">rehearsal with a broken copy</button>. We knew the right answer and wrote the agents’ replies in advance. The first fix looked promising until we asked the app to count to 100.</p>
           <div class="learned">I want to keep the test that caught the mistake, even if it’s my favourite version of the app that fails it.</div>
         </div>
       </section>
@@ -1725,6 +1726,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
     </ul>
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
+  </template>
+
+  <template id="jc-count-rehearsal" data-title="What happened at 100?" data-kicker="Dec 16 · A rehearsal">
+    <p>There’s a little piece of Nirry that keeps a count within a sensible range. In a spare copy we changed the limits from zero and a billion to one and 99. Now a count of zero became one, and 100 came back as 99.</p>
+    <p>The first scripted repair fixed the lower end. The check caught the upper end. We read the result back from disk. It still showed the failure, even when we supplied a pretend report from the other computer saying it had passed.</p>
+    <p>In a separate run the repair restored the original file exactly. Then we changed the code after the review. Nirry refused to accept the changed copy on the strength of the earlier review.</p>
+    <p>We’ve learnt something about how Nirry checks work. We still have to find out whether a team can diagnose a real problem by itself and whether the change helps on the next job.</p>
   </template>
 
   <template id="jc-selftest" data-title="The second job" data-kicker="Dec 16 · An experiment to try">
