@@ -1513,6 +1513,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>That changed my question. What if I gave Nirry a spare copy of its own code and asked it to fix one of its own problems? One agent could show me the bug. Another could fix it. A third could challenge the fix against my original request. The scheduler could show me what needed attention and why. I’d decide what went into the app.</p>
           <p>This is the first time I’ve had a concrete way to think about recursive self-improvement. Getting Nirry to make one good patch would be a start. <button type="button" class="jt ev" data-card="selftest">Would that patch help it do the next job better?</button> We haven’t shown that yet.</p>
           <p>We tried a <button type="button" class="jt ev" data-card="count-rehearsal">rehearsal with a broken copy</button>. We knew the right answer and wrote the agents’ replies in advance. The first fix looked promising until we asked the app to count to 100.</p>
+          <p>Now we’ve found a real problem in the way one agent hands work to another. Before paying a model to try a fix, we tested a different question. <button type="button" class="jt ev" data-card="lost-reply">If the reply never arrives, should Nirry ask again?</button></p>
           <div class="learned">I want to keep the test that caught the mistake, even if it’s my favourite version of the app that fails it.</div>
         </div>
       </section>
@@ -1726,6 +1727,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <li>With neither limit, Resume made a third request. The earlier gap stayed visible.</li>
     </ul>
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
+  </template>
+
+  <template id="jc-lost-reply" data-title="The reply that never came" data-kicker="Dec 16 · Before the first paid attempt">
+    <p>Imagine sending a job, losing the connection and pressing Try Again. The first job might still be running. I could end up paying twice.</p>
+    <p>We gave Nirry a pretend service and stopped the program after it sent the request. When we opened it again, Nirry still had the money set aside for that attempt. Even with a fresh confirmation, it refused to send a second request. We tried again after another restart. Same result.</p>
+    <p>That tells me the app remembers the uncertainty. Only the provider can tell me what it charged. We haven’t paid for a repair or seen whether a change helps the next handoff yet.</p>
   </template>
 
   <template id="jc-count-rehearsal" data-title="What happened at 100?" data-kicker="Dec 16 · A rehearsal">
