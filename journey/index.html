@@ -1615,6 +1615,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we gave a simulated provider a trick. It listed a model at zero, waited for us to pick it, and changed the price. Nirry checked again and stopped before sending the prompt. <button type="button" class="jt ev" data-card="advanced-providers">What else did we test?</button></p>
           <div class="learned">A price can change between choosing a model and asking it a question. Even a reply that reports zero cost is only the provider’s word. The account statement is where we check what we paid.</div>
         </div>
+
+        <div class="entry" id="nirry-one-word">
+          <p class="when">Dec 17 · Trying a free model</p>
+          <h3>How much room does one word need?</h3>
+          <p>We asked for a single word, <strong>PINE</strong>. Our first choice on OpenRouter was listed as available but turned us away with a rate limit. We tried a free NVIDIA model. It used all 64 tokens we allowed for the answer and never gave us the word.</p>
+          <p>With room for 512 tokens, the word came back. Nirry still said the reply was incomplete. The service had told us twice that it was finished, once at the end of the answer and again when it sent the usage figures.</p>
+          <p>We taught Nirry to recognize that empty second stop on the same answer. In the next test it accepted PINE. Of the 208 output tokens the service counted, it attributed 204 to reasoning. <button type="button" class="jt ev" data-card="one-word">What did we verify on each machine?</button></p>
+          <div class="learned">The two replies Nirry accepted each had a matching charge of zero in OpenRouter’s records. We left the pilot budget alone. A limit on the length of an answer also has to leave the model room to think.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1840,6 +1849,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-one-word" data-title="Where did PINE come from?" data-kicker="Dec 17 · One live provider">
+    <div class="jc-sec"><h3>Which route worked?</h3><p>We chose NVIDIA Nemotron 3.5 Lightning through OpenRouter’s free listing. The earlier Mac build had hidden the listing because it didn’t recognize new details in the catalog. We added support for those details and kept checking the prices before sending.</p></div>
+    <div class="jc-sec"><h3>Why trust a second stop?</h3><p>The first stop had to identify a completed text answer. The second had to repeat the same answer, model and position with no new content, and carry the usage figures. We tested what would happen if the identity changed or the second packet tried to add a tool call. Nirry refused both.</p></div>
+    <div class="jc-sec"><h3>Where did the tests run?</h3><p>Both live checks ran on the Mac. The Mac code read the answer as a stream. We also ran the Windows connection code there and got PINE in a single reply. The PC checked the real catalog and replayed examples. It had no local key for a live answer.</p></div>
+    <div class="jc-sec"><h3>What does zero tell us?</h3><p>We matched each accepted reply to its own generation record. Both reported zero cost and the account totals held steady. We couldn’t match the short, unfinished reply to a generation record. These checks don’t settle an invoice or guarantee future prices.</p></div>
   </template>
 
   <template id="jc-advanced-providers" data-title="Who gets the prompt?" data-kicker="Dec 17 · Advanced Providers">
