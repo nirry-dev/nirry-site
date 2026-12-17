@@ -1516,6 +1516,22 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Now we’ve found a real problem in the way one agent hands work to another. Before paying a model to try a fix, we tested a different question. <button type="button" class="jt ev" data-card="lost-reply">If the reply never arrives, should Nirry ask again?</button></p>
           <div class="learned">I want to keep the test that caught the mistake, even if it’s my favourite version of the app that fails it.</div>
         </div>
+
+        <div class="entry" id="nirry-first-revision">
+          <p class="when">Dec 16 · late evening</p>
+          <h3>Two ways to write the same letter</h3>
+          <p>Imagine handing a job to a tester. The instructions need a section called <strong>Check</strong>. You write <strong>Checksum</strong> instead. Nirry sees the first five letters and lets the tester start without being told what to check.</p>
+          <p>That was the first real problem I asked Nirry to fix in its own code. The first request came back with an error. Through OpenRouter, Nirry got a proposed change. I kept it exactly as it came back.</p>
+          <p>Astra and Gemini read it independently. Their predictions lined up with the answers we’d set aside. Then we looked at <button type="button" class="jt ev" data-card="same-letter">the last letter of <em>Testé</em></button>.</p>
+          <p>My screen shows an <em>é</em> either way. Underneath, a computer can store one symbol, or an <em>e</em> and a separate accent. With the second spelling, the proposed fix could still let a longer word count as a heading called <strong>Test</strong>.</p>
+          <div class="ask">
+            <p class="who">I asked</p>
+            <blockquote><p>Let's have Nirry address the Unicode defect itself, preserving the original proposal for comparison.</p></blockquote>
+          </div>
+          <p>We gave Nirry its first proposal and described the problem. We kept our new checks to ourselves. The revision looked better on accented letters. Then the PC reviewer found a way for <button type="button" class="jt ev" data-card="punctuation-pair">the style of a punctuation mark</button> to change the answer.</p>
+          <p>I kept both versions for comparison. We haven’t run either one. We still have to find out whether a change helps the next agent do an unfamiliar job better.</p>
+          <div class="learned">The most useful thing we saved was the first proposal. Without it I could see what the revision fixed, but I might have missed what it broke.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1729,10 +1745,24 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p>We also reopened a copy of the saved task while the reply was still coming in. On Windows we checked that the beginning of the answer made it to disk before the next scheduled save. Neither test tells us how much a real provider would charge for a stopped request.</p>
   </template>
 
+  <template id="jc-same-letter" data-title="One letter, two spellings" data-kicker="Dec 16 · Reading the first proposal">
+    <div class="jc-sec"><h3>What the reader sees</h3><p><strong>Test&#xE9;</strong> and <strong>Teste&#x301;</strong>. Both continue the word after <em>Test</em>. Neither should satisfy a request for a heading called <em>Test</em>.</p></div>
+    <div class="jc-sec"><h3>What Swift sees</h3><p>In a separate check, Swift treated the two words as equal. It saw a letter in both positions. One letter used <code>U+00E9</code>. The other used <code>U+0065</code> followed by <code>U+0301</code>. The first proposal treated a character stored in more than one part as a place where a word could end.</p></div>
+    <div class="jc-sec"><h3>What we checked</h3><p>We ran the old code. It got 10 of 16 cases right. For the proposed change we read the code and predicted the answers. The predictions matched all 16, including 14 we’d kept from the model. The two spellings were an extra check.</p></div>
+    <div class="jc-sec no"><h3>What remains open</h3><p>We haven’t run or adopted either proposed change. We still need to find out whether the next agent gets better instructions on a different job.</p></div>
+  </template>
+
+  <template id="jc-punctuation-pair" data-title="Can a change of style change the answer?" data-kicker="Dec 16 · Reviewing the revision">
+    <div class="jc-sec"><h3>Look closely</h3><p><strong>Check&#x203C;</strong> and <strong>Check&#x203C;&#xFE0F;</strong> both end in a double exclamation mark. The second includes an invisible instruction to use emoji styling. Depending on your device, they may look the same.</p></div>
+    <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
+    <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
+    <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
   <template id="jc-lost-reply" data-title="The reply that never came" data-kicker="Dec 16 · Before the first paid attempt">
     <p>Imagine sending a job, losing the connection and pressing Try Again. The first job might still be running. I could end up paying twice.</p>
     <p>We gave Nirry a pretend service and stopped the program after it sent the request. When we opened it again, Nirry still had the money set aside for that attempt. Even with a fresh confirmation, it refused to send a second request. We tried again after another restart. Same result.</p>
-    <p>That tells me the app remembers the uncertainty. Only the provider can tell me what it charged. We haven’t paid for a repair or seen whether a change helps the next handoff yet.</p>
+    <p>That tells me the app remembers the uncertainty. Only the provider can tell me what it charged. That rehearsal used a pretend service. The <a href="#nirry-first-revision">first real proposal</a> came later.</p>
   </template>
 
   <template id="jc-count-rehearsal" data-title="What happened at 100?" data-kicker="Dec 16 · A rehearsal">
