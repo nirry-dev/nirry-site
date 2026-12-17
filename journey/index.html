@@ -1579,6 +1579,15 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We also checked what a team could cost before sending any work. The price of a million tokens tells you the rate. You still need to know how many tokens a provider could accept. We <button type="button" class="jt ev" data-card="restart-proof">checked the limits and the keys</button> before making another attempt.</p>
           <div class="learned">The most useful result was a stop. We found a problem with the key and a route that failed our availability check without paying for another answer.</div>
         </div>
+
+        <div class="entry" id="nirry-both-sides">
+          <p class="when">Dec 17 · Checking both sides of a request</p>
+          <h3>The provider finished. Where was our answer?</h3>
+          <p>We opened the provider’s log and found a request that matched our missing one down to the second. It showed a normal finish. On our side, we had kept a fingerprint of the reply, but we couldn’t read the reply itself. We still couldn’t tell whether the proposed change worked.</p>
+          <p>While setting up local signing, we tried something we couldn’t do yesterday. We asked one build to save an encrypted practice reply and a different build to open it. Then we reversed the order. <button type="button" class="jt ev" data-card="two-builds">Both read the exact same bytes.</button></p>
+          <p>One more question came up. If the model checking the work became unavailable, could Nirry keep the check independent without spending more? Its local coordinator ranked a fresh team. Moving investigation to another model family left the verifier independent of every other role. The new team fit the existing limit on paper. We haven’t run it yet.</p>
+          <div class="learned">A completed request, a readable answer and a change that passes its tests are three different things. We need evidence for each.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1804,6 +1813,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-two-builds" data-title="Would an update strand the reply?" data-kicker="Dec 17 · Local development test">
+    <div class="jc-sec"><h3>What changed?</h3><p>We put the pilot program in a Mac app bundle with a development signature and a provisioning profile. That let the Mac recognize its identity when it asked for a device-only key.</p></div>
+    <div class="jc-sec"><h3>What did we test?</h3><p>On the same Mac and user account, two new processes opened the other build’s encrypted practice reply. We changed one bit and the read failed. Restoring the original allowed it to work again. We repeated the test in reverse and removed the test keys.</p></div>
+    <div class="jc-sec"><h3>How did the team fit?</h3><p>We kept all earlier reservations in the budget. Nirry used current public listings and its own local rankings to find a different team. The check covered the price assumptions and model families. Whether our account could use every route remains untested.</p></div>
+    <div class="jc-sec no"><h3>Did Nirry improve itself?</h3><p>That question is still open. The development team fixed how we test and record outcomes. Nirry still has to produce a repair and show that it helps on a different problem under the same constraints.</p></div>
   </template>
 
   <template id="jc-restart-proof" data-title="What survived a restart?" data-kicker="Dec 17 · Two machines, one question">
