@@ -1546,6 +1546,20 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>We kept all three and set the latest aside. We checked how the Mac reads the symbols, but we haven’t run the proposed code. My original question is still open. Would a change help Nirry do the next unfamiliar job better with the same resources?</p>
           <div class="learned">When I look at a swarm’s work, I want to see which mistakes it fixed, which ones it introduced and which ones it left untouched.</div>
         </div>
+
+        <div class="entry" id="nirry-workspace-swarm">
+          <p class="when">Dec 17 · the first mixed-provider attempt</p>
+          <h3>Who picked the team?</h3>
+          <div class="ask">
+            <p class="who">I asked</p>
+            <blockquote><p>Why are you selecting models? Just give it the original team premise, like in this screenshot</p></blockquote>
+          </div>
+          <p>I’d put names beside the jobs to explain the idea. I wanted to see who Nirry would pick if I gave it the jobs. So we set the handpicked team aside. A small model on the Mac ranked candidates from 56 eligible choices. All six first choices fit.</p>
+          <p>The planner wrote five assignments. One model investigated the problem while another designed tests without seeing the code. Both reports went to a fourth model to write the Swift change.</p>
+          <p>One of the tester’s answers stopped me in my tracks. It recognized both versions of <strong>Check&#x203C;</strong>, yet it said <strong>Check</strong> on its own should fail. We’d asked for that plain heading to keep working. A perfectly obedient programmer could have broken it by following the test.</p>
+          <p>We don’t know what the programmer did. A response came back, but Nirry saved only its digital fingerprint. We couldn’t read it back or tell exactly where the handoff failed. Nirry stopped before either reviewer got a turn. We <button type="button" class="jt ev" data-card="six-jobs">traced the four calls</button> and left the repair open.</p>
+          <div class="learned">Next time I want to check the tester’s answers against the original request before a programmer builds anything from them.</div>
+        </div>
       </section>
 
       <!-- now -->
@@ -1771,6 +1785,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <div class="jc-sec"><h3>Why it matters</h3><p>We checked how the Mac classifies each part. The mark is punctuation. The invisible instruction belongs to a character set that the proposed revision uses to spot words. The revised rule could reject a perfectly good heading.</p></div>
     <div class="jc-sec"><h3>What changed</h3><p>We expect the first proposal to accept both headings. The reviewers expect the second to accept only the plain one. That would send an agent back to rewrite instructions it already had.</p></div>
     <div class="jc-sec no"><h3>Where we stopped</h3><p>We ran small checks on the Mac’s text handling. We read both proposals without executing them. This example came up during review, so we kept it separate from the original test results.</p></div>
+  </template>
+
+  <template id="jc-six-jobs" data-title="Six roles, four calls, three usable replies" data-kicker="Dec 17 · Following the handoff">
+    <div class="jc-sec"><h3>How much freedom did Nirry have?</h3><p>We set the task, the spending limit and the permissions. Nirry ranked models for each job. The scheduler checked the order and budget. Only selected excerpts from a disposable copy of the project went into the relevant requests.</p></div>
+    <div class="jc-sec"><h3>What happened in parallel?</h3><p>The Mac recorded about 2.7 seconds when both investigation and test design had requests outstanding. That tells us when the Mac was waiting. We couldn’t see what the servers were doing at the same instant.</p></div>
+    <div class="jc-sec"><h3>Did we run out of money?</h3><p>The spending check passed. Nirry set aside enough for much longer requests than we sent. Three replies included usable cost reports. We couldn’t confirm the fourth charge, so we kept the money reserved and didn’t send the same request again.</p></div>
+    <div class="jc-sec no"><h3>What changed?</h3><p>Astra and Gemini reviewed the failure on both sides. We added a way to tell a rejected reply from a failure to save it and tested that with simulated responses. We still have no fourth draft to judge. The question about doing better on the next unfamiliar job stays open.</p></div>
   </template>
 
   <template id="jc-same-score" data-title="How can all three get 13 out of 18?" data-kicker="Dec 17 · Reading the proposed changes">
