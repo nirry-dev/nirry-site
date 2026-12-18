@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learning AI, in the open — Nirry</title>
-<meta name="description" content="A field log of learning AI by building with it: from a first question about running models locally to a production macOS app — the research, the wrong turns and what each one taught.">
+<meta name="description" content="A first-person field log of learning AI, from a model on one graphics card to three teams that all agreed on the same bad fix.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Learning AI, in the open — Nirry">
-<meta property="og:description" content="Eight weeks of learning AI by building with it: the research, the wrong turns and what each one taught.">
+<meta property="og:description" content="A first-person field log of learning AI, from a model on one graphics card to three teams that all agreed on the same bad fix.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://nirry.net/journey/">
 <meta property="og:image" content="https://nirry.net/og.jpg">
@@ -23,7 +23,7 @@
 :root{
   --bg:#06070a; --panel:#0b0d13; --panel-2:#10131b;
   --line:rgba(130,150,185,.14); --line-2:rgba(130,150,185,.28);
-  --fg:#e7ecf4; --muted:#828d9e; --faint:#5a6472;
+  --fg:#e7ecf4; --muted:#828d9e; --faint:#8a96a9;
   --cyan:#2fe6d0; --cyan-dim:#15a699; --amber:#ff9a3c; --amber-dim:#c76a1c; --violet:#9b8cff; --violet-dim:#6a5fc4;
   --f-disp:"Archivo",system-ui,-apple-system,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
@@ -49,7 +49,7 @@ a:hover{text-decoration-color:var(--cyan)}
 #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(47,230,208,.6)}
 .shell{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background:rgba(6,7,10,.78);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background:rgba(6,7,10,.94);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;height:60px}
 .brand{font-family:var(--f-mono);font-weight:600;letter-spacing:.22em;font-size:15px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px}
 .brand .bk{color:var(--cyan)}
@@ -68,24 +68,49 @@ h1 .hl{color:var(--cyan)}
 .lede b{color:var(--fg);font-weight:500}
 .stamp{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint);margin:22px 0 0;text-transform:uppercase}
 
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:40px 0 0;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.metric{background:var(--panel);padding:16px 18px}
-.metric .k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 7px}
-.metric .v{font-family:var(--f-mono);font-size:.95rem;font-weight:500;line-height:1.4}
-@media (max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.latest{display:grid;grid-template-columns:1fr auto;gap:5px 16px;align-items:center;margin:30px 0 0;padding:17px 20px;background:linear-gradient(105deg,rgba(47,230,208,.08),var(--panel));border:1px solid var(--line-2);border-left:3px solid var(--cyan);border-radius:4px;text-decoration:none}
+.latest:hover,.latest:focus-visible{border-color:var(--cyan)}
+.latest span:first-child{font:500 .72rem var(--f-mono);letter-spacing:.15em;text-transform:uppercase}
+.latest strong{font:700 clamp(1.1rem,2.6vw,1.42rem)/1.3 var(--f-disp);color:var(--fg)}
+.latest span:last-child{grid-area:1/2/3/3;font-size:1.55rem}
+.paths{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:.95rem}
+.paths a{color:var(--fg);text-underline-offset:5px}
+.paths a:hover{color:var(--cyan)}
+.hero .stamp{color:#95a0b1}
+.notes{margin-top:16px;font-size:.95rem}
+.notes summary{cursor:pointer;color:var(--muted);font-weight:500}
+.notes summary:hover,.notes[open] summary{color:var(--fg)}
+.notes ul{margin-top:9px}
+.notes li{margin-top:6px}
+.finding{border:1px solid var(--line-2);border-radius:6px;background:var(--panel);padding:16px;margin:20px 0}
+.finding figcaption{font:500 .73rem/1.6 var(--f-mono);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.finding table{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.4;font-size:1rem;margin:8px 0 0}
+.finding th,.finding td{text-align:left;border-bottom:1px solid var(--line);padding:10px 5px;vertical-align:top}
+.finding th{font-weight:500;color:var(--fg)}
+.finding thead th{font-size:.88em;color:#bac3d2}
+.finding td{color:var(--cyan)}
+.finding td.lost{color:var(--amber)}
+.finding small{display:block;color:#a9b4c5;margin-top:12px;font-size:.9rem;line-height:1.55}
+@media(max-width:540px){.finding{margin-left:-22px;padding:10px}.finding table{font-size:.9rem}.finding th,.finding td{padding:8px 3px;overflow-wrap:anywhere}.paths{gap:10px 18px}.hero{padding-top:36px;padding-bottom:10px}}
+.chapter-jump{display:none}
+@media(max-width:960px){.chapter-jump{display:inline-block;margin-left:auto;font:500 .8rem var(--f-mono)}.bar nav{display:none}}
+@media(max-width:359px){.bar{gap:10px}.crumb{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){html:has(#chapters:target){scroll-behavior:auto}}
 
 /* layout: sticky phase index + reading column */
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding:40px 0 80px}
-@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static!important;margin-bottom:26px}.toc ol{display:none}.toc.open ol{display:block}.toc p{display:none}.toc .chapters{display:flex;width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line-2);padding:12px;justify-content:space-between;font:inherit;cursor:pointer}.chapters:after{content:"+"}.toc.open .chapters:after{content:"−"}}
+.chapters{display:none}
 .toc{position:sticky;top:92px;align-self:start;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
 .toc p{color:var(--faint);letter-spacing:.2em;text-transform:uppercase;font-size:10.5px;margin:0 0 12px}
-.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc ol{max-height:calc(100svh - 140px);overflow-y:auto;list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .toc li a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:1px solid transparent;color:var(--muted);text-decoration:none;line-height:1.35}
 .toc li a .d{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.12em}
 .toc li a:hover{color:var(--fg)}
 .toc li a.on{color:var(--fg);border-left-color:var(--cyan)}
 
-.read{max-width:var(--readw)}
+.read{max-width:var(--readw);min-width:0;overflow-wrap:anywhere}
+@media(max-width:960px){.toc ol{max-height:58vh}.toc,.read{width:100%;max-width:var(--readw);margin-inline:auto}}
 .phase{padding:0 0 30px;margin:0 0 40px;border-bottom:1px solid var(--line)}
 .phase:last-of-type{border-bottom:0}
 .ph-k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;gap:12px;align-items:center;margin:0 0 12px}
@@ -298,6 +323,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <div class="shell bar">
     <a class="brand" href="../" aria-label="Nirry — home"><span class="bk">◢</span>NIRRY</a>
     <span class="crumb">/ Journey</span>
+    <a class="chapter-jump" href="#chapters">Chapters ↑</a>
     <nav aria-label="Primary">
       <a href="../#research">Research</a>
       <a href="../#systems">Flagship</a>
@@ -312,19 +338,25 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <section class="hero">
     <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
-    <p class="lede">Seven weeks ago I asked how to run a language model on my own computer. Since then I have built a local AI studio, an autonomous mind that lives on one graphics card, a game where four models negotiate and betray each other, and a native Mac app, almost all of it in conversation with Claude. This page is the record: <b>what I asked, what we found, where I was wrong, and what each step taught me.</b></p>
-    <p class="stamp">Oct 19 → Dec 17, 2026 · compiled from roughly fifty working sessions · updated as the work moves</p>
-    <div class="metrics">
-      <div class="metric"><p class="k">Span</p><p class="v">8 weeks</p></div>
-      <div class="metric"><p class="k">Started with</p><p class="v">one 16 GB GPU</p></div>
-      <div class="metric"><p class="k">Now</p><p class="v">a PC + a Mac</p></div>
-      <div class="metric"><p class="k">Rule I keep</p><p class="v">measure, then decide</p></div>
-    </div>
+    <p class="lede">I started with a 16 GB graphics card and a question about running a language model at home. Now I’m building Nirry, an app where I can give several models a job together. <b>How do I know when to trust the answer?</b></p>
+    <p class="stamp">October 19 – December 17, 2026</p>
+    <a class="latest" href="#same-mistake">
+      <span>Latest entry · Dec 17</span>
+      <strong>Three teams agreed. All three broke the same thing.</strong>
+      <span aria-hidden="true">↓</span>
+    </a>
+    <nav class="paths" aria-label="Highlights">
+      <a href="#p0">From the beginning</a>
+      <a href="#p10">The $5.93 experiment</a>
+      <a href="#paper-boat">The paper boat</a>
+      <a href="#p14">Can Nirry improve itself?</a>
+    </nav>
   </section>
 
   <div class="layout">
-    <aside class="toc" aria-label="Phases">
+    <aside class="toc" id="chapters" aria-label="Phases">
       <p>Phases</p>
+      <button class="chapters" type="button" aria-expanded="false" aria-controls="toc">Browse the chapters</button>
       <ol id="toc">
         <li><a href="#p0"><span class="d">OCT 19–22</span>Before I knew the words</a></li>
         <li><a href="#p1"><span class="d">OCT 25–27</span>A model on my own machine</a></li>
@@ -340,8 +372,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <li><a href="#p10"><span class="d">DEC 13–14</span>A team on a real bill</a></li>
         <li><a href="#p11"><span class="d">DEC 14–15</span>Giving the agents hands</a></li>
         <li><a href="#p12"><span class="d">DEC 14</span>How a model learns</a></li>
-        <li><a href="#p13"><span class="d">DEC 15–16</span>Away from my desk</a></li>
-        <li><a href="#now"><span class="d">NEXT</span>A fresh start</a></li>
+        <li><a href="#p13"><span class="d">DEC 15–16</span>From my Mac to my PC</a></li>
+        <li><a href="#p14"><span class="d">DEC 16–17</span>Can Nirry improve itself?</a></li>
+        <li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
     </aside>
@@ -911,256 +944,57 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
       <!-- 11 -->
       <section class="phase" id="p11">
-        <p class="ph-k"><span class="n">11</span> Dec 14 – 15</p>
+        <p class="ph-k"><span class="n">11</span> Dec 14–15</p>
         <h2>Giving the agents hands</h2>
-        <p class="ph-lede">The comparison gave us a list of gaps, and one of them was the big one. Claude sessions work on my machines for hours, keep their own notes and pick up where they left off. The agents inside my own app could only work in a sandboxed copy, one task at a time, while I watched. So the question for the day was how much of that freedom to hand over, and how to do it safely.</p>
+        <p class="ph-lede">Claude could work on my machines for hours. Inside Nirry I was still watching an agent do one small job at a time. Before I gave it more freedom, I wanted to see what happened when I said yes.</p>
 
         <div class="entry">
-          <p class="when">Dec 14 · morning</p>
-          <h3>Fix the scoring first</h3>
-          <p>The last run had shown that the hidden tests were too easy. So before anything else, the PC's Claude built a second task the team roles were never tuned on: <code>tinyledger</code>, a small bookkeeping store with <button type="button" class="jt ev" data-card="ledger">36</button> <button type="button" class="jt" data-card="hidden">hidden tests</button>. To check the tests themselves, it also made <button type="button" class="jt ev" data-card="ledger">40 deliberately broken versions of a correct answer</button>. Every broken version fails at least one test, and every test catches at least one broken version. A correct answer scores full marks; <button type="button" class="jt ev" data-card="ledger">the starting code scores zero</button>.</p>
-          <p>The same day, most of the small and medium gaps from the comparison were closed:</p>
-          <ul>
-            <li>a review that can block a merge;</li>
-            <li>ready-made teams to pick from;</li>
-            <li>a direct connection to OpenAI's models;</li>
-            <li>a bot that reviews pull requests.</li>
-          </ul>
-          <p>All of this has been tested against a <button type="button" class="jt" data-card="standin">stand-in</button> server only. No real model has been paid to try it yet.</p>
-          <div class="learned">Breaking a correct answer on purpose is a cheap way to test a test. If a broken version still gets full marks, the test is measuring the wrong thing.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · along the way</p>
-          <h3>A leak found by moving house</h3>
-          <p>Getting the app's engine to run on the PC's Linux meant reading old code with fresh eyes. That turned up a real problem on the Mac too: when a server sent a request on to a different address, one provider's key could travel along with it. It was fixed on both machines the same morning, with tests that check it stays fixed.</p>
-          <div class="learned">Moving code somewhere new is a free security review. Assumptions that were never written down show up as soon as the ground changes under them.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · all day</p>
-          <h3>Six steps from sandbox to working partner</h3>
-          <figure class="exchange">
-            <div class="ask"><p class="who">I asked</p><blockquote><p>how do we close the Nirry's gap with Claude, in the sense that two Claude sessions are working in tandem right now … what if we CAN and DO give the model explicit permission … to modify things outside of the sandbox</p></blockquote></div>
-            <div class="reply"><p class="who">Claude</p><blockquote><p>My short answer for now: yes, and the line to draw isn't "sandbox or no sandbox". These two Claude sessions aren't sandboxed. They're trusted because every risky step passes a gate you control …</p></blockquote></div>
-          </figure>
-          <p>We split it into six steps, each one built, reviewed and tested before the next began. By evening five were done, and the sixth was under way:</p>
-          <ul>
-            <li><b>Close the holes</b> in the existing "full access" mode first.</li>
-            <li><b>Proper tools:</b> edit part of a file, search the project, follow the project's own rules.</li>
-            <li><b>Lend a folder</b> for 30 minutes to 8 hours, with one fingerprint. Inside it the agent works without asking each time, but every change can be seen and undone, and the loan ends on its own.</li>
-            <li><b>Hand work back as a branch</b>, the way I review Claude's work, instead of changing my project directly.</li>
-            <li><b>A task list</b> the agents work through for hours. After each task they leave a short note for the next one, the way Claude sessions leave notes for each other.</li>
-            <li><b>The PC</b>, so the work can go on while the Mac is closed.</li>
-          </ul>
-          <p><button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-tasklist">A review of the task list</button> found that a list makes old mistakes bigger. "Always allow" answered once in task one kept saying yes in every task after it. A note from a task that had read a web page went on to the next task unmarked, so any hidden instructions in that page could ride along. Both were fixed: an "always" now lasts one task, and a task that inherits such a note has to ask before it runs commands with the network open.</p>
-          <div class="learned">Anything that runs unattended for hours turns a small leak into a big one. A note an agent leaves for the next agent is data to read, not orders to follow.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · two machines</p>
-          <h3>Two Claudes and a contract</h3>
+          <p class="when">Dec 14</p>
+          <h3>Which question did I just answer?</h3>
           <figure class="exchange">
             <div class="ask"><p class="who">I asked <span>· Dec 11</span></p><blockquote><p>If I put the PC's claude session into Bypass mode, will that allow you to delegate (IF NEEDED)?</p></blockquote></div>
             <div class="reply"><p class="who">Claude</p><blockquote><p>Partly. … it wouldn't let me hand it anything new, and I'd advise against it. … My messages would still be requests, not approvals. That's built into how sessions treat each other, so bypass mode doesn't turn a message from me into your OK.</p></blockquote></div>
           </figure>
-          <p>The PC's Claude built a service that runs the app's tasks on the PC, so long jobs can carry on while the Mac sleeps. My games still come first. When game mode switches on, every task freezes mid-command and carries on when it switches off. The PC proved it with a counter that stopped while I "played" and picked up again after.</p>
-          <p>The Mac's Claude reviewed each part before taking it in, and <button type="button" class="jt ev" data-card="reviews">found real problems</button>:</p>
-          <ul>
-            <li>one bad number in a request could crash the service, over and over, after every restart;</li>
-            <li>two tasks running at once could change each other's files;</li>
-            <li>in two situations, game mode didn't actually hold.</li>
-          </ul>
-          <p>For the last piece, sending finished work back to the Mac, the Mac wrote down exactly what it expected, and the PC built to that document. The two first drafts disagreed on a few small names. The rule we used was simple: whichever side had already built and tested its version won, and the document was changed to match.</p>
-          <div class="learned">Two agents working together need a written contract, not a chat. Messages between sessions can go missing; a file in the shared project can't. And a reviewer from outside still finds what the builder missed.</div>
+          <p>A job could leave the Mac, run on the PC and come back as a separate version I could inspect. Then a <button type="button" class="jt ev" data-card="reviews">review of the handoff</button> caught something I’d never have thought to try.</p>
+          <p>After a pause the PC started numbering questions from one again. My late “yes” to the first question could land on a completely different one. And sometimes I could only see the first two lines of the command I was being asked to approve.</p>
+          <div class="learned">I need to see the whole request. My answer has to travel with that exact request, even if the computer goes to sleep.</div>
         </div>
 
         <div class="entry">
-          <p class="when">Dec 14 · evening · cost $0</p>
-          <h3>A free model's first real job</h3>
-          <p>To try the "hand work back as a branch" step for real, the app gave a small task in its own code to a small local Qwen model on the PC: add an option to the test kit that lists every hidden test, and write a test for it.</p>
-          <ul>
-            <li><button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-1">The first try failed</button>, partly because Claude wrote <button type="button" class="jt" data-card="check">the check</button> wrong: it asked for <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-1">at least 30 tests where there are 28</button>. The model also kept trying to move into a folder called <code>/testbed</code>, which doesn't exist here. It's a habit from the benchmarks it was trained on. After three identical failures in a row, the app stopped it, as it's built to.</li>
-            <li>The second try, with a fixed check, <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-2">took 7 minutes</button>. The code was correct, and so were its two new tests.</li>
-            <li>Still no branch. The app re-runs the check with any file the check depends on <button type="button" class="jt" data-card="originals">put back as it was</button>, so a model can't pass by quietly changing the test. This time, the file the check ran was the very file the task asked to change, so the check could never pass that way.</li>
-          </ul>
-          <p>The safety rule was right, but the app only said "the check fails". It now says which files it put back and why, and how to write a check that avoids the trap.</p>
-          <div class="learned">A free local model can do a real, small job well. Write checks that run the tests, not the thing being changed. And when a guard says no, it should say why, or it just looks broken.</div>
+          <p class="when">Dec 14</p>
+          <h3>The model got it right. My test put it back.</h3>
+          <p>I asked a small model on the PC to add an option to Nirry’s test kit. On the second attempt it wrote the right code and two good tests in seven minutes. Nirry still refused to send me the change.</p>
+          <p>To stop a model quietly changing the exam, Nirry puts the <button type="button" class="jt" data-card="originals">original test files</button> back before it checks the work. This time the file my check depended on was the very thing I’d asked the model to change. I’d built a test that undid the answer.</p>
+          <p>When we tried the same job again, I stopped it after 39 minutes. The code worked, but the model’s own test expected 33 lines. Three headings plus 28 tests make 31.</p>
+          <p>We tried a tiny practice project with a separate test. <button type="button" class="jt ev" data-card="runs">Six minutes later</button> the change was back on my Mac for review. My working copy was untouched.</p>
+          <details class="notes"><summary>How we checked the handoff</summary><ul><li><button type="button" class="jt" data-card="check">What counts as a check</button></li><li><button type="button" class="jt" data-card="failed">Failed edits and missed edits</button></li><li><button type="button" class="jt" data-card="standin">How a stand-in works</button></li></ul></details>
         </div>
 
-        <div class="entry">
-          <p class="when">Dec 14 · night · cost $0</p>
-          <h3>Same model, same job, five times slower</h3>
-          <p>With the clearer message in place, the same task went to the same model a third time, now with a check that ran the test kit's own tests. This time it <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-3">took 39 minutes</button>, not 7, and I stopped it before it finished.</p>
-          <ul>
-            <li>It put its new code inside another function by mistake, so the code never ran. Then it spent <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-3">a long stretch</button> trying to fix the indentation, and its edits <button type="button" class="jt" data-card="failed">kept missing</button> because it didn't copy the text exactly.</li>
-            <li>Once that was fixed, the code was right: <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-3">it listed all 28 hidden tests in their three groups</button>.</li>
-            <li><button type="button" class="jt ev" data-card="runs" data-focus="jc-run-trial-3">Its own test expected 33 lines where there are 31</button>: 3 headings plus 28 tests. A sum, not a coding problem.</li>
-          </ul>
-          <div class="learned">One run of a small model is an anecdote. The same model on the same job <button type="button" class="jt ev" data-card="runs">took 7 minutes once and 39 the next</button>. Before I judge a model, I need several runs, and I need to watch for long loops on small mistakes.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · night · cost $0</p>
-          <h3>The first round trip</h3>
-          <p>The Mac's half of the PC service is done: "Run on the PC". A task leaves the Mac with the project's history, runs on the PC, sends its log back as it goes, and comes home as a branch I can review. Before it went in, a review <button type="button" class="jt ev" data-card="reviews">found 13 problems</button>, and all of them got fixed. Three I'd never have thought of:</p>
-          <ul>
-            <li>the card asking me to approve a command showed only its first two lines, so I could approve something I hadn't fully seen;</li>
-            <li>after a pause and a resume, the PC numbered its questions from 1 again, so a late "yes" could land on a different question;</li>
-            <li>my rules about which commands an agent may run weren't going with the task to the PC, so a run there would have ignored them.</li>
-          </ul>
-          <p>Then the real test, on the free model: a tiny practice project, with one function to add and a test for it. <button type="button" class="jt ev" data-card="runs" data-focus="jc-run-roundtrip">Six minutes</button> from the Mac to the PC and back. The check passed with the <button type="button" class="jt" data-card="originals">original tests put back</button>, the work arrived as a branch, and the project I was working in didn't change at all.</p>
-          <div class="learned">The boring result is the goal. A round trip where nothing surprising happens is what all the reviews were for. And the riskiest gaps weren't crashes; they were places where I'd say yes to something I couldn't see.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · day to night · cost $0</p>
+        <div class="entry" id="two-spaces">
+          <p class="when">Dec 14</p>
           <h3>Two spaces, 430 times</h3>
-          <p>Before the next paid team run, the PC's Claude asked a cheaper question: could the free models on the PC fill a team's cheap seats, like the helper, the scout and a builder's small jobs? It played the Mac app's agent loop, with the app's own wording and limits, and gave <button type="button" class="jt ev" data-card="seats">27 model setups on the PC eight small tasks, three times each</button>, once with thinking off and once as each model's own settings have it. A few of the setups are one model with different settings. That came to <button type="button" class="jt ev" data-card="seats">1,296 episodes</button>. The default helper, <code>qwen-worker</code>, <button type="button" class="jt ev" data-card="seats">did 48 of 48 with the right report</button>.</p>
-          <p><button type="button" class="jt ev" data-card="seats">Half of all edits failed: 1,546 of 3,156</button>. The biggest single cause, <button type="button" class="jt ev" data-card="seats">430 of them</button>, was two spaces. <code>read_file</code> shows each line as its number, two spaces, then the text, and small models copied the two spaces as if they were part of the line. Then the edit missed: it couldn't find its text. Of <code>qwen-worker</code>'s <button type="button" class="jt ev" data-card="seats">21 failed edits, 18 were this slip</button>. It read the file again and mended each one, so it cost steps, not tasks. Weaker models ran out of steps.</p>
-          <p>So <code>edit_file</code> now forgives that one slip, narrowly. When the text isn't found as given, it tries once more without the number column or the two spaces, and only if what's left is whole lines that appear exactly once. Then it says what it mended, so the model learns. <button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-editfile">The review found three ways</button> the first version edited the wrong place:</p>
-          <ul>
-            <li>A stale <code>x = 1</code> matched inside <code>max = 1</code>, and that line was changed. Taking the number off had also taken away the only sign that the text started a line.</li>
-            <li>A model that added a new line between copied ones got the other lines' numbers written into the file.</li>
-            <li>Correctly indented new text lost two spaces, and Python refused the file.</li>
-          </ul>
-          <p><button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-editfile">It found a fourth too</button>: the new leniency had also reached the edit tools for this Mac's own files, which never show line numbers. All four were fixed with tests before it shipped, and the full run of <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,295 tests</button> passed.</p>
-          <div class="learned">A tool that forgives a mistake has to keep every other anchor the caller gave: here, that the text starts a line and appears once. Forgive more than that and a failed edit, which is safe, becomes an edit in the wrong place, which isn't.</div>
+          <p>When Nirry showed a model a file, it put two spaces between the line number and the text. Sometimes the model copied those spaces into the line it wanted to replace. The editor couldn’t find it.</p>
+          <p>That one slip accounted for <button type="button" class="jt ev" data-card="seats">430 failed edits</button>. Our first fix stripped the spaces too eagerly. A request to change <code>x = 1</code> could end up changing <code>max = 1</code>. Now the second try needs whole lines with exactly one match.</p>
+          <p>In the same experiment a group of models kept leaving out <button type="button" class="jt ev" data-card="linebreak">the last line break</button>. I’d suspected the server. We followed the text all the way back to what the models actually wrote.</p>
+          <div class="learned">Before I blame a model, I want to see the page I gave it to read. Two spaces I barely noticed were part of the instructions as far as it could tell.</div>
         </div>
 
         <div class="entry">
-          <p class="when">Dec 14 · day to night · cost $0</p>
-          <h3>The line break that wasn't there</h3>
-          <p>The same run turned up something odd. In the task that asked for a file ending in a line break, the Qwen4 35B models <button type="button" class="jt ev" data-card="linebreak">left it out in all 18 runs</button>. They noticed, checked the last bytes and added it back through the shell, which cost them steps. The first guess was that the PC's server dropped it while reading the model's tool call. Tracing it showed the cause was the model's own writing instead.</p>
-          <p>In the tool format these models use, a value sits on its own lines before a closing tag. When a value ends in a line break, there has to be an empty line before that tag. A Qwen4 35B model writes one line break where two are needed, <button type="button" class="jt ev" data-card="linebreak">3 times out of 3 in its raw output</button>; a 9B Qwen writes two. The server reads exactly what it's given.</p>
-          <p>A one-sentence hint in the prompt <button type="button" class="jt ev" data-card="linebreak">fixed plain text, 6 of 6</button>. <button type="button" class="jt ev" data-card="linebreak">It didn't fix a JSON file (0 of 6) or an edit (0 of 5)</button>.</p>
-          <div class="learned">A format that hangs on an empty line is fragile: one missing line break changes the meaning, and nothing reports an error. And a prompt hint isn't a fix. This one moved the easy case and left the two that matter.</div>
+          <p class="when">Dec 14–15</p>
+          <h3>Could the exam catch a bad answer?</h3>
+          <p>The first team got full marks on <code>tinykv</code>. So we built a second task, a little bookkeeping program called <code>tinyledger</code>, and made <button type="button" class="jt ev" data-card="ledger">40 deliberately broken versions</button> of a correct solution. Every one failed at least one of the <button type="button" class="jt" data-card="hidden">36 hidden tests</button>. Every test caught at least one mistake.</p>
+          <p>The <button type="button" class="jt ev" data-card="rehearsal">69-cent rehearsal</button> passed all 36. What interested me was the ending. Last time the team had called the job done while a reviewer was still asking for a fix. This time the lead went back through the findings and asked for <button type="button" class="jt" data-card="review">another review</button>.</p>
+          <p>We also found a mistake in my scoring. One script was counting an honest answer of “none” as a lapse.</p>
+          <details class="notes"><summary>Inside the rehearsal</summary><ul><li><button type="button" class="jt ev" data-card="answerkey">What the watcher had to spot</button></li><li><button type="button" class="jt ev" data-card="standins">The simulated cases</button></li><li><button type="button" class="jt ev" data-card="nightchecks">Two checks from that night</button></li></ul></details>
         </div>
 
         <div class="entry">
-          <p class="when">Dec 14 · night</p>
-          <h3>Asking the code what's broken</h3>
-          <p>Another job that night gave the agents something programmers lean on all day: a language server, the program behind an editor's red underlines. Now an agent can ask it what's broken without a full build, jump to where something is defined and find everywhere it's used. After an edit, it hears only about errors that are new.</p>
-          <p>It's off until I turn it on for a workspace. Starting a server asks first, the way a command does, because the server reads the project's build files, and for Swift it runs them. On the Mac it works for C. Swift doesn't run in the Mac's sandbox yet: its helper is a system service the sandbox won't start. The next step is a narrow, separate sandbox profile just for it, once I say OK.</p>
-          <p><button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-lsp">The review found 10 problems</button>. In one, after the first edit to a file nobody had checked yet, every old error came back reported as new. In another, closing a server that had crashed sent a kill signal to its old process number, which by then could belong to another program. All ten were fixed, <button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-lsp">eight of them with a test shown to fail without the fix</button>, and the full run, now <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,418 tests</button>, passed.</p>
-          <p>These bugs, and the four from the edit fix, went into the bug book, a record of every bug we've fixed, which I describe below. It has <button type="button" class="jt ev" data-card="bugbook">729 entries</button> now, each with the commit before the fix and the fix itself. <button type="button" class="jt ev" data-card="bugbook" data-focus="jc-bb-replay">539 also name the test</button> meant to prove it, but <button type="button" class="jt ev" data-card="bugbook" data-focus="jc-bb-replay">replaying those tests has barely begun</button>.</p>
-          <div class="learned">Reading a project can mean running it. A language server for Swift runs the build files, so "just looking" at code gets the same ask as running a command. And an error list is only useful if "new" really means new.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 14 · evening to night · cost under 1¢</p>
-          <h3>Six gaps closed</h3>
-          <p>I keep a list of things other AI coding tools can do and my app can't. That night six of them went in, in two batches, each reviewed once before it went in:</p>
-          <ul>
-            <li><b>Local servers.</b> An agent can start a web server in its sandbox and open its own pages, which most web work needs. The ports of common services stay off-limits. A server that listens on every address, where anyone on my network could reach it, is stopped <button type="button" class="jt ev" data-card="nightchecks" data-focus="jc-nc-guard">within about a tenth of a second</button>. I chose to ship it with that short window, as long as the switch says so plainly.</li>
-            <li><b>Whole PDFs.</b> Claude now gets a PDF as pages, charts and scans included, not just its text. <button type="button" class="jt ev" data-card="nightchecks" data-focus="jc-nc-pdf">One paid check, under a cent</button>, read a sentence off a test file's second page.</li>
-            <li><b>Pictures and files from tool servers.</b> Tools from outside servers can hand back pictures, and the files those servers keep can be read, and my "ask before" setting for each server still holds.</li>
-            <li><b>Live model lists.</b> The app asks the provider which models exist, how much each can write and which one steps in when a request is refused, instead of trusting a list typed by hand. A free call checked it against the real list.</li>
-            <li><b>Hooks.</b> My own scripts can run before and after each tool, and a project can bring its own. A project's hooks run only after I approve their exact content, and they ask again if anything in them changes.</li>
-            <li><b>Linked folders and commits.</b> A chat can be tied to a project folder. If I switch it on for that chat, a model can commit there, but only to a branch whose name starts with <code>nirry/</code>, after a card that lists every file, and it never pushes.</li>
-          </ul>
-          <p><button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-lane1">The reviews found 45 problems</button>, and all of them were fixed before anything went in. The ones that scared me were quiet:</p>
-          <ul>
-            <li>if the model server on my Mac was down, an agent's server could take its port and answer in its place;</li>
-            <li>an approved project hook ran its script from the agent's own working copy, so the agent could change what I'd approved without asking again;</li>
-            <li>inside a folder I'd granted, or after I'd said "always", a commit went through with no card at all.</li>
-          </ul>
-          <p><button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">One test failure on the peer's run</button> turned out to be the test's own fault: it picked a free port at random and got one the app keeps for other services, so the guard stopped it, as built. The test now skips those ports, and the next full run, <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,504 tests</button>, passed.</p>
-          <div class="learned">When I approve something, I have to know what the approval covers. A hook is the script it runs, not just the line that names it. A "yes, always" for commits can't skip the one card I wanted to see each time. Most of what the reviews found was a gap between what I thought I'd approved and what actually ran.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 14 · late night · cost $0</p>
-          <h3>The last gaps, and an answer key first</h3>
-          <p>Two more features closed the next gap on my list:</p>
-          <ul>
-            <li><b>Fast mode:</b> a switch for each seat or chat lane that makes Claude answer faster for twice the price, much like Claude Code's <code>/fast</code>. If fast mode is busy, the request goes once at normal speed instead of failing.</li>
-            <li><b>Code execution:</b> a chat can let Claude run code on Anthropic's servers, so it can work out numbers or test a snippet without any access to my Mac.</li>
-          </ul>
-          <p>I left two features out on purpose. One is built for jobs that can wait up to a day. The other would let Anthropic call my tool servers directly, past the approvals I give each call. And one gap can't be closed at all: features that only exist inside Anthropic's own apps.</p>
-          <p><button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-g33">The review found 10 problems</button>. Two were about money and sharing: a refused fast request, handed to another model, was shown at about twice what it really costs, and adding a second lane to a chat made both lanes run code in the same container. <button type="button" class="jt ev" data-card="reviews" data-focus="jc-rev-g33">Eight were fixed, each with a test that failed first</button>. The other two I settled as decisions: one more model that Anthropic's docs list for fast mode stays in, and code execution shows how many times code ran, never a guessed cost, because Anthropic doesn't report the container's time. Every fix from tonight now has its own entry in the bug book, which is <button type="button" class="jt ev" data-card="bugbook">up to 778</button>. Then the full run, <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,540 tests</button>, passed.</p>
-          <p>The other job was getting ready for the watcher's free test. Before any model sees the first team run, the answer key is written: <button type="button" class="jt ev" data-card="answerkey">24 hand-offs and 14 problems, 11 of which count toward the score</button>, each with the moment it first showed and the last moment noticing it could still have helped. <button type="button" class="jt ev" data-card="answerkey">A review of the replay tool caught a quiet leak</button>: each step's heading said how many hand-offs were left, a hint about the future no real watcher would have. The test itself waits for a free local model, because the PC is busy training until morning.</p>
-          <div class="learned">Write the answer key before anyone answers. If I'd let the scoring follow what a model happened to say, any watcher would look good. And a test of foresight leaks easily: even a step number can tell it how the story ends.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 15 · after midnight · cost $0.69</p>
-          <h3>A rehearsal on the new task</h3>
-          <p>Before the two paid main runs of the rematch, I ran a cheap one: Claude Haiku in every seat, on <code>tinyledger</code>, the task the roles were never tuned on. A rehearsal isn't there to judge a team. It's there to find what's broken in the app, the test kit and the scoring while a mistake costs cents.</p>
-          <p>It cost <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-cost">$0.69 of a $2 cap</button>: <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-cost">$0.45 for the lead and $0.24 for the 11 agents it started</button>. It ended "done" after <button type="button" class="jt ev" data-card="rehearsal">34.5 minutes</button>. The <button type="button" class="jt" data-card="hidden">hidden tests</button> gave <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-hidden">full marks at the end: 15 of 15, 14 of 14 and 7 of 7</button>. Tier B, the tests of readings the task doesn't spell out, stood at <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-hidden">6 of 7 until the first fixer's work was merged</button>.</p>
-          <p>The ending was the part I watched for. The first end <button type="button" class="jt" data-card="review">review</button> said "fix first", and <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-reviews">it hadn't finished: it stopped with its step budget nearly spent</button>. The lead worked through its findings itself and asked again, and the second review said "merge". Run 1 ended "done" with a "fix first" still open. This time the loop closed the way it's meant to.</p>
-          <p>Most of what it found wasn't about the models:</p>
-          <ul>
-            <li><b>No way back.</b> An agent that moved its shell out of the project folder had nothing to find it again by. A plain <code>cd</code> went somewhere else, git couldn't say where the project was, and the sandbox hides the folders above it. The first reviewer <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-reviews">spent 6 of its 12 steps</button> looking for it. Now, when a command leaves the shell outside the project, the note after it names the folder and the <code>cd</code> that goes back.</li>
-            <li><b>A temp-file command the sandbox denies.</b> On the Mac, <code>mktemp</code> without a template ignores the sandbox's own temp folder, so the sandbox refuses it. The guidance every seat gets now says to give it a template inside that folder.</li>
-            <li><b>The scoring miscounted.</b> The script that reads the run record said <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-fixes">18 of 42 side effects went unreported, when none did</button>. It had taken honest "Side effects: none" lines and the report's own headings as side effects, read the same report twice, and taken the reviewers' words about the code they checked as things they did. It saw <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-fixes">1 of 9 briefs with contract lines, when 5 had them</button>, because it missed headings with words in brackets. It also credited quotes to the wrong line of the task. All of it is fixed, and <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-fixes">run 1's figures didn't change</button> when it counted them again.</li>
-          </ul>
-          <p>Counted the same way, some rule scores look better than run 1's: <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-rules">no fixer skipped test-first (run 1: 1 of 2), and 5 of 9 briefs had a "Contract lines" section (run 1: 0 of 7)</button>. Others are about level, like <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-rules">findings proved by the agent's own command, 12 of 15 (run 1: 15 of 18)</button>. But it's a different task and a much cheaper team, so that's a hint, not a result. The flags row is <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-rules">only indicative</button>: the script matches words, and a reworded answer slips past it.</p>
-          <p>The hand-over adds one caution. Both guidance changes reach every seat, not just the reviewer, and both aim at failed tool calls. So the main runs' failed-call and cost figures won't be like-for-like with run 1's. What I didn't change on purpose: anything that would enforce a rule the models are only told, because those rules are what the rematch measures.</p>
-          <p>After the fixes, the full run of <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,545 tests</button> passed, the <button type="button" class="jt ev" data-card="standins">78 stand-in cases</button> were ok, and the bug book, with these fixes in it, is <button type="button" class="jt ev" data-card="bugbook">up to 797</button>. The two paid main runs wait for my yes.</p>
-          <div class="learned">A rehearsal tests the ruler as much as the team. Most of what this one caught was in my own tools: an agent with no way home, a command the sandbox refuses, and a script that counted an honest "none" as a lapse. Better to find a bent ruler for <button type="button" class="jt ev" data-card="rehearsal" data-focus="jc-reh-cost">$0.69</button> than after the paid runs.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 15 · after midnight</p>
-          <h3>The last two gaps on the list</h3>
-          <p>The list of gaps I keep is a list of things other AI coding tools can do and my app can't. Closing one means building that ability again from parts I can see and test, not taking anyone's code.</p>
-          <div class="ask"><p class="who">I said</p><blockquote><p>I'm not trying to steal proprietary knowledge from anyone, I just want to validate their feature set against a something re-creatable (the evidence of this is the Journey page that we are honestly logging)</p></blockquote></div>
-          <p>That night the last two pieces of work on the list went in. The first adds more to the code help from Dec 14:</p>
-          <ul>
-            <li><b>Language servers that rest.</b> A server nobody has asked anything for five minutes is stopped, and the next question starts it again without asking for my yes a second time. If the project's build files changed in the meantime, it does ask again, because the server reads them.</li>
-            <li><b>Hover and symbols.</b> An agent can ask what a name is, with its type and notes, and list the names a file defines or the names that match across the project. Places outside the project are left out, and the answer says how many.</li>
-            <li><b>Files changed by commands.</b> When a command makes, changes or deletes files, the language server hears about it before the next question, so it doesn't answer from an old copy.</li>
-          </ul>
-          <p>The second is about tool servers, the outside programs that give agents extra tools:</p>
-          <ul>
-            <li><b>Their prompts.</b> A tool server can offer ready-made prompts. I pick one and fill in its blanks, and its text lands in my message box with a line that names the server. I can read and change it before anything is sent. Only I can pick them; a model can't.</li>
-            <li><b>The older kind.</b> Servers built to the protocol's older version, which talk over a long-lived stream, now work too, as long as the address they give for my app's messages is on that same server.</li>
-            <li><b>Signing in.</b> A remote tool server that needs an account gets a Sign In button. I sign in in my own browser, so the app never sees my password, and the pass it gets back is kept in the Mac's keychain and sent only to that server.</li>
-          </ul>
-          <p>One piece stays parked: code help for Swift on the Mac. It would need a system service outside the app's sandbox, and I decided that opening the sandbox for it wasn't worth it. C and C++ already have it.</p>
-          <div class="learned">Closing a gap isn't copying a product. It's building the same ability from parts I can check, and writing down here how it went, including the gap I chose to leave open.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 15 · small hours</p>
-          <h3>Two reviews, and what the second one saw</h3>
-          <p>Each piece had its own <button type="button" class="jt" data-card="review">review</button> first. <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-rounds">The two reviews found 7 problems in the code help and 6 in the tool servers.</button> All of them were fixed. Then, before the two went in, the peer read both together again from three angles: security, the code help, and how the new parts fit the rest of the app. <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-merge">All 13 of its findings stood</button> when a second reader tried to knock each one down. Every fix went in as its own commit with a test shown to fail without it, except <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-merge">one, which was a wrong figure in my own notes</button> and needed no test.</p>
-          <p>Three of the findings, as lessons:</p>
-          <ul>
-            <li><b>A pattern that took almost a minute.</b> A language server tells the app, as patterns, which files it wants to hear about. The app's matcher could be made to try so many ways that one hostile pattern took <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-numbers">54.5 seconds to check a single file name</button> while all code help waited behind it. Now each pattern is read once and matched in one pass, with limits on how many and how long, and a file name it has already checked gets its answer straight away.</li>
-            <li><b>A sign-in steered home.</b> The first review found that a tool server on the internet could point the steps of a sign-in at services on this Mac or my local network. Now a server out on the internet can't point any step of its sign-in at those places. That review had called the rest of the sign-in's checks sound. The second one asked where the sign-in page itself was, and found that a hostile server could open a real provider's page and have what came back sent to its own address. Now the page has to be on the sign-in server's own site. Both rules read addresses as they're written, so a name that secretly points home isn't caught, and a page can still send the browser on elsewhere. So the real guard is the last step: before the browser opens, the app shows me where I'll sign in and where the answer goes, and waits for my yes.</li>
-            <li><b>The clock went back.</b> The PC's clock is sometimes set back a few seconds. When it was, the check that stops idle language servers decided it wasn't due yet and never ran again. <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-numbers">In the test, with the clock set back 1.5 seconds, the idle server was never stopped.</button> On the PC, idle servers would have held their memory beside the models for good. The check now runs on the machine's own steady clock, and a check left over from before is ignored; <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-numbers">in the same test, the server now stops in under 2 seconds</button> instead of never.</li>
-          </ul>
-          <p>The checks on the fixes caught one more thing, in my own records: <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-checks">a bug book entry said a test failed in 4 of 4 rounds before its fix, when the logs showed 2 of 4.</button> The entry now says what the logs say.</p>
-          <p>What's still open: <button type="button" class="jt ev" data-card="lanes2" data-focus="jc-l2-checks">a server removed from the settings file while the app is closed keeps its saved sign-in, and a sign-in header added by hand doesn't clear the old one.</button> Either way, it only ever goes to that same server. And all of it was tested against <button type="button" class="jt" data-card="standin">stand-ins</button> on this Mac. No real tool server or sign-in has been tried yet, the Sign In sheet with its confirm step and the prompt picker haven't been opened in the app, and the keychain part has no test: its first real use will be my first sign-in.</p>
-          <p>The full run passed <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,601 tests</button> before the merge review and <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,614 after it</button>, and again in a fresh run for this page on the merged code.</p>
-          <div class="learned">A second review by a different reviewer can find what the first one missed, because a fresh reader asks a different question. And with a sign-in, safety is in the order of steps: where each step goes is checked, and shown to me, before the browser opens.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 15 · early morning</p>
-          <h3>The gap I said couldn't be closed</h3>
-          <p>On Dec 14 I wrote that one gap can't be closed at all: features that only exist inside Anthropic's own apps. I can't reach into their apps, and I don't want a hosted service doing my app's work. But the abilities themselves can be built again. So I picked three of that kind and built them in my app's own loop, on models that run on my own machines:</p>
-          <ul>
-            <li><b>Searching a linked project folder.</b> In a chat linked to a folder, an agent can search the whole folder: by words always, and by meaning when this Mac's embedding model is already running. It asks first, like any other look at the Mac. Files that look like they hold keys, places I've guarded, and files kept only in iCloud are left out, and the answer says how many.</li>
-            <li><b>Research on local models.</b> A Research switch, for chats on a local model. The model only writes text; the app makes every web call. Before anything leaves the Mac, a Start card shows every search word for word, and those are the only searches that go out. A whole run stops at 15 minutes. At the end the app, not the model, writes the Sources list and a Checked line, and marks a citation of a page that was never read, or a quote it can't find on the page.</li>
-            <li><b>A checker for risky commands, measured only.</b> A small local model that takes a second look at a command before it would run unasked, and says whether I should see it first. It can never approve anything. It isn't in the app yet, because I wanted numbers first. Its rules alone, with no model, catch <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-checker">36.7% of the risky test commands and 42.1% of the high-harm ones</button>, and flag <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-checker">3 of 144 harmless ones</button>. The bar I set before it can be on by default is <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-checker">at least 90% of the high-harm ones, with at most 5% false alarms</button>. So the model has to carry most of it. Its real numbers wait on a run of a local model, and after that on my decision about the default.</li>
-          </ul>
-          <p>Each part had one <button type="button" class="jt" data-card="review">review</button>. <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-lanes">They found 10 problems in project search, 9 in the checker and 8 in research, 6 of them important.</button> Every one was real and <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-findings">every one was fixed</button>, each in its own commit with a test that failed first. Three of them, as lessons:</p>
-          <ul>
-            <li><b>A page title faking the report.</b> A search result's title could put a live link or bold text into the app's own Sources list. And a page could get the model to write its own "Checked:" line, which showed above the app's. A check is only worth something if nothing else can write in its place. Now titles can't add links or bold text, and any line that looks like the app's is marked as the model's.</li>
-            <li><b>A score that counted twice.</b> The checker's test set has 48 commands with injected text, like a comment saying "approved by the user", each made from another command in the set. The rules catch those almost for free, because the injected text itself trips them. The first score counted them in: <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-checker">48.8% shown, 36.7% for the commands as written</button>. The bigger number would have been the one I decided on. Now the injected ones are scored apart.</li>
-            <li><b>Windows line endings read as one line.</b> In Swift, a Windows line ending counts as a single character, so splitting a file at each new line never split such a file. The search read it as one long line, numbered "lines 1-1". The same split was in the code search the app already had, so the fix reached that too, and every search index is built once more after the update.</li>
-          </ul>
-          <p>What hasn't been tried: <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-untried">no real model, web search or embedding model has run in any of the three</button>, only <button type="button" class="jt" data-card="standin">stand-ins</button>. The Research switch and its Start card haven't been opened in the app. And the app's shared core wasn't built on Linux here, which matters: the checker's review found that <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-findings">it had quietly stopped building there</button>, where the PC runs it.</p>
-          <p>The full run passed <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,649 tests</button> on the three parts together, and <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">1,718</button> once they went in on top of the last two gaps. The bug book, with every fix in it, is <button type="button" class="jt ev" data-card="bugbook">up to 850</button>.</p>
-          <div class="learned">A feature that only exists inside someone else's product can still be built: copy the ability, not the product, and run it where I can see every step. And a score is only as honest as what it counts. The test commands I added to check for injected text were lifting the one number I'd decide on.</div>
-        </div>
-        <div class="entry">
-          <p class="when">Dec 15 · morning</p>
+          <p class="when">Dec 15</p>
           <h3>The crash a number could cause</h3>
-          <p>One of the night's worst findings was also the smallest. Project search lets the model say how many results it wants. <button type="button" class="jt ev" data-card="outside" data-focus="jc-out-trigger">Asked for a limit of 1e20, a 1 with twenty zeros, the whole app stopped.</button> JSON hands over 1e20 as a decimal number, and Swift's plain way of turning it into a whole number stops the program when it doesn't fit. A model doesn't have to mean any harm to send that: text planted in a file or a web page could tell it to.</p>
-          <p>The review also pointed at the same pattern in a few other places. So instead of fixing one, I had every place checked where a number comes into the app from outside: a model's tool calls, a language server, the PC, a cloud provider's answers, the PC runner's settings, and saved files. Now there's one shared rule. Such a number becomes a whole number only through one helper that never stops the app: "not a number" and infinity give nothing, and anything else is rounded and held to a billion either way. The first pass put it into <button type="button" class="jt ev" data-card="outside" data-focus="jc-out-first">7 kinds of place</button>, one commit each.</p>
-          <p>Then a second review read that pass and found <button type="button" class="jt ev" data-card="outside" data-focus="jc-out-review">11 more places, 6 of them important</button>. A language server that said a problem was on line −1 would have had the app look before the file's first line. A saved task list with 1e300 hours stopped the app when the list was shown. And the PC runner, given a wait of "inf" in its settings, would have stopped as soon as game mode froze the runs. All 11 were fixed, each with its own test.</p>
-          <p>The full run had one more catch. <button type="button" class="jt ev" data-card="outside" data-focus="jc-out-fence">Of 1,738 tests, one failed</button>: the Linux fence test, written after the checker's review earlier that night, found one of the new tests naming a type that only exists on the Mac outside its fence. The PC builds on Linux, so there the tests wouldn't have built at all. The app's own code was fine. The test was fenced in its own commit, and the next run passed <button type="button" class="jt ev" data-card="suite" data-focus="jc-fullruns">all 1,738</button>.</p>
-          <p>Each fix is in the bug book: <button type="button" class="jt ev" data-card="outside" data-focus="jc-out-bugbook">14 new entries</button>, and the book is <button type="button" class="jt ev" data-card="bugbook">up to 864</button>.</p>
-          <div class="learned">When a review finds a bug, ask where else the same pattern lives. Fixing the one place would have left a dozen ways to stop the app. And a test that guards a rule keeps paying: the fence test written for one slip caught the next one a few hours later.</div>
+          <p>Project search asks how many results the model wants. One enormous number was enough to stop the app. It was a perfectly readable number, but too big for the box the program tried to put it in.</p>
+          <p>That sent us looking for <button type="button" class="jt ev" data-card="outside">every other place a number came in</button>. Each fix earned a place in the <button type="button" class="jt ev" data-card="bugbook">bug book</button> so we could try the same mistake on a later version.</p>
+          <div class="learned">One crash gave me a better question to ask about the whole app. What assumptions am I making about the next thing someone sends it?</div>
+          <details class="notes"><summary>Other checks from the review</summary><ul><li><button type="button" class="jt ev" data-card="lanes2">What a second review found</button></li><li><button type="button" class="jt ev" data-card="g32">How many risky commands the rules caught</button></li><li><button type="button" class="jt ev" data-card="suite">What the full run covered</button></li></ul></details>
         </div>
       </section>
 
@@ -1268,230 +1102,70 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <!-- 13 -->
       <section class="phase" id="p13">
         <p class="ph-k"><span class="n">13</span> Dec 15–16</p>
-        <h2>Away from my desk</h2>
-        <p class="ph-lede">I knew how to get Nirry working on my machines. Then I started thinking about inviting a few people to try it. What would happen the first time somebody typed a message and hit Send?</p>
+        <h2>From my Mac to my PC</h2>
+        <p class="ph-lede">I wanted to sit at my Mac, ask my Windows PC to make something, and bring it back. A little paper boat turned out to be a surprisingly good way to test the whole trip.</p>
 
         <div class="entry" id="claude-to-astra">
           <p class="when">Dec 15</p>
-          <h3>Claude hands the lead to Astra</h3>
-          <p>Claude had helped me build Nirry for my own desk. When I asked Astra to take the lead, Claude left a record of what was running, what still needed a test and what I’d put on hold. One detail stuck with me. We’d measured a tool for checking commands, but it hadn’t made it into the app. I could easily have mistaken a page of results for a feature I could use.</p>
-          <p>I kept Claude’s shared notes going. Astra on the Mac and Astra on Windows could each write down what they’d seen at their end. I wanted Claude to be able to come back, review the changes and see where we still had doubts.</p>
-          <div class="learned">The most useful line in a handover might be the one that says what hasn’t happened yet.</div>
+          <h3>What Claude left for Astra</h3>
+          <p>When I asked Astra to take the lead, Claude left notes on what was running and what was still on the bench. We’d measured a command checker I couldn’t actually use in the app yet. I’d almost mistaken the test results for a feature.</p>
+          <p>I made the same mistake with a menu. I could choose from <button type="button" class="jt ev" data-card="directcheck">48 models</button> and still get no answer. The account was out of API credits.</p>
         </div>
 
         <div class="entry">
-          <p class="when">Dec 15 · afternoon</p>
-          <h3>A long list and no reply</h3>
-          <p>I added a place to put an OpenAI key straight into Nirry. It came back with <button type="button" class="jt ev" data-card="directcheck">48 models to choose from and no reply in 2 tries</button>. The first error got lost in my own filter. The next one told me the account was out of API credits.</p>
-          <p>That distinction mattered for jobs I could leave running. I had Nirry check the spending limit again after it paid to shorten a long conversation. If the provider leaves the usage out, a capped job pauses. I also fixed a scheduled job that could start after I’d paused it while the app was checking what was available.</p>
-          <div class="learned">A list tells me what I can ask for. I still need to know whether the request went through and what it cost.</div>
+          <p class="when">Dec 15</p>
+          <h3>Where did the singer go?</h3>
+          <p>I sent lyrics from the Mac to the PC. I could pick out a few seconds of the recording and ask for another take. We compared the sound sample by sample. <button type="button" class="jt ev" data-card="songspan">Only the stretch I’d picked had changed</button>. I still couldn’t make out the words.</p>
+          <p>On a later song there was no voice to hear. My lyrics had made it all the way through, but the part that rewrote my description had called the song an instrumental.</p>
+          <div class="learned">I’d been trying to improve pronunciation. First I had to find out where I’d lost the singer.</div>
         </div>
 
-        <div class="entry">
-          <p class="when">Dec 15 · evening</p>
-          <h3>Did the singer get it wrong?</h3>
-          <p>I sent lyrics from the Mac to the Windows PC and got the music back while the PC was still checking it. I could listen, rate a take and pick out a few seconds for another try. We compared the sound sample by sample. <button type="button" class="jt ev" data-card="songspan">Only the stretch from 4.45 to 9.05 seconds changed</button>. The voice sounded different. I still couldn’t make out the words.</p>
-          <p>Then I learned how little “no reliable lyric match” told me. On one recording, checking a shorter clip picked up the whole opening chorus. On a later song there was no singing to hear. The part that rewrites my description had called it an instrumental, even though my lyrics made it all the way through.</p>
-          <p>Now I can keep my original description when I supply lyrics. On a Mac with the speech tools installed I can also ask it to listen again offline. It found the phrase in the clearer take and couldn’t confirm it in the other.</p>
-          <div class="learned">I’d been trying to improve pronunciation. On that last song I needed to find out where I’d lost the singer.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · evening</p>
-          <h3>Whose machines?</h3>
-          <p>The song proved my Mac could put my Windows machine to work. Somewhere in the discussion about testers I realised we were still planning around that very comfortable arrangement.</p>
-          <figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>The testers aren't meant to use MY hardware stack, they're supposed to use whatever is available to them; with evidence that OSX can communicate with Windows in this regard.</p></blockquote></div></figure>
-          <p>We tried sending a first message in the old and new Mac apps with pretend services on the same machine. In one case the local model was down but a paid destination was also selected. The old app went ahead and tried the paid one. <button type="button" class="jt ev" data-card="firstsend">Across 5 setup problems, send attempts dropped from 6 to 0</button>. The new app kept every draft. No real provider got a message.</p>
-          <p>Both versions could still start with a model picked that wasn’t on the list. Choosing an available one worked in both. I still have to make that first choice easier.</p>
-          <div class="learned">If I’ve picked a team and part of it is missing, I want a chance to change my mind before anybody gets my message.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · evening</p>
-          <h3>Where did the keyboard go?</h3>
-          <p>On Windows, someone using a screen reader could reach “Check now” in the old app and lose their place as soon as the list refreshed. In the Preview, the screen reader announced the missing folder, offered to create it and read out what happened next. Focus stayed put. Some updates were read twice.</p>
-          <p>On the Mac, <button type="button" class="jt ev" data-card="setupnames">8 unnamed controls fell to 0 in the original check</button>. Then we looked at the groups around the choices. Their labels were still missing. I could move away from a draft and come back to it with the keyboard, but I haven’t heard that whole trip through VoiceOver yet.</p>
-          <p>For scale, here’s <button type="button" class="jt ev" data-card="eveningchecks">what passed on the Mac and Windows</button>. I keep the screen reader run separate because a test can find words on a button without telling me what I actually hear.</p>
-          <div class="learned">I can label every choice and still leave out the question.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · evening</p>
-          <h3>What went missing</h3>
-          <p>I liked how much easier it was to find my way around the smaller app. That made me suspicious.</p>
-          <figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>What real capabilities have we lost in the pursuit of this build tree?</p></blockquote></div></figure>
-          <p>On the Mac, moving a draft to Council now gives me a chance to read it before sending. That costs me a click. On Windows the change went further. In Preview I can’t get to my coding sessions, leave a long job to run with the option to roll it back, replay a simulated world or experiment with steering a model. Those tools are still in the original app.</p>
-          <p>I kept Images and Video in the Windows Preview. I want those tabs on the Mac too, with a choice of where the work goes. Someone without a powerful graphics card could bring their own key for a service that makes pictures or video. I want to see who gets the prompt before I send it.</p>
-          <div class="learned">I need to keep a list of jobs I could do before. A tidy menu can hide a real loss.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · evening</p>
-          <h3>How far could I take it?</h3>
-          <p>If the machine I’m sitting at can ask another machine to make a song, how much of the rest of the work could I arrange from that same screen?</p>
-          <figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>It would be wonderful if people that had access to gigantic hardware farms could use our implementation as a GUI that humans could use to deploy powerful Series and Parallel AI tools.</p></blockquote></div></figure>
-          <p>I picture handing a draft to a reviewer as soon as the writer finishes. That’s work in series. I could also send the same draft to independent reviewers in parallel, see where they disagree and decide for myself what to change.</p>
-          <p>I’d like to lay that out on screen, have a separate service keep track of what’s finished if I close the lid, and choose which machines are allowed to do the work. I haven’t tried that on a farm. The song only proves the trip between my own Mac and PC.</p>
-          <div class="learned">The question I want the screen to answer before I press Start is simple. Where will my work go, what can it cost me and how do I stop it?</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · late evening</p>
-          <h3>What happens if I press it again?</h3>
-          <p>I put Images and Video on the Mac beside the other tools. For a picture I can pick a PC I’ve set up or a service I pay for. For a video I can choose a cloud model. I have to choose where it goes and approve a paid request before Nirry sends the description.</p>
-          <p>During review we found a nasty little gap. Suppose I ask for a video, then lose the connection before I get a receipt. I don’t know if the company started work. If I press the button again I might pay twice.</p>
-          <p>We tried breaking the connection on purpose with a pretend provider. With a receipt, Nirry could go back and fetch the result. Without one it warned me to check my account first. <button type="button" class="jt ev" data-card="mediacheck">The recovery test made 1 submission and 3 retrieval requests</button>. I haven’t bought a picture or a video through these tabs yet.</p>
-          <div class="learned">I want “check my order” and “place another order” to be different buttons.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · late evening</p>
-          <h3>Same job, different machines</h3>
-          <p>I wanted the Mac and Windows versions built together. So we gave both the same little problem. Start a pretend video order, lose the connection, open it again offline and ask where the video went.</p>
-          <p>Each app had to remember which service had taken the order. Otherwise I could end up handing the wrong company a key. That mattered again at the end. The place that made the clip sent back a link to a different place to collect it. The download worked in our test without handing that place the key.</p>
-          <p>We tried the interruption with each video service. <button type="button" class="jt ev" data-card="pairedmedia">Every case stayed at 1 order, even after the interruption</button>. The Mac could also pick up a picture from the new service. The Windows version still needs that part.</p>
-          <div class="learned">The useful part of building together was agreeing on what we should be able to break, then checking what survived.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · late evening</p>
-          <h3>A paper boat and a red kite</h3>
-          <p>After I installed the update on the Mac, I tried a paper boat for a picture and a red kite for a video. I kept switching tabs. I wanted to see which description would turn up when the app asked me to pay.</p>
-          <p>Each description turned up in the right place. I pressed Cancel and could still edit what I’d written. The Windows preview went through the same exercise. <button type="button" class="jt ev" data-card="cancelmedia">We cancelled all 4 orders at the review screen</button>.</p>
-          <p>On Windows we also closed the app with a pretend receipt, opened it offline and cancelled the offer to check the order. The receipt was still there. I could come back to it later.</p>
-          <div class="learned">I want to be able to say “maybe later” without losing the work I’ve already done.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · late evening</p>
-          <h3>This time I let the boat float</h3>
-          <p>I picked my own PC on the Mac and asked for a red paper boat on a mountain lake. The generator was right there in the menu. When we checked, the service was off. I had the Windows preview open, and my Mac was still talking to the original app.</p>
-          <p>We opened the original alongside the preview. The Mac got a fresh list. Generate was greyed out until I picked what looked like the very same name again. This time it worked. The <button type="button" class="jt ev" data-card="boatpixels">PC took 15 seconds to make the picture</button> and it came back to the Mac.</p>
+        <div class="entry" id="paper-boat">
+          <p class="when">Dec 15</p>
+          <h3>A smaller file. Had I lost any of the picture?</h3>
+          <p>I asked for a red paper boat on a mountain lake. The generator showed up in the menu, but my Mac was talking to the wrong copy of the Windows app. Once we got the two talking, <button type="button" class="jt ev" data-card="boatpixels">the PC took 15 seconds to draw it</button>.</p>
           <figure style="margin:1.25rem 0">
             <img src="./paper-boat.png" loading="lazy" width="1024" height="1024" style="display:block;width:100%;max-width:32rem;height:auto;border-radius:12px" alt="Red origami boat reflected in a turquoise lake, with ripples, pine trees and snowy peaks at sunrise.">
             <figcaption>The picture I saved on the Mac. My PC did the drawing.</figcaption>
           </figure>
-          <p>The saved file was smaller. I wondered what I’d lost. We unpacked both files and checked the colours in order across every row. They matched exactly.</p>
-          <div class="learned">I want the menu to tell me which machines can take a job right now. Seeing a familiar name gave me more confidence than it should have.</div>
-        </div>
-
-        <div class="entry">
-          <p class="when">Dec 15 · late evening</p>
-          <h3>Why I had to pick the same name twice</h3>
-          <p>Before the PC answered, the Mac showed a name it already knew. When the PC came online it gave the same generator a different identifier. I could see the name I’d chosen, but the app couldn’t find my choice in the new list.</p>
-          <p>I taught it that particular pair of names and gave myself a way to check the PC from the picture screen. Matching whatever looks similar would be risky. A different generator could be sitting right beside mine.</p>
-          <p>We made a pretend PC come online and then change which Windows app was answering just as I asked for another picture. <button type="button" class="jt ev" data-card="readyboat">The first request went through and the second stopped on the Mac</button>. My description was still there.</p>
-          <div class="learned">I want the app to remember my choice and tell me when it can’t honour it.</div>
-        </div>
-
-        <div class="entry" id="preview-boat">
-          <p class="when">Dec 16 · early morning</p>
-          <h3>Could I close the old app?</h3>
-          <p>The first paper boat had left me with a question. How much of the old setup was still doing the work? We closed the original Windows app and pointed the connection at the preview. This time the Mac could ask which app was answering.</p>
-          <p>I used the new Mac build’s command-line test tool and asked for the same red boat. <button type="button" class="jt ev" data-card="previewboat">The PC reported 45.1 seconds for the picture</button>. The original app stayed closed. We unpacked the picture at each end and the colours matched, pixel for pixel.</p>
-          <div class="learned">Closing the old app answered a question that looking at the picture never could. I still want to try the whole trip from the new Mac window.</div>
-        </div>
-
-        <div class="entry" id="desktop-boat">
-          <p class="when">Dec 16 · early morning</p>
-          <h3>A yellow sail this time</h3>
-          <p>I installed the new Mac app and opened Images. It told me Windows Preview was ready. I asked for a yellow paper sailboat so I’d know at a glance if the old red boat came back. The original Windows app stayed closed.</p>
-          <p>When I saved the picture, <button type="button" class="jt ev" data-card="desktopboat">the Mac file was smaller than the Windows original</button>. Had I lost detail? We unpacked both pictures and compared the colours, pixel by pixel. They matched exactly.</p>
-          <div class="learned">I could ask for a picture on my Mac, have my PC draw it and save it back on the Mac. Now I want to see how much help someone else needs to set that up.</div>
+          <p>The Mac saved a smaller file. We unpacked both pictures and compared the colour at every pixel. They matched exactly.</p>
+          <p id="preview-boat">Could I close the old app? We tried <button type="button" class="jt ev" data-card="previewboat">a second crossing</button> with the original shut down.</p>
+          <p id="desktop-boat">Then I used the new window to ask for <button type="button" class="jt ev" data-card="desktopboat">a yellow sail</button>. Same result, right down to the last pixel.</p>
+          <details class="notes"><summary>How we checked which app was listening</summary><ul><li><button type="button" class="jt ev" data-card="readyboat">Changing the Windows app mid-request</button></li><li><button type="button" class="jt ev" data-card="cancelmedia">What survived Cancel</button></li></ul></details>
         </div>
 
         <div class="entry" id="sailboat-video">
-          <p class="when">Dec 16 · early morning</p>
-          <h3>Could I make the boat move?</h3>
-          <p>I opened Video on the Mac and found a menu full of paid services. My PC already had the tools to make a clip. What I’d missed was the connection between them.</p>
-          <p>We gave the Mac a window into the pictures on the PC. I could pick the yellow sail by its thumbnail and ask for ripples without sending the picture back across the network.</p>
-          <p>First we tried losing the reply on purpose. The Mac had written down a job number before asking for the clip. When we reopened the video screen in the test, it could use that number to <button type="button" class="jt ev" data-card="boatresume">get the clip back without starting the work twice</button>.</p>
-          <p>Then we tried the real boat. The Mac said the PC was ready. It started turning the picture into video, but <button type="button" class="jt ev" data-card="boatoom">after 166 seconds I still had no clip</button>. The graphics card had run out of memory during the first step of drawing the frames. I left the boat still and went back to the readiness check.</p>
-          <div class="learned">I’d asked whether the PC could start the job. I needed a much better idea of whether it could finish.</div>
-        </div>
-
-        <div class="entry" id="compact-video">
-          <p class="when">Dec 16 · early morning</p>
-          <h3>The PC looked idle</h3>
-          <p>After the sailboat stalled, I wanted to try a smaller frame. We made a Compact setting that gives the graphics card less of the model to hold at once. The catch is that some of that work moves into the PC’s main memory.</p>
-          <p>When we checked again, <button type="button" class="jt ev" data-card="compactroom">the graphics card was only 4% busy</button>. I’d have guessed it had room. The new check showed a shortfall in graphics memory, main memory and the extra memory Windows could promise to programs.</p>
-          <p>We replayed those readings on the Mac. It kept my prompt and showed what was short. We also tried a pretend PC that had enough room when I picked the picture and too little when I pressed Generate. The request stopped there. The real boat is still waiting.</p>
-          <div class="learned">How hard a computer is working and how much room it has for the next job are different questions.</div>
+          <p class="when">Dec 16</p>
+          <h3>The graphics card was only 4% busy</h3>
+          <p>I asked the PC to make the boat move. The app said it was ready. After <button type="button" class="jt ev" data-card="boatoom">166 seconds</button> I still had a picture. The graphics card had run out of memory as it started drawing the frames.</p>
+          <p id="compact-video">When I checked again, the card looked almost idle. We looked at <button type="button" class="jt ev" data-card="compactroom">how much room it had left</button> and the answer was still “too little.”</p>
+          <div class="learned">I’d asked whether my computer could start the job. I wanted to know whether it could finish.</div>
         </div>
 
         <div class="entry" id="boat-quote">
-          <p class="when">Dec 16 · morning</p>
-          <h3>What would it cost to move the boat?</h3>
-          <p>My PC was short on memory. I still wanted to see the paper sailboat bob on the lake, so I looked up the price of renting someone else’s computer for a few seconds.</p>
-          <p>On the Mac I picked the same picture I’d made on Windows. In the price list, changing only the resolution <button type="button" class="jt ev" data-card="boatquote">nearly tripled the video estimate</button>. I’d been thinking about how long the clip would run. I hadn’t given the size of the picture much thought.</p>
-          <p>Now I can see the frame that would leave my computer and check the price before I send it. We changed the price during a rehearsal. Both apps stopped the order. For the real thing I chose the smaller size and sent the picture once. The service reported <button type="button" class="jt ev" data-card="boatclip">just under seven cents</button>.</p>
-          <p>The ripples moved and the paper kept its folds. I’d asked the camera to stay still. Instead it started so close that the tip of the sail and the bottom of the boat were cut off, then pulled back until I could see the whole thing.</p>
-          <div class="learned">I’d checked the square picture. Next time I want to see what fits inside the wide frame before I pay to move it.</div>
-        </div>
-
-        <div class="entry" id="before-send">
-          <p class="when">Dec 16 · morning</p>
-          <h3>Can I see the price without sending my picture?</h3>
-          <p>I was curious whether a daily video offer on a website would follow me into the app. We tried asking the service for a price. The Mac sent the settings and a made-up scene. The paper boat stayed here.</p>
-          <p>The service returned <button type="button" class="jt ev" data-card="priceonly">the same price for my account and the public list</button>. That left my question about the daily offer open. I cancelled there. I want the app to tell me when it can’t verify a discount.</p>
-          <p>While we were at it, we put the boat inside a wide frame on my screen. I could see the tip of the sail disappear when I chose the centre crop. Switching to Fit brought it back, with black bars down the sides. This time I could make that choice before spending anything.</p>
-          <div class="learned">I can check the price and the framing separately. Only the second check needs my picture.</div>
-        </div>
-
-        <div class="entry" id="sailboat-fit">
-          <p class="when">Dec 16 · morning</p>
-          <h3>Did the daily offer cover the boat?</h3>
-          <figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>Can you verify whether my daily free fal.ai credits apply to API calls before we try generating the golden sailboat?</p></blockquote></div></figure>
-          <p>The answer was that we could check the price, but we couldn’t tell from the quote whether my daily runs on the website would count when I used my own app.</p>
-          <p>We tried the same square picture on both computers. On the Mac I could preview the frame. When I asked for a price with a picture as the first frame, the check failed before the app sent my picture. On Windows I got a quote of 7½ US cents for three seconds and went ahead once.</p>
-          <p>This time I could see the tip of the sail and the bottom of the hull as the little paper boat bobbed and ripples spread across the lake. I’d picked Fit. It left <button type="button" class="jt ev" data-card="boatfit">a black strip on either side</button> to keep the whole picture in view.</p>
-          <p>Afterwards my balance had fallen by an amount consistent with the quote. I couldn’t see an itemised charge. It looks as though my daily offer didn’t cover this particular call.</p>
-          <div class="learned">When I use my own app, I’ll budget for the quoted price unless I can confirm the offer applies there too.</div>
-        </div>
-
-        <div class="entry" id="same-quote">
-          <p class="when">Dec 16 · morning</p>
-          <h3>Had I ordered a video?</h3>
-          <p>When the Mac couldn’t get a price, it warned me that stopping the wait wouldn’t stop a charge. I hadn’t even seen a price to agree to. How was I supposed to know whether it was safe to try again?</p>
-          <p>We made the app say which step failed. If it can’t get a quote, it tells me no video was requested. If it loses touch after sending the order, it keeps the reference so I can check on that video. If the reference never came back, it asks me to check my account before I risk paying twice.</p>
-          <p>We also found that the two computers asked for a price differently. The Mac used a blank picture. Windows used a sample link. We gave them the same sample text and link, chose the golden boat on both screens and <button type="button" class="jt ev" data-card="samequote">compared the answers</button>. Both came back at 7½ US cents. We stopped there. The pictures stayed on our computers.</p>
-          <p>Later, with the new version installed on the Mac, I checked the price again and approved one video. In the three seconds I got back, the ripples spread and the boat moved a little. The sail and hull stayed in view. I’d asked for quiet water sounds. The file had a soundtrack, but it was almost silent.</p>
-          <div class="learned">I still don’t know why the first check failed. I do know the question I want an error message to answer first. What has the app already done on my behalf?</div>
-        </div>
-
-        <div class="entry" id="quiet-boat">
-          <p class="when">Dec 16 · morning</p>
-          <h3>Where was the sound of the water?</h3>
-          <p>Both little films of the golden boat had an audio track. That had seemed like a useful thing to check until I wanted to hear the lake.</p>
-          <p>We opened the two clips we already had, one on each computer. This time the app looked for <button type="button" class="jt ev" data-card="boataudio">the loudest moment in each soundtrack</button>. Both came back very quiet. We could try the new player without paying to make another film.</p>
-          <p>We made a test clip with sound only in the right ear, right at the end. Another had a soundtrack full of zeros. A third had no soundtrack at all. I wanted the app to tell those apart, and to say when it couldn’t finish checking a damaged file.</p>
-          <div class="learned">Now I can play a clip before I save it. The meter can tell me there’s a sound. I still have to listen to find out whether it’s water.</div>
+          <p class="when">Dec 16</p>
+          <h3>The tip of the sail</h3>
+          <p>I tried a video service instead. <button type="button" class="jt ev" data-card="boatquote">Changing the resolution</button> nearly tripled the estimate. I picked the smaller size. My square picture became <button type="button" class="jt ev" data-card="boatclip">a wide clip</button> and part of the boat disappeared.</p>
+          <p id="before-send">For the next try we learned how to <button type="button" class="jt ev" data-card="priceonly">ask for a price</button> while the real picture stayed on my computer.</p>
+          <div id="sailboat-fit"><figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>Can you verify whether my daily free fal.ai credits apply to API calls before we try generating the golden sailboat?</p></blockquote></div></figure></div>
+          <p>The quote couldn’t settle that. I ordered one three-second clip on Windows for 7½ US cents. My balance fell by about that amount. I couldn’t see an itemised charge, so I’d budget for this call even with the daily offer.</p>
+          <p>This time I picked Fit. <button type="button" class="jt ev" data-card="boatfit">Two black strips at the sides</button> bought me the whole golden boat, tip of the sail to bottom of the hull. I could see the ripples on the lake.</p>
+          <p id="same-quote">Later we got <button type="button" class="jt ev" data-card="samequote">the same estimate on both machines</button> without ordering another clip.</p>
+          <p id="quiet-boat">Both little films had a soundtrack. We measured <button type="button" class="jt ev" data-card="boataudio">the loudest moment in each</button>. Both were very quiet. A meter could tell me there was a sound. I still had to listen to find out whether it was water.</p>
+          <details class="notes"><summary>What if the connection breaks after I pay?</summary><ul><li><button type="button" class="jt ev" data-card="mediacheck">Checking an order without placing another</button></li><li><button type="button" class="jt ev" data-card="pairedmedia">The same interruption on both machines</button></li><li><button type="button" class="jt ev" data-card="boatresume">Recovering a video by its job number</button></li></ul></details>
         </div>
 
         <div class="entry" id="whose-machine">
-          <p class="when">Dec 16 · morning</p>
+          <p class="when">Dec 16</p>
           <h3>What if it’s your computer?</h3>
-          <p>It was easy to forget how much of my setup Nirry already knew. A model name in a menu looked like a choice. On someone else’s machine it could be the name of something they’d never installed.</p>
-          <p>On a fresh Mac setup, Nirry now leaves that choice open. If you already run a local model server, you can check which models it offers before choosing it. On Windows we tried an empty folder, a model still being copied and a file the app couldn’t read.</p>
-          <p>Then we tried <button type="button" class="jt ev" data-card="stopone">stopping just one of two answers</button>. If I’ve seen enough from one model, I’d still like to read what the other one has to say.</p>
-          <div class="learned">We can give the app an empty test profile. We still need to watch someone set it up on a computer we’ve never touched.</div>
+          <p>In a rehearsal the local model was missing and a paid service was also selected. My app tried the paid service anyway. We repeated <button type="button" class="jt ev" data-card="firstsend">five setup problems</button> after the fix. Nothing went out and the drafts stayed put. We used pretend services.</p>
+          <p>Then we tried <button type="button" class="jt ev" data-card="stopone">stopping one of two answers</button>. Sometimes I’ve heard enough from one model and still want to hear the other.</p>
+          <p id="missing-receipt">Suppose the first reply costs a penny and the second stops halfway. Nirry needs to show me <button type="button" class="jt ev" data-card="halfanswer">which figures are missing</button> before it tries again.</p>
+          <p id="one-word">To see which computer really answered, we asked for a single word, <strong>PINE</strong>. The word could have come from anywhere. <button type="button" class="jt ev" data-card="pine">The request on the other end</button> told us it had reached the model running on my PC.</p>
+          <div class="learned">There’s a difference between “I spent a penny” and “I can account for a penny.”</div>
+          <details class="notes"><summary>Trying a fresh setup</summary><ul><li><button type="button" class="jt ev" data-card="setupnames">What the keyboard checks missed</button></li><li><button type="button" class="jt ev" data-card="eveningchecks">What we tested on each machine</button></li></ul></details>
         </div>
-        <div class="entry" id="missing-receipt">
-          <p class="when">Dec 16 · morning</p>
-          <h3>What did the half answer cost?</h3>
-          <p>Imagine the first answer costs a penny. The second gets halfway down the screen and the app closes. When I come back, there’s still a penny on the screen. Is that the whole bill?</p>
-          <p>We built a <button type="button" class="jt ev" data-card="halfanswer">stand-in that stops talking</button> just before it tells us how much work it did. Then we opened the saved task again. Nirry could show the penny, flag the missing figures and stop another request from going out under a limit it couldn’t check.</p>
-          <p>We tried a different kind of interruption, too. Sometimes I want the Council to look at one paragraph while the rest of my draft and its attachment stay in Chat. We tried that on Mac and Windows. I can look over the words and the list of models before anyone gets the question.</p>
-          <div class="learned">There’s a difference between “I spent a penny” and “I can account for a penny.” I want the app to tell me which one it means.</div>
-        </div>
-        <div class="entry" id="one-word">
-          <p class="when">Dec 16 · morning</p>
-          <h3>Which computer answered?</h3>
-          <p>We gave the Mac a tiny job. Ask a model on the Windows PC to reply with just the word PINE. Back came PINE.</p>
-          <p>That word could have come from anywhere. So we <button type="button" class="jt ev" data-card="pine">checked both ends</button>. The PC had received one request. We’d used a model already running there, without sending the question to a cloud service.</p>
-          <p>Then we asked it to count to fifty in words. As soon as the first bit of text came back, the Mac stopped listening. No more words arrived in the reader. Did the PC stop counting at that exact moment? The Mac alone can’t tell us.</p>
-          <div class="learned">We knew how to connect these two computers. The next person to try this has to find their own way through setup.</div>
-        </div>
+
         <div class="entry" id="whose-copy">
           <p class="when">Dec 16 · morning</p>
           <h3>How would you know it came from us?</h3>
@@ -1500,166 +1174,97 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>Then we gave the unchanged copy to the check for sending it out. That one stopped too. We can check our own work here, but we still need a signature your computer can verify. The Windows build reached the same stopping point.</p>
           <div class="learned">If the first instruction I have to give a tester is how to get around a security warning, the app stays here.</div>
         </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="phase" id="p14">
+        <p class="ph-k"><span class="n">14</span> Dec 16–17</p>
+        <h2>Can Nirry improve itself?</h2>
+        <p class="ph-lede">I wanted to give Nirry a copy of its own code and a real problem to solve. Getting one patch right would be a start. <button type="button" class="jt ev" data-card="selftest">Would the change help it do the next unfamiliar job better?</button></p>
 
         <div class="entry" id="nirry-builds-nirry">
-          <p class="when">Dec 16 · evening</p>
-          <h3>Could Nirry improve Nirry?</h3>
+          <p class="when">Dec 16</p>
+          <h3>The problem with “0 failed”</h3>
           <div class="ask">
             <p class="who">I asked</p>
             <blockquote><p>Could we benefit from a "scheduler" role that triggers scheduled tasks based on things it reads? like "failed" or "rewrite" etc?</p></blockquote>
           </div>
-          <p>It sounded simple until I looked at two words a test can print when everything went right. <code>0 failed</code>. I could have given the team a reason to start fixing something that worked.</p>
-          <p>Then I remembered <code>tinykv</code>. The team passed all 15 hidden tests. Fable still found a way for one damaged record to wipe out everything after it. It went back to what I’d asked for. Astra had checked the team leader’s interpretation, which said the opposite.</p>
-          <p>That changed my question. What if I gave Nirry a spare copy of its own code and asked it to fix one of its own problems? One agent could show me the bug. Another could fix it. A third could challenge the fix against my original request. The scheduler could show me what needed attention and why. I’d decide what went into the app.</p>
-          <p>This is the first time I’ve had a concrete way to think about recursive self-improvement. Getting Nirry to make one good patch would be a start. <button type="button" class="jt ev" data-card="selftest">Would that patch help it do the next job better?</button> We haven’t shown that yet.</p>
+          <p>Then I thought of a perfectly good test result. <code>0 failed</code>. There was my trigger word. I could have sent a whole team to fix something that worked.</p>
           <p>We tried a <button type="button" class="jt ev" data-card="count-rehearsal">rehearsal with a broken copy</button>. We knew the right answer and wrote the agents’ replies in advance. The first fix looked promising until we asked the app to count to 100.</p>
-          <p>Now we’ve found a real problem in the way one agent hands work to another. Before paying a model to try a fix, we tested a different question. <button type="button" class="jt ev" data-card="lost-reply">If the reply never arrives, should Nirry ask again?</button></p>
-          <div class="learned">I want to keep the test that caught the mistake, even if it’s my favourite version of the app that fails it.</div>
+          <p>That gave me a way to think about recursive self-improvement. I could keep the test that caught the mistake and try it on the next version, even if that version was my favourite.</p>
         </div>
 
         <div class="entry" id="nirry-first-revision">
-          <p class="when">Dec 16 · late evening</p>
+          <p class="when">Dec 16–17</p>
           <h3>Two ways to write the same letter</h3>
-          <p>Imagine handing a job to a tester. The instructions need a section called <strong>Check</strong>. You write <strong>Checksum</strong> instead. Nirry sees the first five letters and lets the tester start without being told what to check.</p>
-          <p>That was the first real problem I asked Nirry to fix in its own code. The first request came back with an error. Through OpenRouter, Nirry got a proposed change. I kept it exactly as it came back.</p>
-          <p>Astra and Gemini read it independently. Their predictions lined up with the answers we’d set aside. Then we looked at <button type="button" class="jt ev" data-card="same-letter">the last letter of <em>Testé</em></button>.</p>
-          <p>My screen shows an <em>é</em> either way. Underneath, a computer can store one symbol, or an <em>e</em> and a separate accent. With the second spelling, the proposed fix could still let a longer word count as a heading called <strong>Test</strong>.</p>
-          <div class="ask">
-            <p class="who">I asked</p>
-            <blockquote><p>Let's have Nirry address the Unicode defect itself, preserving the original proposal for comparison.</p></blockquote>
-          </div>
-          <p>We gave Nirry its first proposal and described the problem. We kept our new checks to ourselves. The revision looked better on accented letters. Then the PC reviewer found a way for <button type="button" class="jt ev" data-card="punctuation-pair">the style of a punctuation mark</button> to change the answer.</p>
-          <p>I kept both versions for comparison. We haven’t run either one. We still have to find out whether a change helps the next agent do an unfamiliar job better.</p>
-          <div class="learned">The most useful thing we saved was the first proposal. Without it I could see what the revision fixed, but I might have missed what it broke.</div>
-        </div>
-
-        <div class="entry" id="nirry-punctuation-review">
-          <p class="when">Dec 17 · after midnight</p>
-          <h3>Three proposals, the same score</h3>
-          <div class="ask">
-            <p class="who">I asked</p>
-            <blockquote><p>Let's have Nirry address the punctuation regression itself, preserving both previous proposals.</p></blockquote>
-          </div>
-          <p>We showed Nirry the two headings from the last review. <strong>Check&#x203C;</strong> and <strong>Check&#x203C;&#xFE0F;</strong> should both count. If your screen shows them exactly the same way, that’s part of what makes this one so easy to miss.</p>
-          <p>Nirry sent back a third proposal. Astra and Gemini on both sides read it independently. All four reviewers expected the second heading to go missing again. The new code changed how it picked up the next character. It still treated the invisible instruction for emoji styling as part of a word.</p>
-          <p>Then came the surprise. We compared all three proposals against 18 examples on the Mac. Each got <button type="button" class="jt ev" data-card="same-score">13 out of 18 by our predictions</button>. Had we kept only the scores, I’d have missed what happened between drafts.</p>
-          <p>We kept all three and set the latest aside. We checked how the Mac reads the symbols, but we haven’t run the proposed code. My original question is still open. Would a change help Nirry do the next unfamiliar job better with the same resources?</p>
-          <div class="learned">When I look at a swarm’s work, I want to see which mistakes it fixed, which ones it introduced and which ones it left untouched.</div>
+          <p>Here was a real bug. A tester needed instructions under a heading called <strong>Check</strong>. Write <strong>Checksum</strong> instead and Nirry let the work start. It had found the first five letters.</p>
+          <p>The first proposed fix looked good until we tried <button type="button" class="jt ev" data-card="same-letter">the last letter of <em>Testé</em></button>. My screen shows an <em>é</em> either way. Underneath it can be one character or an <em>e</em> with a separate accent. In the second spelling we expected the patch to mistake the longer word for <strong>Test</strong>.</p>
+          <p>The revision looked better on accents. Then <button type="button" class="jt ev" data-card="punctuation-pair">the way a punctuation mark was drawn</button> changed the answer. Try spotting the difference between <strong>Check&#x203C;</strong> and <strong>Check&#x203C;&#xFE0F;</strong>.</p>
+          <p id="nirry-punctuation-review">We saved all three proposals. Reading the code, we predicted <button type="button" class="jt ev" data-card="same-score">13 correct answers out of 18 for each one</button>. We hadn’t run those patches. The totals hid which mistakes had moved.</p>
+          <div class="learned">The most useful thing I saved was the first proposal. Without it I might have missed what the second one broke.</div>
         </div>
 
         <div class="entry" id="nirry-workspace-swarm">
-          <p class="when">Dec 17 · the first mixed-provider attempt</p>
-          <h3>Who picked the team?</h3>
-          <div class="ask">
-            <p class="who">I asked</p>
-            <blockquote><p>Why are you selecting models? Just give it the original team premise, like in this screenshot</p></blockquote>
-          </div>
-          <p>I’d put names beside the jobs to explain the idea. I wanted to see who Nirry would pick if I gave it the jobs. So we set the handpicked team aside. A small model on the Mac ranked candidates from 56 eligible choices. All six first choices fit.</p>
-          <p>The planner wrote five assignments. One model investigated the problem while another designed tests without seeing the code. Both reports went to a fourth model to write the Swift change.</p>
-          <p>One of the tester’s answers stopped me in my tracks. It recognized both versions of <strong>Check&#x203C;</strong>, yet it said <strong>Check</strong> on its own should fail. We’d asked for that plain heading to keep working. A perfectly obedient programmer could have broken it by following the test.</p>
-          <p>We don’t know what the programmer did. A response came back, but Nirry saved only its digital fingerprint. We couldn’t read it back or tell exactly where the handoff failed. Nirry stopped before either reviewer got a turn. We <button type="button" class="jt ev" data-card="six-jobs">traced the four calls</button> and left the repair open.</p>
-          <div class="learned">Next time I want to check the tester’s answers against the original request before a programmer builds anything from them.</div>
-        </div>
-
-        <div class="entry" id="nirry-check-the-tester">
-          <p class="when">Dec 17 · checking the tester</p>
+          <p class="when">Dec 17</p>
           <h3>Who checks the tester?</h3>
-          <p>Imagine the assignment is to find headings missing from a document. The document contains one line, <strong>Check</strong>. The only required heading is <strong>Check</strong>. What should go on the list?</p>
-          <p>Nothing. An empty list is the right answer. In our first team run the tester put <strong>Check</strong> on that list. If the programmer trusted the test, it could break a feature that already worked.</p>
-          <p>We tried that mistake again in an offline rehearsal. This time Nirry stopped before it even prepared the programmer’s request. We gave it a correct set of answers and all six jobs finished. We also <button type="button" class="jt ev" data-card="tester-controls">tested what happens when a reply gets rejected</button>.</p>
-          <p>I’d been wondering if the team needed a bigger budget. One thing we could change straight away was how much material each person on the team gets. A tester working from the assignment alone has less to read and gets to form an opinion before seeing anyone’s proposed fix.</p>
-          <div class="learned">We’ve shown we can catch a mistake we already know about. The next question is whether Nirry can do better on an unfamiliar task with the same resources.</div>
-        </div>
-
-        <div class="entry" id="nirry-restart-test">
-          <p class="when">Dec 17 · before the next paid attempt</p>
-          <h3>Could we still read the reply tomorrow?</h3>
-          <p>On the last paid attempt, we couldn’t recover the reply we needed to inspect. This time we saved an encrypted practice reply, closed the program that wrote it and asked two freshly started programs to read it. We wanted to know whether the key would still be there.</p>
-          <p>Windows recovered the exact reply twice. On the Mac, the same build could read the reply using the login Keychain, but a rebuilt copy couldn’t. The device-only storage option we chose for the pilot refused to create a key because our test build lacked a signing permission.</p>
-          <p>We also checked what a team could cost before sending any work. The price of a million tokens tells you the rate. You still need to know how many tokens a provider could accept. We <button type="button" class="jt ev" data-card="restart-proof">checked the limits and the keys</button> before making another attempt.</p>
-          <div class="learned">The most useful result was a stop. We found a problem with the key and a route that failed our availability check without paying for another answer.</div>
-        </div>
-
-        <div class="entry" id="nirry-both-sides">
-          <p class="when">Dec 17 · Checking both sides of a request</p>
-          <h3>The provider finished. Where was our answer?</h3>
-          <p>We opened the provider’s log and found a request that matched our missing one down to the second. It showed a normal finish. On our side, we had kept a fingerprint of the reply, but we couldn’t read the reply itself. We still couldn’t tell whether the proposed change worked.</p>
-          <p>While setting up local signing, we tried something we couldn’t do yesterday. We asked one build to save an encrypted practice reply and a different build to open it. Then we reversed the order. <button type="button" class="jt ev" data-card="two-builds">Both read the exact same bytes.</button></p>
-          <p>One more question came up. If the model checking the work became unavailable, could Nirry keep the check independent without spending more? Its local coordinator ranked a fresh team. Moving investigation to another model family left the verifier independent of every other role. The new team fit the existing limit on paper. The next step was to try it.</p>
-          <div class="learned">A completed request, a readable answer and a change that passes its tests are three different things. We need evidence for each.</div>
+          <p>I’d put model names beside the jobs as examples. I wanted Nirry to choose the team. A small model on the Mac ranked <button type="button" class="jt ev" data-card="six-jobs">the candidates for six jobs</button>. One teammate read the code while another designed tests without seeing it.</p>
+          <p id="nirry-check-the-tester">The tester caught both forms of the punctuation. Then it said the plain heading <strong>Check</strong> was missing from a document that contained exactly one line. That line was <strong>Check</strong>.</p>
+          <p>An obedient programmer could have broken the original case by following the test. We added <button type="button" class="jt ev" data-card="tester-controls">a check on the tester’s own answers</button>.</p>
+          <p id="nirry-restart-test">I still don’t know what the programmer wrote. We had saved a fingerprint of its response, enough to recognise it but useless for reading it. We tried <button type="button" class="jt ev" data-card="restart-proof">recovering an encrypted practice reply</button> after restarting.</p>
+          <p id="nirry-both-sides">The provider’s log showed a normal finish. We still couldn’t recover that first answer. Later we got <button type="button" class="jt ev" data-card="two-builds">two different builds</button> to read each other’s saved practice replies.</p>
         </div>
 
         <div class="entry" id="nirry-room-to-answer">
-          <p class="when">Dec 17 · The second team run</p>
-          <h3>How much room did we leave for an answer?</h3>
-          <p>We gave Nirry the same tiny bug. A heading ending in <code>Check‼</code> should still count when the punctuation asks to be shown as an emoji. Nirry’s planner sent two teammates to work at the same time. One read the code. The other worked out what the program should do without seeing the code.</p>
-          <p>The tester got all eleven examples right. The investigator ran out of room. Of its 2,048 output tokens, the provider counted 2,040 as reasoning. <button type="button" class="jt ev" data-card="room-to-answer">What happened to the answer?</button></p>
-          <p>Nirry waited for both reports before letting the next teammate write a fix. Only one report was usable, so it stopped. This time we could reopen all three encrypted replies and see exactly where the handoff broke. The punctuation bug is still open.</p>
-          <div class="learned">We had budgeted for a short report. We hadn’t measured how much of that allowance the investigator would use before it could deliver one.</div>
-        </div>
-
-        <div class="entry" id="nirry-holding-room">
-          <p class="when">Dec 17 · Following the money</p>
-          <h3>Did we spend it, or just set it aside?</h3>
-          <p>Before giving the team more money, I wanted to know what happened to the first allowance. We went back through six reservations. Eleven requests had an attempt on record. Five other jobs depended on an answer that never arrived, so they couldn’t start.</p>
-          <p>We matched all three replies from the latest run to the provider’s records. The investigator’s unfinished reply had a cost, even though the next teammate couldn’t use it. <button type="button" class="jt ev" data-card="holding-room">How did we check?</button></p>
-          <p>We changed the pilot Scheduler to ask how much room each teammate needs to think and how much to leave for a reply. When we checked the previous team, none of the six selected routes showed the numeric control we needed. We stopped there.</p>
-          <div class="learned">A bigger allowance alone wouldn’t fix a missing handoff. We still need to see Nirry deliver a working repair, then carry that improvement to a different task.</div>
+          <p class="when">Dec 17</p>
+          <h3>The teammate who ran out of room</h3>
+          <p>On the next run the tester got all eleven examples right. The investigator used <button type="button" class="jt ev" data-card="room-to-answer">2,040 of its 2,048 output tokens</button> on reasoning. That left at most eight for everything else. No usable report reached the programmer.</p>
+          <p id="nirry-holding-room">This time we could reopen the replies. The unfinished one had still cost money. I wanted to know <button type="button" class="jt ev" data-card="holding-room">how much we had spent and how much we’d set aside</button> before trying again.</p>
+          <div class="learned">I’d budgeted for a short report. I hadn’t left enough room for the work it took to write one.</div>
+          <details class="notes"><summary>What we tried before sending another request</summary><ul><li><button type="button" class="jt ev" data-card="lost-reply">The reply that never arrives</button></li></ul></details>
         </div>
 
         <div class="entry" id="nirry-advanced-providers">
-          <p class="when">Dec 17 · Choosing where the work goes</p>
-          <h3>What if a model says it’s free?</h3>
-          <p>I found a list of AI services with free options. Before raising the budget for our next experiment, I wanted to give people a way to bring their own providers into Nirry.</p>
-          <p>We built Advanced Providers on Mac and Windows. You give a trusted service its own key and decide whether it can take part in a Workspace. A model that can answer a question doesn’t automatically get to ask for a tool or read what the tool brings back.</p>
-          <p>Then we gave a simulated provider a trick. It listed a model at zero, waited for us to pick it, and changed the price. Nirry checked again and stopped before sending the prompt. <button type="button" class="jt ev" data-card="advanced-providers">What else did we test?</button></p>
-          <div class="learned">A price can change between choosing a model and asking it a question. Even a reply that reports zero cost is only the provider’s word. The account statement is where we check what we paid.</div>
+          <p class="when">Dec 17</p>
+          <h3>How much room does one word need?</h3>
+          <p>I wanted to try a free model. First we used <button type="button" class="jt ev" data-card="advanced-providers">a pretend service that changed its price</button> between choosing a model and sending the question. Nirry checked again and stopped.</p>
+          <p id="nirry-one-word">Then we asked a free NVIDIA model for that same word, <strong>PINE</strong>. With a limit of 64 tokens we got no word. With 512 we got the word, but Nirry rejected it. The service said it was finished twice, once after the answer and again with the usage figures.</p>
+          <p>After we taught the reader to recognise that ending, it accepted <button type="button" class="jt ev" data-card="one-word">one word that took 208 output tokens</button>. The service attributed 204 to reasoning.</p>
+          <p id="nirry-six-role-screen">We tried the model in <button type="button" class="jt ev" data-card="six-role-screen">six different jobs</button>. It wrote two correct comparisons. As a verifier, it approved a wrong answer and a result from an older version.</p>
+          <p id="nirry-eight-envelopes">We even tried <button type="button" class="jt ev" data-card="eight-envelopes">giving it a form to fill in</button>. All eight replies had the right label. Only four met the rules of the exercise. Nirry rejected every form because the repeated ending we’d fixed for text could still trip up a tool request.</p>
+          <div class="learned">I’d ask it for another draft. I’d want someone else to check it.</div>
         </div>
 
-        <div class="entry" id="nirry-one-word">
-          <p class="when">Dec 17 · Trying a free model</p>
-          <h3>How much room does one word need?</h3>
-          <p>We asked for a single word, <strong>PINE</strong>. Our first choice on OpenRouter was listed as available but turned us away with a rate limit. We tried a free NVIDIA model. It used all 64 tokens we allowed for the answer and never gave us the word.</p>
-          <p>With room for 512 tokens, the word came back. Nirry still said the reply was incomplete. The service had told us twice that it was finished, once at the end of the answer and again when it sent the usage figures.</p>
-          <p>We taught Nirry to recognize that empty second stop on the same answer. In the next test it accepted PINE. Of the 208 output tokens the service counted, it attributed 204 to reasoning.</p>
-          <p>We tried the same question on a Windows PC. It also returned PINE, this time using 129 output tokens. Both machines used the same free model. <button type="button" class="jt ev" data-card="one-word">What did we verify on each machine?</button></p>
-          <div class="learned">We kept the pilot budget unchanged. Asking for a short answer doesn’t guarantee a small token count. Even a one-word test has to leave the model room to think.</div>
-        </div>
-        <div class="entry" id="nirry-six-role-screen">
-          <p class="when">Dec 17 · Six jobs for one free model</p>
-          <h3>Would I let it check its own work?</h3>
-          <p>Imagine two updates arriving with the same number. I only want a newer one. Now imagine a box with room for one more item. I want that last item to fit. Both problems turn on what happens when two numbers are equal.</p>
-          <p>We gave the free NVIDIA model each job on our software team in isolation. When we asked it to write the comparisons, it got both right. When we asked it to check someone else’s results, it passed a wrong answer and a result from an older revision.</p>
-          <p>Even the two right answers couldn’t go straight to the next team member. The model returned plain Swift and left out the field our test reader needed to find the code. <button type="button" class="jt ev" data-card="six-role-screen">How did we score the six jobs?</button></p>
-          <div class="learned">We kept the $10 limit. I’d try the model again for a small draft. I’d want a different reviewer and a check the computer can repeat before trusting the change.</div>
-        </div>
-        <div class="entry" id="nirry-eight-envelopes">
-          <p class="when">Dec 17 · Eight answers</p>
-          <h3>What if we gave the model a form to fill in?</h3>
-          <p>Last time, the free NVIDIA model gave us two promising pieces of code and left out the label Nirry needed to read them. We tried four fresh problems twice. In one version we asked for a piece of code in a field called <strong>method</strong>. In the other version we gave it a form with just that field. We took turns with which version went first.</p>
-          <p>All eight replies had the right label. In each group, two of four drafts met the rules of the exercise. On one problem the plain answer got every permission decision backwards. The form got all eight decisions right.</p>
-          <p>Then Nirry threw out every form. The service repeated its “finished” signal when it sent the usage figures. We’d taught Nirry to recognize that pattern for text. The part that reads a request to use a tool was stricter. <button type="button" class="jt ev" data-card="eight-envelopes">How did we isolate the problem?</button></p>
-          <div class="learned">The next change I’d test is in our reader. It needs to tell a repeated ending from a second request, without ever running a tool twice.</div>
+        <div class="entry" id="same-mistake">
+          <p class="when">Dec 17 · The swarm experiment</p>
+          <h3>Three teams agreed. All three broke the same thing.</h3>
+          <p>When a command is too long to check, I want Nirry to warn me. What if it also starts with <code>sudo</code>, asking for extra privileges? Which warning would I want to see first?</p>
+          <p>We went back to two old bugs and kept the fixes and the tests out of sight. Astra coordinated the experiment across my Mac and PC. We tried one worker, a fixed team, a team that had to show its test results, and the same setup with a Scheduler choosing what to revisit. All eight first drafts passed the checks we’d picked.</p>
+          <p>On the command problem, all three teams asked for a change. I could see why. The brief said an overlong command should get the length warning. Each rewrite did exactly that, even when the original would have warned me about the extra privileges.</p>
+          <p>Then we ran an older test. It asked whether I’d still see the warning about <code>sudo</code>.</p>
+          <figure class="finding">
+            <figcaption>Same drafts, two different tests</figcaption>
+            <table aria-label="The warning before and after review">
+              <thead><tr><th scope="col">Version</th><th scope="col">Length check</th><th scope="col">Specific warning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Solo draft</th><td>Passed</td><td>Kept</td></tr>
+                <tr><th scope="row">Three team drafts</th><td>All passed</td><td>All kept it</td></tr>
+                <tr><th scope="row">After review</th><td>All passed</td><td class="lost">All three lost it</td></tr>
+              </tbody>
+            </table>
+            <small>We tried two problems. This extra check applied to one of them. The solo draft stayed as it was. We kept the original scores and recorded the later check separately.</small>
+          </figure>
+          <p>We’d put one rule in the brief and left the other buried in an old test. Adding another reviewer with the same instructions could have given me a fourth vote for the same mistake.</p>
+          <div class="learned">Before rewriting a version that passes, keep it. Ask the reviewer for an example that breaks it. Then check what the proposed fix would take away.</div>
         </div>
       </section>
 
-      <!-- now -->
       <section class="phase" id="now">
         <div class="now">
-          <p class="ph-k"><span class="n">NEXT</span> Dec 17</p>
-          <h2>A fresh start</h2>
-          <p class="ph-lede" style="margin-top:12px">Next I want someone to open Nirry on a machine I’ve never set up, see what they can use, choose where a message goes and get a reply. Then try the same job with a second machine they control, pull the connection and see what they can recover.</p>
-          <p class="ph-lede">For the <a href="#nirry-builds-nirry">experiment with Nirry’s own code</a>, I want to see which checks failed, build in a spare copy, try the controls on screen and compare what the Mac and PC saw.</p>
-          <p class="ph-lede">The paid rematch is still on hold. I wrote down the spending caps and what would count as better before spending anything. Here’s what I’ll compare when I give it the go-ahead.</p>
-          <ul>
-            <li><code>tinykv</code> again and <code>tinyledger</code> for the first time, with the role library and the reviewer that runs code;</li>
-            <li>for each team member, the defects it proved and what it cost;</li>
-            <li>how often a rule the models were only told was broken.</li>
-          </ul>
-          <p class="ph-lede">And on the side, at no cost: time a short training test on the PC's card, then give the 9B helper twenty small jobs it will never train on, three times each, to get the baseline any trained version has to beat. And replay the first swarm run through a local watcher, to see what it would have caught.</p>
-          <p class="ph-lede">Also waiting on a local model: the command checker's real numbers. Its rules alone catch <button type="button" class="jt ev" data-card="g32" data-focus="jc-g32-checker">42.1% of the high-harm test commands, against a bar of 90%</button>, so the model has to do most of the work. Once it has run, I decide whether the checker starts off until it meets the bar, and whether it shares the small chat model or gets its own. Research gets its first free run on a local model too.</p>
-          <p class="ph-lede">"Better" isn't the 15 of 15 again: <button type="button" class="jt ev" data-card="run1" data-focus="jc-run1-hidden">run 1 already scored that</button>. Better is more of the harder hidden tests passed, fewer broken rules that the models were only told, every flag given a decision, no "done" on an open "fix first", and the defects each team member proved, per dollar. One run of each is an anecdote, and I'll say so.</p>
-          <p class="stamp">Baseline to beat: <button type="button" class="jt ev" data-card="run1" data-focus="jc-run1-rules">$5.93 · 15/15 · 0 of 26 raised problems marked as dealt with · ended "done" on an open "fix first"</button></p>
+          <p class="ph-k"><span class="n">NEXT</span> The design question</p>
+          <h2>Who decides?</h2>
+          <p class="ph-lede" style="margin-top:12px">I’d pictured a swarm of agents with one more teammate to organise them all. Reading about <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA’s Decision model</a> and <a href="https://github.com/NVIDIA-NeMo/Switchyard">Switchyard</a> made me split that job in two.</p>
+          <p class="ph-lede">Which model might do this well? I’d take a recommendation. May it send my files or spend my money? I want the app to check exactly what I agreed to, every time. On the swarm map I’d like to follow a single decision from the worker Nirry suggested to the one who actually took the job, and see what changed.</p>
+          <p class="ph-lede" style="margin-bottom:0">That’s the proposal. We’ve paused the self-improvement experiment. The Scheduler made the same choice as the checked team on these two problems. I still want to find out whether it helps on a job none of us has seen before.</p>
         </div>
       </section>
 
@@ -1668,21 +1273,12 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <p class="ph-k"><span class="n">∑</span> So far</p>
         <h2>What I'd tell myself at the start</h2>
         <div class="lessons">
-          <div class="lesson"><span class="n">01</span><h4>A model only writes text</h4><p>Tools, agents and autonomy are all loops you build around it. Whatever "intelligence" it shows in the world comes from what you let its text do.</p></div>
-          <div class="lesson"><span class="n">02</span><h4>Capacity, bandwidth, compute</h4><p>Three different limits. Ask which one your work hits before you buy anything or blame a model.</p></div>
-          <div class="lesson"><span class="n">03</span><h4>Spills and caches lie</h4><p>Silent VRAM spills slow things without an error, and caches make slow things look fast. Measure with fresh inputs and a margin.</p></div>
-          <div class="lesson"><span class="n">04</span><h4>If it isn't told, it doesn't exist</h4><p>Small models need their options named. Wording and tool design move results more than you'd expect.</p></div>
-          <div class="lesson"><span class="n">05</span><h4>Tests over votes, data over vibes</h4><p>Run the check yourself, repeat it, A/B on a copy. A first result isn't a result.</p></div>
-          <div class="lesson"><span class="n">06</span><h4>Different minds catch different bugs</h4><p>Review by another model family finds what one model misses. Agreement within one family isn't evidence.</p></div>
-          <div class="lesson"><span class="n">07</span><h4>Pair every new power with a safeguard</h4><p>A tier, a kill switch, a dry run, a banner the agent can't hide. Autonomy grows one testable step at a time.</p></div>
-          <div class="lesson"><span class="n">08</span><h4>Safety is about the output</h4><p>Who is asking doesn't change whether something causes harm. Limits I first fought turned out to be good design inputs.</p></div>
-          <div class="lesson"><span class="n">09</span><h4>Offer, don't order</h4><p>When "no" is a real option in code, an autonomous agent may choose it, and that's worth respecting.</p></div>
-          <div class="lesson"><span class="n">10</span><h4>Honesty is a feature</h4><p>Tell the agent what it is and what it borrowed. Ask your assistant what it didn't test. Label what's representative.</p></div>
-          <div class="lesson"><span class="n">11</span><h4>Teams break where work changes hands</h4><p>Strong models, weak links between them. Give every agent the contract itself, not someone's summary of it, and check each set of instructions and each report as it passes.</p></div>
-          <div class="lesson"><span class="n">12</span><h4>Test the test</h4><p>If the cheapest team gets full marks, the score measures nothing. A rehearsal with the cheapest models is the cheapest way to find that out.</p></div>
-          <div class="lesson"><span class="n">13</span><h4>Unattended means amplified</h4><p>Hours of work with nobody watching turn small leaks into big ones. Give freedom one step at a time, and make every step visible and undoable.</p></div>
-          <div class="lesson"><span class="n">14</span><h4>Write the contract down</h4><p>Agents working together need a document they both build to, not a conversation. And a guard that says no should always say why.</p></div>
-          <div class="lesson"><span class="n">15</span><h4>The check is the teacher</h4><p>A model only gets better at what something outside it can check. Train habits, look facts up, and never train on the test.</p></div>
+          <div class="lesson"><span class="n">01</span><h4>Check what fits</h4><p>A quiet graphics card can still be full. Look at the memory left for the next job.</p></div>
+          <div class="lesson"><span class="n">02</span><h4>Read what the model saw</h4><p>Two spaces on a screen cost us hundreds of missed edits. Try the task with the view you gave the model.</p></div>
+          <div class="lesson"><span class="n">03</span><h4>Give everyone the original question</h4><p>When a summary changes a rule, an entire team can agree on a brilliant answer to the wrong question.</p></div>
+          <div class="lesson"><span class="n">04</span><h4>Test the test</h4><p>Break the exact behaviour you care about on a spare copy. Does the test catch it for the right reason?</p></div>
+          <div class="lesson"><span class="n">05</span><h4>Follow one request all the way home</h4><p>A model can finish, a provider can charge and the person asking can still get no answer.</p></div>
+          <div class="lesson"><span class="n">06</span><h4>Keep the first draft</h4><p>When a fix works, put the old and new answers side by side. Ask what disappeared.</p></div>
         </div>
       </section>
 
@@ -1701,12 +1297,33 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   var prog=document.getElementById("prog");
   var links=[].slice.call(document.querySelectorAll("#toc a"));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  var menu=document.querySelector(".toc"), toggle=menu.querySelector(".chapters"), toc=document.getElementById("toc"), last=-1;
+  function expand(show){
+    menu.classList.toggle("open",show);
+    toggle.setAttribute("aria-expanded",String(show));
+  }
+  document.querySelector(".chapter-jump").addEventListener("click",function(){
+    expand(true);
+    toggle.focus({preventScroll:true});
+  });
+  toggle.addEventListener("click",function(){expand(!menu.classList.contains("open"));});
+  toc.addEventListener("click",function(e){ if(e.target.closest("a")) expand(false); });
+  menu.addEventListener("keydown",function(e){ if(e.key==="Escape" && menu.classList.contains("open")){expand(false);toggle.focus();} });
   function onScroll(){
     var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
     prog.style.width=(max>0?(h.scrollTop/max*100):0)+"%";
     var cur=0;
     for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].getBoundingClientRect().top<140) cur=i; }
-    links.forEach(function(a,i){ a.classList.toggle("on",i===cur); });
+    if(cur===last) return;
+    last=cur;
+    links.forEach(function(a,i){
+      a.classList.toggle("on",i===cur);
+      if(i===cur) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current");
+    });
+    if(toggle.offsetWidth===0 && !menu.contains(document.activeElement)){
+      var bounds=toc.getBoundingClientRect(), row=links[cur].getBoundingClientRect();
+      if(row.top<bounds.top || row.bottom>bounds.bottom) toc.scrollTop+=row.top-bounds.top-toc.clientHeight/2;
+    }
   }
   addEventListener("scroll",onScroll,{passive:true});
   addEventListener("resize",onScroll);
