@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#nirry-rewind">
+<a class="latest" href="#nirry-share-a-piece">
 <span>Latest entry · Dec 21</span>
-<strong>Could I rewind the swarm?</strong>
+<strong>Could we share one finished piece?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -750,6 +750,18 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>The slider would control the clock. Stop just before the handoff and the builder is still working. Move it forward and Nirry can show the handoff, then the review, using the times it already saved.</p>
 <p>Astra estimated that saving extra details for a run like this might take another 23–57 KB. We still had to measure it. I asked to bring replay into the next round of work.</p>
 <div class="learned">I could look back at the team’s decisions without paying the models to repeat the job. Running the prompt again would be a new experiment. The models might make different choices.</div>
+</div>
+<div class="entry" id="nirry-share-a-piece">
+<p class="when">Dec 21</p><h3>Could we share one finished piece?</h3>
+<p>One AI was writing the part of a report that adds up the numbers. Another was writing the part that prints them. They could already send each other messages. Could the first one share a working piece of code while it finished the rest?</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I asked</p><blockquote><p>… are there any peer-to-peer capabilities that we could give our swarm to enhance its capability and efficiency? … I was thinking more along the lines of torrent architecture …</p></blockquote></div>
+<div class="reply"><p class="who">Astra</p><blockquote><p>We could apply that principle to independently verifiable units of work. … A checksum establishes that the recipient received the intended version. Behavioral tests establish whether that version works correctly.</p></blockquote></div>
+</figure>
+<p>What interested me about torrents was being able to share a piece of a download before the whole thing arrives. For the report, that piece could be the code that counts interrupted jobs. A checksum gives both teammates a way to check they have the same copy. They could still have identical copies of a counting mistake.</p>
+<p>So I’d give that code two jobs, one interrupted, and check that it counts one interruption. Then the teammate writing the report could try printing the result.</p>
+<p>In the <a href="/experiments/#assembly-1022">six runs with both builders</a>, the lead took between 6 and 29 seconds to collect the finished file. But all four failed checks we looked at happened before the first builder even finished.</p>
+<div class="learned">Speeding up the pickup wouldn’t have helped those four checks. The question I wanted to test was whether the second builder could get the small part it needed sooner, and tell when it was ready to use.</div>
 </div>
 </section>
 <section class="phase" id="now">
