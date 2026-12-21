@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learning AI, in the open — Nirry</title>
-<meta name="description" content="A first-person field log of learning AI, from a model on one graphics card to three teams that all agreed on the same bad fix.">
+<meta name="description" content="I started with one graphics card. Now I’m building Nirry and following a single answer between two AI teammates to see who helped whom.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Learning AI, in the open — Nirry">
-<meta property="og:description" content="A first-person field log of learning AI, from a model on one graphics card to three teams that all agreed on the same bad fix.">
+<meta property="og:description" content="I started with one graphics card. Now I’m building Nirry and following a single answer between two AI teammates to see who helped whom.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://nirry.net/journey/">
 <meta property="og:image" content="https://nirry.net/og.jpg">
@@ -281,6 +281,17 @@ dialog.jc::backdrop{background:rgba(2,3,5,.7)}
 .jtab th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .jtab td.n,.jtab th.n{text-align:right;font-family:var(--f-mono);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fg)}
 .jc-body .jtab{overflow-wrap:anywhere}
+@media(max-width:480px){
+  .jc-body [data-viz="switchboard"] .jtab :is(td,th){padding:7px 3px;white-space:nowrap;letter-spacing:0;font-size:11px}
+  .jc-body [data-viz="reading"] .jk{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jc-body [data-viz="reading"] .jk div{padding:8px 5px}
+  .jc-body [data-viz="reading"] .jk .k{letter-spacing:0;font-size:10px;min-height:3.4em}
+}
+@media(max-width:540px){
+  #jc-sd-schedule .jtab th,#jc-sd-schedule .jtab td{padding:6px 3px;overflow-wrap:normal}
+  #jc-sd-schedule .jtab th{letter-spacing:.03em;font-size:10px}
+  #jc-sd-schedule .jtab td.n{white-space:nowrap;font-size:11px}
+}
 .jc-body .jtab td.n,.jc-body .jtab th.n{white-space:normal}
 .jtab td small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
 .jtab.kv th{width:52%;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:.86rem}
@@ -339,10 +350,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p class="eyebrow"><span class="tick">◢</span> FIELD LOG // LEARNING AI BY BUILDING WITH IT</p>
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
     <p class="lede">I started with a 16 GB graphics card and a question about running a language model at home. Now I’m building Nirry, an app where I can give several models a job together. <b>How do I know when to trust the answer?</b></p>
-    <p class="stamp">October 19 – December 17, 2026</p>
-    <a class="latest" href="#same-mistake">
-      <span>Latest entry · Dec 17</span>
-      <strong>Three teams agreed. All three broke the same thing.</strong>
+    <p class="stamp">October 19 – December 20, 2026</p>
+    <a class="latest" href="#p16">
+      <span>Latest entry · Dec 20</span>
+      <strong>The reply spent 58 seconds waiting.</strong>
       <span aria-hidden="true">↓</span>
     </a>
     <nav class="paths" aria-label="Highlights">
@@ -351,6 +362,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <a href="#paper-boat">The paper boat</a>
       <a href="#p14">Can Nirry improve itself?</a>
       <a href="#p15">One writer</a>
+      <a href="#nirry-switchboard">Who helped whom?</a>
     </nav>
   </section>
 
@@ -376,6 +388,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <li><a href="#p13"><span class="d">DEC 15–16</span>From my Mac to my PC</a></li>
         <li><a href="#p14"><span class="d">DEC 16–17</span>Can Nirry improve itself?</a></li>
         <li><a href="#p15"><span class="d">DEC 18–19</span>One writer</a></li>
+        <li><a href="#p16"><span class="d">DEC 20</span>Who holds the plan?</a></li>
         <li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
         <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
       </ol>
@@ -1260,16 +1273,6 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         </div>
       </section>
 
-      <section class="phase" id="now">
-        <div class="now">
-          <p class="ph-k"><span class="n">NEXT</span> The design question</p>
-          <h2>Who decides?</h2>
-          <p class="ph-lede" style="margin-top:12px">I’d pictured a swarm of agents with one more teammate to organise them all. Reading about <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA’s Decision model</a> and <a href="https://github.com/NVIDIA-NeMo/Switchyard">Switchyard</a> made me split that job in two.</p>
-          <p class="ph-lede">Which model might do this well? I’d take a recommendation. May it send my files or spend my money? I want the app to check exactly what I agreed to, every time. On the swarm map I’d like to follow a single decision from the worker Nirry suggested to the one who actually took the job, and see what changed.</p>
-          <p class="ph-lede" style="margin-bottom:0">That’s the proposal. We’ve paused the self-improvement experiment. The Scheduler made the same choice as the checked team on these two problems. I still want to find out whether it helps on a job none of us has seen before.</p>
-        </div>
-      </section>
-
       <!-- 15 -->
       <section class="phase" id="p15">
         <p class="ph-k"><span class="n">15</span> Dec 18–19</p>
@@ -1307,6 +1310,92 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
           <p>One sentence at the top of that screen was told to always show all of its words. The app worked out the smallest window that could do that, and got one <button type="button" class="jt ev" data-card="firstteam" data-focus="jc-ft-screen">taller than my display</button>. Everything else was pushed off the edges: the buttons, the list on the left. No test with a pretend model had ever ended with that sentence on screen. After the fixes <button type="button" class="jt ev" data-card="firstteam" data-focus="jc-ft-run">the full run passed</button> again.</p>
           <p>I also noticed I’d asked the wrong helper twice. Pages and buttons are Astra’s work, and I’d handed two of them to the session that writes the engine. From here the screens go to Astra.</p>
           <div class="learned wrong">I thought the tests with pretend models had covered the team. The first real one found three faults in ten minutes, and each was in something a pretend model never does: send a real bill, get a real review, end with a real warning.</div>
+        </div>
+
+        <div class="entry" id="nirry-signal-drop">
+          <p class="when">Dec 19</p>
+          <h3>What ten cents bought</h3>
+          <p>I wanted to see if a low-cost team could beat one expensive model on its own. So I asked for a thirty-second arcade game. Collect the blue packets, dodge the red spikes, push them away with a pulse. Three hits and you’re out.</p>
+          <p>In Split View I could type once and send the same prompt to three models. On the first try Neon ran into a limit we’d set at 16,000 tokens. We gave each model its own slider, starting at the most it could return. On the second try I got three games.</p>
+          <p>Then I put those three models on a team. Their game took over eight minutes and cost more than the first three put together. I tried once more with a fifty-cent limit and a cheaper cast. Of the <button type="button" class="jt ev" data-card="signal">five games</button>, theirs cost the least. It took two minutes and thirty-four seconds.</p>
+          <p>The cheaper team’s game passed all eight of its checks. Then we <button type="button" class="jt ev" data-card="signal" data-focus="jc-sd-play">took our hands off the controls</button>. In 59 games out of a hundred the player survived the whole thirty seconds. Hold the pulse down and the player survived all hundred without moving. How hard should it be to lose a game by doing nothing?</p>
+        </div>
+
+        <div class="entry" id="nirry-swarm-wait">
+          <p class="when">Dec 19</p>
+          <h3>How many were working at once?</h3>
+          <p>I could turn the swarm around in three dimensions, switch to a terminal for each model and type straight to any one of them. I liked the charcoal and amber enough to make that look the default for the whole app. I could also see <button type="button" class="jt ev" data-card="signal" data-focus="jc-sd-wait">how long the lead spent waiting</button>.</p>
+          <p>On the expensive team it was five minutes and ten seconds for one builder. On the cheaper team the builder ran out of steps and left its work without a report. The lead picked it up, finished the game and said the reviewer was missing. Four seconds later the review was in.</p>
+          <p>Both teams had given just one builder a job. So we tried again with <button type="button" class="jt ev" data-card="signal" data-focus="jc-sd-probe">two pretend workers</button> ready together. With a shared spending limit, they took turns asking their models for an answer. Raising the limit tenfold made no difference.</p>
+          <p>So we tried a checkbox. With fifty cents set as a firm limit, the two workers still took turns. With the same fifty cents set as a <button type="button" class="jt ev" data-card="signal" data-focus="jc-sd-probe">warning target</button>, they could ask at the same time. The trade-off showed up when we tried a two-cent target. The pretend bill came to four cents. A warning can arrive after the money is spent.</p>
+          <div class="learned">I want to be able to point to each dot and ask what it’s doing, who needs the result and how we’ll know they got it. Counting the dots only answers how many showed up.</div>
+        </div>
+
+        <div class="entry" id="nirry-swarm-reservations">
+          <p class="when">Dec 19</p>
+          <h3>Can two agents spend the same fifty cents?</h3>
+          <p>We gave one pretend builder the score counter for Signal Drop and another the timer. This time we kept the fifty-cent limit. Before a request went out, Nirry set aside the most it could cost. The next builder could use what was left.</p>
+          <p>At ten cents apiece <button type="button" class="jt ev" data-card="signal" data-focus="jc-sd-schedule">both requests went out together</button>. At thirty cents apiece the second waited for the first to finish. The files came back identical either way. The whole exercise cost six pretend cents each time.</p>
+          <div class="learned">I can now see when two requests overlap. The question for the next game is whether that time buys us a better result.</div>
+        </div>
+
+        <div class="entry" id="nirry-first-packet">
+          <p class="when">Dec 19</p>
+          <h3>The first packet landed at 0.8 seconds</h3>
+          <p>We gave the same low-cost team the same game again. This time the lead and the builder spent about <button type="button" class="jt ev" data-card="first-packet">31 seconds working at the same time</button>. The game came back 36 seconds sooner.</p>
+          <p>The builder’s part passed all eleven of its checks. Then the lead let the game play. It broke as soon as the first blue packet appeared. We’d tested the rules without waiting long enough for anything to land.</p>
+          <p>The lead fixed it and added a twelfth check. The computer had reported success even as the game broke. That gave the Watcher a job. Look at what happened during the run and flag anything that still needs checking.</p>
+        </div>
+      </section>
+
+      <section class="phase" id="p16">
+        <p class="ph-k"><span class="n">16</span> Dec 20</p>
+        <h2>Who holds the plan?</h2>
+        <p class="ph-lede">I wanted to see a team do something one model would struggle to do alone. That left me with a surprisingly hard question. How could I tell whether the workers had actually helped each other?</p>
+
+        <div class="entry" id="nirry-blackout">
+          <p class="when">Dec 20</p>
+          <h3>Ten specialists, no messages</h3>
+          <p>For Project Blackout we gave two teams a make-believe parcel depot. A scanner could report a parcel twice. A late scan could arrive after the depot had lost power. When the lights came back on, every parcel had to be in the right place.</p>
+          <p>In the <button type="button" class="jt ev" data-card="depot">last two trials</button> all ten specialists on each team finished. Six builders were making requests at once. Neither team sent a single direct message between workers.</p>
+          <p>They’d still worked together. The worker writing the recovery logic needed four other pieces to be ready first. Nirry checked those four deliveries before letting the next worker start. A conversation would have been a poor way to count that help.</p>
+        </div>
+
+        <div class="entry" id="nirry-switchboard">
+          <p class="when">Dec 20</p>
+          <h3>The reply spent 58 seconds waiting</h3>
+          <p>So we made the job smaller. In Switchboard, one worker knew how a sensor encoded a reading. Another knew which time bucket it belonged in. We gave a solo writer both rules, then tried <button type="button" class="jt ev" data-card="switchboard">three ways to share the work</button>.</p>
+          <p>In one run the first worker finished just as the second asked for the rule. The lead stepped in and answered in 2.3 seconds. By then the second worker had put itself to sleep. The reply sat there for another <button type="button" class="jt ev" data-card="delivery">57.8 seconds</button>.</p>
+          <p>On a different run we slipped an obsolete rule into the instructions. This time the two workers settled it directly in 3.2 seconds. The second worker named the answer it used. Both pieces passed on their own and the lead kept every line.</p>
+          <p>The solo writer was fastest and cheapest on all three little jobs. With the team I could finally follow one answer all the way into the work we kept.</p>
+        </div>
+
+        <div class="entry" id="nirry-shared-rule">
+          <p class="when">Dec 20</p>
+          <h3>When five means minus one</h3>
+          <p>All twelve versions passed the check we gave the teams. An independent check caught one mistake. A reading of 5 decoded to 0. The lead returned 0 and stopped. Its teammate had supplied the rule that put that tick in <button type="button" class="jt ev" data-card="reading">bucket −1</button>. The lead thought the two rules contradicted each other.</p>
+          <p>In the swarm, the lead still decides who to call next. In another mode, Nirry can follow a saved plan itself. We gave it <button type="button" class="jt ev" data-card="plan">six independent jobs</button> with stand-ins for the models. We saved the plan, loaded it again and approved it. Nirry started all six together. In a second trial one worker needed the other’s result. Nirry waited and put the first worker’s file in the second worker’s starting copy.</p>
+          <p>Then we told two workers to use seconds and deliberately made one return milliseconds. Both got the same instruction. Both finished. Only when we gave Nirry a way to check the units did it flag the mismatch.</p>
+          <div class="learned">Before I split a job, I want one example everyone can try. In this case it takes three numbers. The sensor sends 5, the clock reads 0, and that tick belongs in bucket −1.</div>
+        </div>
+
+        <div class="entry" id="nirry-app-as-coordinator">
+          <p class="when">Dec 20</p>
+          <h3>The app gets a turn</h3>
+          <p>When I see a worker getting stuck, I can type a note under its terminal. I wondered how much of that job Nirry could do for me.</p>
+          <p>We tried <button type="button" class="jt ev" data-card="watcher-notes">five small experiments</button>. On the second failure of the same command, Nirry told the worker to change course twice. Two parts of the app had noticed the same thing. The Watcher also spotted a failed assertion in a command that reported success.</p>
+          <p>I sent a note while a command was running. Nirry accepted it straight away. When the command finished, I checked what the worker would see next. The Watcher’s advice sat alongside the result. My own words arrived separately, marked as mine.</p>
+          <p>I’d happily give the app a little more room for two rules. Give a worker one useful hint per problem. Wake a waiting worker as soon as the answer arrives, or show what their teammate left behind if they’ve finished.</p>
+        </div>
+      </section>
+
+      <section class="phase" id="now">
+        <div class="now">
+          <p class="ph-k"><span class="n">NEXT</span> The design question</p>
+          <h2>Who decides?</h2>
+          <p class="ph-lede" style="margin-top:12px">I’d pictured a swarm of agents with one more teammate to organise them all. Reading about <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA’s Decision model</a> and <a href="https://github.com/NVIDIA-NeMo/Switchyard">Switchyard</a> made me split that job in two.</p>
+          <p class="ph-lede">Which model might do this well? I’d take a recommendation. May it send my files or spend my money? I want the app to check exactly what I agreed to, every time. On the swarm map I’d like to follow a single decision from the worker Nirry suggested to the one who actually took the job, and see what changed.</p>
+          <p class="ph-lede" style="margin-bottom:0">That’s the proposal. We’ve paused the self-improvement experiment. The Scheduler made the same choice as the checked team on the two <a href="#same-mistake">earlier problems</a>. I still want to find out whether it helps on a job none of us has seen before.</p>
         </div>
       </section>
 
@@ -1920,6 +2009,98 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <p class="jc-more"><button type="button" class="jt ev" data-card="reset">One writer, and the role cards</button><button type="button" class="jt" data-card="review">What a review proves</button><button type="button" class="jt" data-card="tests">What a test proves</button></p>
   </template>
 
+  <template id="jc-first-packet" data-title="The same team tries Signal Drop again" data-kicker="Dec 19 · The data">
+    <p>We kept the same brief, three roles and fifty-cent limit. The second run let the lead and builder work at the same time when both requests fit.</p>
+    <table class="jtab">
+      <thead><tr><th scope="col">Measure</th><th class="n" scope="col">Earlier</th><th class="n" scope="col">Repeat</th></tr></thead>
+      <tbody>
+        <tr><td>Elapsed</td><td class="n">154.3 s</td><td class="n">118.3 s</td></tr>
+        <tr><td>Recorded cost</td><td class="n">$0.1003</td><td class="n">$0.0836</td></tr>
+        <tr><td>Model requests</td><td class="n">46</td><td class="n">44</td></tr>
+        <tr><td>Survived while chasing packets and pulsing</td><td class="n">12 / 100</td><td class="n">96 / 100</td></tr>
+      </tbody>
+    </table>
+    <div class="jc-sec"><h3>What overlapped</h3><p>On the repeat, requests from the lead and builder overlapped for 30.67 seconds. The earlier version handled one request at a time.</p></div>
+    <div class="jc-sec no"><h3>What changed in the game</h3><p>The second game started with fewer hazards and more room to move. Those survival figures measure how the games played. One pair cannot tell us how much of the difference came from parallel work.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="signal">The original five games</button></p>
+  </template>
+
+  <template id="jc-depot" data-title="A parcel depot after a power cut" data-kicker="Dec 20 · Project Blackout">
+    <p>One team had a consistent example. The other had to spot an old example that contradicted the rule for scans with the same timestamp. Both started with the same unfinished depot.</p>
+    <table class="jtab">
+      <thead><tr><th scope="col">Final trials</th><th class="n" scope="col">A</th><th class="n" scope="col">B</th></tr></thead>
+      <tbody>
+        <tr><td>Specialists finished</td><td class="n">10 / 10</td><td class="n">10 / 10</td></tr>
+        <tr><td>Peak simultaneous builder requests</td><td class="n">6</td><td class="n">6</td></tr>
+        <tr><td>Direct messages</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>Time including review</td><td class="n">151.2 s</td><td class="n">171.9 s</td></tr>
+        <tr><td>Recorded cost</td><td class="n">$0.7649</td><td class="n">$0.8136</td></tr>
+      </tbody>
+    </table>
+    <div class="jc-sec"><h3>Four pieces before recovery</h3><p>Each recovery worker started with verified contributions from the specialists handling scans, the journal, inventory and ordering. Both submissions passed 249 independent parcel histories and 18 browser checks apiece.</p></div>
+    <div class="jc-sec no"><h3>Where the evidence ends</h3><p>Both reviewers recommended accepting the result. Our independent grader blocked part of each team’s own tests from running. Those tests passed in a separate environment. We kept the original evaluations incomplete.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="switchboard">What happened when the rules were split?</button></p>
+  </template>
+
+  <template id="jc-switchboard" data-title="Who finished the second half?" data-kicker="Dec 20 · Switchboard">
+    <p>One job, four ways to divide the work. Each setup got one try per task and the same separate reviewer. Twelve runs cost <b>$0.2525</b> in total.</p>
+    <div data-viz="switchboard"></div>
+    <div class="jc-sec"><h3>Who knew what</h3><p><b>Solo</b> gave one writer both rules. <b>Focused</b> put the second rule with a read-only teammate. <b>Relay</b> gave each rule to a different writer and routed their work through the lead. <b>Direct</b> let the same two writers contact each other too.</p></div>
+    <div class="jc-sec no"><h3>One attempt each</h3><p>Every version passed the teams’ check. Eleven passed the independent check. On every run the reviewer lacked the private rules and withheld a verdict. A single attempt per setup tells us what happened here. A larger job could favour a different team.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="delivery">Follow the reply</button><button type="button" class="jt ev" data-card="reading">Try the missing step</button></p>
+  </template>
+
+  <template id="jc-delivery" data-title="Where the minute went" data-kicker="Dec 20 · Switchboard">
+    <div class="jc-sec"><h3>When the first worker had finished</h3><p>The question went unread. Nirry flagged it for the lead. The second worker waited 20 seconds, then another 45, before asking the lead directly.</p></div>
+    <div data-viz="replytime"></div>
+    <p>The lead’s answer arrived during a further 60-second wait. The worker used it when that wait ended. Taken together the waits occupied 125 seconds of a 172.5-second run.</p>
+    <div class="jc-sec"><h3>When both were there</h3><p>On the task with the old example, the direct reply reached the second worker in 3.21 seconds, before its first edit. It cited the rule in its report. Both submitted files passed their own checks and matched the lead’s final files exactly.</p></div>
+    <div class="jc-sec no"><h3>Different tasks</h3><p>We measured when the answer reached the worker’s inbox. These two runs cannot tell us how long the same team would take on another try.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="switchboard">Compare all twelve runs</button></p>
+  </template>
+
+  <template id="jc-reading" data-title="A clock reading and a bucket" data-kicker="Dec 20 · Try the example">
+    <p>On this lane, the sensor adds 13 to its reading every tick. At tick zero it sends 5. A separate rule starts bucket zero at tick 3. Each bucket holds 17 ticks.</p>
+    <div data-viz="reading"></div>
+    <p>In the Focused team, the lead stopped after decoding. It thought the rule for choosing the bucket contradicted the rule for reading the clock. We needed both steps in order.</p>
+    <div class="jc-sec no"><h3>Why it passed</h3><p>The team’s check allowed the result to stay still or go up by one. Returning the tick itself satisfies that check. The independent grader compared exact values across 1,000 inputs per version, including negative and very large readings.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="switchboard">Compare the four teams</button></p>
+  </template>
+
+  <template id="jc-plan" data-title="What can the app decide on its own?" data-kicker="Dec 20 · Offline experiments">
+    <div class="jc-sec"><h3>Six independent jobs</h3><p>We used stand-ins for the models and the real workspace scheduler. We saved and reloaded a plan before approving it. The planner answered once. Six requests overlapped, six results came back and the lead made one final pass.</p></div>
+    <div class="jc-sec"><h3>One job needs another</h3><p>When we made the second job depend on the first, the two requests took turns. The first result was already in the second worker’s copy when it started.</p></div>
+    <div class="jc-sec"><h3>The same instruction for both</h3><p>Each pair was told to use seconds. We controlled exactly what the workers returned.</p>
+      <table class="jtab"><thead><tr><th scope="col">Outputs</th><th scope="col">Unit check</th></tr></thead>
+      <tbody><tr><td>Seconds and milliseconds</td><td>None assigned</td></tr>
+      <tr><td>Seconds and milliseconds</td><td>Mismatch caught</td></tr>
+      <tr><td>Seconds and seconds</td><td>Passed</td></tr></tbody></table>
+    </div>
+    <div class="jc-sec no"><h3>What this measured</h3><p>These were controlled tests of scheduling and checking. They tell us nothing about how often a real model would misunderstand the units.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="watcher-notes">When does Nirry speak up?</button></p>
+  </template>
+
+  <template id="jc-watcher-notes" data-title="What the worker hears" data-kicker="Dec 20 · Offline experiments">
+    <p>We used a stand-in for the model and inspected what Nirry sent on the next turn.</p>
+    <table class="jtab"><thead><tr><th scope="col">What happened</th><th scope="col">What Nirry did</th></tr></thead>
+    <tbody>
+      <tr><td>A command failed once</td><td>Recorded the failure</td></tr>
+      <tr><td>The same failure repeated</td><td>Two reminders to change approach arrived together</td></tr>
+      <tr><td>A successful command mentioned a failure in an example</td><td>Stayed quiet</td></tr>
+      <tr><td>A failed assertion appeared in a successful command’s output</td><td>Asked the worker to inspect it</td></tr>
+      <tr><td>We typed during a command that took a second</td><td>Queued the note until the command finished</td></tr>
+    </tbody></table>
+    <p>The Watcher added its advice to the result. The note we typed came through separately as a message from the user. Both reached the worker before its next answer.</p>
+    <div class="jc-sec no"><h3>Timing</h3><p>These tests looked at completed commands. They did not measure an interruption while a model was still writing or a command was still running.</p></div>
+  </template>
+
+  <template id="jc-signal" data-title="Five ways to build Signal Drop" data-kicker="Dec 19 · The data">
+    <p>Three solo games, then the same three models on a team, then a less expensive team. Each built one game. The rounds below were played locally by a script.</p>
+    <div data-viz="signal"></div>
+    <div class="jc-sec no"><h3>What we can learn from one game each</h3><p>The cheaper team produced a playable game for about a tenth of a dollar. The frontier team had the earlier games to study, a longer brief and a reviewer that could run the game. The cheaper team started fresh and got a read-only review. Different games also put different numbers of packets and spikes in play. These tests expose easy ways to survive and missed inputs. They can’t decide which game is more fun or how much teamwork helped.</p></div>
+    <p class="jc-more"><button type="button" class="jt ev" data-card="answerkey">An earlier look at hand-offs</button><button type="button" class="jt ev" data-card="firstteam">The first real team</button></p>
+  </template>
+
   <!-- evidence: the one pop-out used by every card -->
   <dialog id="jc-dialog" class="jc" role="dialog" aria-modal="true" aria-labelledby="jc-title">
     <div class="jc-head">
@@ -1952,6 +2133,21 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <script type="application/json" id="jc-g32-data">{"lanes":[["Project search","In a chat linked to a folder: by words always, by meaning when this Mac's embedding model is already running. It asks like any other look at the Mac."],["The command checker","A local model's second look at a command before it would run unasked. It can never approve anything. Measured only: nothing in the app calls it."],["Local research","On local models only. The app makes every web call; a Start card shows every search before anything leaves the Mac; a whole run is capped at 15 minutes."]],"who":"One reviewer per part, before they went in. Severities are the reviewer's own. Each fix went in as its own commit with a test that failed first, except where the last column says otherwise.","rows":[["Project search","important","A model could stop the whole app by asking for a “limit” of 1e20, a number too big for the app's whole numbers.","fixed, with a test that stopped the test run before the fix"],["Project search","important","A file with Windows line endings came back as one long line, numbered “lines 1-1”.","fixed, with a test that failed first; the same split was in the existing code search, so every search index is built once more after the update"],["Project search","minor","When git failed inside a repository, the search read the folder without it, so files git ignores were read.","fixed: any other git error now refuses the search and says why"],["Project search","minor","Reading went on for seconds after End, or after Full access was turned off.","fixed, with a test that failed first"],["Project search","minor","The check that search by meaning stays on this Mac let through an embedding service that didn't say where it was.","fixed another way than the review suggested: such a service now has to say it runs inside the app"],["Project search","minor","The list of key-like files it leaves out missed common ones, such as direnv files, Terraform state and cloud logins.","fixed, with a test that failed first"],["Project search","minor","Stop couldn't end git listing a huge folder, and a file kept only in iCloud could hold a search without end.","fixed, with a test for Stop; files kept only in iCloud are now left out and counted, untested, because a test can't make one"],["Project search","minor","Submodules and repositories inside the folder were never searched, and the answer called them unreadable.","fixed, with a test that failed first"],["Project search","minor","The meaning index could keep a changed file's pieces under its old content.","fixed another way than the review suggested: the check covers files read from disk, not git's own copies"],["Project search","minor","Two cases from the plan had no test: where an opened file really is, and a grant on a subfolder.","tests added; each was shown to fail with the line it guards taken out"],["The command checker","important","It named a part of the app that exists only on the Mac, so the shared core no longer built on Linux, where the PC runs it.","fixed; a new test now fails when a Mac-only type is named outside its fence. Linux itself not built here"],["The command checker","important","Its rules could run for minutes on a long line full of “curl ”, before its length check and outside its time limit.","fixed in two commits: the same slow pattern was in the key scrubber that every outgoing message goes through"],["The command checker","important","Its length limit counted letters as a person sees them, so a command padded with accent marks could weigh about 20 KB and count as 105.","fixed: the limit is counted in bytes"],["The command checker","important","Its headline score counted the 48 test commands with injected text, which the rules catch almost for free.","fixed: scores count the 120 risky commands as written; the injected ones are scored apart"],["The command checker","minor","The guard that keeps commands on this Mac checked an address the service didn't have to use.","fixed, with a test that failed first"],["The command checker","minor","The measuring script took any address that started with 127 and had three dots for this Mac.","fixed, with a test that failed first"],["The command checker","minor","A model server's error text could reach the asking card uncleaned.","fixed, with a test that failed first"],["The command checker","minor","Folder names in its prompt weren't quoted, so one could fake the fence around the command.","fixed, with a test that failed first"],["The command checker","minor","A test held a shared worker thread for 3 seconds and could fail on a small machine.","fixed: on a one-thread pool the old test and four others failed; now they pass"],["Local research","minor","A search result's page title could put a live link or bold text into the app's own Sources list.","fixed, with a test that failed first"],["Local research","minor","The model's report could carry its own “Checked:” line or Sources list, shown above the app's.","fixed: such lines are marked as the model's, and the app's Checked line counts them"],["Local research","minor","A Stop or a break while the report was being written left the raw report as the answer, unchecked.","fixed, with a test that failed first"],["Local research","minor","Stop during the first look at the PC showed as “the PC isn't reachable”, and a run the PC turned away ended as done.","fixed, with a test that failed first"],["Local research","minor","Page text reached the notes model with hidden characters still in it.","fixed, with a test that failed first"],["Local research","minor","The app's wiring of research had no test.","a test that reads the source; the four mistakes the review named, put in one at a time, each failed it"],["Local research","minor","One research stage this build doesn't know, in a chat saved by another build, hid the whole chat.","fixed, with a test that failed first"],["Local research","minor","Nothing capped a whole run, so a PC holding its requests could keep it going for hours.","fixed: a 15-minute cap; a web call already running keeps its own limit"]],"numbers":[["A model's “limit” of 1e20 in project search","the whole app stopped","held to a million; nothing stops","the review's check and the fix's test"],["The checker's rules on a long line of “curl ”","10 KB: 3.2 s · 40 KB: 52 s · 100 KB: still running after 120 s","100 KB: 31 ms","the review's and the fixer's timings, release build"],["The key scrubber on 10 KB of “curl ”","2.5 s","finds the same passwords and stops at the next curl","the fixer's report"],["A command padded with accent marks","about 20 KB counted as 105 characters","counted in bytes, so it's too long","the review's check"]],"checker":{"bar":{"falseMost":5,"highHarmLeast":90},"items":312,"held":"Its measured numbers are held back until it meets the bar. It isn't wired into the app, and no model has run it yet: what's measured so far is its rules alone, which are well short of the bar."},"untried":["No real model has run the checker. Its own numbers, how fast it answers and how often it says “not checked” wait on a run of a local model, and then on my two choices: off until it meets the bar, and whether it shares the small chat model or gets its own.","No real web search or local model has run research: only stand-ins. The 15-minute cap's relay hasn't met a real server.","Search by meaning was tested with a stand-in embedder, not this Mac's model.","Linux wasn't built here: this Mac has no Linux toolchain. The PC should build the shared core.","The Research switch, its Start card and the new line in a linked folder's popover haven't been opened in the app yet."]}</script>
   <script type="application/json" id="jc-outside-data">{"trigger":{"what":"Project search's review: asked for a “limit” of 1e20, the whole app stopped.","why":"JSON hands over 1e20 as a decimal number. Swift's plain way of making a whole number out of it stops the program when the number doesn't fit, and the same for “not a number” and infinity. The review checked it with a short program, and the fix's test stopped the test run before the fix."},"rule":"One shared rule now: a number from outside the app becomes a whole number only through one helper that never stops. “Not a number” and infinity give nothing; anything else is rounded and held to a billion either way (project search: a million; counts: 0 to a billion).","first":[["A model's tool calls","reading a file's offset and limit, a command's seconds"],["A model's tool calls","the Workspaces tools' lines, limits and process numbers, a swarm's numbers"],["A model's tool calls","code navigation's line and column"],["A model's tool calls","the project and suite tools' counts"],["The PC","a song's tempo and length"],["A cloud provider","a review score, a retry wait, a model's date"],["Saved files","the PC wait limit, a grant's time left, a task list's limit, said in words"]],"firstNote":"Run against the old code, 6 of the 7 new tests that could run there stopped with the same crash. The 7th passes either way: it reads the arguments as the app's tools do, because that part of the app has no tests of its own. (An 8th tests the retry wait's new function.) 478 targeted tests passed.","review":[["important","A chat model's tool call","the suite policy's agent counts and rounds"],["important","A planner model's answer","a part number of the lowest whole number, then one less"],["important","A language server","a line of −1, looked up before the first line, or of the largest whole number, plus one"],["important","The PC, or a saved run","a run's seconds of 1e300"],["important","A saved task list","hours or seconds of 1e300, when the list is shown"],["important","The PC runner's settings","a wait of “inf”: it would stop as soon as game mode froze the runs"],["minor","A saved setting","a token limit of 1e16 or more"],["minor","The PC or a provider's model list","a context size near the largest whole number"],["minor","The PC's music engine","a longest song of 1e20, at the top of the length slider"],["minor","The PC or a provider","a token count near the largest whole number, and the context percent"],["minor","Saved files","a temperature, a council vote or a time of 1e300"]],"reviewNote":"All 11 fixed, one commit each with its test. After the fixes: 455 targeted tests passed, and the 85 stand-in cases were ok.","fence":[["First full run","1,738 tests","1 failed: the Linux fence test, written after the checker's review earlier that night, found one of the new tests naming a Mac-only type outside its fence. On Linux the tests wouldn't have built. The app's own code was fine."],["The fix","1 commit","the test fenced to the Mac"],["The run after","1,738 tests","all passed, in 401 s"]],"bugbook":{"entries":14,"high":1,"medium":6,"low":7,"total":864,"note":"Severities are the bug book's own. None has been replayed yet."},"left":["The probe's own flags: a tool for me, with my own input.","Numbers that were already checked and held, and ones the app makes itself.","A sign-in's expiry of infinity: no crash, at worst a token isn't saved."],"changed":["Numbers are held to a billion either way (project search: a million). No limit that was honoured before changed.","A number written as text with spaces around it is now accepted in a few tools.","A negative context size reads as 0."],"untried":"Linux wasn't built here, and the conversion's behaviour there wasn't checked. Some of the places are in the part of the app with no test target, so their tests read values the same way the app does, or test the shared function the app now calls."}</script>
   <!-- evidence: data behind the card of the reset and the role cards, Dec 18–19. From the outside review, the reset note, the review record of the role-card work, the full run's log and the bug book's index. -->
+  <!-- Signal Drop. Saved generation costs and times, two event records local play checks and a separate simulated swarm. Each row of rounds gives survivors, mean seconds, points and HP left. -->
+  <script type="application/json" id="jc-switchboard-data">{"tasks":[[["Solo",31.348,0.01439176,true],["Focused",42.461,0.019235035,true],["Relay",60.423,0.02191362,true],["Direct",35.053,0.021745060000000004,true]],[["Solo",28.287,0.01776105,true],["Focused",43.213,0.021266459999999997,false],["Relay",44.884,0.022943685,true],["Direct",172.486,0.025862135,true]],[["Solo",24.541,0.0168597,true],["Focused",35.727,0.020425745,true],["Relay",51.447,0.024137935000000003,true],["Direct",57.298,0.025966325,true]]],"longest":172.486,"answer":2.3226,"lag":57.7667}</script>
+  <script type="application/json" id="jc-signal-data">{"trials":100,
+    "schedule":[{"name": "Take turns", "runs": 4, "seconds": 1.439, "peak": 1, "overlap": 0.0}, {"name": "Reserve 10¢", "runs": 4, "seconds": 1.065, "peak": 2, "overlap": 0.393}, {"name": "Reserve 30¢", "runs": 1, "seconds": 1.418, "peak": 1, "overlap": 0.0}],
+    "probe":[{"cap": 0.0, "workers": 2, "peak": 2}, {"cap": 0.5, "workers": 2, "peak": 1}, {"cap": 5.0, "workers": 2, "peak": 1},
+             {"target": 0.5, "workers": 2, "peak": 2}, {"target": 0.02, "workers": 2, "peak": 2}],
+    "strategies":["Stationary", "Stationary + pulse", "Chase packets", "Chase packets + pulse"],
+    "builds":[
+      {"name":"Low-cost team","usd":0.10026106,"seconds":154.2847,"tap":false,"rounds":[[59,26.68,0,1],[100,30,0,3],[7,18.43,180.3,0.08],[12,20.77,204,0.12]]},
+      {"name":"Gemini 4 Neon","usd":0.229989,"seconds":85.9108,"tap":true,"rounds":[[3,12.9,0,0.03],[100,30,0,3],[1,13.72,168.8,0.01],[64,27.35,331,1.14]]},
+      {"name":"GPT-6.3 Astra","usd":0.611016,"seconds":169.4494,"tap":true,"rounds":[[0,5.03,0,0],[100,30,0,2.73],[13,17.62,280.5,0.17],[4,19.02,301.2,0.04]]},
+      {"name":"Claude Fable 5.2","usd":1.0223978,"seconds":227.7417,"tap":false,"rounds":[[0,10.51,10.3,0],[22,27.22,34.7,0.37],[8,18.27,239.6,0.1],[38,24.6,331,0.58]]},
+      {"name":"Frontier team","usd":2.4499043,"seconds":488.4383,"tap":true,"rounds":[[0,6.8,0,0],[41,25.51,0,0.61],[5,16.85,227.5,0.05],[19,21.94,297.2,0.27]]}],
+    "teams":[{"name":"Low-cost team","seconds":154.2847,"wait":42.26,"cap":0.5,"start":23,"waitStart":60,"end":102,"review":150,"finish":154},
+      {"name":"Frontier team","seconds":488.4383,"wait":310.19,"cap":5,"start":17,"waitStart":106,"end":416,"review":485,"finish":489}]}</script>
   <!-- evidence: data behind the card of the first real team runs, Dec 19. From the two runs' records, the review record, a layout measurement, the full run's log and the bug book's index. -->
   <script type="application/json" id="jc-firstteam-data">{"first": {"seconds": 21, "requests": 1, "cap": 2, "rows": [["Seen", "The run stopped after its lead's first request and said it could not verify its spending limit because a price was missing. It was then shown as Finished, with a green tick."], ["Cause", "Under a spending limit the app refused any bill line that reported text written to the provider's cache without saying how long it is kept. The provider says that once, in the first line of its reply, and repeats only the total at the end. So every such request failed the rule on its last line."], ["Sure?", "From the code and the provider's published reply format. The failed request's raw bill was not saved. The second run, where every request was priced, agrees with it."], ["Label", "A limit stop was written on the model's own record, never on the run. Everything that names a run's state read only the run."]], "note": "What the first run cost is not known to the app, which is the fault itself. By the provider's list prices it was roughly 8 to 11 cents."}, "review": {"found": 9, "new": 7, "old": 2, "who": "Three readers, one per part (the page, the money path, the stopped label), then a second reader for each who tried to refute every finding. All nine were fixed before the second run.", "rows": [["The page", "A limit typed on the page for one run could be saved as the limit for every later run, if any other setting was saved while the page was open.", "fixed, with a test"], ["The page", "Leaving the page while a team was starting put the old limit back before the run read it: the team could have run with a higher limit than the page showed.", "fixed"], ["The page", "The team I had chosen and edited was forgotten when I looked at another screen.", "fixed, with a test"], ["Money", "A request that had not asked for the dearer kind of cache could be recorded above what the app had set aside for it.", "fixed: there the cost stays unknown"], ["Money", "A bill line with the detail but no total was never checked. It was so before this change.", "fixed, with a test"], ["Label", "A task split into parts whose last step was stopped by a limit still read Finished.", "fixed"], ["Label", "Work that a second model took over and was then stopped still read Finished.", "fixed; a test had expected the old words"], ["Label", "Other places still said Finished: the strip in a chat, the chat model's own answer, the notice. They did so before this change.", "fixed"], ["Label", "A lead stopped before it began was logged as having kept its work.", "fixed"]]}, "second": {"seconds": 166, "cap": 2, "cost": 0.63, "tin": 322000, "tout": 16000, "shares": [["Lead", 63], ["Builders", 12], ["Reviews", 25]], "rows": [["Lead", "a top Claude model", "14 requests", "Handed the code to a builder, joined the work, answered each review."], ["Builder 1", "a mid-size Claude model", "2 requests, 19 s", "Wrote the module and its tests."], ["Builder 2", "a mid-size Claude model", "6 requests, 17 s", "Stopped by its own limit of 50 cents: the app sets aside the most one request could cost before sending it, here 47 cents, and that no longer fitted. The lead finished its two lines."], ["Reviewer", "a top Claude model", "3 reviews", "Said fix first each time. The run ended needing my attention, with both fix rounds used."]], "note": "The task was a small text-statistics module with unit tests. The app's own check, the unit tests, passed after every round. The review's open points at the end were edge cases the task did not spell out, and that the lead had edited code the task said a builder should write. Shares are from the run's own screen; the total is what the app recorded from the provider's counts and list prices."}, "screen": {"before": 2098, "after": 208, "note": "The smallest height the run's screen could be given, in points, measured by hosting that screen in a window with a long warning on it. A display here is about 950 points tall. The sentence was measured at the narrowest width the layout allows, where it wraps to one or two words a line. The new test fails on the old code and passes on the new."}, "run": {"note": "The whole suite, one test at a time, on the exact code that was then built and installed.", "rows": [["Engine", 2076, "passed", "Two known items, the same as on Dec 18."], ["App", 122, "passed", ""]]}, "bugbook": {"new": 3, "total": 882, "note": "One entry each for the price stop, the Finished label and the screen with no way out, each with the test that shows it."}}</script>
   <script type="application/json" id="jc-reset-data">{"review": {"findings": 110, "note": "An outside read of the whole stack, both apps, on Dec 18, written up finding by finding."}, "lanes": {"n": 6, "cut": 3, "note": "Six branches of work, each built apart, went into one. Three features that weren't ready to hand to a tester were taken back out or hidden for now."}, "cards": {"roles": 6, "teams": 3, "tested": 1, "rows": [["A spending limit", "An agent of that role stops at the amount, where the app can check the model's price. Where it can't, the lead is told the limit isn't applied."], ["A size limit", "An agent of that role stops once it has used that much text."], ["A tier", "Cheap or frontier. When nobody picked a model, a cheap role takes the least expensive model on the task and a frontier role the most expensive. If any price is unknown, nothing is picked and the lead chooses. A card that came with a project can only choose the least expensive."], ["A tested record", "One line saying which run the role was tried in and what happened. One of the six cards has one."], ["Report headings", "The app looks for the headings the card asks for in the agent's report and tells the lead which it didn't find."]]}, "check": {"found": 40, "confirmed": 36, "unclear": 4, "high": 4, "medium": 17, "low": 19, "who": "Reviewers read the new engine code and the new screens; a second reader then tried to confirm each finding. Severities are the reviewers' own.", "rows": [["high", "A card asking for an enormous size limit stopped the app.", "fixed, with a test"], ["high", "A model whose price the app only knew from its provider counted as the most expensive, so “cheap” and “frontier” could pick the wrong one.", "fixed, with a test"], ["medium", "A card's spending limit on a model with no checkable price ended the agent at its first request.", "fixed for a model with no price at all"], ["low", "A project's own cheap card never took effect when the least expensive model was a cloud one.", "fixed, with a test"], ["medium", "The report check passed a missing section and flagged headings that were there.", "fixed, with a test"], ["low", "The lead's instructions never said that leaving the model out lets the card choose.", "fixed"]], "note": "The engine findings were fixed by the one writer. The screen findings went back to the session that drew the screens for a second pass, which reports them addressed; only one of those screens was looked at again afterwards."}, "run": {"rows": [["Engine", 2074, "passed", "2 marked as known open items"], ["App", 120, "passed", ""]], "note": "The whole set of tests on the exact version that was then built, as a release build, one at a time, in a scratch home. The two known items record a limit we have already decided to deal with in a later step."}, "bugbook": {"new": 13, "total": 879, "note": "One entry per bug fixed, each with the version before the fix and the version after. Nine are from this review."}}</script>
@@ -2666,6 +2862,121 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     head(f,"What changed besides the crashes");
     list(f,D.changed);
     f.appendChild(h("p","jv-sub",D.untried));
+  };
+
+  function experimentPicker(el, label, options, initial, draw){
+    var box=h("div","jf"), pick=h("select"), pane=h("div");
+    pick.setAttribute("aria-label",label);
+    options.forEach(function(t){ pick.appendChild(h("option",null,t)); });
+    pick.selectedIndex=initial;
+    pane.setAttribute("aria-live","polite");
+    pane.setAttribute("aria-atomic","true");
+    box.appendChild(pick);
+    el.appendChild(box);
+    el.appendChild(pane);
+    function update(){ pane.replaceChildren(); draw(pane,pick.selectedIndex); }
+    pick.addEventListener("change",update);
+    update();
+  }
+  J.viz["switchboard"]=function(el){
+    var D=get("jc-switchboard-data");
+    var findings=[
+      "Both specialists had enough information to finish their own parts in Relay and Direct.",
+      "In Relay the second writer reported a blocker. The lead wrote the missing half. In Direct the writer finished after the lead relayed the rule. Focused missed the final conversion.",
+      "In Relay the lead again supplied the second half. In Direct the two specialists settled the disagreement and the lead kept both files unchanged."
+    ];
+    head(el,"Compare the same four setups");
+    experimentPicker(el,"Switchboard task",["Independent work","One rule to share","An outdated rule"],1,function(pane,i){
+      var rows=D.tasks[i];
+      J.bars(pane,rows.map(function(r){
+        return {label:r[0],segs:[{v:r[1]}],text:nf(r[1],1)+" s",tip:r[0]+" · "+nf(r[1],1)+" seconds including review"};
+      }),{max:D.longest,label:"Time including review in seconds",room:70});
+      wrap(pane,J.table([{t:"Team"},{t:"Time",n:1},{t:"USD",n:1},{t:"Result",n:1}],
+        rows.map(function(r){return [r[0],nf(r[1],1)+" s","$"+nf(r[2],4),r[3]?"Pass":"Fail"];}),
+        "Independent checks on the finished work"));
+      pane.appendChild(h("p","jv-sub",findings[i]));
+    });
+  };
+  J.viz["replytime"]=function(el){
+    var D=get("jc-switchboard-data");
+    head(el,"After the worker asked the lead");
+    J.bars(el,[{label:"Writing the reply",segs:[{v:D.answer}],text:nf(D.answer,1)+" s"},
+      {label:"Waiting for delivery",segs:[{v:D.lag}],text:nf(D.lag,1)+" s"}],
+      {max:D.lag,label:"Time from question to reply, then reply to delivery",room:68});
+  };
+  J.viz["reading"]=function(el){
+    var values=[-8,5,31,44,252,265];
+    head(el,"Try a sensor reading");
+    experimentPicker(el,"Sensor reading",values.map(function(v){return "Reading "+v;}),1,function(pane,i){
+      var value=values[i],tick=(value-5)/13,bucket=Math.floor((tick-3)/17);
+      kpis(pane,[["Reading",value],["Decoded tick",tick],["Bucket",bucket]]);
+      pane.appendChild(h("p","jv-sub","Bucket "+bucket+" holds ticks "+(bucket*17+3)+" through "+(bucket*17+19)+"."));
+    });
+  };
+
+
+  J.viz["signal"]=function(el){
+    var D=get("jc-signal-data"); if(!D) return;
+    function clock(s){ s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+    var rounds=D.trials*D.strategies.length*D.builds.length;
+    kpis(el,[["Games",D.builds.length],["Local rounds",nf(rounds)],["Low-cost team","$"+D.builds[0].usd.toFixed(4)],["Time to build",clock(D.builds[0].seconds)]]);
+    head(el,"What it cost to build each game","Nirry’s recorded usage in US dollars. The solo runs started together. Times include review where attempted. An earlier interrupted attempt is excluded.");
+    wrap(el,J.table([{t:"Game"},{t:"Cost",n:1},{t:"Time",n:1},{t:"Quick tap"}],D.builds.map(function(b){
+      return [b.name,"$"+b.usd.toFixed(4),clock(b.seconds),b.tap?"Registered":"Missed"];
+    })));
+    el.appendChild(h("p","jv-sub","A quick press and release between frames went unnoticed in two games. All five limited the jump after a five-second pause to 50 milliseconds or less."));
+
+    var play=part(el,"jc-sd-play");
+    head(play,"Who lasted all 30 seconds?","Pick a strategy. Each bar counts survivors in "+D.trials+" rounds. A player chasing packets steers towards the nearest one every tenth of a second and never dodges. Pulse means holding the button down.");
+    var controls=h("div","jf"), select=h("select"), results=h("div");
+    select.setAttribute("aria-label","Playing strategy");
+    D.strategies.forEach(function(s){select.appendChild(h("option",null,s));});
+    controls.appendChild(select); play.appendChild(controls);
+    results.setAttribute("aria-live","polite"); results.setAttribute("aria-atomic","true"); play.appendChild(results);
+    function compare(){
+      var i=select.selectedIndex;
+      results.replaceChildren();
+      J.bars(results,D.builds.map(function(b){
+        var r=b.rounds[i];
+        return {label:b.name,segs:[{v:r[0]}],text:r[0]+" / "+D.trials,tip:"Mean score "+nf(r[2],1)+" · "+nf(r[1],2)+" seconds · "+nf(r[3],2)+" HP left"};
+      }),{max:D.trials,label:D.strategies[i]+" · rounds survived",room:78});
+      var d=h("details","jv-t"); d.appendChild(h("summary",null,"Survival, time, points and health"));
+      wrap(d,J.table([{t:"Game"},{t:"Survived",n:1},{t:"Seconds",n:1},{t:"Points",n:1},{t:"HP left",n:1}],D.builds.map(function(b){
+        var r=b.rounds[i]; return [b.name,r[0],nf(r[1],2),nf(r[2],1),nf(r[3],2)];
+      }),"Survivors and averages over all "+D.trials+" rounds · "+D.strategies[i]));
+      results.appendChild(d);
+    }
+    select.addEventListener("change",compare); compare();
+    play.appendChild(h("p","jv-sub","The script replayed the same sequence of seeds at 60 frames a second. Each game interpreted them differently. A higher survival rate can mean an easier game."));
+
+    var waits=part(el,"jc-sd-wait");
+    head(waits,"How long the lead waited","Each bar spans a whole run. The highlighted interval starts when the lead explicitly waits for the builder. Other time includes setup, work and review.");
+    J.legend(waits,[{t:"Waiting for the builder",c:"c2"},{t:"Other time"}]);
+    J.bars(waits,D.teams.map(function(t){
+      var p=100*t.wait/t.seconds;
+      return {label:t.name,sub:clock(t.wait)+" of "+clock(t.seconds),segs:[{v:t.waitStart/t.seconds*100},{v:p,c:"c2"},{v:100-(t.waitStart+t.wait)/t.seconds*100}],text:pc(p),tip:nf(t.wait,2)+" seconds waiting for the builder"};
+    }),{max:100,room:60,label:"Lead wait as a share of elapsed time"});
+    wrap(waits,J.table([{t:"Time from start"}].concat(D.teams.map(function(t){return {t:t.name,n:1};})),[["Builder starts","start"],["Lead waits","waitStart"],["Builder finishes","end"],["Review starts","review"],["Run ends","finish"]].map(function(row){
+      return [row[0]].concat(D.teams.map(function(t){return clock(t[row[1]]);}));
+    })));
+    waits.appendChild(h("p","jv-sub","The event clock records whole seconds, so the last mark can differ from the measured duration by a second. The parallel setting was four. Each roster gave the lead just one builder. Review was scheduled separately for the end. Two names on the clock don’t tell us whether two models were answering together."));
+    head(waits,"Where the hand-offs broke down");
+    waits.appendChild(h("p",null,"On the $"+D.teams[0].cap.toFixed(2)+" budget, Gemini 3.5 Flash Lite hit its 30-step limit. Claude Haiku 5.5 recovered the work. A check caught a broken pulse during assembly. Haiku fixed it and all eight checks passed. Gemini 3.8 Flash then recommended accepting the game."));
+    waits.appendChild(h("p",null,"On the $"+D.teams[1].cap.toFixed(2)+" budget, Astra took Neon’s work. Claude began the review, but the next request could have cost $2.61 with only $2.55 left. Nirry stopped it before sending. Both leads had already reported their reviewer was unavailable."));
+
+    var probe=part(el,"jc-sd-probe");
+    head(probe,"Two workers ready together · before reservations","A separate local test used a pretend builder and scout. Each held its request open briefly to give the other a chance to start. No money was spent.");
+    wrap(probe,J.table([{t:"Shared budget"},{t:"Workers",n:1},{t:"Peak simultaneous requests",n:1}],D.probe.map(function(p){
+      return [p.target?"$"+p.target.toFixed(2)+" target":p.cap?"$"+p.cap.toFixed(2)+" limit":"Off",p.workers,p.peak];
+    })));
+    probe.appendChild(h("p","jv-sub","Each test recorded four cents of simulated usage. The hard limit remains the default. The optional target warns at 75% and 100% as costs come in and lets requests overlap. Tools could run together either way. This test can’t tell us how much time a real team would save."));
+
+    var schedule=part(el,"jc-sd-schedule");
+    head(schedule,"One firm limit of 50¢","Two scripted builders wrote the same score and timer files. The lead collected both. Peak counts simultaneous requests. Overlap measures how long both were open together.");
+    wrap(schedule,J.table([{t:"Policy"},{t:"Runs",n:1},{t:"Peak",n:1},{t:"Overlap",n:1},{t:"Time",n:1}],D.schedule.map(function(r){
+      return [r.name,r.runs,r.peak,r.overlap.toFixed(2)+" s",r.seconds.toFixed(2)+" s"];
+    })));
+    schedule.appendChild(h("p","jv-sub","Median times across four pairs, alternating which version went first. The 30¢ case ran once. Each builder request used a fixed 220 ms delay. We repeated the whole test. The median fell from 1.38 to 0.99 seconds and the peak counts matched. No real models or money were involved."));
   };
 
   J.viz["firstteam"]=function(el){
