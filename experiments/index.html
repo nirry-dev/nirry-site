@@ -32,8 +32,23 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive"><aside><small>Studies</small><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard">
+<div class="archive"><aside><small>Studies</small><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard-1016">
+<div class="meta">20 DEC 2026 <strong>$0.032686 · 2 of 12 trials</strong></div>
+<h2>Switchboard · 1016</h2>
+<p class="question">Can a reviewer reach a decision with one more piece of evidence?</p>
+<div class="brief"><div><h3>Task</h3>Encode a sensor reading and sort it into the right bucket. For the independent task, tick 2 in lane 0 belongs in bucket −1. Rounding toward zero would put it in the wrong bucket.</div>
+<div><h3>Supplied materials</h3>The same starter modules, private role briefs and public checks as <a class="more" href="#switchboard">the previous rounds ↓</a>. This time the Sonnet 5.5 reviewer received a rule and a worked example. The Haiku 5.5 writers did not receive that review packet.</div></div>
+<p>In the first two trials both the solo writer and the writer with an adviser passed the hidden checks. The reviewer recommended merging both. The lead also has a new way to record handoff decisions, so these trials cannot isolate the effect of the extra evidence.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<tr><td>Independent</td><td>Solo</td><td>32.99</td><td>$0.014400</td><td>6</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Independent</td><td>Focused</td><td>34.18</td><td>$0.018285</td><td>9</td><td>Pass</td><td>Merge</td></tr>
+</tbody></table></div>
+<details><summary>Inside Nirry · what the reviewer sees</summary>
+<figure style="margin:20px 0"><img src="images/review-evidence.png" width="605" height="744" loading="lazy" style="width:min(100%,340px);height:auto;border-radius:9px" alt="Nirry’s Review Evidence panel with a rounding rule, a worked example and the task document selected">
+<figcaption><p>Unreleased Nirry preview with sample data. This example uses an encoded reading of 31. The independent trials above use the raw tick instead.</p></figcaption></figure></details>
+</article>
+<article id="switchboard">
 <div class="meta">20 DEC 2026 <strong>$0.51847 · 24 runs</strong></div>
 <h2>Switchboard</h2><p class="question">Does a direct reply help two programmers agree on a rule?</p>
 <div class="brief"><div><h3>Task</h3>Encode a sensor reading in one module and group it into a bucket in another. Both must work alone, even with negative readings. If examples disagree, tell the lead which rule wins.</div><div><h3>Supplied materials</h3>Two starter files, a public check and private role briefs. <b>Independent</b> gets a raw tick. <b>Exchange</b> needs the other writer’s formula. <b>Conflict</b> adds an obsolete worksheet.</div></div>
