@@ -761,7 +761,8 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>What interested me about torrents was being able to share a piece of a download before the whole thing arrives. For the report, that piece could be the code that counts interrupted jobs. A checksum gives both teammates a way to check they have the same copy. They could still have identical copies of a counting mistake.</p>
 <p>So I’d give that code two jobs, one interrupted, and check that it counts one interruption. Then the teammate writing the report could try printing the result.</p>
 <p>In the <a href="/experiments/#assembly-1022">six runs with both builders</a>, the lead took between 6 and 29 seconds to collect the finished file. But all four failed checks we looked at happened before the first builder even finished.</p>
-<div class="learned">Speeding up the pickup wouldn’t have helped those four checks. The question I wanted to test was whether the second builder could get the small part it needed sooner, and tell when it was ready to use.</div>
+<p>So we tried sharing each piece as soon as the builder saved a version of it. We ran 24 trials offline on the Mac, using scripts to play the parts of the AI teammates. In all six comparisons with waiting for the lead to collect the files, we got a reliable answer sooner. The typical wait dropped from about two seconds to one. The whole job still took about two seconds either way.</p>
+<div class="learned">Getting an answer sooner only helps if someone can use it. Our scripts followed the same steps whatever the answer was. Now I want to see whether an AI that spots a problem early will change what it does next.</div>
 </div>
 </section>
 <section class="phase" id="now">
