@@ -47,24 +47,32 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1019">
-<div class="meta">21 DEC 2026 <strong>$1.090818415 · 6 of 12 runs · ongoing</strong></div>
+<div class="meta">21 DEC 2026 <strong>$2.357131565 · 12 paid runs · complete</strong></div>
 <h2>Team selection · 1019</h2>
 <p class="question">Can Nirry learn which helper to pick if the lead never calls that helper?</p>
-<p>We gave two projects a <a href="/journey/#nirry-comparable-runs">history of similar jobs</a> so Nirry could try picking a team based on past results. Sonnet 5.5 led each run and was assigned to review it. We changed one role at a time between Haiku 5.5 and Sonnet 5.5.</p>
+<p>We ran six tasks twice to give two projects a <a href="/journey/#nirry-comparable-runs">history of similar jobs</a> so Nirry could try picking a team based on past results. Sonnet 5.5 led each run and was assigned to review it. We changed one role at a time between Haiku 5.5 and Sonnet 5.5.</p>
 <h3>What the teams received</h3>
-<p><strong>Swift.</strong> The team got the file Nirry uses to read study results, written instructions and a test script. One job was to count every result that was neither a pass nor a failure. Another was to look up a study by its exact ID, including capital letters. We varied the auditor, who could look for mistakes while the lead edited the file.</p>
-<p><strong>Python.</strong> The team got two starter files, a test script and examples with made-up data. Given two assignments, one marked as interrupted and one with no flag, the report should return two assignments and one interruption. We varied the builder and kept Sonnet 5.5 as tester and fixer.</p>
+<p><strong>Swift.</strong> The team got the file Nirry uses to read study results, written instructions and a test script. One job was to count every result that was neither a pass nor a failure. Another was to look up a study by its exact ID, including capital letters. The third job was to list tasks in alphabetical order without duplicates for one selected mode. We varied the auditor, who could look for mistakes while the lead edited the file.</p>
+<p><strong>Python.</strong> The team got two starter files, a test script and examples with made-up data. Given two assignments, one marked as interrupted and one with no flag, the report should return two assignments and one interruption. The other reports counted current checks even if they failed, or added up accepted and returned decisions. We varied the builder and kept Sonnet 5.5 as tester and fixer.</p>
 <h3>What happened</h3>
-<p>Both teams passed the interruption task. We had changed the builder, but both leads called only the tester. The difference in cost tells us nothing about which builder would have done better.</p>
-<p>All 6 completed runs passed both the supplied tests and separate hidden checks in 368.48 seconds combined. The grader checked the finished files without seeing the team plan. “No verdict” means the run recorded no review decision. These runs build the project history. We haven’t compared Nirry’s choices with a person’s picks yet.</p>
+<p><strong>All 12 runs passed the original tests. Only five cleared review.</strong> A separate grader checked the finished files without seeing the team plan. The runs took 772.06 seconds combined and cost about $2.36, including $0.37 for reviews.</p>
+<p><strong>Swift.</strong> Both auditors worked on all three tasks, one per run. In four reviews, the reviewer saw the changes but lacked the surrounding code needed to check them. That left one qualifying run per auditor. Nirry needed at least three per team to change its recommendation.</p>
+<p><strong>Python.</strong> All six leads wrote the reports themselves and called only the tester. Neither builder got a turn. Three reviewers spotted a real problem the original tests missed. A special line break inside a piece of text could make the report reject a valid record. Nirry couldn’t verify the way the reviewers reported it, so it held off on repairs. A later check reproduced the problem in those three reports. We kept the original scores.</p>
+<p><strong>Why we stopped.</strong> On all six proposed follow-up tasks, Nirry recommended the same team with and without the new history. We stopped before paying for a three-way comparison with the teams picked by hand. We can’t say which approach would be faster or cheaper.</p>
 <details><summary>Paid runs · proposed role and helpers actually used</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
-<tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>52.59</td><td>$0.124266640</td><td>14</td><td>Pass</td><td>No verdict</td></tr>
-<tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>49.76</td><td>$0.173807800</td><td>12</td><td>Pass</td><td>No verdict</td></tr>
-<tr><td>Interrupted assignments</td><td>Haiku builder</td><td>Tester</td><td>79.62</td><td>$0.255604700</td><td>15</td><td>Pass</td><td>No verdict</td></tr>
-<tr><td>Interrupted assignments</td><td>Sonnet builder</td><td>Tester</td><td>77.33</td><td>$0.212347800</td><td>14</td><td>Pass</td><td>Merge</td></tr>
-<tr><td>Study lookup</td><td>Sonnet auditor</td><td>Auditor</td><td>54.13</td><td>$0.191919100</td><td>13</td><td>Pass</td><td>Merge</td></tr>
-<tr><td>Study lookup</td><td>Haiku auditor</td><td>Auditor</td><td>55.05</td><td>$0.132872375</td><td>12</td><td>Pass</td><td>Merge</td></tr>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review outcome</th></tr></thead><tbody>
+<tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>52.59</td><td>$0.124266640</td><td>14</td><td>Pass</td><td>Missing context</td></tr>
+<tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>49.76</td><td>$0.173807800</td><td>12</td><td>Pass</td><td>Missing context</td></tr>
+<tr><td>Interrupted assignments</td><td>Haiku builder</td><td>Tester</td><td>79.62</td><td>$0.255604700</td><td>15</td><td>Pass</td><td>Bug confirmed later</td></tr>
+<tr><td>Interrupted assignments</td><td>Sonnet builder</td><td>Tester</td><td>77.33</td><td>$0.212347800</td><td>14</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Study lookup</td><td>Sonnet auditor</td><td>Auditor</td><td>54.13</td><td>$0.191919100</td><td>13</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Study lookup</td><td>Haiku auditor</td><td>Auditor</td><td>55.05</td><td>$0.132872375</td><td>12</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Current checks</td><td>Sonnet builder</td><td>Tester</td><td>64.02</td><td>$0.237552700</td><td>14</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Current checks</td><td>Haiku builder</td><td>Tester</td><td>70.56</td><td>$0.224133000</td><td>16</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Sorted tasks</td><td>Haiku auditor</td><td>Auditor</td><td>54.69</td><td>$0.126259950</td><td>12</td><td>Pass</td><td>Missing context</td></tr>
+<tr><td>Sorted tasks</td><td>Sonnet auditor</td><td>Auditor</td><td>44.33</td><td>$0.166602400</td><td>11</td><td>Pass</td><td>Missing context</td></tr>
+<tr><td>Decision totals</td><td>Haiku builder</td><td>Tester</td><td>81.55</td><td>$0.266305100</td><td>15</td><td>Pass</td><td>Bug confirmed later</td></tr>
+<tr><td>Decision totals</td><td>Sonnet builder</td><td>Tester</td><td>88.43</td><td>$0.245460000</td><td>16</td><td>Pass</td><td>Bug confirmed later</td></tr>
 </tbody></table></div></details>
 <div id="assembly-1019-snapshots">
 <h3>Interrupted assignments · Sonnet builder proposed · Nirry for Mac (unreleased)</h3>
