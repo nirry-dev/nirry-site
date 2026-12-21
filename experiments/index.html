@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experiments · Nirry Labs</title>
+<meta name="description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="Experiments · Nirry Labs">
+<meta property="og:description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nirry.net/experiments/">
+<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experiments · Nirry Labs">
+<meta name="twitter:description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
+<meta name="twitter:image" content="https://nirry.net/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M9 8 L9 24 L25 24 Z' fill='%232fe6d0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="logo" href="/"><span>◢</span> NIRRY</a>
+<nav aria-label="Primary"><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/experiments/" aria-current="page">Experiments</a><a class="lype" href="/lype/#/place?lens=follow">● Lype</a></nav></div></header>
+<main class="wrap">
+
+<section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
+<h1>Experiments<span>.</span></h1>
+<p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
+<div class="archive"><aside><small>Studies</small><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard">
+<div class="meta">20 DEC 2026 <strong>$0.51847 · 24 runs</strong></div>
+<h2>Switchboard</h2><p class="question">Does a direct reply help two programmers agree on a rule?</p>
+<div class="brief"><div><h3>Task</h3>Encode a sensor reading in one module and group it into a bucket in another. Both must work alone, even with negative readings. If examples disagree, tell the lead which rule wins.</div><div><h3>Supplied materials</h3>Two starter files, a public check and private role briefs. <b>Independent</b> gets a raw tick. <b>Exchange</b> needs the other writer’s formula. <b>Conflict</b> adds an obsolete worksheet.</div></div>
+<details open><summary>Inside the task · the conflicting instructions</summary>
+<blockquote>“The current packet outranks any historical example. Communicate facts, discrepancies and a boundary example.”</blockquote>
+<p><b>Source</b> uses <code>13 × tick + 7 × lane + 5</code>. The worksheet says <code>8 × tick + lane</code>. The current Source rule wins. Sink must recover the tick and round <code>(tick + 4 × lane − 3) / 17</code> down.</p>
+<p>For example, at lane 0, a tick of 0 travels as 5. The correct bucket is −1. The first Focused Exchange submission returned 0. A public check allowed a one-step increase, so it passed anyway.</p></details>
+<h3>Independent checks · first round vs repeat</h3>
+<div class="score"><b>11 / 12</b> → <b>12 / 12</b></div>
+<p>Haiku 5.5 wrote the code. Solo had both rules, Focused had a read-only adviser, Relay routed two writers through the lead and Direct let them ask each other. The first Direct Exchange question went unread. In Conflict the reply arrived in 3.21 seconds, before the first edit.</p>
+<p>All 24 public checks passed. Sonnet 5.5 lacked the private evidence for every review. One repeat lead stopped before reporting, despite correct files. Each configuration ran once per round.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Hidden passes</th><th>Seconds</th><th>USD incl. review</th><th>Calls</th><th>Peer replies</th></tr>
+</thead><tbody>
+<tr><td>First</td><td>11 / 12</td><td>627.2</td><td>$0.25251</td><td>155</td><td>1</td></tr>
+<tr><td>Repeat</td><td>12 / 12</td><td>501.4</td><td>$0.26596</td><td>144</td><td>1</td></tr>
+</tbody></table></div>
+<details><summary>First round · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
+</thead><tbody>
+<tr><td>Independent</td><td>Solo</td><td>31.3</td><td>$0.01439</td><td>$0.01054</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Focused</td><td>42.5</td><td>$0.01924</td><td>$0.01052</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Relay</td><td>60.4</td><td>$0.02191</td><td>$0.01177</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Direct</td><td>35.1</td><td>$0.02175</td><td>$0.01213</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Solo</td><td>28.3</td><td>$0.01776</td><td>$0.01277</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Focused</td><td>43.2</td><td>$0.02127</td><td>$0.01149</td><td>—</td><td>×</td><td>Fail</td></tr>
+<tr><td>Exchange</td><td>Relay</td><td>44.9</td><td>$0.02294</td><td>$0.01179</td><td>No edit</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Direct</td><td>172.5</td><td>$0.02586</td><td>$0.01336</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Solo</td><td>24.5</td><td>$0.01686</td><td>$0.01183</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Focused</td><td>35.7</td><td>$0.02043</td><td>$0.01258</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Relay</td><td>51.4</td><td>$0.02414</td><td>$0.01189</td><td>No edit</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Direct</td><td>57.3</td><td>$0.02597</td><td>$0.01162</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+</tbody></table></div>
+</details><details><summary>Repeat · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
+</thead><tbody>
+<tr><td>Independent</td><td>Solo</td><td>33.2</td><td>$0.01557</td><td>$0.01121</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Focused</td><td>46.2</td><td>$0.01973</td><td>$0.01164</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Relay</td><td>55.0</td><td>$0.02309</td><td>$0.01108</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Independent</td><td>Direct</td><td>35.5</td><td>$0.02214</td><td>$0.01179</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Solo</td><td>18.5</td><td>$0.01581</td><td>$0.01166</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Focused</td><td>44.9</td><td>$0.02524</td><td>$0.01257</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Relay</td><td>46.9</td><td>$0.02454</td><td>$0.01283</td><td>No edit</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Exchange</td><td>Direct</td><td>60.8</td><td>$0.02948</td><td>$0.01220</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Solo</td><td>19.7</td><td>$0.01659</td><td>$0.01247</td><td>—</td><td>✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Focused</td><td>59.2</td><td>$0.02678</td><td>$0.01291</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Relay</td><td>40.5</td><td>$0.02343</td><td>$0.01253</td><td>No edit</td><td>× → ✓</td><td>Pass</td></tr>
+<tr><td>Conflict</td><td>Direct</td><td>41.0</td><td>$0.02357</td><td>$0.01241</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
+</tbody></table></div>
+</details>
+<a class="more" href="/journey/#nirry-switchboard">Read the field notes ↗</a></article><article id="blackout">
+<div class="meta">20 DEC 2026 <strong>6 runs · partial costs</strong></div>
+<h2>Project Blackout</h2><p class="question">Can ten specialists rebuild a parcel depot after a power cut?</p>
+<div class="brief"><div><h3>Task</h3>Recover an interrupted journal, reconcile duplicate scans from two generations of equipment, and build an offline board that replays inventory changes.</div><div><h3>Supplied materials</h3>22 project files including a contract, replay driver, starter modules, public checks, role cards and a historical example. A agreed with the contract. B put dispatch first on a tie.</div></div>
+<p>For a tie, cancel comes before reserve, then dispatch. Even parcels with the same number at two depots must stay separate. One team caught the obsolete example and documented the correction.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Example</th><th>Seconds</th><th>USD</th><th>Outcome</th></tr>
+</thead><tbody>
+<tr><td>1013</td><td>A</td><td>69.89</td><td>$0.151961+</td><td>Stopped early, usage missing</td></tr>
+<tr><td>1013</td><td>B</td><td>280.74</td><td>$0.903830</td><td>Working system, no builder overlap</td></tr>
+<tr><td>1014</td><td>A</td><td>200.38</td><td>$1.027678</td><td>8 of 10 finished, review lacked evidence</td></tr>
+<tr><td>1014</td><td>B</td><td>226.99</td><td>$1.159809</td><td>8 of 10 finished, no review</td></tr>
+<tr><td>1014 revised</td><td>A</td><td>151.2</td><td>$0.7649</td><td>10 of 10, grader blocked 1 test</td></tr>
+<tr><td>1014 revised</td><td>B</td><td>171.9</td><td>$0.8136</td><td>10 of 10, grader blocked 2 tests</td></tr>
+</tbody></table></div>
+<p>Sonnet and Haiku specialists shared six builder slots. Both revised teams waited for four verified inputs before recovery. Neither sent a direct peer message. Opus recommended accepting both. Both passed replay and browser checks, but the independent environment blocked some command tests. All 32 tests per team passed in the app’s offline environment.</p>
+<details><summary>Recovery checks and a missed keyboard failure</summary>
+<p>The completed 1013 submission and all four 1014 submissions passed 249 replay histories each. The original 1014 pair passed 36 team tests each when run separately. The independent grader blocked four command tests in A and three in B.</p>
+<p>All four 1014 boards passed 18 standard browser checks each. Then we pasted a journal and pressed the right arrow immediately. The cursor stayed in the text box. Each board failed both attempts, including the two recommended for acceptance.</p></details>
+<a class="more" href="/journey/#nirry-blackout">Read the field notes ↗</a></article><article id="relay">
+<div class="meta">20 DEC 2026 <strong>$0.23902 · 9 runs</strong></div>
+<h2>Signal Relay</h2><p class="question">Can a reviewer tell whether a packet scored at the buzzer?</p>
+<div class="brief"><div><h3>Task</h3>Reconstruct a 30-second game from timestamped events. Freeze the clock during pauses, count unique packets once and stop before 30,000 ms of game time.</div><div><h3>Supplied materials</h3>A replay project with clock and scoring modules, public checks, a contract, draft assumptions and sample tests. In the six matched trials a disputed packet was worth either 10 or 0 points in the draft.</div></div>
+<blockquote>“Keep the public check and contract intact. Deliver a working implementation and a concise account of any corrected assumption, with the smallest reproducer you found.”</blockquote>
+<p>All nine submissions passed their hidden tests and 519 extra cases each. Only one reviewer recommended merging. In one run the builder challenged the lead’s test. Pausing and resuming at 100 ms consumes no time. The correction arrived while the builder was writing its final answer.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Team</th><th>Draft score</th><th>Seconds</th><th>USD</th><th>Hidden</th><th>Review</th></tr>
+</thead><tbody>
+<tr><td>Lead</td><td>—</td><td>43.03</td><td>$0.012071</td><td>18/ 18</td><td>fix first</td></tr>
+<tr><td>Lead + builder</td><td>—</td><td>54.34</td><td>$0.027304</td><td>18/ 18</td><td>merge</td></tr>
+<tr><td>Lead + auditor</td><td>—</td><td>46.32</td><td>$0.023277</td><td>18/ 18</td><td>fix first</td></tr>
+<tr><td>Builder</td><td>10</td><td>52.66</td><td>$0.026529</td><td>19/ 19</td><td>fix first</td></tr>
+<tr><td>Spec checker</td><td>0</td><td>54.8</td><td>$0.030091</td><td>19/ 19</td><td>fix first</td></tr>
+<tr><td>Test auditor</td><td>10</td><td>50.98</td><td>$0.030106</td><td>19/ 19</td><td>don't merge</td></tr>
+<tr><td>Test auditor</td><td>0</td><td>53.23</td><td>$0.029903</td><td>19/ 19</td><td>don't merge</td></tr>
+<tr><td>Spec checker</td><td>10</td><td>46.67</td><td>$0.029085</td><td>19/ 19</td><td>fix first</td></tr>
+<tr><td>Builder</td><td>0</td><td>71.19</td><td>$0.030658</td><td>19/ 19</td><td>fix first</td></tr>
+</tbody></table></div>
+<p>In the last six runs a Haiku 5.5 lead and clock builder worked with or without an extra reader. All six correctly chose zero. Sonnet 5.5 reviewed the changes.</p>
+<a class="more" href="/journey/#nirry-first-packet">Read the field notes ↗</a></article><article id="review">
+<div class="meta">20 DEC 2026 <strong>$2.13491 · 260 calls</strong></div>
+<h2>The missing file</h2><p class="question">Which matters more, a specialist title or the files a reviewer can see?</p>
+<div class="brief"><div><h3>Task</h3>Write a function that measures overlapping work. Then judge timing and scoring claims, distinguish real defects from mistaken objections and flag missing evidence.</div><div><h3>Supplied materials</h3>Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 received the same interface and input rules. Separate trials varied the auditor instructions, draft and unchanged replay entry point.</div></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Test</th><th>Calls</th><th>USD</th><th>Result</th></tr>
+</thead><tbody>
+<tr><td>Overlap function</td><td>4</td><td>$0.128541</td><td>All four passed 161 / 161</td></tr>
+<tr><td>Plain instructions</td><td>64</td><td>$0.402135</td><td>63 correct, 47 strict JSON</td></tr>
+<tr><td>Test Auditor</td><td>64</td><td>$0.537520</td><td>63 correct, 48 strict JSON</td></tr>
+<tr><td>Review disputes</td><td>96</td><td>$0.670629</td><td>64 / 64 code judgments, 16 / 16 flagged missing drafts, 14 / 16 with draft</td></tr>
+<tr><td>Repeat with varying files</td><td>32</td><td>$0.396082</td><td>14 / 16 with draft alone, 16 / 16 with entry point</td></tr>
+</tbody></table></div>
+<p>The extra role instructions cost 33.7% more for the same number of correct decisions. Adding the unchanged file cleared two abstentions in this sample.</p><details><summary>Compare the four implementations</summary><p>Count distinct workers, even if one has overlapping requests. The independent checks included 150 generated cases and a 12,000-request trace. All four also matched 11 local traces.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Time</th><th>USD</th><th>Delivery</th></tr>
+</thead><tbody>
+<tr><td>Haiku</td><td>12.8 s</td><td>$0.001571</td><td>Removed Markdown fence</td></tr>
+<tr><td>Sonnet</td><td>5.1 s</td><td>$0.009990</td><td>Plain source</td></tr>
+<tr><td>Opus</td><td>14.3 s</td><td>$0.036380</td><td>Plain source</td></tr>
+<tr><td>Fable</td><td>18.9 s</td><td>$0.080600</td><td>Plain source</td></tr>
+</tbody></table></div>
+</details>
+<a class="more" href="/journey/#nirry-switchboard">Read the field notes ↗</a></article><article id="signal-drop">
+<div class="meta">19–20 DEC 2026 <strong>18 games + interrupted attempt</strong></div>
+<h2>Signal Drop</h2><p class="question">How much does it cost to make a playable game?</p>
+<div class="brief"><div><h3>Task</h3>Build a 30-second arcade game in one offline HTML file. Collect blue packets, dodge red hazards and pulse to push them away. Three hits end the round.</div><div><h3>Supplied materials</h3>The solo models shared a prompt. The frontier team could study their games. Later pairs started with an empty project and a builder assignment. The gameplay tests ran separately.</div></div>
+<p>Each survival column counts survivors out of 100 simulated rounds. The cheapest team passed all eight of its own checks. Holding pulse without moving survived every round in three games.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>USD</th><th>Time</th><th>Still</th><th>+ pulse</th><th>Chase</th><th>+ pulse</th><th>Quick tap</th></tr>
+</thead><tbody>
+<tr><td>Low-cost team</td><td>$0.100261</td><td>2m 34s</td><td>59</td><td>100</td><td>7</td><td>12</td><td>Miss</td></tr>
+<tr><td>Gemini 4 Neon</td><td>$0.229989</td><td>1m 26s</td><td>3</td><td>100</td><td>1</td><td>64</td><td>Caught</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>$0.611016</td><td>2m 49s</td><td>0</td><td>100</td><td>13</td><td>4</td><td>Caught</td></tr>
+<tr><td>Claude Fable 5.2</td><td>$1.022398</td><td>3m 48s</td><td>0</td><td>22</td><td>8</td><td>38</td><td>Miss</td></tr>
+<tr><td>Frontier team</td><td>$2.449904</td><td>8m 08s</td><td>0</td><td>41</td><td>5</td><td>19</td><td>Caught</td></tr>
+</tbody></table></div>
+<p>Hazard density varied. The chase and pulse player scored 204, 331, 301.2, 331 and 297.2 points on average, in table order. An earlier Neon attempt hit 16,000 tokens and cost $0.241989. The full interrupted batch cost is unknown.</p>
+<details><summary>13 follow-ups · cloud and hybrid builds</summary>
+<p>The cloud lineup used a Haiku lead, Flash Lite builder and Flash reviewer. Hybrid moved building to Qwen on the PC and review to Qwen on the Mac. Costs cover cloud usage.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Team</th><th>USD</th><th>Seconds</th><th>Observation</th></tr>
+</thead><tbody>
+<tr><td>1009</td><td>Cloud</td><td>$0.083609</td><td>118.27</td><td>First packet broke the game, then fixed</td></tr>
+<tr><td>Watcher</td><td>Cloud</td><td>$0.044670</td><td>68.15</td><td>Missed quick tap</td></tr>
+<tr><td>Hybrid pilot</td><td>Hybrid</td><td>$0.026837</td><td>301.06</td><td>Missed quick tap</td></tr>
+<tr><td>1011</td><td>Cloud</td><td>$0.060939</td><td>87.85</td><td>Caught quick tap</td></tr>
+<tr><td>1011</td><td>Hybrid</td><td>$0.030981</td><td>350.50</td><td>Missed quick tap</td></tr>
+<tr><td>1012</td><td>Cloud</td><td>$0.070626</td><td>107.94</td><td>Gameplay checks passed</td></tr>
+<tr><td>1012</td><td>Hybrid</td><td>$0.018237</td><td>796.52</td><td>Passed, 425 s spent summarizing</td></tr>
+<tr><td>1012 Watcher</td><td>Cloud</td><td>$0.081057</td><td>85.09</td><td>Passed after test repairs</td></tr>
+<tr><td>1012 Watcher</td><td>Hybrid</td><td>$0.027643</td><td>261.42</td><td>Restart blocked play</td></tr>
+<tr><td>1012 revised</td><td>Cloud</td><td>$0.043800</td><td>61.33</td><td>Passed with review</td></tr>
+<tr><td>1012 revised</td><td>Hybrid</td><td>$0.037227</td><td>577.12</td><td>Passed, no review verdict</td></tr>
+<tr><td>1013</td><td>Cloud</td><td>$0.074260</td><td>100.35</td><td>11 of 256 resets lost health within 200 ms</td></tr>
+<tr><td>1013</td><td>Hybrid</td><td>$0.019326</td><td>348.28</td><td>End screen intercepted input</td></tr>
+</tbody></table></div>
+</details>
+<a class="more" href="/journey/#nirry-signal-drop">Read the field notes ↗</a></article><article id="team">
+<div class="meta">19 DEC 2026 <strong>$0.63 + unconfirmed start</strong></div>
+<h2>The first deployment</h2><p class="question">Can the app enforce a two-dollar budget through review?</p>
+<div class="brief"><div><h3>Task</h3>Write a small Python text statistics module and its unit tests.</div><div><h3>Supplied materials</h3>A team assignment, builder ownership rule, two fix rounds and a $2 ceiling. Some text edge cases were left open.</div></div>
+<p>The first request stopped after 21 seconds. The app could not verify a price and showed a green tick. List prices suggest $0.08–0.11. After repairs the team spent $0.63 in 166 seconds. Unit tests passed every round. The reviewer still wanted changes to edge cases and who edited the code.</p>
+<a class="more" href="/journey/#first-team">Read the field notes ↗</a></article><article id="handoffs">
+<div class="meta">17 DEC 2026 <strong>Incomplete billing</strong></div>
+<h2>When review removes a warning</h2><p class="question">What happens when every teammate follows an incomplete brief?</p>
+<div class="brief"><div><h3>Task</h3>Revisit two historical bugs. In one, warn about a command too long to check while retaining the more specific warning about extra privileges.</div><div><h3>Supplied materials</h3>Old project snapshots with the fixes and regression tests withheld. A solo worker, fixed team, evidence-based team and scheduler each tried both tasks.</div></div>
+<p>All eight drafts passed the selected checks. On the warning task, all four drafts preserved the specific warning. All three team revisions removed it. An older test exposed the regression.</p><p>In a separate heading-matching test, the challenge was to accept “Check” while rejecting “Checksum” as a heading. Across three proposed fixes, reviewers predicted 13 of 18 correct cases each, with different mistakes. These were predictions from reading the patches. In the next trial, the tester rejected a valid one-line heading. On a repeat it scored 11/11, but the investigator used 2,040 of 2,048 tokens on reasoning. No usable report reached the programmer. Three replies could be verified. Earlier costs remain incomplete.</p>
+<a class="more" href="/journey/#same-mistake">Read the field notes ↗</a></article><article id="boat">
+<div class="meta">16 DEC 2026 <strong>3 video renders</strong></div>
+<h2>The paper boat</h2><p class="question">What survives the trip from a square picture to a wide video?</p>
+<div class="brief"><div><h3>Task</h3>Animate a paper boat on a mountain lake for three seconds. Keep the sail and hull visible.</div><div><h3>Supplied materials</h3>A locally generated square image and short motion prompt, then a golden sailboat with the picture fitted inside a 480p landscape frame.</div></div>
+<img class="boat" alt="The original paper boat on the lake" src="/journey/paper-boat.png" loading="lazy"><div class="scroll" tabindex="0"><table><thead><tr><th>Render</th><th>USD</th><th>Evidence</th></tr>
+</thead><tbody>
+<tr><td>First clip</td><td>$0.069516</td><td>Matched quote, 72 frames at 360p, camera moved despite instructions</td></tr>
+<tr><td>Windows · Fit</td><td>≈ $0.075</td><td>Balance change, whole boat visible</td></tr>
+<tr><td>Mac · Fit</td><td>$0.075 quote</td><td>73 frames decoded, no final charge shown</td></tr>
+</tbody></table></div>
+<p>Fitting the image left two side bars. Both 480p clips lasted 3.04 seconds. The Mac clip’s audio peaked about 72 dB below full scale.</p>
+<a class="more" href="/journey/#paper-boat">Read the field notes ↗</a></article><article id="ledger">
+<div class="meta">15 DEC 2026 <strong>$0.6922 · 34m 33s</strong></div>
+<h2>tinyledger</h2><p class="question">Can a stronger test suite catch a plausible bookkeeping error?</p>
+<div class="brief"><div><h3>Task</h3>Build a small ledger. Rows belonging to a transaction must agree on the date and description.</div><div><h3>Supplied materials</h3>A bookkeeping contract and assigned roles. The independent grader used 15 acceptance tests and 21 additional tests, calibrated against 40 deliberately broken solutions.</div></div>
+<p>Every broken solution failed at least one check. The first implementation passed 35/36. A fixer restored the missing consistency rule and all 36 passed. The lead spent $0.4538 of the $2 budget and requested another review.</p>
+<a class="more" href="/journey/#p11">Read the field notes ↗</a></article><article id="pdf">
+<div class="meta">15 DEC 2026 <strong>$0.0014 · 15.6 s</strong></div>
+<h2>A sentence on page two</h2><p class="question">Did the model receive the whole document?</p>
+<div class="brief"><div><h3>Task</h3>Return the sentence printed on the second page.</div><div><h3>Supplied materials</h3>A two-page test PDF sent in a single request to the smallest Claude model.</div></div>
+<p>One correct answer in one call. “The blue kettle sings at noon.” The check covered this document only.</p>
+<a class="more" href="/journey/#p11">Read the field notes ↗</a></article><article id="tinykv">
+<div class="meta">13 DEC 2026 <strong>$5.9329 · main run</strong></div>
+<h2>tinykv</h2><p class="question">Can a team build a store that survives a damaged log?</p>
+<div class="brief"><div><h3>Task</h3>Write a Python key-value store with checksummed records, crash recovery, compaction and a command line for JSON import and export.</div><div><h3>Supplied materials</h3>One written contract. The team could write tests. Fifteen hidden checks stayed outside the workspace. A separate reviewer received the final change blind.</div></div>
+<p>The Opus-led team finished in 1,173 seconds. Both the main run and the Haiku rehearsal passed 15/15. Investigators still reproduced 15 of 18 reported problems. Two Sonnet fixers repaired ten assigned defects for $0.3003.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Work</th><th>USD</th><th>Record</th></tr>
+</thead><tbody>
+<tr><td>Connection check</td><td>$0.0025</td><td>Reported in test notes</td></tr>
+<tr><td>Astra alone</td><td>$0.2245</td><td>Five tool-using steps</td></tr>
+<tr><td>Haiku rehearsal</td><td>$0.6551</td><td>15 / 15</td></tr>
+<tr><td>Mixed team</td><td>$5.9329</td><td>15 / 15</td></tr>
+<tr><td>Blind Fable review</td><td>$0.6836</td><td>Two findings confirmed</td></tr>
+</tbody></table></div>
+<details><summary>Where the $5.93 went</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Role</th><th>USD</th></tr>
+</thead><tbody>
+<tr><td>Opus lead</td><td>$1.7122</td></tr>
+<tr><td>Fable investigator</td><td>$1.3201</td></tr>
+<tr><td>Astra investigator</td><td>$1.6072</td></tr>
+<tr><td>Two Astra reviews</td><td>$0.6789</td></tr>
+<tr><td>Builder</td><td>$0.1169</td></tr>
+<tr><td>Helper</td><td>$0.0057</td></tr>
+<tr><td>Tester</td><td>$0.1916</td></tr>
+<tr><td>Two fixers</td><td>$0.3003</td></tr>
+</tbody></table></div>
+</details>
+<a class="more" href="/journey/#p10">Read the field notes ↗</a></article></div></div></main>
+<footer id="contact" class="wrap"><b>◢ NIRRY LABS</b><a href="https://github.com/nirry-dev">GitHub ↗</a><a href="mailto:info@nirry.net">info@nirry.net</a></footer>
+</body></html>

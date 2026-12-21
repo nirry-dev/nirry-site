@@ -1,23 +1,16 @@
-# nirry-site
+# Nirry Labs
 
-Source for the portfolio site published at **https://nirry.net**.
+Static site at https://nirry.net, served from the root of main by GitHub Pages. No build step.
 
-A single static page (`index.html`) — no build step, no dependencies. Hosted with
-GitHub Pages serving from the `main` branch root.
+- The homepage and Experiments share lab.css. The homepage forwards previous portfolio fragments to Projects.
+- Experiments contains public study summaries and tables. Add a sidebar link and a matching article for each new study. Keep original receipts, private materials and unreviewed output outside the site. Distinguish quotes, recorded costs and missing usage. Avoid counting repeat controls twice.
+- Projects includes the Lype embed, Fourfold link, platform showcases and open tools.
+- Journey keeps the full journal and interactive evidence cards.
 
-## Files
-
-- `index.html` — the whole site (markup, styles and scripts inline).
-- `CNAME` — custom domain for GitHub Pages (`nirry.net`).
-- `.nojekyll` — tells Pages to serve files as-is, skipping Jekyll processing.
-
-## Deploy
-
-Pages rebuilds automatically on every push to `main`. To update the site, edit
-`index.html`, commit, and push:
+Serve the repository root locally with `python3 -m http.server --bind 127.0.0.1`. Before publishing, run the publication check and verify the affected pages on desktop and mobile.
 
 ```
-git add index.html
-git commit -m "Update site"
-git push
+python3 -I tools/publish-check.py index.html experiments/index.html projects/index.html journey/index.html
 ```
+
+Pushing to main publishes the site.

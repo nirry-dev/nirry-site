@@ -324,7 +324,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .jc-tip[hidden]{display:none}
 @media (forced-colors:active){.jb-b,.js-c,.jst i,.jm span{forced-color-adjust:none;border:1px solid CanvasText}}
 </style>
-</head>
+<style>
+@media(max-width:960px){.bar{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}.bar nav{display:flex;width:100%;justify-content:space-between;gap:8px}.bar nav a{font-size:11px}html{scroll-padding-top:96px}}
+</style></head>
 <body>
 <div class="grid" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
@@ -336,10 +338,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <span class="crumb">/ Journey</span>
     <a class="chapter-jump" href="#chapters">Chapters ↑</a>
     <nav aria-label="Primary">
-      <a href="../#research">Research</a>
-      <a href="../#systems">Flagship</a>
-      <a href="../#tools">Tools</a>
-      <a href="../#contact">Contact</a>
+      <a href="/projects/">Projects</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/lype/#/place?lens=follow" style="color:#b2a3ff">● Lype</a>
     </nav>
   </div>
 </header>
@@ -481,7 +482,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <section class="phase" id="p2">
         <p class="ph-k"><span class="n">02</span> Oct 26 – Nov 2</p>
         <h2>Looking inside</h2>
-        <p class="ph-lede">I saw a post claiming you could change a model's personality by nudging two neurons. I wanted to know if that was real, and that question became the AI Suite's <a href="../#neuron-steering">neuron steering</a>.</p>
+        <p class="ph-lede">I saw a post claiming you could change a model's personality by nudging two neurons. I wanted to know if that was real, and that question became the AI Suite's <a href="/projects/#neuron-steering">neuron steering</a>.</p>
 
         <div class="entry">
           <p class="when">Oct 26 – 27</p>
@@ -511,7 +512,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <section class="phase sec" id="p3">
         <p class="ph-k"><span class="n">03</span> Oct 27 – Nov 17</p>
         <h2>Giving AI hands, carefully</h2>
-        <p class="ph-lede">Once a model can run commands, security stops being a separate subject. This is where the <a href="../#nirry-labs">AI Suite</a> and the <a href="../#pentest">Pentest Suite</a> took shape, and where I learned that every new capability needs a new, specific safeguard to go with it.</p>
+        <p class="ph-lede">Once a model can run commands, security stops being a separate subject. This is where the <a href="/projects/#nirry-labs">AI Suite</a> and the <a href="/projects/#pentest">Pentest Suite</a> took shape, and where I learned that every new capability needs a new, specific safeguard to go with it.</p>
 
         <div class="entry">
           <p class="when">Oct 27 – 29</p>
@@ -539,7 +540,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
             <div class="ask"><p class="who">I asked</p><blockquote><p>What are the risks of making this public?</p></blockquote></div>
             <div class="reply"><p class="who">Claude</p><blockquote><p>It's irreversible. The moment it's public, it can be cloned, forked, crawled, and archived … Making it private again later does not recall those copies.</p></blockquote></div>
           </figure>
-          <p>Before <a href="../#chainscope">Chainscope</a> went public, an audit found a wildcard CORS setting we confirmed was exploitable, plus a self-XSS. Both were fixed before the first push.</p>
+          <p>Before <a href="/projects/#chainscope">Chainscope</a> went public, an audit found a wildcard CORS setting we confirmed was exploitable, plus a self-XSS. Both were fixed before the first push.</p>
           <div class="learned">AI-written code gets the same review as any other code: run it, attack it, then publish.</div>
         </div>
       </section>
@@ -553,7 +554,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <div class="entry">
           <p class="when">Oct 30 – Nov 1</p>
           <h3>Seventeen small tools in three days</h3>
-          <p>Each <a href="../#tools">tool</a> isolates one mechanism I had just learned and is written clean-room, with tests and a README section on what I set out to learn and what surprised me. A GPU memory broker whose leases die with the connection, so a crash frees the card (vramlease). A tokenizer that reads the vocabulary straight out of a model file (gguftok). A JSON repairer for model output (jsonmend). An eval harness that treats "flaky" as a real result (evalkit).</p>
+          <p>Each <a href="/projects/#tools">tool</a> isolates one mechanism I had just learned and is written clean-room, with tests and a README section on what I set out to learn and what surprised me. A GPU memory broker whose leases die with the connection, so a crash frees the card (vramlease). A tokenizer that reads the vocabulary straight out of a model file (gguftok). A JSON repairer for model output (jsonmend). An eval harness that treats "flaky" as a real result (evalkit).</p>
           <p>Running them against real things found bugs the tests missed. The CVE triage tool ranked a "medium" with an 86.8% exploit-likelihood score above several criticals, which is the point of it, and it also had duplicate rows that only showed up on live data.</p>
           <div class="learned">Model output is untrusted input. Half these tools exist because a model's JSON, SVG or text has to be repaired, sanitised or screened before anything else touches it.</div>
         </div>
@@ -570,7 +571,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
       <section class="phase art" id="p5">
         <p class="ph-k"><span class="n">05</span> Oct 31 – Nov 25</p>
         <h2>A mind that keeps living</h2>
-        <p class="ph-lede">Inspired by <a href="https://pinos.world" target="_blank" rel="noopener">Pino's World</a>, an autonomous AI living in a little town, I asked whether we could build something that explores the relationship between AI and people by letting one live and change in public. It became <a href="../#lype">Lype</a>.</p>
+        <p class="ph-lede">Inspired by <a href="https://pinos.world" target="_blank" rel="noopener">Pino's World</a>, an autonomous AI living in a little town, I asked whether we could build something that explores the relationship between AI and people by letting one live and change in public. It became <a href="/projects/#lype">Lype</a>.</p>
 
         <div class="entry">
           <p class="when">Oct 31</p>
@@ -1418,7 +1419,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
   <footer>
     <span>NIRRY.NET // FIELD LOG // © 2026</span>
-    <span><a href="../">← Back to the work</a> · <a href="../#contact">info@nirry.net</a></span>
+    <span><a href="../">← Back to the work</a> · <a href="/#contact">info@nirry.net</a></span>
   </footer>
 
 </main>
