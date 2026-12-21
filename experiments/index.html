@@ -24,16 +24,55 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="/lab.css">
 <link rel="stylesheet" href="/art/illustrations.css">
+<link rel="stylesheet" href="/navigation.css">
 </head>
 <body>
-<header class="mast"><div class="wrap"><a class="logo" href="/"><span>◢</span> NIRRY</a>
-<nav aria-label="Primary"><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/experiments/" aria-current="page">Experiments</a><a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a><a href="/contact/">Contact</a><a class="lype" href="/lype/#/place?lens=follow">● Lype</a></nav></div></header>
+<header class="site-header">
+<div class="site-row">
+  <a class="site-logo" href="/" aria-label="Nirry — home"><span aria-hidden="true">◢</span>Nirry</a>
+  <nav class="site-links" aria-label="Primary">
+    <a href="/journey/">Journey</a>
+    <a href="/projects/">Projects</a>
+    <a href="/experiments/" aria-current="page">Experiments</a>
+    <a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a>
+    <a href="/contact/">Contact</a>
+    <a class="lype" href="/lype/#/place?lens=follow">Lype</a>
+  </nav>
+</div>
+</header>
 <main class="wrap">
 
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
-<p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive"><aside><small>Studies</small><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p>
+<a class="more" href="#studies">Browse all studies ↓</a></section>
+<figure class="monitor" id="blackout-preview">
+  <figcaption>
+    <div><small>Nirry for Mac · Unreleased</small>
+      <h2>Inside Project Blackout</h2>
+    </div>
+    <div class="views" role="radiogroup" aria-label="Screenshot view">
+      <label><input type="radio" name="monitor" value="swarm" checked>Swarm</label>
+      <label><input type="radio" name="monitor" value="terminal">Terminal</label>
+    </div>
+  </figcaption>
+  <div class="capture swarm">
+    <a href="/experiments/images/blackout-swarm.webp">
+      <img src="/experiments/images/blackout-swarm.webp" width="2480" height="1480" alt="Swarm map with the lead at the centre, ten specialists around it and a reviewer below. Six worked at once.">
+      <small>Full size ↗</small>
+    </a>
+    <p>Follow the lines from the lead to see who got each assignment. Ten specialists split the work of restoring a parcel depot after a power cut. A reviewer checked the result.</p>
+  </div>
+  <div class="capture terminal">
+    <a href="/experiments/images/blackout-terminal.webp">
+      <img src="/experiments/images/blackout-terminal.webp" width="2200" height="1480" alt="Terminal panels showing each specialist’s model, recent actions, warnings and cost. The test designer has an incomplete handoff warning.">
+      <small>Full size ↗</small>
+    </a>
+    <p>Each panel shows what one teammate did and what it cost. Look at the test designer’s panel. The work finished, but Nirry flagged an incomplete handoff.</p>
+  </div>
+  <a class="run-link" href="#blackout">Saved run · 1014 revised B · $0.8136 <b>See all six results ↓</b></a>
+</figure>
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard-1017">
 <div class="meta">20 DEC 2026 <strong>$0.430615 · 20 trials</strong></div>
 <h2>Switchboard · 1017</h2>
@@ -167,7 +206,7 @@
 </details>
 <a class="more" href="/journey/#nirry-switchboard">Read the field notes ↗</a></article><article id="blackout">
 <div class="meta">20 DEC 2026 <strong>6 runs · partial costs</strong></div>
-<h2>Project Blackout</h2><p class="question">Can ten specialists rebuild a parcel depot after a power cut?</p>
+<h2>Project Blackout</h2><a class="more" href="#blackout-preview">View Swarm and Terminal screenshots ↑</a><p class="question">Can ten specialists rebuild a parcel depot after a power cut?</p>
 <div class="brief"><div><h3>Task</h3>Recover an interrupted journal, reconcile duplicate scans from two generations of equipment, and build an offline board that replays inventory changes.</div><div><h3>Supplied materials</h3>22 project files including a contract, replay driver, starter modules, public checks, role cards and a historical example. A agreed with the contract. B put dispatch first on a tie.</div></div>
 <p>For a tie, cancel comes before reserve, then dispatch. Even parcels with the same number at two depots must stay separate. One team caught the obsolete example and documented the correction.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Example</th><th>Seconds</th><th>USD</th><th>Outcome</th></tr>
 </thead><tbody>

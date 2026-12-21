@@ -74,7 +74,6 @@
   .opening {gap:30px}
   .welcome {width:min(100%,540px);margin:auto}
   .welcome .instrument {background:#0a1017e3}
-  body:has(.opening,.archive) .mast {background:#07090d}
   body:has(.opening,.archive) footer {background:#07090df5}
   /* Keep the navigation, title and first lines visible in landscape. */
   @media (min-width:600px), (orientation:landscape) {
