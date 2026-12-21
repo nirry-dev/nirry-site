@@ -54,10 +54,10 @@ header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background
 .bar{display:flex;align-items:center;gap:18px;height:60px}
 .brand{font-family:var(--f-mono);font-weight:600;letter-spacing:.22em;font-size:15px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px}
 .brand .bk{color:var(--cyan)}
-.crumb{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .bar nav{margin-left:auto;display:flex;gap:22px}
 .bar nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 .bar nav a:hover{color:var(--fg)}
+.bar nav a[aria-current="page"]{color:var(--cyan)}
 @media (max-width:720px){.bar nav{display:none}}
 
 .hero{padding:clamp(60px,11vh,120px) 0 40px;max-width:860px}
@@ -95,7 +95,7 @@ h1 .hl{color:var(--cyan)}
 @media(max-width:540px){.finding{margin-left:-22px;padding:10px}.finding table{font-size:.9rem}.finding th,.finding td{padding:8px 3px;overflow-wrap:anywhere}.paths{gap:10px 18px}.hero{padding-top:36px;padding-bottom:10px}}
 .chapter-jump{display:none}
 @media(max-width:960px){.chapter-jump{display:inline-block;margin-left:auto;font:500 .8rem var(--f-mono)}.bar nav{display:none}}
-@media(max-width:359px){.bar{gap:10px}.crumb{font-size:10px}}
+@media(max-width:359px){.bar{gap:10px}}
 @media(prefers-reduced-motion:no-preference){html:has(#chapters:target){scroll-behavior:auto}}
 
 /* layout: sticky phase index + reading column */
@@ -327,6 +327,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 </style>
 <style>
 @media(max-width:960px){.bar{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}.bar nav{display:flex;width:100%;justify-content:space-between;gap:8px}.bar nav a{font-size:clamp(9px,2.7vw,11px);letter-spacing:.05em}html{scroll-padding-top:96px}}
+.bar nav a.lype{color:#b2a3ff;white-space:nowrap}
+@media(max-width:460px){
+  .bar .chapter-jump{margin-right:64px}
+  .bar nav a.lype{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:12px;font-size:11px}
+  .bar nav{gap:3px}
+  .bar nav a{letter-spacing:.02em}
+}
 </style><style>
 .entry .translation{border-left:2px solid var(--line-2);padding:0 0 0 16px;font-size:.97em;color:#adbfcd;margin:8px 0 16px}
 .entry h3{font-size:1.32rem;line-height:1.27}
@@ -352,13 +359,13 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <header class="top">
 <div class="shell bar">
 <a aria-label="Nirry — home" class="brand" href="../"><span class="bk">◢</span>NIRRY</a>
-<span class="crumb">/ Journey</span>
 <a class="chapter-jump" href="#chapters">Chapters ↑</a>
 <nav aria-label="Primary">
+<a href="/journey/" aria-current="page">Journey</a>
 <a href="/projects/">Projects</a>
 <a href="/experiments/">Experiments</a>
 <a href="https://github.com/nirry-dev" rel="noopener" target="_blank">GitHub</a><a href="/contact/">Contact</a>
-<a href="/lype/#/place?lens=follow" style="color:#b2a3ff">● Lype</a>
+<a href="/lype/#/place?lens=follow" class="lype">● Lype</a>
 </nav>
 </div>
 </header>
