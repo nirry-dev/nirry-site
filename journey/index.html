@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#nirry-share-a-piece">
+<a class="latest" href="#nirry-replay-timing">
 <span>Latest entry · Dec 21</span>
-<strong>Could we share one finished piece?</strong>
+<strong>How exact was the replay?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -766,6 +766,17 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>That made me look at when the files arrived, too. Across four teams, 64 of the 80 copies Nirry sent automatically reached a builder who had already given its last reply.</p>
 <p>Then we checked what each builder already had. The teammate writing the monthly statement needed the ledger. In three runs, the ledger arrived in time for another turn. All three times, the builder had started with the exact same file.</p>
 <div class="learned">I’d been asking whether the file arrived in time. Now I have a second question. Did it give my teammate anything new?</div>
+</div>
+<div class="entry" id="nirry-replay-timing">
+<p class="when">Dec 21</p><h3>How exact was the replay?</h3>
+<p>Once we had <a href="#nirry-rewind">a way to rewind the swarm</a>, I went back to <a href="/experiments/#blackout">Project Blackout</a> to try it on an older run. I couldn’t find the button.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I asked</p><blockquote><p>What happened to our Replay feature? I don't see it for the Blackout workspace in 1026</p></blockquote></div>
+<div class="reply"><p class="who">Astra</p><blockquote><p>… The Replay button is tucked away at the very bottom-left of the Swarm and Terminal views, underneath Team Activity. … Blackout also displays Approximate history because it predates the introduction of precise replay recording in 1024.</p></blockquote></div>
+</figure>
+<p>I asked to move Replay up beside the tabs. The label beside the replay turned out to be the more interesting part.</p>
+<p>We knew the team took 171.9 seconds to finish that run. Nirry could put 532 events on a timeline. But some of those events had no exact time saved. All six Blackout replays carried the same warning.</p>
+<div class="learned">I can use the replay to find a teammate’s reply. If I want to know whether it arrived a second before someone else finished, I need the recorded times for both events. Watching the slider move won’t tell me that.</div>
 </div>
 </section>
 <section class="phase" id="now">
