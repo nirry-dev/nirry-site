@@ -1,30 +1,4 @@
-/* One small illustration per introduction. Keep the reading area and controls clear. */
 @media screen {
-  .welcome, .hero .shelf, main > .intro, .hero .latest {position:relative}
-  .welcome::before, .hero .shelf::before, main > .intro::before, .hero .latest::before {
-    content:"";
-    position:absolute;
-    pointer-events:none;
-    background:bottom center / contain no-repeat;
-    aspect-ratio:1;
-    right:5%;
-    bottom:100%;
-    filter:saturate(.52) brightness(.86);
-  }
-  .hero .shelf::before, main > .intro::before, .hero .latest::before {
-    mix-blend-mode:screen;
-    filter:none;
-    mask-image:radial-gradient(ellipse closest-side,black 67%,transparent 100%);
-  }
-  .hero .shelf::before, main > .intro::before {background-position:center 20%;background-size:110% auto}
-  .welcome::before {width:126px;background-image:url(desk.webp)}
-  .opening {padding-top:max(91px,9vh)}
-  .hero .shelf::before {width:clamp(92px,10vw,124px);background-image:url(projects-small.webp)}
-  main > .intro::before {bottom:0;width:min(15vw,158px);background-image:url(experiments-small.webp)}
-  main > .intro p {width:76%}
-  .hero .latest {padding-left:105px}
-  .hero .latest::before {left:10px;width:82px;bottom:calc(50% - 41px);background-image:url(journey-small.webp)}
-
   /* Leave the app navigation unchanged at rest. */
   .home-link .home-mark {position:relative}
   .home-link:is(:hover,:focus-visible,:active) .home-mark {color:transparent}
@@ -42,19 +16,89 @@
     box-shadow:0 0 0 1px #47817d;
   }
 }
-@media screen and (max-width:900px) {
-  .opening {padding-top:54px}
-  .welcome {width:min(100%,540px);margin:40px auto 0}
-  .welcome::before {width:102px}
-  .hero .jump {padding-right:108px}
-  main > .intro::before {right:0;width:24%}
-}
-@media screen and (max-width:670px) {
-  .opening {padding-top:38px}
-  .hero .shelf::before {width:96px;right:-3%;bottom:calc(100% - 8px)}
-  .hero .jump {padding-right:84px}
-  .hero .latest {padding-left:80px;gap:5px 8px}
-  .hero .latest::before {width:74px;left:1px;bottom:calc(50% - 37px)}
+/* On narrow screens the heading sits along the lower edge of the portrait. */
+@media screen and (max-width:1023px) {
+  body:has(.opening,.archive,.latest,.shelf) {
+    isolation:isolate;
+    --portrait:url(backdrop.webp);
+    --title-edge:clamp(176px,57vw,330px);
+  }
+  body:has(.opening) {--title-edge:clamp(190px,62vw,340px)}
+  body:has(.archive) {--portrait:url(experiments-scene.webp)}
+  body:has(.latest) {--portrait:url(journey-scene.webp);--title-edge:clamp(222px,74vw,401px)}
+  body:has(.shelf) {--portrait:url(projects-scene.webp);--title-edge:clamp(156px,50vw,290px)}
+  body:has(.opening,.archive,.latest,.shelf)::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:var(--portrait) 32% 60px / 127vw auto no-repeat;
+    mix-blend-mode:screen;
+    opacity:.82;
+    mask-image:linear-gradient(transparent 60px,#000 163px);
+  }
+  body:has(.shelf)::after {z-index:1;background-position:45% 70px}
+  body:has(.latest)::after {background-position:45% 60px}
+  body:has(.shelf) #net {opacity:.26}
+  main:has(.opening,.archive,.latest,.shelf) {position:relative;isolation:isolate}
+  main:has(.opening,.archive,.latest,.shelf)::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background:linear-gradient(transparent calc(var(--title-edge) - 56px),#07090dab calc(var(--title-edge) + 24px),#07090deb calc(var(--title-edge) + 115px));
+  }
+  main.wrap:has(.opening,.archive)::before {inset-inline:calc(50% - 50vw)}
+  .hero:has(.latest,.shelf),.opening,main > .intro {padding-top:24px}
+  .story small, main > .intro small, .hero .eyebrow {
+    font-size:clamp(10px,2.8vw,12px);
+    letter-spacing:.1em;
+    line-height:1.5;
+    margin:0;
+    display:block;
+    color:#83e9d9;
+    text-shadow:0 1px 5px #000,0 1px 12px #000;
+  }
+  .story h1, .hero:has(.latest,.shelf) h1,main > .intro h1 {
+    margin:calc(var(--title-edge) - 42px) 0 20px;
+    text-shadow:0 2px 18px #000b;
+  }
+  .story p,main > .intro p,.hero:has(.latest) .lede {color:#c7d1de}
+  .hero .jump {margin-top:24px}
+  .hero .jump a {color:#d1dce9}
+  .hero .latest {gap:5px 8px}
+  .hero:has(.latest) .stamp {color:#aebccd}
+  .hero .shelf a {background:linear-gradient(120deg,#101820e6,#090c12da)}
+  .opening {gap:30px}
+  .welcome {width:min(100%,540px);margin:auto}
+  .welcome .instrument {background:#0a1017e3}
+  body:has(.opening,.archive) .mast {background:#07090d}
+  body:has(.opening,.archive) footer {background:#07090df5}
+  /* Keep the navigation, title and first lines visible in landscape. */
+  @media (min-width:600px), (orientation:landscape) {
+    body:has(.opening,.archive,.latest,.shelf) {
+      --title-edge:clamp(84px,14vw,140px);
+    }
+    body:has(.opening,.archive,.latest,.shelf)::after {
+      background-size:min(89vw,100svh) auto;
+      background-position:calc(100% + min(15vw, 16svh)) 48px;
+      mask-image:linear-gradient(90deg, transparent max(38%,100% - 80svh),black max(70%,100% - 48svh));
+    }
+    body:has(.shelf)::after {background-position:calc(100% + min(10vw,10svh)) 55px}
+    main:has(.opening,.archive,.latest,.shelf)::before {
+      background:linear-gradient(transparent min(40vw,56svh),#07090df2 min(64vw,90svh));
+    }
+    .story h1,.hero:has(.shelf,.latest) h1,main > .intro h1 {font-size:clamp(34px,6vw,58px)}
+    .story, .hero:has(.latest) .lede, main > .intro p {width:52%}
+    .hero .jump {max-width:47%}
+    .hero .shelf {margin-top:clamp(24px,calc(38vw - 206px),170px)}
+    .opening {grid-template-columns:1fr}
+    .hero:has(.latest) h1 {max-width:11ch}
+    .hero .latest {background:#0b1d22f5}
+    .story p, .hero:has(.latest) .lede,main > .intro p {font-size:17px;text-shadow:0 1px 6px #000}
+  }
 }
 
 /* Full-height artwork stays behind the reading surface as it scrolls. */
@@ -71,7 +115,6 @@
     mix-blend-mode:screen;
     opacity:.74;
   }
-  .welcome::before, .hero .shelf::before, main > .intro::before, .hero .latest::before {content:none}
   .hero .latest {padding-left:20px}
   .opening {align-items:start;padding-block:clamp(68px,10vh,126px) 60px}
   .welcome {margin-top:max(134px,28vh)}
