@@ -1,0 +1,52 @@
+/* One small illustration per introduction. Keep the reading area and controls clear. */
+@media screen {
+  .welcome, .hero .shelf, main > .intro, .hero .latest {position:relative}
+  .welcome::before, .hero .shelf::before, main > .intro::before, .hero .latest::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    background:bottom center / contain no-repeat;
+    aspect-ratio:1;
+    right:5%;
+    bottom:100%;
+    filter:saturate(.52) brightness(.86);
+  }
+  .welcome::before {width:126px;background-image:url(desk.webp)}
+  .opening {padding-top:max(91px,9vh)}
+  .hero .shelf::before {width:clamp(92px,10vw,124px);background-image:url(cube.webp)}
+  main > .intro::before {bottom:0;width:min(15vw,158px);background-image:url(flask.webp)}
+  main > .intro p {width:76%}
+  .hero .latest {padding-left:105px}
+  .hero .latest::before {left:14px;bottom:0;width:74px;background-image:url(journal.webp)}
+
+  /* Leave the app navigation unchanged at rest. */
+  .home-link .home-mark {position:relative}
+  .home-link:is(:hover,:focus-visible,:active) .home-mark {color:transparent}
+  .home-link:is(:hover,:focus-visible,:active) .home-mark::after {
+    content:"";
+    position:absolute;
+    top:50%;
+    right:0;
+    transform:translateY(-50%);
+    width:23px;
+    height:23px;
+    border-radius:50%;
+    background:#14262c url(portrait.webp) center / cover;
+    filter:saturate(.55);
+    box-shadow:0 0 0 1px #47817d;
+  }
+}
+@media screen and (max-width:900px) {
+  .opening {padding-top:54px}
+  .welcome {width:min(100%,540px);margin:40px auto 0}
+  .welcome::before {width:102px}
+  .hero .jump {padding-right:108px}
+  main > .intro::before {right:0;width:20%}
+}
+@media screen and (max-width:670px) {
+  .opening {padding-top:38px}
+  .hero .shelf::before {width:78px;right:0}
+  .hero .jump {padding-right:84px}
+  .hero .latest {padding-left:80px;gap:5px 8px}
+  .hero .latest::before {width:64px;left:6px}
+}
