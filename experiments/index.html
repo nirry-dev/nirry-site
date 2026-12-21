@@ -45,8 +45,41 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1020">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1021">
+<div class="meta">21 DEC 2026 <strong>$1.385893920 · settled · 4 graded · ongoing</strong></div>
+<h2>Builder jobs · 1021</h2>
+<p class="question">Does assigning each builder a file help the team deliver a working report?</p>
+<p>In <a href="#assembly-1020">the last round</a>, half the Python teams skipped both builders. This time each pair gets the same prompt, files, models and $2 limit. In one run the lead can choose whether to call the builders. In the other, Nirry requires a separate delivery from each.</p>
+<h3>What the teams received</h3>
+<p>Two Python starter files, a test script and examples of how the files should work together. One file calculates totals. The other reads records and prints the report. The tasks include counting interrupted assignments, counting checks marked current even if they failed, and adding up accepted and returned decisions.</p>
+<p>For example, the program must reject a number so large that Python reads it as infinity, even in a record the report would otherwise ignore. The same digits inside a quoted string are allowed.</p>
+<p>Sonnet 5.5 filled the lead and reviewer roles. A Sonnet tester and fixer were available. Both builders in each pair used either Sonnet 5.5 or Haiku 5.5.</p>
+<h3>What happened</h3>
+<p>In the first two pairs, both required teams called both builders. Both voluntary teams called only the tester. The reviewer approved both required runs, but Nirry flagged an incomplete second delivery in each. The monitor left all four runs unscored.</p>
+<p>All four passed the supplied check in 501.80 seconds of combined run time. None passed independent grading. Three submissions included files outside the allowed scope and stopped before hidden testing. The required Haiku team reached the hidden tests and failed. Two pairs are too few to rank the approaches.</p>
+<p><strong>Incomplete billing.</strong> A fifth run, the required Sonnet team adding up decisions, was interrupted before grading. It recorded $0.0945453 with three charges unresolved. That amount is separate from the settled total above. The team didn’t repeat the run.</p>
+<details><summary>Paid runs · builders called and independent grades</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<tr><td>Interruptions</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>175.43</td><td>$0.355605700</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Interruptions</td><td>Sonnet</td><td>Required</td><td>2</td><td>130.22</td><td>$0.409796900</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Current checks</td><td>Haiku</td><td>Required</td><td>2</td><td>102.96</td><td>$0.347641620</td><td>Held</td><td>Fail</td></tr>
+<tr><td>Current checks</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>93.20</td><td>$0.272849700</td><td>Held</td><td>Outside scope</td></tr>
+</tbody></table></div></details>
+<div id="assembly-1021-snapshots">
+<h3>Interrupted assignments · required Sonnet builders · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/assembly-1021-swarm.webp"><img src="images/assembly-1021-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing two builders above the lead and the tester and reviewer below."></a>
+<figcaption><strong>Swarm</strong> · Both builders joined this saved run. The activity log shows the reviewer’s approval alongside a delivery warning.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/assembly-1021-terminal.webp"><img src="images/assembly-1021-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing a passing lead check and an incomplete handoff from the second builder."></a>
+<figcaption><strong>Terminal</strong> · The lead’s check passed. The independent grader later rejected the submission for files outside the allowed scope.</figcaption>
+</figure>
+</div></div>
+</article>
+<article id="assembly-1020">
 <div class="meta">21 DEC 2026 <strong>$3.420981825 · 12 paid runs · complete</strong></div>
 <h2>Team selection · 1020</h2>
 <p class="question">If we give two builders separate files, will both get to work?</p>
