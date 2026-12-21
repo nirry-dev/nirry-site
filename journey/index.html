@@ -762,7 +762,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>So I’d give that code two jobs, one interrupted, and check that it counts one interruption. Then the teammate writing the report could try printing the result.</p>
 <p>In the <a href="/experiments/#assembly-1022">six runs with both builders</a>, the lead took between 6 and 29 seconds to collect the finished file. But all four failed checks we looked at happened before the first builder even finished.</p>
 <p>So we tried sharing each piece as soon as the builder saved a version of it. We ran 24 trials offline on the Mac, using scripts to play the parts of the AI teammates. In all six comparisons with waiting for the lead to collect the files, we got a reliable answer sooner. The typical wait dropped from about two seconds to one. The whole job still took about two seconds either way.</p>
-<div class="learned">Getting an answer sooner only helps if someone can use it. Our scripts followed the same steps whatever the answer was. Now I want to see whether an AI that spots a problem early will change what it does next.</div>
+<p>Then we tried it with real AI teammates. In <a href="/experiments/#ledger-relay">Ledger Relay</a>, one builder had a question about the invoices it was supposed to export. It finished its work before the answer came back. The teammate who had the answer put it in a report so the lead could follow up.</p>
+<p>That made me look at when the files arrived, too. Across four teams, 64 of the 80 copies Nirry sent automatically reached a builder who had already given its last reply.</p>
+<div class="learned">I’d been timing how quickly Nirry could send a file. Now I want to know what the other AI did after it arrived. Did it still have a turn left to try the code or change its mind?</div>
 </div>
 </section>
 <section class="phase" id="now">

@@ -45,8 +45,40 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1022">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="ledger-relay">
+<div class="meta">21 DEC 2026 <strong>$1.2158515 · 5 runs · first round complete</strong></div>
+<h2>Ledger Relay</h2>
+<p class="question">If five builders share their files, do the copies arrive while anyone can still use them?</p>
+<h3>One month of invoices</h3>
+<p>We asked for a Python program to turn sales, refunds and corrections into a monthly statement. If a shop sends the same sale twice, count it once. If it sends two different amounts under the same sale number, reject the batch. A worked example showed a sale and a partial refund in a fictional currency.</p>
+<p>Everyone got the same written rules, example, starter code and public tests. Claude Sonnet 5.5 worked alone first, then played all seven roles on each team. A lead coordinated five builders covering intake, currency conversion, the ledger, the statement and export. An auditor could inspect the work without editing it.</p>
+<h3>What happened</h3>
+<p><strong>Nirry accepted all five submissions. Each passed all 291 independent checks.</strong> Solo finished first and cost just under six cents. Checking each piece before passing it along cost 16% less than having the lead collect the work and took 1.4 seconds longer. We tried each setup once. Later teams could reuse more of the text the model had already processed, which affects cost.</p>
+<p>Across the four teams, <strong>64 of 80 automatic file deliveries arrived after the recipient’s final reply.</strong> Four arrived during the last request. Only 12 arrived before another request from that builder. Builders could also exchange messages or work from checked copies, so these counts alone can’t tell us what shaped their code.</p>
+<p>In the run with a starter example, the export builder finished seven seconds before the intake builder. By the time intake could answer a question, export had stopped. Intake put the answer in its report and the lead closed the question during review.</p>
+<details><summary>Five paid runs · time, model requests and grades</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Setup</th><th>Seconds</th><th>Requests</th><th>Peak at once</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<tr><td>Solo</td><td>30.0</td><td>4</td><td>1</td><td>$0.0579061</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>Early file sharing</td><td>81.6</td><td>21</td><td>3</td><td>$0.3543196</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>Checked stages</td><td>59.9</td><td>24</td><td>4</td><td>$0.2424961</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>Sharing with a starter example</td><td>68.9</td><td>26</td><td>5</td><td>$0.2711774</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>Lead collects files</td><td>58.5</td><td>25</td><td>5</td><td>$0.2899523</td><td>Pass</td><td>291/291</td></tr>
+</tbody></table></div></details>
+<div id="ledger-relay-snapshots">
+<h3>Run 3 · checked stages · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/ledger-relay-swarm.webp"><img src="images/ledger-relay-swarm.webp" width="2200" height="1480" loading="lazy" alt="Five builders and an auditor surround the lead in the saved Swarm view."></a>
+<figcaption><strong>Swarm</strong> · The team had up to four model requests in progress at once. The selected lead shows its share of the cost.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/ledger-relay-terminal.webp"><img src="images/ledger-relay-terminal.webp" width="2200" height="1480" loading="lazy" alt="Saved Terminal panels show one file per builder and five files with the lead."></a>
+<figcaption><strong>Terminal</strong> · The lead collected all five files. The green checks are Nirry’s recorded checks. The independent grader tested the finished program separately.</figcaption>
+</figure>
+</div></div>
+</article>
+<article id="assembly-1022">
 <div class="meta">21 DEC 2026 <strong>$4.371556245 · 12 runs · complete</strong></div>
 <h2>Builder jobs · 1022</h2>
 <p class="question">Can a report pass the original tests and still leave a builder’s job unfinished?</p>
