@@ -45,8 +45,41 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="switchboard-1017">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1019">
+<div class="meta">21 DEC 2026 <strong>$1.090818415 · 6 of 12 runs · ongoing</strong></div>
+<h2>Team selection · 1019</h2>
+<p class="question">Can Nirry learn which helper to pick if the lead never calls that helper?</p>
+<p>We gave two projects a <a href="/journey/#nirry-comparable-runs">history of similar jobs</a> so Nirry could try picking a team based on past results. Sonnet 5.5 led each run and was assigned to review it. We changed one role at a time between Haiku 5.5 and Sonnet 5.5.</p>
+<h3>What the teams received</h3>
+<p><strong>Swift.</strong> The team got the file Nirry uses to read study results, written instructions and a test script. One job was to count every result that was neither a pass nor a failure. Another was to look up a study by its exact ID, including capital letters. We varied the auditor, who could look for mistakes while the lead edited the file.</p>
+<p><strong>Python.</strong> The team got two starter files, a test script and examples with made-up data. Given two assignments, one marked as interrupted and one with no flag, the report should return two assignments and one interruption. We varied the builder and kept Sonnet 5.5 as tester and fixer.</p>
+<h3>What happened</h3>
+<p>Both teams passed the interruption task. We had changed the builder, but both leads called only the tester. The difference in cost tells us nothing about which builder would have done better.</p>
+<p>All 6 completed runs passed both the supplied tests and separate hidden checks in 368.48 seconds combined. The grader checked the finished files without seeing the team plan. “No verdict” means the run recorded no review decision. These runs build the project history. We haven’t compared Nirry’s choices with a person’s picks yet.</p>
+<details><summary>Paid runs · proposed role and helpers actually used</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>52.59</td><td>$0.124266640</td><td>14</td><td>Pass</td><td>No verdict</td></tr>
+<tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>49.76</td><td>$0.173807800</td><td>12</td><td>Pass</td><td>No verdict</td></tr>
+<tr><td>Interrupted assignments</td><td>Haiku builder</td><td>Tester</td><td>79.62</td><td>$0.255604700</td><td>15</td><td>Pass</td><td>No verdict</td></tr>
+<tr><td>Interrupted assignments</td><td>Sonnet builder</td><td>Tester</td><td>77.33</td><td>$0.212347800</td><td>14</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Study lookup</td><td>Sonnet auditor</td><td>Auditor</td><td>54.13</td><td>$0.191919100</td><td>13</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Study lookup</td><td>Haiku auditor</td><td>Auditor</td><td>55.05</td><td>$0.132872375</td><td>12</td><td>Pass</td><td>Merge</td></tr>
+</tbody></table></div></details>
+<div id="assembly-1019-snapshots">
+<h3>Interrupted assignments · Sonnet builder proposed · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/assembly-1019-swarm.webp"><img src="images/assembly-1019-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the lead connected to a tester and reviewer."></a>
+<figcaption><strong>Swarm</strong> · The saved run shows three participants. The builder and fixer stayed on the sidelines.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/assembly-1019-terminal.webp"><img src="images/assembly-1019-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing completed checks and the reviewer’s merge decision."></a>
+<figcaption><strong>Terminal</strong> · The reviewer ran the work and approved it. The separate grader also passed it.</figcaption>
+</figure>
+</div></div>
+</article>
+<article id="switchboard-1017">
 <div class="meta">20 DEC 2026 <strong>$0.430615 · 20 trials</strong></div>
 <h2>Switchboard · 1017</h2>
 <p class="question">Who answers a question when the teammate with the answer has already finished?</p>
