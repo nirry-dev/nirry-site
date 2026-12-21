@@ -354,10 +354,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
-<p class="stamp">October 19 – December 20, 2026</p>
-<a class="latest" href="#nirry-collaboration-index">
-<span>Latest entry · Dec 20</span>
-<strong>What did I actually find on GitHub?</strong>
+<p class="stamp">October 19 – December 21, 2026</p>
+<a class="latest" href="#nirry-comparable-runs">
+<span>Latest entry · Dec 21</span>
+<strong>Why weren’t 42 runs enough?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -391,7 +391,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <li><a href="#p13"><span class="d">DEC 15–16</span>From my Mac to my PC</a></li>
 <li><a href="#p14"><span class="d">DEC 16–17</span>Can Nirry improve itself?</a></li>
 <li><a href="#p15"><span class="d">DEC 18–19</span>One writer</a></li>
-<li><a href="#p16"><span class="d">DEC 20</span>How could I tell who helped?</a></li>
+<li><a href="#p16"><span class="d">DEC 20–21</span>How could I tell who helped?</a></li>
 <li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
 <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
 </ol>
@@ -694,7 +694,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="entry" id="nirry-first-packet"><p class="when">Dec 19</p><h3>The first packet landed at 0.8 seconds</h3><p>We asked the same low-cost team to make the game again. This time the lead and builder worked together for about <button class="jt ev" data-card="first-packet" type="button">31 seconds</button>. The game came back 36 seconds sooner.</p><p>The builder’s part passed all eleven checks. Then the lead let the game play. It broke as soon as the first blue packet appeared.</p><p>The lead fixed it and added a twelfth check. The computer had reported success even as the game broke. We gave a part of Nirry called the Watcher the job of spotting things like that.</p><div class="learned">We’d tested the rules of the game without playing long enough for the first thing to happen.</div></div>
 </section>
 <section class="phase" id="p16">
-<p class="ph-k"><span class="n">16</span> Dec 20</p>
+<p class="ph-k"><span class="n">16</span> Dec 20–21</p>
 <h2>How could I tell who helped?</h2>
 <p class="ph-lede">I wanted to see a team do something that would be hard for one model. First I had to work out how to tell whether one teammate’s answer made a difference to another.</p>
 <div class="entry" id="nirry-blackout"><p class="when">Dec 20</p><h3>Ten specialists, no messages</h3><p>After the arcade game I wanted a job big enough for one worker to need another.</p><figure class="exchange"><div class="ask"><p class="who">I asked</p><blockquote><p>We should design tests that check things our previous benchmarks don't really test.</p></blockquote></div>
@@ -716,6 +716,17 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>I could look up a method, see how it related to another one and follow the links back to the papers. I couldn’t open it and read the books or articles a model had learned from.</p>
 <p>That gave me a use for our own test results. Take <a href="/experiments/#switchboard-1017">the two ways we let our writers talk</a>. Both teams finished with working programs on all three tasks. When the writers could talk directly, the second writer got the first attempt right three times. When everything went through the lead, that happened once.</p>
 <p>If I’d kept only the final score, I’d have written down a tie. I asked Codex to start a Collaboration Index for Nirry so I could look up who helped, what they had to work with and what happened on the first try. We only tried each task once with each team. I’d want to repeat them before picking a winner.</p>
+</div>
+<div class="entry" id="nirry-comparable-runs">
+<p class="when">Dec 21</p><h3>Why weren’t 42 runs enough?</h3>
+<p>I wanted to see who could pick a better team of AI models. I could choose the team myself, let Nirry use our <a href="/experiments/#switchboard-1017">earlier experiments</a>, or let it also look at what had worked on the project in front of me.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I asked <span>· Dec 20</span></p><blockquote><p>Afterwards, let's design a real-world benchmark to test our intelligent and adaptive team assembly against a manually assembled team.</p></blockquote></div>
+<div class="reply"><p class="who">Astra</p><blockquote><p>Our existing 42 workspaces contain only one run each, so calibration is particularly important. If adaptive assembly produces no meaningful changes, we'll pause before funding redundant comparisons.</p></blockquote></div>
+</figure>
+<p>Each project had its own history. If one team fixed a clock and another built a game, what would that tell me about which team to pick for the next clock problem?</p>
+<p>Here’s what Astra meant by calibration. Give two teams the same few jobs in one project. Check their work. Then see whether those results change who Nirry picks for a fresh job.</p>
+<div class="learned">Before paying to compare two recommendations, I can put the names side by side. If both pick the same team, the project history hasn’t changed the choice. We haven’t measured any savings yet.</div>
 </div>
 </section>
 <section class="phase" id="now">
