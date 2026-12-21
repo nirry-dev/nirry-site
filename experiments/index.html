@@ -47,16 +47,18 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1020">
-<div class="meta">21 DEC 2026 <strong>$1.256896390 · 5 of 12 runs · ongoing</strong></div>
+<div class="meta">21 DEC 2026 <strong>$3.420981825 · 12 paid runs · complete</strong></div>
 <h2>Team selection · 1020</h2>
 <p class="question">If we give two builders separate files, will both get to work?</p>
 <p>In <a href="#assembly-1019">the first trial series</a>, the lead wrote every Python report itself. This time we gave each builder a specific job and started with fresh project histories. Sonnet 5.5 led and reviewed the work. We switched between Haiku 5.5 and Sonnet 5.5 for the builders or the Swift auditor.</p>
 <h3>What the teams received</h3>
-<p><strong>Python.</strong> Two starter files, a test script and sample records. One builder had to count assignments and interruptions. The other had to read the records and print the results. The brief showed what two assignments with one interruption should produce. It also asked for grouped reports and batches of records, so costs aren’t directly comparable with the simpler first round.</p>
-<p><strong>Swift.</strong> Using Nirry’s study reader and a test script, the teams had to count results with no grade or find a study by its exact ID. This time the reviewer also got the original file so it could check how the new code fit.</p>
+<p><strong>Python.</strong> Two starter files, a test script and sample records. One builder had to count assignments and interruptions. The other had to read the records and print the results. The brief showed what two assignments with one interruption should produce. Other tasks asked the team to count current checks or add up accepted and returned decisions. The brief also asked for grouped reports and batches of records, so costs aren’t directly comparable with the simpler first round.</p>
+<p><strong>Swift.</strong> Using Nirry’s study reader and a test script, the teams had to count results with no grade, find a study by its exact ID or list unique tasks alphabetically for one mode. This time the reviewer also got the original file so it could check how the new code fit.</p>
 <h3>What happened</h3>
-<p>On the interruption task, the lead with Haiku builders called both of them and a tester. The lead with Sonnet builders called only a tester. Both reports passed the supplied and hidden tests, but neither cleared review. One attempt per team can’t tell us whether the model choice explains the difference.</p>
-<p>All 5 completed runs passed the independent tests in 379.14 seconds of combined run time. “Held” means Nirry didn’t accept the work. These runs give Nirry examples to learn from before we check whether it recommends a different team.</p>
+<p><strong>Three of six Python teams used both builders.</strong> The other three called only a tester. On the interruption task, both Haiku builders worked, while neither Sonnet builder did. Both reports passed the independent tests. Nirry held one because it couldn’t read the reviewer’s evidence and the other because the reviewer objected to examples from unrelated tasks.</p>
+<p><strong>One bug got past review.</strong> The report built by Haiku to total decisions accepted an empty group name or a number in the overall summary, then rejected the same input when asked to group the results. Nirry approved it. A separate hidden test caught the inconsistency.</p>
+<p>Nirry accepted 10 of 12 runs. Eleven passed the independent tests. Nine did both, including all six Swift runs. The app’s Assembly Monitor counted eight because it also excluded two accepted runs with unresolved warnings. The runs took 1088.30 seconds combined and cost $3.42, including $0.61 for review.</p>
+<p><strong>Did the new results change the teams?</strong> All six follow-up proposals stayed the same. On Swift, both auditors passed three times and the existing Haiku choice already cost less per successful run. Too few Python runs qualified to compare builders. No follow-up teams ran, so we can’t estimate savings against teams chosen by hand.</p>
 <details><summary>Paid runs · proposed role and helpers actually used</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>42.11</td><td>$0.124707870</td><td>11</td><td>Pass</td><td>Accepted</td></tr>
@@ -64,6 +66,13 @@
 <tr><td>Interrupted assignments</td><td>Haiku builders</td><td>2 builders, Tester</td><td>123.77</td><td>$0.403981120</td><td>23</td><td>Pass</td><td>Held</td></tr>
 <tr><td>Interrupted assignments</td><td>Sonnet builders</td><td>Tester</td><td>142.38</td><td>$0.384422300</td><td>18</td><td>Pass</td><td>Held</td></tr>
 <tr><td>Study lookup</td><td>Sonnet auditor</td><td>Auditor</td><td>37.62</td><td>$0.174696100</td><td>10</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Study lookup</td><td>Haiku auditor</td><td>Auditor</td><td>49.77</td><td>$0.128920755</td><td>11</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Current checks</td><td>Sonnet builders</td><td>Tester</td><td>143.18</td><td>$0.419084000</td><td>17</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Current checks</td><td>Haiku builders</td><td>Tester</td><td>137.47</td><td>$0.369008100</td><td>16</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Sorted tasks</td><td>Haiku auditor</td><td>Auditor</td><td>54.37</td><td>$0.152557620</td><td>16</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Sorted tasks</td><td>Sonnet auditor</td><td>Auditor</td><td>43.03</td><td>$0.186338700</td><td>11</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Decision totals</td><td>Haiku builders</td><td>2 builders, Tester</td><td>144.14</td><td>$0.469227760</td><td>31</td><td>Fail</td><td>Accepted</td></tr>
+<tr><td>Decision totals</td><td>Sonnet builders</td><td>2 builders, Tester</td><td>137.20</td><td>$0.438948500</td><td>25</td><td>Pass</td><td>Accepted</td></tr>
 </tbody></table></div></details>
 <div id="assembly-1020-snapshots">
 <h3>Interrupted assignments · Haiku builders · Nirry for Mac (unreleased)</h3>
