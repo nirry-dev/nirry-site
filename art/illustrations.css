@@ -21,19 +21,19 @@
   body:has(.opening,.archive,.latest,.shelf) {
     isolation:isolate;
     --portrait:url(backdrop.webp);
-    --title-edge:clamp(176px,57vw,330px);
+    --title-edge:clamp(216px,70vw,386px);
   }
-  body:has(.opening) {--title-edge:clamp(190px,62vw,340px)}
+  body:has(.opening) {--title-edge:clamp(212px,67vw,370px)}
   body:has(.archive) {--portrait:url(experiments-scene.webp)}
   body:has(.latest) {--portrait:url(journey-scene.webp);--title-edge:clamp(222px,74vw,401px)}
-  body:has(.shelf) {--portrait:url(projects-scene.webp);--title-edge:clamp(156px,50vw,290px)}
+  body:has(.shelf) {--portrait:url(projects-scene.webp);--title-edge:clamp(190px,61vw,350px)}
   body:has(.opening,.archive,.latest,.shelf)::after {
     content:"";
     position:fixed;
     inset:0;
     z-index:-1;
     pointer-events:none;
-    background:var(--portrait) 32% 60px / 127vw auto no-repeat;
+    background:var(--portrait) 32% 60px / 119vw auto no-repeat;
     mix-blend-mode:screen;
     opacity:.82;
     mask-image:linear-gradient(transparent 60px,#000 163px);
@@ -111,7 +111,7 @@
     z-index:-1;
     pointer-events:none;
     background:url(backdrop.webp) calc(100% + 17vh) top / auto 110vh no-repeat;
-    mask-image:linear-gradient(to right, transparent 37%, #000 72%);
+    mask-image:linear-gradient(to right, transparent max(37%,100% - 89vh), #000 max(72%,100% - 68vh));
     mix-blend-mode:screen;
     opacity:.74;
   }
@@ -136,7 +136,7 @@
   }
   #net {mask-image:linear-gradient(to right,black 25%,transparent 74%)}
   .hero .shelf a {background:linear-gradient(125deg,#101820dc,#090c12bd);backdrop-filter:blur(4px)}
-  .hero .shelf {margin-top:max(30px,calc(34vh - 260px))}
+  .hero .shelf {margin-top:max(42px,calc(44vh - 260px))}
   /* Match the header and footer to the offset content column. */
   body:has(.shelf,.latest) .shell {
     margin-left:min(max(4%,50% - 790px),max(0px,50% - 560px));
@@ -157,7 +157,22 @@
   main:has(.latest)::before {top:465px}
   main:has(.shelf)::before {top:calc(34vh + 290px)}
   main:has(.opening)::before {top:calc(38vh + 418px)}
+  /* Frame the glasses and hands above the first row of panels. */
+  @media (max-width:1799px), (max-aspect-ratio: 17/10) {
+    body:has(.opening,.archive,.shelf)::after {
+      mask-image:linear-gradient(to right, transparent max(37%,100% - 78vh), #000 max(68%,100% - 60vh)),linear-gradient(black 72%,transparent 91%);
+      mask-composite:intersect;
+      background-size:auto 96vh;
+      background-position-y:-5vh;
+    }
+    .welcome {margin-top:max(134px,32vh)}
+    main > .intro {min-height:51vh}
+    main:has(.archive)::before {top:calc(51vh - 95px)}
+  }
   @media (min-width:1800px) and (min-aspect-ratio: 17/10) {
+    body:has(.opening)::after {background-position-x:calc(100% + 21vh)}
+    main > .intro {min-height:47vh}
+    main:has(.archive)::before {top:calc(47vh - 90px)}
     .welcome {margin-top:16vh}
     main:has(.opening)::before {top:calc(26vh + 418px)}
   }
