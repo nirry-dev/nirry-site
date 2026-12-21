@@ -35,24 +35,33 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive"><aside><small>Studies</small><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard-1017">
-<div class="meta">20 DEC 2026 <strong>$0.336929 · 16 of 20 trials · ongoing</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.430615 · 20 trials</strong></div>
 <h2>Switchboard · 1017</h2>
 <p class="question">Who answers a question when the teammate with the answer has already finished?</p>
 <div class="brief"><div><h3>Task</h3>One writer encodes a clock reading. Another sorts it into a group. On lane 0, the sensor sends 31 for tick 2. The second writer must recover 2 and put it in group −1. An older worksheet gives the wrong rule.</div>
 <div><h3>Supplied materials</h3>Two starter files, a public check and separate instructions for each role. The first writer has the current formula. The second has the rounding rule. Only the Conflict task adds the outdated worksheet. <a href="#switchboard">See the formulas ↓</a></div></div>
-<p>All 16 finished trials passed the independent checks and received approval. Haiku 5.5 wrote the code. Sonnet 5.5 reviewed it with a rule and a worked example, without seeing the hidden tests. The separate grader checked 1,000 inputs across four lanes. The trials took 595.09 seconds in total, including review and excluding grading.</p>
+<p>19 of 20 trials passed the independent checks and received approval. Haiku 5.5 wrote the code. Sonnet 5.5 reviewed it with a rule and a worked example, without seeing the hidden tests. The separate grader checked 1,000 inputs across four lanes. The trials took 779.57 seconds in total, including review and excluding grading. Costs use recorded cloud usage and haven’t been checked against the provider’s bill.</p>
 <h3>What happens to the unanswered question?</h3>
-<p>We asked the first writer to leave the rule in a note and finish without answering questions. In <b>Early</b>, the lead was asked to collect that note before starting the second writer. In <b>Together</b>, the lead was asked to start both at once. These are requested timings. With forwarding <b>on</b>, Nirry can pass an unanswered question to the lead. With it <b>off</b>, the second writer can still ask the lead separately.</p>
-<p>In the first Early pair, Nirry forwarded one question and the lead answered it. Both versions passed. One pair can show that a question reached the lead, but it can’t tell us how often forwarding improves the answer.</p>
+<p>We asked the first writer to leave the rule in a note and finish without answering questions. In <b>Early</b>, the lead was asked to collect that note before starting the second writer. In <b>Together</b>, the lead was asked to start both at once. In all four Early trials, the question came after the first writer finished. In all four Together trials, it came before. With forwarding <b>on</b>, Nirry can pass an unanswered question to the lead. With it <b>off</b>, the second writer can still ask the lead separately.</p>
+<p>With forwarding on, the lead received all four original questions and answered three in the same conversation. The second writer made just one separate request to the lead, down from five. Yet only three of those four teams passed, compared with all four with forwarding off. We tried each setup once, so we can’t tell which is more reliable.</p>
+<details><summary>Inside Nirry · the forwarding setting</summary>
+<figure style="margin:20px 0"><img src="images/forwarding.webp" width="724" height="1326" loading="lazy" style="width:min(100%,362px);height:auto;border-radius:9px" alt="Nirry Collaboration settings with forwarding of unanswered questions to the lead turned on">
+<figcaption><p>Unreleased Nirry preview with sample data. Forwarding keeps the original time limit.</p></figcaption></figure></details>
+<p><strong>Why one team failed.</strong> The second writer sent the word “placeholder” and later asked the real question separately. The lead tried to reply three times without saying which question it meant. Neither question got an answer. The writer never edited the file, the hidden checks failed and Nirry recorded no review decision.</p>
+<p><strong>Offline follow-up.</strong> After a change to ignore empty stand-ins and clarify which question needs a reply, Nirry matched the saved answers to the right questions. The team hasn’t repeated the paid trial. Its failure still counts.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Exchange</td><td>Early · off</td><td>47.00</td><td>$0.023221</td><td>20</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Exchange</td><td>Early · on</td><td>45.41</td><td>$0.022787</td><td>19</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Conflict</td><td>Together · off</td><td>45.97</td><td>$0.023792</td><td>23</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Conflict</td><td>Together · on</td><td>52.25</td><td>$0.024988</td><td>19</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Exchange</td><td>Together · on</td><td>39.38</td><td>$0.022322</td><td>15</td><td>Fail</td><td>No decision</td></tr>
+<tr><td>Exchange</td><td>Together · off</td><td>43.11</td><td>$0.023910</td><td>21</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Early · on</td><td>52.69</td><td>$0.023873</td><td>21</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Early · off</td><td>49.30</td><td>$0.023580</td><td>21</td><td>Pass</td><td>Merge</td></tr>
 </tbody></table></div>
 <details><summary>12 repeat trials · $0.242141 included above</summary>
 <p>We repeated <a href="#switchboard-1016">the previous 12 setups</a> with fresh paid calls. Solo had one writer. Focused added a read-only helper. Relay sent work through a lead. Direct let the two writers contact each other. Independent used the raw tick. Exchange and Conflict required decoding it.</p>
-<p>All 12 final programs passed. In both the Exchange and Conflict Relay trials, the second writer handed back a report without code. The final score alone would have missed that difference.</p>
+<p>All 12 final programs passed. The second writer’s first submission was correct in three of the Direct trials and one of the Relay trials. In both the Exchange and Conflict Relay trials, the second writer handed back a report without code. The final score alone would have missed that difference.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>14.92</td><td>$0.014286</td><td>4</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>32.08</td><td>$0.019054</td><td>11</td><td>Pass</td><td>Merge</td></tr>
