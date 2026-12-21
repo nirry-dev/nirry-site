@@ -457,6 +457,10 @@
     <button type="button" class="zoom">Zoom in</button>
     <button type="button" class="close" autofocus>Close ×</button>
   </div>
+  <div class="viewer-pair" hidden>
+    <button type="button">Swarm</button>
+    <button type="button">Terminal</button>
+  </div>
   <div class="viewer-pane" tabindex="0" role="region" aria-label="Screenshot"><img alt=""></div>
 </dialog>
 <script>
@@ -471,6 +475,57 @@
     pane.scrollLeft = photo.width * x - pane.clientWidth / 2;
     pane.scrollTop = photo.height * y - pane.clientHeight / 2;
   }
+  const chooser = viewer.querySelector('.viewer-pair');
+  const buttons = [...chooser.querySelectorAll('button')];
+  let images = [], current = 0, touch;
+  function show(index, point) {
+    if (!images[index]) return;
+    current = index;
+    const image = images[index];
+    const width = image.naturalWidth || Number(image.getAttribute('width'));
+    photo.width = width;
+    photo.height = image.naturalHeight || Number(image.getAttribute('height'));
+    photo.src = image.src;
+    photo.style.setProperty('--detail-width', width / 2 + 'px');
+    photo.alt = image.alt;
+    viewer.querySelector('a').href = image.src;
+    chooser.hidden = images.length !== 2;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    if (!viewer.open) viewer.showModal();
+    const enlarged = point ? pane.clientWidth < 760 && width > pane.clientWidth
+      : photo.classList.contains('enlarged');
+    setZoom(enlarged, point?.x, point?.y);
+  }
+  buttons.forEach((button, i) => button.onclick = () => show(i));
+  viewer.addEventListener('keydown', event => {
+    if (chooser.hidden || event.target === pane) return;
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
+  });
+  // A flick switches views. Slower drags pan. Vertical scrolling and pinch zoom stay native.
+  pane.addEventListener('touchstart', event => {
+    touch = null;
+    if (chooser.hidden || event.touches.length !== 1) return;
+    const {clientX:x, clientY:y} = event.touches[0];
+    touch = {x, y, time:event.timeStamp, left:pane.scrollLeft};
+  }, {passive:true});
+  pane.addEventListener('touchmove', event => {
+    if (!touch || event.touches.length !== 1) return;
+    pane.scrollLeft = touch.left + touch.x - event.touches[0].clientX;
+  }, {passive:true});
+  pane.addEventListener('touchcancel', () => { touch = null; });
+  pane.addEventListener('touchend', event => {
+    const start = touch;
+    touch = null;
+    if (!start || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    const next = current + (dx < 0 ? 1 : -1);
+    if (!images[next] || Math.abs(dx) < Math.max(50, 1.7 * Math.abs(dy))) return;
+    if (pane.scrollWidth > pane.clientWidth && event.timeStamp - start.time > 330) return;
+    if (event.cancelable) event.preventDefault();
+    show(next);
+  }, {passive:false});
   zoom.onclick = () => setZoom(!photo.classList.contains('enlarged'));
   photo.onclick = event => setZoom(!photo.classList.contains('enlarged'),
     event.offsetX / photo.width, event.offsetY / photo.height);
@@ -494,17 +549,12 @@
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      photo.src = link.href;
-      const width = image.naturalWidth || Number(image.getAttribute('width'));
-      photo.style.setProperty('--detail-width', width / 2 + 'px');
-      photo.alt = image.alt;
-      viewer.querySelector('a').href = link.href;
-      viewer.showModal();
-      // Open on the tapped detail when the whole image would be too small to read.
+      const pair = image.closest('.run-snapshots');
+      images = pair ? [...pair.querySelectorAll('img')] : [image];
       const rect = image.getBoundingClientRect();
-      const enlarge = pane.clientWidth < 760 && width > pane.clientWidth;
-      setZoom(enlarge, event.detail ? (event.clientX - rect.left) / rect.width : .5,
-        event.detail ? (event.clientY - rect.top) / rect.height : .5);
+      show(images.indexOf(image), event.detail ? {
+        x:(event.clientX - rect.left) / rect.width, y:(event.clientY - rect.top) / rect.height
+      } : {});
     };
   }
 }

@@ -119,3 +119,11 @@ html:has(.image-viewer[open]){overflow:hidden}
   .viewer-pane{height:78dvh}
   .viewer-pane img.enlarged{width:max(100%,var(--detail-width))}
 }
+.viewer-pair:not([hidden]){display:flex;border-bottom:1px solid var(--rule)}
+.viewer-pair button{flex:1;background:none;border:0;border-bottom:2px solid transparent;min-height:44px;color:var(--dim);font:500 13px var(--mono);cursor:pointer}
+.viewer-pair button[aria-pressed=true]{color:var(--teal);border-color:currentColor;background:#102021}
+.viewer-pair button:focus-visible{outline-offset:-4px}
+.viewer-pane img:not(.enlarged){width:auto;height:auto}
+.viewer-pane img.enlarged{height:auto}
+.viewer-pair:not([hidden]) + .viewer-pane{max-height:calc(96dvh - 106px)}
+.viewer-pair:not([hidden]) + .viewer-pane{touch-action:pan-y pinch-zoom}
