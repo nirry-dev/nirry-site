@@ -57,54 +57,73 @@
   .hero .latest::before {width:74px;left:1px;bottom:calc(50% - 37px)}
 }
 
-/* Large screens use one scene behind the page, in place of the spot art. */
+/* Full-height artwork stays behind the reading surface as it scrolls. */
 @media screen and (min-width:1024px) {
-  body:has(.opening, .archive, .latest, .shelf) {isolation:isolate}
+  body:has(.opening, .archive, .latest, .shelf) {isolation:isolate;min-height:100vh}
   body:has(.opening, .archive, .latest, .shelf)::after {
     content:"";
-    position:absolute;
+    position:fixed;
+    inset:0;
     z-index:-1;
     pointer-events:none;
-    top:0;
-    right:0;
-    width:clamp(480px,44vw,740px);
-    aspect-ratio:1;
-    background:url(backdrop.webp) center / cover no-repeat;
-    mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(#000 48%,transparent 96%);
-    mask-composite:intersect;
+    background:url(backdrop.webp) calc(100% + 17vh) top / auto 110vh no-repeat;
+    mask-image:linear-gradient(to right, transparent 37%, #000 72%);
     mix-blend-mode:screen;
-    opacity:.65;
+    opacity:.74;
   }
   .welcome::before, .hero .shelf::before, main > .intro::before, .hero .latest::before {content:none}
   .hero .latest {padding-left:20px}
-  .opening {align-items:start;padding-top:clamp(90px,8vw,144px);padding-bottom:64px}
-  .welcome {margin-top:clamp(122px,12vw,205px)}
-  .welcome .instrument {background:rgba(10,16,23,.86);backdrop-filter:blur(8px)}
-  main > .intro p {width:61%}
+  .opening {align-items:start;padding-block:clamp(68px,10vh,126px) 60px}
+  .welcome {margin-top:max(134px,28vh)}
+  .welcome .instrument {background:rgba(8,14,21,.75);backdrop-filter:blur(5px)}
+  main > .intro p {width:56%}
   body:has(.archive)::after {
     background-image:url(experiments-scene.webp);
-    width:min(48vw,730px);
-    mask-image:linear-gradient(to right,transparent,#000 25%),linear-gradient(#000 40%,transparent 67%);
+    background-position:calc(100% + 18vh) top;
   }
   body:has(.latest)::after {
     background-image:url(journey-scene.webp);
-    width:min(42vw,790px);
-    mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(#000 62%,transparent 98%);
+    background-position:calc(100% + 15vh) top;
   }
-  .hero:has(.latest) .lede {max-width:min(62ch,55vw)}
+  .hero:has(.latest) .lede {max-width:min(62ch,51vw)}
   body:has(.shelf)::after {
     background-image:url(projects-scene.webp);
-    top:50px;
+    background-position:calc(100% + 13vh) top;
     z-index:1;
-    width:clamp(510px,45vw,610px);
-    mask-image:linear-gradient(to right,transparent,#000 19%),linear-gradient(#000 45%,transparent 90%);
   }
-  /* On ultrawide displays the portrait clears the cards entirely. */
-  @media (min-width:2150px) {
-    body:has(.opening, .archive, .latest, .shelf)::after {width:min(40vw,1100px)}
-    .welcome {margin-top:80px}
+  #net {mask-image:linear-gradient(to right,black 25%,transparent 74%)}
+  .hero .shelf a {background:linear-gradient(125deg,#101820dc,#090c12bd);backdrop-filter:blur(4px)}
+  .hero .shelf {margin-top:max(30px,calc(34vh - 260px))}
+  /* Match the header and footer to the offset content column. */
+  body:has(.shelf,.latest) .shell {
+    margin-left:min(max(4%,50% - 790px),max(0px,50% - 560px));
   }
-}
-@media screen and (min-width:1024px) {
-  #net {mask-image:radial-gradient(ellipse 38vw 460px at 80% 160px, transparent 40%, black 98%)}
+  body:has(.opening,.archive) .wrap {margin-left:max(5%,50% - 770px)}
+  main.wrap:has(.opening,.archive) {position:relative;isolation:isolate}
+  main:has(.opening,.archive,.shelf,.latest)::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    z-index:-1;
+    inset:0 clamp(-6%,580px - 50vw,0px) 0 0;
+    background:linear-gradient(to right,transparent 12%,#07090de8 56%,#07090de8 94%,transparent);
+    mask-image:linear-gradient(transparent,black 130px);
+  }
+  main.wrap:has(.opening,.archive)::before {right:max(-6%, -4vw)}
+  main:has(.archive)::before {top:230px}
+  main:has(.latest)::before {top:465px}
+  main:has(.shelf)::before {top:calc(34vh + 290px)}
+  main:has(.opening)::before {top:calc(38vh + 418px)}
+  @media (min-width:1800px) and (min-aspect-ratio: 17/10) {
+    .welcome {margin-top:16vh}
+    main:has(.opening)::before {top:calc(26vh + 418px)}
+  }
+  @media (max-aspect-ratio: 7/5) {
+    body:has(.opening, .archive, .latest, .shelf)::after {
+      background-size:auto 105vh;
+      background-position:calc(100% + 65vh - 30vw) top;
+    }
+    .hero:has(.latest) .lede {max-width:48vw}
+    main > .intro p {width:52%}
+  }
 }
