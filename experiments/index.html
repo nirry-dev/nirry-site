@@ -45,8 +45,41 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="ledger-relay">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="ledger-1027">
+<div class="meta">21 DEC 2026 <strong>$1.8558547 · 7 of 30 runs · ongoing</strong></div>
+<h2>Ledger Relay · 1027</h2>
+<p class="question">Can an AI team pick up where it left off when work stops halfway through a job?</p>
+<p>We started a fresh series with the monthly invoice task from <a href="#ledger-relay">the first five trials</a>. Those earlier charges and results are separate. Each new run gets a Python starter file, written rules, a worked sale and refund, and tests the builders can run themselves. One rule asks the program to count a repeated sale only once. Another asks it to reject a refund if the original sale is missing.</p>
+<p>Claude Sonnet 5.5 works alone or fills seven roles. Five builders each own a file, a lead puts the files together and an auditor checks the work without editing it. A separate grader tries 291 cases on each finished program.</p>
+<h3>Before any interruptions</h3>
+<p>All five programs passed the supplied tests and the independent checks. Solo was fastest and cheapest at 21 seconds and about seven cents. <strong>Nirry accepted four of the five.</strong> In run 5, the export builder’s check hit unfinished starter code in another file. The combined program worked, but the builder’s handoff still needed verification.</p>
+<h3>Restarting from a saved step</h3>
+<p>We interrupted teams after they saved a checked piece of work. Solo and lead collection have no equivalent stopping point, so they serve as uninterrupted comparisons. Run 6 resumed and passed both reviews. Run 7 also resumed and passed the supplied and independent tests. Nirry held it because the statement builder still needed to verify its inputs and delivery.</p>
+<details><summary>Paid runs · time, cost and checks</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Test</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Requests</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<tr><td>1</td><td>Baseline</td><td>Solo</td><td>20.969</td><td>$0.0660350</td><td>4</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>2</td><td>Baseline</td><td>Early sharing</td><td>61.016</td><td>$0.3802733</td><td>25</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>3</td><td>Baseline</td><td>Checked stages</td><td>54.557</td><td>$0.2433765</td><td>23</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>4</td><td>Baseline</td><td>Sharing with example</td><td>66.704</td><td>$0.2676132</td><td>24</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>5</td><td>Baseline</td><td>Lead collects</td><td>72.327</td><td>$0.3945614</td><td>30</td><td>Held</td><td>291/291</td></tr>
+<tr><td>6</td><td>Restart</td><td>Early sharing</td><td>56.377</td><td>$0.2258305</td><td>23</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>7</td><td>Restart</td><td>Checked stages</td><td>74.540</td><td>$0.2781648</td><td>31</td><td>Held</td><td>291/291</td></tr>
+</tbody></table></div></details>
+<div id="ledger-1027-snapshots">
+<h3>Run 5 · lead collects files · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/ledger-1027-swarm.webp"><img src="images/ledger-1027-swarm.webp" width="2200" height="1480" loading="lazy" alt="Seven connected roles with a warning about the export builder under the map."></a>
+<figcaption><strong>Swarm</strong> · The saved activity shows a passing check on the lead’s copy followed by a warning about the export file.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/ledger-1027-terminal.webp"><img src="images/ledger-1027-terminal.webp" width="2200" height="1480" loading="lazy" alt="Export shows an incomplete handoff while the lead reports five changed files."></a>
+<figcaption><strong>Terminal</strong> · The lower left panel shows why Nirry held approval. The independent grader separately passed all 291 cases.</figcaption>
+</figure>
+</div></div>
+</article>
+<article id="ledger-relay">
 <div class="meta">21 DEC 2026 <strong>$1.2158515 · 5 runs · first round complete</strong></div>
 <h2>Ledger Relay</h2>
 <p class="question">If five builders share their files, do the copies arrive while anyone can still use them?</p>
