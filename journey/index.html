@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#nirry-comparable-runs">
+<a class="latest" href="#nirry-three-counts">
 <span>Latest entry · Dec 21</span>
-<strong>Why weren’t 42 runs enough?</strong>
+<strong>How many passed? 12, six or two?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -728,6 +728,17 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>Here’s what Astra meant by calibration. Give two teams the same few jobs in one project. Check their work. Then see whether those results change who Nirry picks for a fresh job.</p>
 <p>Then we <a href="/experiments/#assembly-1019">tried it 12 times</a>. On six of those runs we changed which model was available to write a report. Every time, the lead wrote it and asked someone else to test it. Neither of the two writers we wanted to compare got a turn.</p>
 <div class="learned">I’d been looking at who was on the team. I needed to check who actually did the work. With or without the new history, Nirry picked the same teams for all six follow-up jobs. We stopped there, so I still don’t know if it can beat my picks or save money.</div>
+</div>
+<div class="entry" id="nirry-three-counts">
+<p class="when">Dec 21</p><h3>How many passed? 12, six or two?</h3>
+<p>I had three different counts for the same <a href="/experiments/#assembly-1022">12 attempts at writing a reporting tool</a>. Before paying for another round, I asked Astra to look back at what we’d built.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I wrote</p><blockquote><p>… check for any gaps created by the recent buildout stages.</p></blockquote></div>
+<div class="reply"><p class="who">Astra</p><blockquote><p>The application, Monitor and independent grader can reach different conclusions.</p></blockquote></div>
+</figure>
+<p>Take the job of counting how many checks were current. The team got the count right. In the run with two Haiku builders, Nirry still showed a warning about the second builder’s work. Did the report work? Yes. Could Nirry confirm that the builder had finished all the checks? That was still open.</p>
+<p>All 12 reports passed the independent tests. Nirry also checked what each builder handed in and accepted six. Its Monitor, the screen that tracks team results, marked just two as verified. The other four accepted runs still had warnings for the lead.</p>
+<div class="learned">Now when I see a green check, I want to know exactly what it covers. I can test a finished report by giving it a few records and checking the answer. Finding out whether each teammate did their part takes a different kind of evidence.</div>
 </div>
 </section>
 <section class="phase" id="now">
