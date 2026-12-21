@@ -101,3 +101,6 @@ blockquote{border-left:2px solid var(--teal);margin:22px 0;padding:4px 20px;colo
 nav{font-size:9px;letter-spacing:0}
 .lype{padding:3px 5px}
 }
+@media(max-width:840px){nav{gap:12px;letter-spacing:.02em}}
+@media(max-width:670px){nav{gap:3px}}
+@media(max-width:460px){.mast .lype{position:absolute;right:5%;top:9px}.mast nav{font-size:clamp(9px,2.75vw,12px)}}

@@ -22,7 +22,7 @@ CHECKS = [
 ]
 # Strings a check may match that are fine on the page. Keep each with its reason.
 ALLOW = {
-    "e-mail address": {"info@nirry.net"},  # the site's own contact address
+    "e-mail address": {"info@nirry.net", "requests@nirry.net"},  # public contact addresses
     "source file name": {"publish-check.py"},  # this check, named in the page's own how-to comment
 }
 CSS_VAR = re.compile(r"var\(--|--[a-z][\w-]*\s*:|--jv-|--fg|--bg|--line|--muted|--accent")
