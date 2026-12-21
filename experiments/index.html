@@ -46,7 +46,7 @@
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard-1017">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="switchboard-1017">
 <div class="meta">20 DEC 2026 <strong>$0.430615 · 20 trials</strong></div>
 <h2>Switchboard · 1017</h2>
 <p class="question">Who answers a question when the teammate with the answer has already finished?</p>
@@ -71,6 +71,19 @@
 <tr><td>Conflict</td><td>Early · on</td><td>52.69</td><td>$0.023873</td><td>21</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Conflict</td><td>Early · off</td><td>49.30</td><td>$0.023580</td><td>21</td><td>Pass</td><td>Merge</td></tr>
 </tbody></table></div>
+<div id="switchboard-1017-snapshots">
+  <h3>Exchange · Together · forwarding on · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/switchboard-1017-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm linking the lead to Source, Sink and a reviewer, with a failed check in the lower right.">
+      <figcaption><strong>Swarm</strong> · The two writers started together. Source left a note, but Sink never got an answer to its question.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/switchboard-1017-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing Sink stopped, an incomplete handoff and a warning about missing evidence.">
+      <figcaption><strong>Terminal</strong> · Sink stopped without editing the file. The reviewer wrote “don’t merge”, but Nirry couldn’t verify the objection.</figcaption>
+    </figure>
+  </div>
+</div>
 <details><summary>12 repeat trials · $0.242141 included above</summary>
 <p>We repeated <a href="#switchboard-1016">the previous 12 setups</a> with fresh paid calls. Solo had one writer. Focused added a read-only helper. Relay sent work through a lead. Direct let the two writers contact each other. Independent used the raw tick. Exchange and Conflict required decoding it.</p>
 <p>All 12 final programs passed. The second writer’s first submission was correct in three of the Direct trials and one of the Relay trials. In both the Exchange and Conflict Relay trials, the second writer handed back a report without code. The final score alone would have missed that difference.</p>
@@ -112,6 +125,19 @@
 <tr><td>Conflict</td><td>Relay</td><td>41.40</td><td>$0.022171</td><td>15</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Conflict</td><td>Direct</td><td>40.87</td><td>$0.024361</td><td>22</td><td>Pass</td><td>Merge</td></tr>
 </tbody></table></div>
+<div id="switchboard-1016-snapshots">
+  <h3>Conflict · Focused · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/switchboard-1016-swarm.webp" width="2200" height="1480" loading="lazy" alt="Three roles on the Swarm map, with the lead between an auditor and a reviewer.">
+      <figcaption><strong>Swarm</strong> · One model wrote the code. The auditor could read the files and advise the lead.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/switchboard-1016-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing two successful checks for the lead and a merge verdict in the reviewer panel.">
+      <figcaption><strong>Terminal</strong> · The reviewer recommended accepting this version. It also passed the independent checks.</figcaption>
+    </figure>
+  </div>
+</div>
 <details><summary>Inside Nirry · what the reviewer sees</summary>
 <figure style="margin:20px 0"><img src="images/review-evidence.png" width="605" height="744" loading="lazy" style="width:min(100%,340px);height:auto;border-radius:9px" alt="Nirry’s Review Evidence panel with a rounding rule, a worked example and the task document selected">
 <figcaption><p>Unreleased Nirry preview with sample data. This example uses an encoded reading of 31. The independent trials above use the raw tick instead.</p></figcaption></figure></details>
@@ -146,6 +172,19 @@
 <tr><td>First</td><td>11 / 12</td><td>627.2</td><td>$0.25251</td><td>155</td><td>1</td></tr>
 <tr><td>Repeat</td><td>12 / 12</td><td>501.4</td><td>$0.26596</td><td>144</td><td>1</td></tr>
 </tbody></table></div>
+<div id="switchboard-snapshots">
+  <h3>First round · Exchange · Direct · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/switchboard-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm for the first Direct Exchange run, with Source and Sink linked to the lead alongside a reviewer.">
+      <figcaption><strong>Swarm</strong> · The writers could contact each other directly. In this run, the first question went unread.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/switchboard-terminal.webp" width="2200" height="1480" loading="lazy" alt="Separate panels for both writers and a reviewer whose verdict reads “evidence missing”.">
+      <figcaption><strong>Terminal</strong> · Both writers changed a file. The program passed, but the reviewer needed more evidence.</figcaption>
+    </figure>
+  </div>
+</div>
 <details><summary>First round · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
 </thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>31.3</td><td>$0.01439</td><td>$0.01054</td><td>—</td><td>✓</td><td>Pass</td></tr>
@@ -224,6 +263,19 @@
 <tr><td>Spec checker</td><td>10</td><td>46.67</td><td>$0.029085</td><td>19/ 19</td><td>fix first</td></tr>
 <tr><td>Builder</td><td>0</td><td>71.19</td><td>$0.030658</td><td>19/ 19</td><td>fix first</td></tr>
 </tbody></table></div>
+<div id="relay-snapshots">
+  <h3>Lead + builder · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/relay-swarm.webp" width="2200" height="1480" loading="lazy" alt="The lead connects to a builder and a reviewer, with a peak of two active at once.">
+      <figcaption><strong>Swarm</strong> · Haiku led the team. Flash Lite built the replay and Flash reviewed it.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/relay-terminal.webp" width="2200" height="1480" loading="lazy" alt="The builder panel shows two failed commands while the final review recommends merging.">
+      <figcaption><strong>Terminal</strong> · The builder hit two errors along the way. The final version passed all 18 hidden checks and earned the only approval in nine runs.</figcaption>
+    </figure>
+  </div>
+</div>
 <p>In the last six runs a Haiku 5.5 lead and clock builder worked with or without an extra reader. All six correctly chose zero. Sonnet 5.5 reviewed the changes.</p>
 <a class="more" href="/journey/#nirry-first-packet">Read the field notes ↗</a></article><article id="review">
 <div class="meta">20 DEC 2026 <strong>$2.13491 · 260 calls</strong></div>
@@ -258,6 +310,19 @@
 <tr><td>Frontier team</td><td>$2.449904</td><td>8m 08s</td><td>0</td><td>41</td><td>5</td><td>19</td><td>Caught</td></tr>
 </tbody></table></div>
 <p>Hazard density varied. The chase and pulse player scored 204, 331, 301.2, 331 and 297.2 points on average, in table order. An earlier Neon attempt hit 16,000 tokens and cost $0.241989. The full interrupted batch cost is unknown.</p>
+<div id="signal-drop-snapshots">
+  <h3>Frontier team · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/signal-drop-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the lead, builder and reviewer with $2.45 spent from a $5 budget.">
+      <figcaption><strong>Swarm</strong> · Astra led the project, Neon built the game and Fable took the review.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/signal-drop-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing a finished lead and builder beside a failed review and a spending limit warning.">
+      <figcaption><strong>Terminal</strong> · The game was playable. The remaining budget couldn’t cover the next review request.</figcaption>
+    </figure>
+  </div>
+</div>
 <details><summary>13 follow-ups · cloud and hybrid builds</summary>
 <p>The cloud lineup used a Haiku lead, Flash Lite builder and Flash reviewer. Hybrid moved building to Qwen on the PC and review to Qwen on the Mac. Costs cover cloud usage.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Team</th><th>USD</th><th>Seconds</th><th>Observation</th></tr>
 </thead><tbody>
@@ -281,11 +346,38 @@
 <h2>The first deployment</h2><p class="question">Can the app enforce a two-dollar budget through review?</p>
 <div class="brief"><div><h3>Task</h3>Write a small Python text statistics module and its unit tests.</div><div><h3>Supplied materials</h3>A team assignment, builder ownership rule, two fix rounds and a $2 ceiling. Some text edge cases were left open.</div></div>
 <p>The first request stopped after 21 seconds. The app could not verify a price and showed a green tick. List prices suggest $0.08–0.11. After repairs the team spent $0.63 in 166 seconds. Unit tests passed every round. The reviewer still wanted changes to edge cases and who edited the code.</p>
+<div id="team-snapshots">
+  <h3>Text statistics · second attempt · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/team-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the Opus lead, two builders and three separate review passes.">
+      <figcaption><strong>Swarm</strong> · The three purple points are three reviews of the same job. The team spent $0.63 of its $2 budget.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/team-terminal.webp" width="2200" height="1480" loading="lazy" alt="All three review panels say “fix first” while the lead’s verification shows a pass.">
+      <figcaption><strong>Terminal</strong> · The tests passed, yet all three reviews asked for fixes. After two rounds of changes, the team stopped.</figcaption>
+    </figure>
+  </div>
+</div>
 <a class="more" href="/journey/#first-team">Read the field notes ↗</a></article><article id="handoffs">
 <div class="meta">17 DEC 2026 <strong>Incomplete billing</strong></div>
 <h2>When review removes a warning</h2><p class="question">What happens when every teammate follows an incomplete brief?</p>
 <div class="brief"><div><h3>Task</h3>Revisit two historical bugs. In one, warn about a command too long to check while retaining the more specific warning about extra privileges.</div><div><h3>Supplied materials</h3>Old project snapshots with the fixes and regression tests withheld. A solo worker, fixed team, evidence-based team and scheduler each tried both tasks.</div></div>
-<p>All eight drafts passed the selected checks. On the warning task, all four drafts preserved the specific warning. All three team revisions removed it. An older test exposed the regression.</p><p>In a separate heading-matching test, the challenge was to accept “Check” while rejecting “Checksum” as a heading. Across three proposed fixes, reviewers predicted 13 of 18 correct cases each, with different mistakes. These were predictions from reading the patches. In the next trial, the tester rejected a valid one-line heading. On a repeat it scored 11/11, but the investigator used 2,040 of 2,048 tokens on reasoning. No usable report reached the programmer. Three replies could be verified. Earlier costs remain incomplete.</p>
+<p>All eight drafts passed the selected checks. On the warning task, all four drafts preserved the specific warning. All three team revisions removed it. An older test exposed the regression.</p>
+<div id="handoffs-snapshots">
+  <h3>Command warning · offline replay · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/handoffs-swarm.webp" width="2200" height="1480" loading="lazy" alt="Offline Swarm view showing the lead with three assigned roles. Model costs are unknown.">
+      <figcaption><strong>Swarm</strong> · The scheduler’s team included a challenger, an implementer and a reviewer. This view replays their first draft.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/handoffs-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing all four roles finished, a passing check and a request for fixes.">
+      <figcaption><strong>Terminal</strong> · The draft passed its checks, yet the reviewer asked for a change. The next version lost the more specific warning.</figcaption>
+    </figure>
+  </div>
+</div>
+<p>In a separate heading-matching test, the challenge was to accept “Check” while rejecting “Checksum” as a heading. Across three proposed fixes, reviewers predicted 13 of 18 correct cases each, with different mistakes. These were predictions from reading the patches. In the next trial, the tester rejected a valid one-line heading. On a repeat it scored 11/11, but the investigator used 2,040 of 2,048 tokens on reasoning. No usable report reached the programmer. Three replies could be verified. Earlier costs remain incomplete.</p>
 <a class="more" href="/journey/#same-mistake">Read the field notes ↗</a></article><article id="boat">
 <div class="meta">16 DEC 2026 <strong>3 video renders</strong></div>
 <h2>The paper boat</h2><p class="question">What survives the trip from a square picture to a wide video?</p>
@@ -302,6 +394,19 @@
 <h2>tinyledger</h2><p class="question">Can a stronger test suite catch a plausible bookkeeping error?</p>
 <div class="brief"><div><h3>Task</h3>Build a small ledger. Rows belonging to a transaction must agree on the date and description.</div><div><h3>Supplied materials</h3>A bookkeeping contract and assigned roles. The independent grader used 15 acceptance tests and 21 additional tests, calibrated against 40 deliberately broken solutions.</div></div>
 <p>Every broken solution failed at least one check. The first implementation passed 35/36. A fixer restored the missing consistency rule and all 36 passed. The lead spent $0.4538 of the $2 budget and requested another review.</p>
+<div id="ledger-snapshots">
+  <h3>Ledger rehearsal · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/ledger-swarm.webp" width="2200" height="1480" loading="lazy" alt="Twelve points on the ledger Swarm map, including builders, a tester, fixers and reviewers.">
+      <figcaption><strong>Swarm</strong> · Two fixers and two review passes appear around the lead. The team needed one more rule to pass all 36 checks.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/ledger-terminal.webp" width="2200" height="1480" loading="lazy" alt="The builder panels show two stopped assignments and one completed handoff. The cost display flags incomplete usage.">
+      <figcaption><strong>Terminal</strong> · Two builders stopped. The third handed its changes to the lead, who spent about $0.45.</figcaption>
+    </figure>
+  </div>
+</div>
 <a class="more" href="/journey/#p11">Read the field notes ↗</a></article><article id="pdf">
 <div class="meta">15 DEC 2026 <strong>$0.0014 · 15.6 s</strong></div>
 <h2>A sentence on page two</h2><p class="question">Did the model receive the whole document?</p>
@@ -319,6 +424,19 @@
 <tr><td>Mixed team</td><td>$5.9329</td><td>15 / 15</td></tr>
 <tr><td>Blind Fable review</td><td>$0.6836</td><td>Two findings confirmed</td></tr>
 </tbody></table></div>
+<div id="tinykv-snapshots">
+  <h3>Mixed team · main run · Nirry for Mac (unreleased)</h3>
+  <div class="run-snapshots">
+    <figure>
+      <img src="images/tinykv-swarm.webp" width="2200" height="1480" loading="lazy" alt="Ten nodes for the mixed team, including a tester, an adversary, a cross-checker and two fixers.">
+      <figcaption><strong>Swarm</strong> · The Opus lead assigned separate roles to build the store, test it and look for ways to break it.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/tinykv-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal with separate role costs, a passing check and a “fix first” review in the activity log.">
+      <figcaption><strong>Terminal</strong> · The lead’s checks passed. The reviewer still asked for fixes, and two Sonnet workers tackled ten defects.</figcaption>
+    </figure>
+  </div>
+</div>
 <details><summary>Where the $5.93 went</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Role</th><th>USD</th></tr>
 </thead><tbody>
 <tr><td>Opus lead</td><td>$1.7122</td></tr>
