@@ -47,17 +47,21 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1022">
-<div class="meta">21 DEC 2026 <strong>$1.975297765 · 5 of 12 runs · ongoing</strong></div>
+<div class="meta">21 DEC 2026 <strong>$4.371556245 · 12 runs · complete</strong></div>
 <h2>Builder jobs · 1022</h2>
-<p class="question">Can a report pass every test and still leave a builder’s job unfinished?</p>
+<p class="question">Can a report pass the original tests and still leave a builder’s job unfinished?</p>
 <p>In <a href="#assembly-1021">the previous round</a>, nine teams handed in an extra test file. We repeated the same tasks with the same independent checks. Each pair used identical instructions and starter files. One lead could choose whether to call builders. The other had to give each builder a separate file.</p>
 <h3>What the teams received</h3>
 <p>Each team got two starter files for a Python report, a test script and a description of how the two files should work together. One file calculates the totals. The other reads the records and prints the result. Only those two files should change.</p>
 <p>One task asked for a count of interrupted assignments. Another asked how many checks were current. A check marked current had to count even if it failed. The third task asked for totals of accepted and returned decisions.</p>
 <p>Sonnet 5.5 led and reviewed the work. Each team had a Sonnet tester and fixer available, plus two builders using either Haiku 5.5 or Sonnet 5.5.</p>
 <h3>What happened</h3>
-<p><strong>5 of 5 finished reports passed independent grading. 2 also cleared Nirry’s own requirements.</strong> The completed runs took 640.20 seconds combined.</p>
-<p>In the first two pairs, both voluntary teams called just a tester and Nirry accepted both reports. Both required teams used two builders. The reviewer approved their work and the hidden tests passed, yet Nirry couldn’t confirm the second builder’s handoff in either run. The tests checked the finished report. Nirry also checked whether each builder delivered their assigned part.</p>
+<p><strong>All 12 reports passed the supplied and hidden tests. Nirry accepted six.</strong> Every team delivered just the two requested files. A second grading of the saved work reproduced all 24 test results.</p>
+<p><strong>When builders were optional,</strong> the lead called only a tester in all six runs. Nirry accepted all six reports. They cost $2.02 and took 808 seconds combined.</p>
+<p><strong>When both builders were required,</strong> both contributed their files every time. The teams finished sooner in five of six pairs, taking 638 seconds combined and costing $2.35. Nirry held all six reports because the second builder’s handoff still had unresolved test output. Even in the two cases where the reviewer approved the report, Nirry couldn’t confirm that handoff.</p>
+<p>Nirry recorded six direct conversations between teammates in the required runs and none in the optional runs. The 12 runs took 1,445.62 seconds in total. The $4.37 cost includes $0.89 for review. With one try per setup, we can’t tell how often the time advantage would repeat.</p>
+<p><strong>What counted as a blank line?</strong> The prompt said to ignore blank lines. In a separate offline check, every report handled an empty line, but only four accepted a line containing just a nonbreaking space. The original tests hadn’t settled that question, so the scores stand.</p>
+<p>We replayed the three tasks against both sets of results. Nirry kept its original Sonnet recommendation in all six cases. The optional teams never called the builders, and the required teams had no qualifying runs to compare.</p>
 <details><summary>Paid runs · builders called and independent grades</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>169.21</td><td>$0.349157600</td><td>Accepted</td><td>Pass</td></tr>
@@ -65,6 +69,13 @@
 <tr><td>Current checks</td><td>Haiku</td><td>Required</td><td>2</td><td>102.76</td><td>$0.335276165</td><td>Held</td><td>Pass</td></tr>
 <tr><td>Current checks</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>141.14</td><td>$0.384254500</td><td>Accepted</td><td>Pass</td></tr>
 <tr><td>Decision totals</td><td>Sonnet</td><td>Required</td><td>2</td><td>108.55</td><td>$0.440629200</td><td>Held</td><td>Pass</td></tr>
+<tr><td>Decision totals</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>119.33</td><td>$0.323414100</td><td>Accepted</td><td>Pass</td></tr>
+<tr><td>Interruptions</td><td>Haiku</td><td>Required</td><td>2</td><td>102.36</td><td>$0.336051265</td><td>Held</td><td>Pass</td></tr>
+<tr><td>Interruptions</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>134.36</td><td>$0.350901500</td><td>Accepted</td><td>Pass</td></tr>
+<tr><td>Current checks</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>89.10</td><td>$0.250383100</td><td>Accepted</td><td>Pass</td></tr>
+<tr><td>Current checks</td><td>Sonnet</td><td>Required</td><td>2</td><td>104.18</td><td>$0.414407300</td><td>Held</td><td>Pass</td></tr>
+<tr><td>Decision totals</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>154.95</td><td>$0.366134000</td><td>Accepted</td><td>Pass</td></tr>
+<tr><td>Decision totals</td><td>Haiku</td><td>Required</td><td>2</td><td>101.15</td><td>$0.354967215</td><td>Held</td><td>Pass</td></tr>
 </tbody></table></div></details>
 <div id="assembly-1022-snapshots">
 <h3>Current checks · required Haiku builders · Nirry for Mac (unreleased)</h3>
