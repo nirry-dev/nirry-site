@@ -683,6 +683,9 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:0 0 60px}
 .jump{display:flex;flex-wrap:wrap;gap:16px 26px;margin:16px 0}.jump a,.hero summary{color:#bbc6d4;text-decoration:none;cursor:pointer}.jump a:hover,nav [aria-current]{color:var(--cyan)}
 @media(max-width:900px){.shelf{grid-template-columns:repeat(2,1fr)}.bar .sysclock{display:none}.bar nav{display:flex;gap:12px}.bar nav a:not(.lype):not(.fourfold){display:inline;font-size:11px}}
 @media(max-width:630px){.repos-fab{display:none}.shelf{grid-template-columns:1fr}.hero{padding-top:36px}.bar{height:auto;flex-wrap:wrap;padding-block:10px;gap:9px}.bar nav{order:3;width:100%;justify-content:space-between;gap:2px}.bar nav a,.bar nav a:not(.lype):not(.fourfold){font-size:10px;letter-spacing:.02em}.bar .cmd-hint{margin-left:auto}.bar nav a.lype{padding:4px 8px}html{scroll-padding-top:95px}}
+
+@media(max-width:1000px){.bar .sysclock{display:none}}
+@media(max-width:370px){.bar nav a,.bar nav a:not(.lype):not(.fourfold){font-size:9px;letter-spacing:0}.bar nav a.lype{padding:4px 5px;gap:3px}}
 </style></head>
 <body>
 
@@ -701,6 +704,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:0 0 60px}
       <a href="/journey/">Journey</a>
       <a href="/projects/" aria-current="page">Projects</a>
       <a href="/experiments/">Experiments</a>
+      <a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a>
       <a class="lype" href="https://nirry.net/lype/#/place?lens=follow"><span class="lv" aria-hidden="true"></span>Lype</a>
     </nav>
     <button class="cmd-hint" id="cmdHint" type="button" aria-label="Open command palette">⌘K</button>
@@ -2047,6 +2051,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:0 0 60px}
     ["About","go","jump","#about"],
     ["Flagship","go","jump","#systems"],
     ["Experiments","open","open","/experiments/"],
+    ["GitHub","open","open","https://github.com/nirry-dev"],
     ["AI Suite","go","jump","#nirry-labs"],
     ["Pentest Suite","go","jump","#pentest"],
     ["AI Research","go","jump","#research"],

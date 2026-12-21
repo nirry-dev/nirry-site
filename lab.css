@@ -97,3 +97,7 @@ footer.wrap{flex-wrap:wrap;gap:12px;font-size:11px}
 table{font-size:12px}
 }
 blockquote{border-left:2px solid var(--teal);margin:22px 0;padding:4px 20px;color:#d5dfea}
+@media(max-width:370px){
+nav{font-size:9px;letter-spacing:0}
+.lype{padding:3px 5px}
+}

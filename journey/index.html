@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learning AI, in the open — Nirry</title>
-<meta name="description" content="I started with one graphics card. Now I’m building Nirry and following a single answer between two AI teammates to see who helped whom.">
+<meta name="description" content="I started with one graphics card. Now I’m building Nirry and learning what happens when two AI teammates have to wait for each other.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Learning AI, in the open — Nirry">
-<meta property="og:description" content="I started with one graphics card. Now I’m building Nirry and following a single answer between two AI teammates to see who helped whom.">
+<meta property="og:description" content="I started with one graphics card. Now I’m building Nirry and learning what happens when two AI teammates have to wait for each other.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://nirry.net/journey/">
 <meta property="og:image" content="https://nirry.net/og.jpg">
@@ -325,7 +325,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 @media (forced-colors:active){.jb-b,.js-c,.jst i,.jm span{forced-color-adjust:none;border:1px solid CanvasText}}
 </style>
 <style>
-@media(max-width:960px){.bar{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}.bar nav{display:flex;width:100%;justify-content:space-between;gap:8px}.bar nav a{font-size:11px}html{scroll-padding-top:96px}}
+@media(max-width:960px){.bar{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}.bar nav{display:flex;width:100%;justify-content:space-between;gap:8px}.bar nav a{font-size:clamp(9px,2.7vw,11px);letter-spacing:.05em}html{scroll-padding-top:96px}}
 </style></head>
 <body>
 <div class="grid" aria-hidden="true"></div>
@@ -340,6 +340,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <nav aria-label="Primary">
       <a href="/projects/">Projects</a>
       <a href="/experiments/">Experiments</a>
+      <a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a>
       <a href="/lype/#/place?lens=follow" style="color:#b2a3ff">● Lype</a>
     </nav>
   </div>
@@ -352,9 +353,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     <h1>Learning AI, <span class="hl">in the open.</span></h1>
     <p class="lede">I started with a 16 GB graphics card and a question about running a language model at home. Now I’m building Nirry, an app where I can give several models a job together. <b>How do I know when to trust the answer?</b></p>
     <p class="stamp">October 19 – December 20, 2026</p>
-    <a class="latest" href="#p16">
+    <a class="latest" href="#nirry-review-said-no">
       <span>Latest entry · Dec 20</span>
-      <strong>The reply spent 58 seconds waiting.</strong>
+      <strong>The reviewer said no. Where did the answer go?</strong>
       <span aria-hidden="true">↓</span>
     </a>
     <nav class="paths" aria-label="Highlights">
@@ -1357,6 +1358,8 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
         <div class="entry" id="nirry-blackout">
           <p class="when">Dec 20</p>
           <h3>Ten specialists, no messages</h3>
+          <p>I’d watched a few models build a little arcade game. For the next experiment I wanted a job big enough that people could see why one worker might need another.</p>
+          <div class="ask"><p class="who">I asked</p><blockquote><p>We should design tests that check things our previous benchmarks don't really test.</p></blockquote></div>
           <p>For Project Blackout we gave two teams a make-believe parcel depot. A scanner could report a parcel twice. A late scan could arrive after the depot had lost power. When the lights came back on, every parcel had to be in the right place.</p>
           <p>In the <button type="button" class="jt ev" data-card="depot">last two trials</button> all ten specialists on each team finished. Six builders were making requests at once. Neither team sent a single direct message between workers.</p>
           <p>They’d still worked together. The worker writing the recovery logic needed four other pieces to be ready first. Nirry checked those four deliveries before letting the next worker start. A conversation would have been a poor way to count that help.</p>
@@ -1382,11 +1385,43 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 
         <div class="entry" id="nirry-app-as-coordinator">
           <p class="when">Dec 20</p>
-          <h3>The app gets a turn</h3>
-          <p>When I see a worker getting stuck, I can type a note under its terminal. I wondered how much of that job Nirry could do for me.</p>
-          <p>We tried <button type="button" class="jt ev" data-card="watcher-notes">five small experiments</button>. On the second failure of the same command, Nirry told the worker to change course twice. Two parts of the app had noticed the same thing. The Watcher also spotted a failed assertion in a command that reported success.</p>
-          <p>I sent a note while a command was running. Nirry accepted it straight away. When the command finished, I checked what the worker would see next. The Watcher’s advice sat alongside the result. My own words arrived separately, marked as mine.</p>
-          <p>I’d happily give the app a little more room for two rules. Give a worker one useful hint per problem. Wake a waiting worker as soon as the answer arrives, or show what their teammate left behind if they’ve finished.</p>
+          <h3>Who sent that note?</h3>
+          <p>When I see a worker make the same mistake twice, I can type a note underneath its work. I wondered whether Nirry could do that while I was away.</p>
+          <figure class="exchange">
+            <div class="ask"><p class="who">I asked</p><blockquote><p>We could bake in scripts for when the Nirry app itself detects certain responses.</p></blockquote></div>
+            <div class="reply"><p class="who">Astra</p><blockquote><p>I’d keep automatic notes labeled as coming from Nirry so a model can’t mistake an error message for your approval.</p></blockquote></div>
+          </figure>
+          <p>I’d been thinking about how quickly the note could get there. What would the worker think I’d agreed to?</p>
+          <p>We used a stand-in for the AI so we could <button type="button" class="jt ev" data-card="watcher-notes">read exactly what it would see</button>. When the same thing went wrong twice, two parts of Nirry spotted it. The worker got two reminders to try something else.</p>
+          <p>Then I typed a note while the worker was busy. When it finished, Nirry’s hint appeared beside the result. My words arrived separately, with my name on them.</p>
+          <div class="learned">If Nirry offers advice, I want it to sign its own name.</div>
+        </div>
+
+        <div class="entry" id="nirry-wake-up">
+          <p class="when">Dec 20</p>
+          <h3>What happened when we woke the worker?</h3>
+          <p>Remember the <a href="#nirry-switchboard">reply that sat unread for 58 seconds</a>? I’d been looking at how fast each AI could write. The answer was already there.</p>
+          <p>We tried the same job again. One worker needed to know how to read a number from a sensor. The only teammate who knew the rule had finished work. This time Nirry woke the waiting worker in a second and a half. It asked the team lead instead.</p>
+          <p>The lead took about three seconds to answer. The reply reached the worker <button type="button" class="jt ev" data-card="wake-up">almost immediately</button>. Both pieces of work passed our checks. We kept them exactly as the two workers had written them.</p>
+          <p>Then Nirry wouldn’t mark the job finished.</p>
+          <p>Six times, the lead explained its thinking without saying whether it accepted the work. The files were there and the tests passed. I still couldn’t tell you whether the lead had said yes.</p>
+          <div class="learned">I used to ask, “Did it finish?” Now I have two questions. Does the work do what I asked? Who checked it and agreed to keep it?</div>
+          <p><a href="/experiments/#switchboard">Compare the two rounds of Switchboard</a></p>
+        </div>
+
+        <div class="entry" id="nirry-review-said-no">
+          <p class="when">Dec 20</p>
+          <h3>The reviewer said no. Where did the answer go?</h3>
+          <p>Earlier in the day I’d asked about the little cards we use to give each AI a job. A card might tell one model to write a program and another to check it.</p>
+          <div class="ask"><p class="who">I asked</p><blockquote><p>Based on how far we've come, we might need to design a new test that allows us to actually observe the role cards we've built.</p></blockquote></div>
+          <p>Here’s what finally made the reviewer’s job clear to me. We gave it twelve pieces of work. It said yes to all twelve. Every one of them was right.</p>
+          <p>How would I know if it just said yes to everything?</p>
+          <p>We dug out four old answers, two right and two wrong. We hid the scores. We asked the reviewer to read each answer twice, in separate conversations. One time it got the question and the work. The other time it also got the rule and a worked example.</p>
+          <p>On one of the wrong answers, Nirry recorded no decision. I opened the review. The first line read <strong>“Verdict: don't merge”</strong>.</p>
+          <p>The reviewer even showed its arithmetic. The sensor sent 31. The program worked out that the clock read 2 and stopped there. It still had to say which group 2 belonged in. Group 0 starts at 3, so 2 belongs in the group just before it, −1.</p>
+          <p>Nirry wanted an example showing what went in, what should come out and what the program would give us instead. I could point to all three in the reply. The app hadn’t counted it.</p>
+          <div class="learned">Next time the screen tells me an AI didn’t answer, I’ll read what it wrote before I ask it again.</div>
+          <p><a href="/experiments/#review-pairs">See the four answers with and without the example</a></p>
         </div>
       </section>
 
@@ -2079,6 +2114,19 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
     </div>
     <div class="jc-sec no"><h3>What this measured</h3><p>These were controlled tests of scheduling and checking. They tell us nothing about how often a real model would misunderstand the units.</p></div>
     <p class="jc-more"><button type="button" class="jt ev" data-card="watcher-notes">When does Nirry speak up?</button></p>
+  </template>
+
+  <template id="jc-wake-up" data-title="Where the time went" data-kicker="Dec 20 · Two tries at the same job">
+    <p>In both runs the first worker finished before reading the question. The second worker had to ask the lead.</p>
+    <table class="jtab">
+      <thead><tr><th scope="col">Time in seconds</th><th scope="col">First try</th><th scope="col">Second try</th></tr></thead>
+      <tbody>
+        <tr><td>Lead writing the answer</td><td>2.3</td><td>2.9</td></tr>
+        <tr><td>Answer waiting for delivery</td><td>57.77</td><td>0.0016</td></tr>
+        <tr><td>Whole job, including review</td><td>172.49</td><td>60.77</td></tr>
+      </tbody>
+    </table>
+    <div class="jc-sec no"><h3>What two tries can tell us</h3><p>We can see when the reply arrived. Other parts of the job took different amounts of time too. We can’t credit the entire time saving to waking the worker.</p></div>
   </template>
 
   <template id="jc-watcher-notes" data-title="What the worker hears" data-kicker="Dec 20 · Offline experiments">

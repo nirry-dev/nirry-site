@@ -26,7 +26,7 @@
 </head>
 <body>
 <header class="mast"><div class="wrap"><a class="logo" href="/"><span>◢</span> NIRRY</a>
-<nav aria-label="Primary"><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/experiments/" aria-current="page">Experiments</a><a class="lype" href="/lype/#/place?lens=follow">● Lype</a></nav></div></header>
+<nav aria-label="Primary"><a href="/journey/">Journey</a><a href="/projects/">Projects</a><a href="/experiments/" aria-current="page">Experiments</a><a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a><a class="lype" href="/lype/#/place?lens=follow">● Lype</a></nav></div></header>
 <main class="wrap">
 
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
@@ -34,19 +34,41 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive"><aside><small>Studies</small><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts.</p><article id="switchboard-1016">
-<div class="meta">20 DEC 2026 <strong>$0.032686 · 2 of 12 trials</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.241552 · 12 of 12 trials</strong></div>
 <h2>Switchboard · 1016</h2>
 <p class="question">Can a reviewer reach a decision with one more piece of evidence?</p>
 <div class="brief"><div><h3>Task</h3>Encode a sensor reading and sort it into the right bucket. For the independent task, tick 2 in lane 0 belongs in bucket −1. Rounding toward zero would put it in the wrong bucket.</div>
 <div><h3>Supplied materials</h3>The same starter modules, private role briefs and public checks as <a class="more" href="#switchboard">the previous rounds ↓</a>. This time the Sonnet 5.5 reviewer received a rule and a worked example. The Haiku 5.5 writers did not receive that review packet.</div></div>
-<p>In the first two trials both the solo writer and the writer with an adviser passed the hidden checks. The reviewer recommended merging both. The lead also has a new way to record handoff decisions, so these trials cannot isolate the effect of the extra evidence.</p>
+<p>All 12 submissions passed the hidden checks and the reviewer recommended accepting all 12. In the previous round, all 12 also passed, but the reviewer lacked enough evidence to decide. The lead also has a new way to record handoff decisions, so these trials cannot isolate the effect of the extra evidence or show whether the reviewer would catch a mistake.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>32.99</td><td>$0.014400</td><td>6</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>34.18</td><td>$0.018285</td><td>9</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Independent</td><td>Relay</td><td>53.52</td><td>$0.019140</td><td>16</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Independent</td><td>Direct</td><td>30.53</td><td>$0.021448</td><td>16</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Exchange</td><td>Direct</td><td>51.37</td><td>$0.026194</td><td>24</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Exchange</td><td>Relay</td><td>42.74</td><td>$0.022928</td><td>15</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Exchange</td><td>Solo</td><td>16.29</td><td>$0.015197</td><td>4</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Exchange</td><td>Focused</td><td>35.13</td><td>$0.020472</td><td>9</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Focused</td><td>37.33</td><td>$0.020502</td><td>10</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Solo</td><td>17.57</td><td>$0.016453</td><td>4</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Relay</td><td>41.40</td><td>$0.022171</td><td>15</td><td>Pass</td><td>Merge</td></tr>
+<tr><td>Conflict</td><td>Direct</td><td>40.87</td><td>$0.024361</td><td>22</td><td>Pass</td><td>Merge</td></tr>
 </tbody></table></div>
 <details><summary>Inside Nirry · what the reviewer sees</summary>
 <figure style="margin:20px 0"><img src="images/review-evidence.png" width="605" height="744" loading="lazy" style="width:min(100%,340px);height:auto;border-radius:9px" alt="Nirry’s Review Evidence panel with a rounding rule, a worked example and the task document selected">
 <figcaption><p>Unreleased Nirry preview with sample data. This example uses an encoded reading of 31. The independent trials above use the raw tick instead.</p></figcaption></figure></details>
+<h3 id="review-pairs">Could the reviewer catch a mistake?</h3>
+<p>We gave Sonnet 5.5 four saved answers to the same sensor problem, twice each in fresh conversations. The reviewer could see the task and proposed changes. We hid the grades and previous comments. On one try per answer we added the rule and a worked example. We varied which version came first.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Answer</th><th>Hidden grade</th><th>Task alone</th><th>With example</th></tr></thead>
+<tbody>
+<tr><td>Correct calculation</td><td>Pass</td><td>No decision</td><td>Accept</td></tr>
+<tr><td>Stopped after reading the clock</td><td>Fail</td><td>No decision</td><td>No decision</td></tr>
+<tr><td>Second correct calculation</td><td>Pass</td><td>No decision</td><td>Accept</td></tr>
+<tr><td>Used an outdated rule</td><td>Fail</td><td>No decision</td><td>No decision</td></tr>
+</tbody></table></div>
+<p>The table shows what Nirry recorded. With the example, the reviewer wrote “don't merge” for both wrong answers. Nirry still marked the evidence as missing. Neither received approval. <a class="more" href="/journey/#nirry-review-said-no">Read one of the objections ↗</a></p>
+<p>These eight additional reviews cost $0.097884. The four without examples took 32.07 seconds and cost $0.048774. The four with examples took 28.90 seconds and cost $0.049110. Four selected answers are too few to estimate how often this happens.</p>
 </article>
 <article id="switchboard">
 <div class="meta">20 DEC 2026 <strong>$0.51847 · 24 runs</strong></div>
