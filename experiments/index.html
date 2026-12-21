@@ -45,8 +45,40 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1019">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1020">
+<div class="meta">21 DEC 2026 <strong>$1.256896390 · 5 of 12 runs · ongoing</strong></div>
+<h2>Team selection · 1020</h2>
+<p class="question">If we give two builders separate files, will both get to work?</p>
+<p>In <a href="#assembly-1019">the first trial series</a>, the lead wrote every Python report itself. This time we gave each builder a specific job and started with fresh project histories. Sonnet 5.5 led and reviewed the work. We switched between Haiku 5.5 and Sonnet 5.5 for the builders or the Swift auditor.</p>
+<h3>What the teams received</h3>
+<p><strong>Python.</strong> Two starter files, a test script and sample records. One builder had to count assignments and interruptions. The other had to read the records and print the results. The brief showed what two assignments with one interruption should produce. It also asked for grouped reports and batches of records, so costs aren’t directly comparable with the simpler first round.</p>
+<p><strong>Swift.</strong> Using Nirry’s study reader and a test script, the teams had to count results with no grade or find a study by its exact ID. This time the reviewer also got the original file so it could check how the new code fit.</p>
+<h3>What happened</h3>
+<p>On the interruption task, the lead with Haiku builders called both of them and a tester. The lead with Sonnet builders called only a tester. Both reports passed the supplied and hidden tests, but neither cleared review. One attempt per team can’t tell us whether the model choice explains the difference.</p>
+<p>All 5 completed runs passed the independent tests in 379.14 seconds of combined run time. “Held” means Nirry didn’t accept the work. These runs give Nirry examples to learn from before we check whether it recommends a different team.</p>
+<details><summary>Paid runs · proposed role and helpers actually used</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>42.11</td><td>$0.124707870</td><td>11</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>33.25</td><td>$0.169089000</td><td>9</td><td>Pass</td><td>Accepted</td></tr>
+<tr><td>Interrupted assignments</td><td>Haiku builders</td><td>2 builders, Tester</td><td>123.77</td><td>$0.403981120</td><td>23</td><td>Pass</td><td>Held</td></tr>
+<tr><td>Interrupted assignments</td><td>Sonnet builders</td><td>Tester</td><td>142.38</td><td>$0.384422300</td><td>18</td><td>Pass</td><td>Held</td></tr>
+<tr><td>Study lookup</td><td>Sonnet auditor</td><td>Auditor</td><td>37.62</td><td>$0.174696100</td><td>10</td><td>Pass</td><td>Accepted</td></tr>
+</tbody></table></div></details>
+<div id="assembly-1020-snapshots">
+<h3>Interrupted assignments · Haiku builders · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/assembly-1020-swarm.webp"><img src="images/assembly-1020-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm connecting the lead to two builders, a tester and a reviewer."></a>
+<figcaption><strong>Swarm</strong> · The saved run shows both builders at the top. Each changed a separate file.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/assembly-1020-terminal.webp"><img src="images/assembly-1020-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing two incomplete handoff warnings and a request for evidence."></a>
+<figcaption><strong>Terminal</strong> · The lead’s check passed, but Nirry flagged missing evidence for the reviewer’s objection. The independent grader checked the files separately.</figcaption>
+</figure>
+</div></div>
+</article>
+<article id="assembly-1019">
 <div class="meta">21 DEC 2026 <strong>$2.357131565 · 12 paid runs · complete</strong></div>
 <h2>Team selection · 1019</h2>
 <p class="question">Can Nirry learn which helper to pick if the lead never calls that helper?</p>
