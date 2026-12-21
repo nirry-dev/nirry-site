@@ -47,7 +47,7 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="assembly-1021">
-<div class="meta">21 DEC 2026 <strong>$1.385893920 · settled · 4 graded · ongoing</strong></div>
+<div class="meta">21 DEC 2026 <strong>$3.795556215 · settled · 11 graded · 1 interrupted</strong></div>
 <h2>Builder jobs · 1021</h2>
 <p class="question">Does assigning each builder a file help the team deliver a working report?</p>
 <p>In <a href="#assembly-1020">the last round</a>, half the Python teams skipped both builders. This time each pair gets the same prompt, files, models and $2 limit. In one run the lead can choose whether to call the builders. In the other, Nirry requires a separate delivery from each.</p>
@@ -56,15 +56,25 @@
 <p>For example, the program must reject a number so large that Python reads it as infinity, even in a record the report would otherwise ignore. The same digits inside a quoted string are allowed.</p>
 <p>Sonnet 5.5 filled the lead and reviewer roles. A Sonnet tester and fixer were available. Both builders in each pair used either Sonnet 5.5 or Haiku 5.5.</p>
 <h3>What happened</h3>
-<p>In the first two pairs, both required teams called both builders. Both voluntary teams called only the tester. The reviewer approved both required runs, but Nirry flagged an incomplete second delivery in each. The monitor left all four runs unscored.</p>
-<p>All four passed the supplied check in 501.80 seconds of combined run time. None passed independent grading. Three submissions included files outside the allowed scope and stopped before hidden testing. The required Haiku team reached the hidden tests and failed. Two pairs are too few to rank the approaches.</p>
-<p><strong>Incomplete billing.</strong> A fifth run, the required Sonnet team adding up decisions, was interrupted before grading. It recorded $0.0945453 with three charges unresolved. That amount is separate from the settled total above. The team didn’t repeat the run.</p>
+<p><strong>All 11 finished reports passed the supplied check. None passed independent grading.</strong> Nine included an extra test file where only the two requested files belonged. The grader stopped there. The other two reached the hidden tests and failed. Nirry accepted two reports, both for decision totals, before the separate grader caught the extra files.</p>
+<p><strong>What if we checked just the requested files?</strong> A separate offline check found that eight of the 11 reports then passed. The other three accepted an empty group name or a number where the task required a name. We kept the original grades.</p>
+<p><strong>Five pairs finished.</strong> When the lead could choose, it called only a tester every time. When we required both builders, both worked on every finished run. Three times the reviewer approved the work but Nirry couldn’t confirm the second builder’s delivery.</p>
+<p>Across those five pairs, the required teams took 540 seconds and cost $1.81 in total. The voluntary teams took 675 seconds and cost $1.67. With one attempt per setup and no independent passes, we can’t say which approach delivers better work.</p>
+<p><strong>Incomplete billing.</strong> The required Sonnet team adding up decisions stopped before grading. It recorded $0.0945453 with three charges unresolved. We didn’t retry it. Its voluntary counterpart appears in the table and the settled total, but we left it out of the paired comparison.</p>
+<p>The 11 settled runs took 1321.89 seconds combined and cost $3.80, including $0.79 for review. The interrupted run’s charges are separate.</p>
 <details><summary>Paid runs · builders called and independent grades</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>175.43</td><td>$0.355605700</td><td>Held</td><td>Outside scope</td></tr>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Required</td><td>2</td><td>130.22</td><td>$0.409796900</td><td>Held</td><td>Outside scope</td></tr>
 <tr><td>Current checks</td><td>Haiku</td><td>Required</td><td>2</td><td>102.96</td><td>$0.347641620</td><td>Held</td><td>Fail</td></tr>
 <tr><td>Current checks</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>93.20</td><td>$0.272849700</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Decision totals</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>107.47</td><td>$0.319212400</td><td>Accepted</td><td>Outside scope</td></tr>
+<tr><td>Interruptions</td><td>Haiku</td><td>Required</td><td>2</td><td>128.61</td><td>$0.382345070</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Interruptions</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>137.98</td><td>$0.347598400</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Current checks</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>134.41</td><td>$0.350331300</td><td>Held</td><td>Outside scope</td></tr>
+<tr><td>Current checks</td><td>Sonnet</td><td>Required</td><td>2</td><td>87.64</td><td>$0.358071500</td><td>Held</td><td>Fail</td></tr>
+<tr><td>Decision totals</td><td>Haiku</td><td>Voluntary</td><td>0</td><td>133.61</td><td>$0.340545700</td><td>Accepted</td><td>Outside scope</td></tr>
+<tr><td>Decision totals</td><td>Haiku</td><td>Required</td><td>2</td><td>90.36</td><td>$0.311557925</td><td>Held</td><td>Outside scope</td></tr>
 </tbody></table></div></details>
 <div id="assembly-1021-snapshots">
 <h3>Interrupted assignments · required Sonnet builders · Nirry for Mac (unreleased)</h3>
