@@ -39,7 +39,8 @@
 <p class="question">Can a reviewer reach a decision with one more piece of evidence?</p>
 <div class="brief"><div><h3>Task</h3>Encode a sensor reading and sort it into the right bucket. For the independent task, tick 2 in lane 0 belongs in bucket −1. Rounding toward zero would put it in the wrong bucket.</div>
 <div><h3>Supplied materials</h3>The same starter modules, private role briefs and public checks as <a class="more" href="#switchboard">the previous rounds ↓</a>. This time the Sonnet 5.5 reviewer received a rule and a worked example. The Haiku 5.5 writers did not receive that review packet.</div></div>
-<p>All 12 submissions passed the hidden checks and the reviewer recommended accepting all 12. In the previous round, all 12 also passed, but the reviewer lacked enough evidence to decide. The lead also has a new way to record handoff decisions, so these trials cannot isolate the effect of the extra evidence or show whether the reviewer would catch a mistake.</p>
+<p>All 12 submissions passed the hidden checks in both rounds. This time the reviewer recommended accepting all 12, and Nirry verified all 12 completions, up from 11. In two Relay trials the lead finished the second writer’s code. A passing result didn’t always mean both writers delivered working files.</p>
+<p>The 12 trials took 433.94 seconds in total, down from 501.45. Almost all the difference came from time spent waiting for model responses. With one try per setup, we can’t tell whether the app changes made the work faster.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>32.99</td><td>$0.014400</td><td>6</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>34.18</td><td>$0.018285</td><td>9</td><td>Pass</td><td>Merge</td></tr>
@@ -68,7 +69,9 @@
 <tr><td>Used an outdated rule</td><td>Fail</td><td>No decision</td><td>No decision</td></tr>
 </tbody></table></div>
 <p>The table shows what Nirry recorded. With the example, the reviewer wrote “don't merge” for both wrong answers. Nirry still marked the evidence as missing. Neither received approval. <a class="more" href="/journey/#nirry-review-said-no">Read one of the objections ↗</a></p>
-<p>These eight additional reviews cost $0.097884. The four without examples took 32.07 seconds and cost $0.048774. The four with examples took 28.90 seconds and cost $0.049110. Four selected answers are too few to estimate how often this happens.</p>
+<p>Both objections included two examples. Nirry mistook the second example for a repeat. In one case the sensor sent 31 on lane 0. The correct answer was −1. One program returned 0 using the outdated rule. The other returned 2 because it stopped after reading the clock.</p>
+<p><strong>Offline follow-up.</strong> After a fix, we gave Nirry the same saved replies again. It recorded all four decisions correctly when the reviewer had the rule and example. Without them, all four still had no decision. We made no new paid requests. The table preserves the original results.</p>
+<p>These eight additional reviews cost $0.097884. The four without examples took 32.07 seconds and cost $0.048774. The four with examples took 28.90 seconds and cost $0.049110. The 12 trials and eight reviews together cost <strong>$0.339436</strong> in recorded usage. Four selected answers are too few to estimate how often this happens.</p>
 </article>
 <article id="switchboard">
 <div class="meta">20 DEC 2026 <strong>$0.51847 · 24 runs</strong></div>
