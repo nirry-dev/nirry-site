@@ -45,7 +45,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
@@ -118,8 +118,15 @@
 </figure>
 </div></div>
 </article>
+<article id="builds-1028-1029">
+<div class="meta">21–22 DEC 2026 <strong>81 paid runs · 3,078 recorded requests</strong></div>
+<h2>What held up both builds?</h2>
+<p><strong>Nirry accepted none of the 15 team runs in <a href="#textkit">Textkit</a> and <a href="#minisql">MiniSQL</a>.</strong> In one case a builder compared its work with SQLite and saw the error SQLite gives when a value must be unique. Seeing that error was part of the test. Nirry treated it as an unresolved problem and held up the work, even when later checks passed.</p>
+<p>Both builds had this problem. The trials were too few to pick a winner. The <a href="#jqlite">whole-project tests</a>, <a href="#jqlite-tickets">individual changes</a> and <a href="#jqlite-list">continuous projects</a> also showed why we need to check what actually worked after a run ends.</p>
+<p>The five studies below account for $30.46 in recorded costs. Seven missing usage reports could bring that to about $30.63. This is an estimate, and the totals below are parts of it.</p>
+</article>
 <article id="jqlite-list">
-<div class="meta">22 DEC 2026 <strong>$1.084471295 known · 3 runs · ongoing · billing incomplete</strong></div>
+<div class="meta">22 DEC 2026 <strong>$1.954781790 known · 3 runs · billing incomplete</strong></div>
 <h2>jqlite · One continuous project</h2>
 <p class="question">What happens when the same project has to keep working through 36 changes in a row?</p>
 <h3>Build 1029 · Missing usage report</h3>
@@ -133,12 +140,14 @@
 <p>We tried the 45-cent limit again, this time requiring every task. <strong>Haiku finished eight tasks and stopped at the ninth, leaving the other 27 waiting.</strong> The ninth task asked it to unpack values from nested lists and objects. The next request could have cost $0.3086, just over the $0.3067 left.</p>
 <p>At that point, seven features passed every independent example. Error handling scored 95% and the unfinished ninth feature scored zero. Raising the limit to $1.10 let the same project continue. The ninth feature then passed every independent check.</p>
 <p><strong>Haiku reached 20 completed tasks before the budget stopped it again.</strong> Of those, 18 earned full marks. Error handling scored 95% and finding values by path scored 98.3%. Task 21, replacing and splitting text, scored zero at this stop.</p>
-<p>The run continued with a $5 limit. The table includes both graded stages through the second stop, counting the first stage’s requests and cost only once.</p>
+<p><strong>With the limit raised to $5, Haiku finished all 36 tasks for $1.54.</strong> Across three stages it took about 105 minutes. The saved program earned full marks on 33 features, including the two that had stopped the run. Error handling scored 95%, finding values by path scored 98.3%, and reading extra input and related options scored 82.2%.</p>
+<p>One older feature broke along the way. The <code>not</code> operation should turn true into false and false into true. The individual task checks missed the problem. That’s a difference from the <a href="#jqlite-tickets">separate feature trials</a>, where each model started from a fresh project.</p>
+<p>The table counts each project once, including time spent working before and after a pause.</p>
 <details><summary>Paid runs · time, cost and completed tasks</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Build and setup</th><th>Initial limit</th><th>Seconds</th><th>Recorded requests</th><th>Known USD</th><th>Tasks completed</th></tr></thead><tbody>
 <tr><td>1029 · Stopped</td><td>$5.00</td><td>137.08</td><td>11</td><td>$0.013872560</td><td>0/36</td></tr>
 <tr><td>1028 · Optional</td><td>$0.45</td><td>2570.99</td><td>296</td><td>$0.397717270</td><td>11/36</td></tr>
-<tr><td>1029 · Required</td><td>$0.45</td><td>3139.69</td><td>368</td><td>$0.672881465</td><td>20/36</td></tr>
+<tr><td>1029 · Required</td><td>$0.45</td><td>6324.46</td><td>656</td><td>$1.543191960</td><td>36/36</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="jqlite-tickets">
@@ -215,7 +224,7 @@
 </tbody></table></div></details>
 </article>
 <article id="minisql">
-<div class="meta">22 DEC 2026 <strong>$8.269527700 · 4 runs · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$8.269527700 · 4 runs</strong></div>
 <h2>MiniSQL</h2>
 <p class="question">Can a team match SQLite more closely than one model working through the same six jobs?</p>
 <h3>The job and the examples</h3>
@@ -225,9 +234,9 @@
 <p>On build 1029, Sonnet worked through six parts in order, then tested them together. <strong>All seven tasks passed their supplied checks. The independent comparison with SQLite scored 99.7%.</strong> The only misses came in the first group, which covers basic operations like adding rows and sorting results. That group counted for 30% of the score. The grades don’t identify the exact failing examples.</p>
 <p>On build 1028, a Sonnet lead had six Sonnet builders available, one per part. The lead took in three contributions. The other three builders stopped. <strong>The finished database passed the supplied check and scored 100% in all five independent groups.</strong> Nirry still withheld approval because it couldn’t verify the handoff for the part that reads SQL commands.</p>
 <p>The 1028 team finished in about nine minutes, compared with nearly 29 minutes for the solo run. We also changed builds, so we can’t attribute that difference to teamwork alone.</p>
-<p><strong>On the same build, 1029, the team and solo runs both scored 99.7%.</strong> The team took just under 12 minutes and the solo run took nearly 29. The lead combined all six contributions and the program passed the supplied check. Nirry still couldn’t verify the handoff for the part that runs SQL commands. One comparison can’t tell us how often the team would finish faster.</p>
+<p><strong>On the same build, 1029, the team and solo runs both scored 99.7%.</strong> The team took just under 12 minutes. Sonnet alone spent about 12½ minutes building the database for $1.92, then another 16 minutes on a separate testing step for $1.01. The teams didn’t get that extra step. The lead combined all six contributions and the program passed the supplied check. Nirry still couldn’t verify the handoff for the part that runs SQL commands. We stopped after one round because all four runs scored above 90% on the hardest group.</p>
 <p>The alternate team on 1029 let Nirry start builders directly and pass along shorter summaries. Four contributions made it into the program and two builders stopped. It passed the supplied check but scored 98% and 95% in the two most heavily weighted groups, bringing the overall score to 97.9%. Nirry couldn’t verify the handoff for the part that calculates expressions.</p>
-<p>Each run had a $14 limit. The table shows recorded study costs. For the solo run, the seven task costs agree with the study ledger, but the separate request log shows a different amount. The final bill is unconfirmed.</p>
+<p>Each run had a $14 limit. The table shows recorded study costs. The final review checked costs against model usage and prices. The solo row includes the extra testing step.</p>
 <details><summary>Paid runs · time, cost and independent scores</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Groups 1–5</th><th>Weighted score</th></tr></thead><tbody>
 <tr><td>1</td><td>1029 · Solo</td><td>1723.23</td><td>99</td><td>$2.926864600</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
@@ -244,30 +253,27 @@
 <p>A Claude Sonnet 5.5 lead had six Haiku 5.5 builders available. Four were assigned to pick columns, replace characters, sort lines and count repeats. One owned the code they shared. Another had to connect the tools so that sorting the lines <code>b, a, b</code> and counting repeats would give one <code>a</code> and two <code>b</code>s.</p>
 <p>The team received a Python starter project, written rules, worked examples and checks for each part and the whole program. One example contradicted the rules. Given <code>a,b,c</code>, the example showed <code>c,a</code> when asked for columns 3 and 1. The rules took priority and required <code>a,c</code>, preserving the original order.</p>
 <h3>What changed during the run</h3>
-<p>We asked the team to accept spaces and tabs as well as commas in column lists. For instance, <code>1 3-5</code> should select the same four columns as <code>1,3-5</code>.</p>
+<p>The planned change was to accept spaces and tabs as well as commas in column lists. For instance, <code>1 3-5</code> should select the same four columns as <code>1,3-5</code>.</p>
 <p>We repeated the task on two builds. In the alternate setup on 1029, Nirry could start builders directly and share shorter summaries of their work. We changed both settings together, so these runs can’t separate their effects.</p>
 <h3>What the checks caught</h3>
-<p><strong>Runs 1, 2 and 8 earned full marks in all eight independent groups. Eight of the 12 programs passed the supplied check, but Nirry withheld approval on all 12.</strong> In the first two, the final program worked, but Nirry couldn’t verify the handoff of the revised shared code. The sorting handoff was also blocked, and the builder assigned to connect the tools stopped before its first model request.</p>
-<p>Runs 3, 4, 6 and 7 failed the supplied check. In each, the lead took in the shared code, but the other five builders stopped without handing over their parts. Only the original shared code earned full marks.</p>
-<p><strong>Run 5 passed the supplied check but missed the new requirement.</strong> It scored 98% for sorting and received no credit in either group testing the change. Five other groups earned full marks.</p>
-<p>In run 8 the lead collected five builders’ contributions, including the sorting tool. The builder responsible for connecting the tools stopped. The finished program passed even the revised column tests, but Nirry still lacked a verified handoff for the updated shared code.</p>
-<p><strong>Runs 9 and 10 both passed the supplied check and scored 4/8, but for different reasons.</strong> Run 9 missed both sets of tests for the new column rule. Run 10 passed both, yet fell short on sorting, counting repeats, the shared code and how the tools worked together.</p>
-<p>In runs 11 and 12, both setups on build 1029 earned full marks on all six groups covering the original rules. Both scored zero on the two groups covering the change. The supplied check passed both programs, so it couldn’t tell us whether the team had picked up the new rule.</p>
+<p><strong>Five programs passed every independent check for the instructions they actually received. Nirry approved none of the 12.</strong> Eight passed the supplied check. An earlier score counted the two checks for the new rule even when the team never received that request. We corrected the table to count only the six original groups in those cases.</p>
+<p>Runs 1, 2 and 8 passed all eight groups. Run 10 also received the new rule and passed both tests for it, but fell short on sorting, counting repeats, the shared code and how the tools worked together.</p>
+<p>Runs 11 and 12 passed all six original groups. Run 5 got five of six, scoring 98% on sorting. Run 9 passed four groups. Runs 3, 4, 6 and 7 failed the supplied check. Only the original shared code earned full marks in those four.</p>
 <p>Each setup had a $5 limit. The last column counts independent groups with a perfect score. A partial score doesn’t count as a full pass.</p>
 <details><summary>Paid team runs · time, cost and checks</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
 <tr><td>1</td><td>1028 · Standard</td><td>964.75</td><td>120</td><td>$0.741003745</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
 <tr><td>2</td><td>1029 · Standard</td><td>945.04</td><td>141</td><td>$0.668684505</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
-<tr><td>3</td><td>1029 · Alternate</td><td>90.97</td><td>27</td><td>$0.203453425</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
-<tr><td>4</td><td>1029 · Standard</td><td>88.92</td><td>23</td><td>$0.304900725</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
-<tr><td>5</td><td>1029 · Alternate</td><td>341.61</td><td>51</td><td>$0.700952595</td><td>Pass</td><td>Held</td><td>5/8</td></tr>
-<tr><td>6</td><td>1028 · Standard</td><td>104.23</td><td>34</td><td>$0.234002460</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
-<tr><td>7</td><td>1029 · Alternate</td><td>81.01</td><td>24</td><td>$0.180862025</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
+<tr><td>3</td><td>1029 · Alternate</td><td>90.97</td><td>27</td><td>$0.203453425</td><td>Fail</td><td>Held</td><td>1/6</td></tr>
+<tr><td>4</td><td>1029 · Standard</td><td>88.92</td><td>23</td><td>$0.304900725</td><td>Fail</td><td>Held</td><td>1/6</td></tr>
+<tr><td>5</td><td>1029 · Alternate</td><td>341.61</td><td>51</td><td>$0.700952595</td><td>Pass</td><td>Held</td><td>5/6</td></tr>
+<tr><td>6</td><td>1028 · Standard</td><td>104.23</td><td>34</td><td>$0.234002460</td><td>Fail</td><td>Held</td><td>1/6</td></tr>
+<tr><td>7</td><td>1029 · Alternate</td><td>81.01</td><td>24</td><td>$0.180862025</td><td>Fail</td><td>Held</td><td>1/6</td></tr>
 <tr><td>8</td><td>1028 · Standard</td><td>930.72</td><td>133</td><td>$0.596109810</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
-<tr><td>9</td><td>1029 · Standard</td><td>762.68</td><td>39</td><td>$0.489021980</td><td>Pass</td><td>Held</td><td>4/8</td></tr>
+<tr><td>9</td><td>1029 · Standard</td><td>762.68</td><td>39</td><td>$0.489021980</td><td>Pass</td><td>Held</td><td>4/6</td></tr>
 <tr><td>10</td><td>1028 · Standard</td><td>568.03</td><td>131</td><td>$0.496393730</td><td>Pass</td><td>Held</td><td>4/8</td></tr>
-<tr><td>11</td><td>1029 · Standard</td><td>394.78</td><td>54</td><td>$0.858709005</td><td>Pass</td><td>Held</td><td>6/8</td></tr>
-<tr><td>12</td><td>1029 · Alternate</td><td>650.90</td><td>129</td><td>$0.408329315</td><td>Pass</td><td>Held</td><td>6/8</td></tr>
+<tr><td>11</td><td>1029 · Standard</td><td>394.78</td><td>54</td><td>$0.858709005</td><td>Pass</td><td>Held</td><td>6/6</td></tr>
+<tr><td>12</td><td>1029 · Alternate</td><td>650.90</td><td>129</td><td>$0.408329315</td><td>Pass</td><td>Held</td><td>6/6</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="jqlite">
@@ -277,7 +283,7 @@
 <h3>The task and the examples</h3>
 <p>We asked for a Python program that could pick out and rearrange data in JSON files. It had to match the output of an existing tool called <code>jq</code>, down to the last space and line break. It also had to return the same success or error code.</p>
 <p>The starter package came with written rules, a test script and examples for 13 groups of features. One example asks for everything except the last item of an empty list. The answer is still an empty list. Another asks for a slice of <code>null</code>. The answer is still <code>null</code>. The model could try examples in the original tool while working. Its own program had to work independently using only Python’s standard library.</p>
-<h3>What passed · series ongoing</h3>
+<h3>What passed</h3>
 <p><strong>Claude Sonnet 5.5 passed the supplied checks in run 3 and scored 99.49% on the independent tests.</strong> Each of the 13 groups counted equally. It got full marks in 11 groups, 95% for handling errors and 98.33% for finding paths to values inside a document. It took just over 27 minutes and cost $2.48.</p>
 <p>Claude Haiku 5.5 returned an empty answer in run 1. In run 2, Nirry stopped after spending about one cent because the next request could have cost 18 cents against a 12-cent limit. Sonnet had a $6 limit, so these runs don’t isolate the effect of switching models.</p>
 <h3>Did a higher limit help Haiku?</h3>
