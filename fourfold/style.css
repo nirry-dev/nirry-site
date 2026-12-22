@@ -161,5 +161,7 @@ body.static #experiments { display: none; }
 /* The published copy's way back to the site it lives on (publish.home), in that site's own mark, as on Lype's page */
 .home-link { display: inline-flex; align-items: center; gap: 8px; flex: none; color: var(--text); font: 500 13px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; opacity: .8; transition: opacity .2s; }
 .home-link:hover, .home-link:focus-visible { opacity: 1; }
+.kit-link { padding: 6px 4px; color: var(--text); font: 500 13px/1 var(--mono); text-decoration: none; opacity: .8; transition: opacity .2s; }
+.kit-link:hover, .kit-link:focus-visible { opacity: 1; color: #2fe6d0; }
 .home-mark { color: #2fe6d0; letter-spacing: 0; }
 .home-sep { flex: none; color: var(--dim); font: 14px/1 var(--mono); }
