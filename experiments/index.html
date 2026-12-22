@@ -119,7 +119,7 @@
 </div></div>
 </article>
 <article id="jqlite-tickets">
-<div class="meta">22 DEC 2026 <strong>$1.045219710 · 15 runs · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$2.034860100 · 24 runs · ongoing</strong></div>
 <h2>jqlite · Adding one feature at a time</h2>
 <p class="question">Can a less expensive model add a feature without breaking what already works?</p>
 <h3>What the models received</h3>
@@ -129,7 +129,8 @@
 <h3>What the extra checks found</h3>
 <p><strong>Haiku scored 100% on the extra error handling examples for about 2 cents. Sonnet scored 91.7% for about 16 cents.</strong> Both passed the supplied check. When we tested earlier features, both scored 95.3%. Those misses alone don’t tell us whether the new work caused them.</p>
 <p>Both models earned full marks on the new examples for fallback values, combining a sequence and returning each intermediate result. They also tied on unpacking nested values and filtering by type. One example asked for the lengths of all the strings in <code>[3,1,2]</code>. Since the list contains only numbers, the answer is <code>[]</code>.</p>
-<p>Haiku also passed every new test for finding values by path, though that run took six minutes. No run so far earned full marks on both the new and earlier examples.</p>
+<p>The sorting task included a list of numbers, <code>[3,1,2,1]</code>, and a request to group them by age. Numbers don’t have an age field. To match <code>jq</code>, the tool had to signal an error and print nothing.</p>
+<p><strong>Across the first 12 features, Haiku cost $0.31 and took 26 minutes in total. Sonnet cost $1.73 and took 12 minutes.</strong> Haiku passed every new example for all 12 features without calling on Sonnet. Sonnet did so for 11. The models tied on the earlier examples in every pair, and neither got all of those right.</p>
 <details><summary>Paid runs · time, cost and independent scores</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Build and model</th><th>Seconds</th><th>Requests</th><th>USD</th><th>New feature</th><th>Earlier features</th></tr></thead><tbody>
 <tr><td>Handle errors</td><td>1028 · Sonnet</td><td>71.47</td><td>8</td><td>$0.156036500</td><td>91.7%</td><td>95.3%</td></tr>
@@ -147,6 +148,15 @@
 <tr><td>Filter by type and read comments</td><td>1028 · Haiku</td><td>77.60</td><td>14</td><td>$0.010517410</td><td>100%</td><td>97.1%</td></tr>
 <tr><td>Filter by type and read comments</td><td>1028 · Sonnet</td><td>24.15</td><td>6</td><td>$0.063959300</td><td>100%</td><td>97.1%</td></tr>
 <tr><td>Find values by path</td><td>1029 · Haiku</td><td>360.36</td><td>22</td><td>$0.097410995</td><td>100%</td><td>97.3%</td></tr>
+<tr><td>Find values by path</td><td>1029 · Sonnet</td><td>239.71</td><td>14</td><td>$0.472986000</td><td>100%</td><td>97.3%</td></tr>
+<tr><td>Update nested values</td><td>1028 · Sonnet</td><td>43.30</td><td>6</td><td>$0.131359900</td><td>100%</td><td>97.5%</td></tr>
+<tr><td>Update nested values</td><td>1028 · Haiku</td><td>117.78</td><td>16</td><td>$0.023528225</td><td>100%</td><td>97.5%</td></tr>
+<tr><td>Sort and group</td><td>1029 · Sonnet</td><td>54.34</td><td>9</td><td>$0.130818100</td><td>100%</td><td>97.6%</td></tr>
+<tr><td>Sort and group</td><td>1029 · Haiku</td><td>120.71</td><td>22</td><td>$0.022101720</td><td>100%</td><td>97.6%</td></tr>
+<tr><td>Convert key-value pairs</td><td>1028 · Haiku</td><td>96.65</td><td>14</td><td>$0.018660320</td><td>100%</td><td>97.7%</td></tr>
+<tr><td>Convert key-value pairs</td><td>1028 · Sonnet</td><td>59.40</td><td>9</td><td>$0.129937100</td><td>100%</td><td>97.7%</td></tr>
+<tr><td>Filter text</td><td>1029 · Haiku</td><td>42.32</td><td>12</td><td>$0.007920625</td><td>100%</td><td>97.8%</td></tr>
+<tr><td>Filter text</td><td>1029 · Sonnet</td><td>19.15</td><td>4</td><td>$0.052328400</td><td>100%</td><td>97.8%</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="minisql">
