@@ -45,7 +45,7 @@
 }
 
 @media screen {
-  body:has(.archive)::after {background-image:url(/art/test-kit-scene.webp)}
+  body:has(.archive)::after {background-image:url(/art/test-kit-scene-hands.webp),url(/art/test-kit-scene.webp)}
 }
 @media screen and (min-width:600px) and (max-width:1023px) {
   main > .intro p {width:48%}

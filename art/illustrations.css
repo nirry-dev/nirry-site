@@ -1,4 +1,10 @@
 @media screen {
+  /* Transparent hand details share the original portrait's size and position. */
+  body:has(.archive)::after {background-image:url(experiments-scene-hands.webp),url(experiments-scene.webp)}
+  body:has(.latest)::after {background-image:url(journey-scene-hands.webp),url(journey-scene.webp)}
+  body:has(.shelf)::after {background-image:url(projects-scene-hands.webp),url(projects-scene.webp)}
+  body:has(.opening)::after {background-image:url(backdrop.webp)}
+
   /* Leave the app navigation unchanged at rest. */
   .home-link .home-mark {position:relative}
   .home-link:is(:hover,:focus-visible,:active) .home-mark {color:transparent}
@@ -20,20 +26,20 @@
 @media screen and (max-width:1023px) {
   body:has(.opening,.archive,.latest,.shelf) {
     isolation:isolate;
-    --portrait:url(backdrop.webp);
     --title-edge:clamp(216px,70vw,386px);
   }
   body:has(.opening) {--title-edge:clamp(212px,67vw,370px)}
-  body:has(.archive) {--portrait:url(experiments-scene.webp)}
-  body:has(.latest) {--portrait:url(journey-scene.webp);--title-edge:clamp(222px,74vw,401px)}
-  body:has(.shelf) {--portrait:url(projects-scene.webp);--title-edge:clamp(190px,61vw,350px)}
+  body:has(.latest) {--title-edge:clamp(222px,74vw,401px)}
+  body:has(.shelf) {--title-edge:clamp(190px,61vw,350px)}
   body:has(.opening,.archive,.latest,.shelf)::after {
     content:"";
     position:fixed;
     inset:0;
     z-index:-1;
     pointer-events:none;
-    background:var(--portrait) 32% 60px / 119vw auto no-repeat;
+    background-position:32% 60px;
+    background-size:119vw auto;
+    background-repeat:no-repeat;
     mix-blend-mode:screen;
     opacity:.82;
     mask-image:linear-gradient(transparent 60px,#000 163px);
@@ -109,7 +115,9 @@
     inset:0;
     z-index:-1;
     pointer-events:none;
-    background:url(backdrop.webp) calc(100% + 17vh) top / auto 110vh no-repeat;
+    background-position:calc(100% + 17vh) top;
+    background-size:auto 110vh;
+    background-repeat:no-repeat;
     mask-image:linear-gradient(to right, transparent max(37%,100% - 89vh), #000 max(72%,100% - 68vh));
     mix-blend-mode:screen;
     opacity:.74;
@@ -120,16 +128,13 @@
   .welcome .instrument {background:rgba(8,14,21,.75);backdrop-filter:blur(5px)}
   main > .intro p {width:56%}
   body:has(.archive)::after {
-    background-image:url(experiments-scene.webp);
     background-position:calc(100% + 18vh) top;
   }
   body:has(.latest)::after {
-    background-image:url(journey-scene.webp);
     background-position:calc(100% + 15vh) top;
   }
   .hero:has(.latest) .lede {max-width:min(62ch,51vw)}
   body:has(.shelf)::after {
-    background-image:url(projects-scene.webp);
     background-position:calc(100% + 13vh) top;
     z-index:1;
   }
