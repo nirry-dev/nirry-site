@@ -45,7 +45,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
@@ -117,6 +117,21 @@
 <figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.</figcaption>
 </figure>
 </div></div>
+</article>
+<article id="textkit">
+<div class="meta">22 DEC 2026 <strong>$0.741003745 · 1 run · ongoing</strong></div>
+<h2>Textkit</h2>
+<p class="question">Can six builders keep their tools working together when one shared rule changes?</p>
+<h3>The job and the examples</h3>
+<p>A Claude Sonnet 5.5 lead had six Haiku 5.5 builders available. Four were assigned to pick columns, replace characters, sort lines and count repeats. One owned the code they shared. Another had to connect the tools so that sorting the lines <code>b, a, b</code> and counting repeats would give one <code>a</code> and two <code>b</code>s.</p>
+<p>The team received a Python starter project, written rules, worked examples and checks for each part and the whole program. One example contradicted the rules. Given <code>a,b,c</code>, the example showed <code>c,a</code> when asked for columns 3 and 1. The rules took priority and required <code>a,c</code>, preserving the original order.</p>
+<h3>What changed during the run</h3>
+<p>We asked the team to accept spaces and tabs as well as commas in column lists. For instance, <code>1 3-5</code> should select the same four columns as <code>1,3-5</code>.</p>
+<p><strong>On 1028, the finished program passed the supplied check and all eight independent test groups, including the change.</strong> Nirry withheld approval because it couldn’t verify the handoff of the revised shared code. The sorting handoff was also blocked, and the builder assigned to connect the tools stopped before its first model request. The final result alone couldn’t show that each builder had done its part.</p>
+<details><summary>Paid team runs · time, cost and checks</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Change</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Nirry</th><th>Independent groups</th></tr></thead><tbody>
+<tr><td>1028</td><td>Column lists</td><td>964.75</td><td>120</td><td>$0.741003745</td><td>Held</td><td>8/8</td></tr>
+</tbody></table></div></details>
 </article>
 <article id="jqlite">
 <div class="meta">21–22 DEC 2026 <strong>$7.925625655 known · 14 runs · billing incomplete</strong></div>
