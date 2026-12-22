@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#p17">
+<a class="latest" href="#nirry-northbook">
 <span>Latest entry · Dec 21</span>
-<strong>What if I never ship it?</strong>
+<strong>Which number would you believe?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -855,6 +855,19 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>JEPA researchers ask whether a model can think in clean summary states first, checking whether a plan makes sense before turning it into words. Gemini pointed out that Nirry’s checked handoffs do something very close to that between teammates. The second worker doesn’t need the first worker’s twenty-five messy drafts. It only needs the agreed example, the finished file and proof that the check passed.</p>
 <p>Keeping Nirry private changes what my two computers do next. The Mac stays the control room. My Windows PC and its 16 GB graphics card don’t have to duplicate the desktop app anymore—they can test small prediction models that watch a run’s state and warn us when a path is starting to drift, before we pay for twenty more turns.</p>
 <div class="learned">I don’t have to ship an app to share what we learn. Keeping the workshop private lets me drop the packaging chores and test a cleaner question: do AI teammates work better when they pass verified states instead of conversations?</div>
+</div>
+<div class="entry" id="nirry-northbook">
+<p class="when">Dec 21 · late</p><h3>Which number would you believe?</h3>
+<p>I saw <a href="https://x.com/Dan1ro0/status/2133330517143810314" target="_blank" rel="noopener">a post on X</a> listing ten equations used in trading research. It suggested giving them to GPT-6.3 Astra and leaving nine AI agents to build a whole trading lab overnight. The video showed a screen packed with moving charts.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I asked</p><blockquote><p>The following tweet was meant for GPT-6.3 Astra and I'd like to test if Opus 5.6 can create something comparable on Extra thinking …</p></blockquote></div>
+<div class="reply"><p class="who">Claude</p><blockquote><p>The tweet's demo showed a Sharpe ratio of 3.85 on a made-up market. I tested on real prices, and none of my 31 trading ideas survived.</p></blockquote></div>
+</figure>
+<p class="translation">A Sharpe ratio compares the average profit with how much it jumps around. Higher is better.</p>
+<p>Opus built its version in about 45 minutes. The best idea scored 0.68 on prices up to 2021. On the later years it had set aside, the score fell to 0.18. A second AI recalculated the results with its own code and found a fee the first one had missed.</p>
+<p>So where does a big number come from? Our lab has a made-up market too. One idea in it scored the equivalent of more than 8 over a year. Then we took out the pattern that had been built into that market, and the idea never placed a trade.</p>
+<p>The demo says on screen that its market is synthetic. It also has the better screen. I only have a video of it, so I can’t tell you which model is the better builder. <a href="/experiments/#northbook">The full comparison</a> is in Experiments, including what ours got wrong. You can <a href="https://github.com/nirry-dev/northbook" target="_blank" rel="noopener">try the code</a> yourself.</p>
+<div class="learned">A great score in a made-up market might only tell me what somebody put in it. Keep some real data out of sight, then have someone else redo the sums.</div>
 </div>
 </section>
 <section class="phase" id="now">

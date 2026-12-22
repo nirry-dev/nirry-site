@@ -127,3 +127,18 @@ html:has(.image-viewer[open]){overflow:hidden}
 .viewer-pane img.enlarged{height:auto}
 .viewer-pair:not([hidden]) + .viewer-pane{max-height:calc(96dvh - 106px)}
 .viewer-pair:not([hidden]) + .viewer-pane{touch-action:pan-y pinch-zoom}
+
+/* Comparisons in sentences: wrap the text, and stack each row on a phone. */
+.compare{font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.compare th,.compare td{white-space:normal;vertical-align:top}
+.compare tbody th{width:24%;background:none;color:var(--ink);font-size:15px;font-weight:500}
+.compare td{width:38%}
+@media(max-width:670px){
+.compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}
+.compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.compare tr{padding:14px 0;border-bottom:1px solid var(--rule)}
+.compare tbody th,.compare td{width:auto;padding:3px 0;border:0}
+.compare td::before{display:block;margin-top:5px;color:var(--teal);font:500 12px/1.5 var(--mono)}
+.compare td:nth-child(2)::before{content:"Orthant"}
+.compare td:nth-child(3)::before{content:"Northbook"}
+}
