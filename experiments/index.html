@@ -45,7 +45,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
@@ -117,6 +117,21 @@
 <figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.</figcaption>
 </figure>
 </div></div>
+</article>
+<article id="minisql">
+<div class="meta">22 DEC 2026 <strong>$2.926864600 · 1 run · ongoing</strong></div>
+<h2>MiniSQL</h2>
+<p class="question">Can one model build a small database in six parts and get the same answers as SQLite?</p>
+<h3>The job and the examples</h3>
+<p>We gave Claude Sonnet 5.5 a Python starter project, written rules, sample data and checks for each part. It could use SQLite to check its work, but the finished database had to run using only Python’s standard library. Even the spacing in the answers had to match.</p>
+<p>One example started with seven inventory items. Exclude items 2 and 7, sort the remaining rows, skip the first result and return the next three. That left items 3, 4 and 5. The last one had a missing name. The expected line was <code>||26.0|10</code>. The first two fields, name length and name, both had to stay empty.</p>
+<h3>What the checks caught</h3>
+<p>On build 1029, Sonnet worked through six parts in order, then tested them together. <strong>All seven tasks passed their supplied checks. The independent comparison with SQLite scored 99.7%.</strong> The only misses came in the first group, which covers basic operations like adding rows and sorting results. That group counted for 30% of the score. The grades don’t identify the exact failing examples.</p>
+<p>The limit was $14. The cost below is the total recorded by the seven tasks and the study ledger. The separate request log shows a different amount, so the final bill is unconfirmed.</p>
+<details><summary>Paid runs · time, cost and independent scores</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Groups 1–5</th><th>Weighted score</th></tr></thead><tbody>
+<tr><td>1</td><td>1029 · Solo</td><td>1723.23</td><td>99</td><td>$2.926864600</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
+</tbody></table></div></details>
 </article>
 <article id="textkit">
 <div class="meta">22 DEC 2026 <strong>$5.882423320 · 12 runs · 4 rounds</strong></div>
