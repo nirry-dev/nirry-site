@@ -45,7 +45,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
@@ -118,8 +118,16 @@
 </figure>
 </div></div>
 </article>
+<article id="jqlite-list">
+<div class="meta">22 DEC 2026 <strong>$0.013872560 known · 1 stopped run · billing incomplete</strong></div>
+<h2>jqlite · One continuous project</h2>
+<p class="question">What happens when the same project has to keep working through 36 changes in a row?</p>
+<p>On build 1029, Haiku 5.5 started with a Python project, 36 written tasks and checks for each step. It could call on Sonnet 5.5 within a $5 limit. The first task was to select part of a list or a string. One supplied example asked for everything except the last item of an empty list. The result should still be <code>[]</code>.</p>
+<p><strong>The run stopped during the first task.</strong> The saved project scored zero on the independent checks for that change. None of the 36 tasks finished, so we couldn’t measure how well later changes worked together.</p>
+<p>The run lasted 137 seconds and recorded 11 requests. One lacked a usage report, leaving about $0.018 unsettled. Nirry couldn’t confirm how much budget remained. Repeated attempts to resume made no new requests, so the cost appears only once.</p>
+</article>
 <article id="jqlite-tickets">
-<div class="meta">22 DEC 2026 <strong>$5.863086635 · 42 runs · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$6.427175975 · 48 runs · 24 features</strong></div>
 <h2>jqlite · Adding one feature at a time</h2>
 <p class="question">Can a less expensive model add a feature without breaking what already works?</p>
 <h3>What the models received</h3>
@@ -127,10 +135,11 @@
 <p>One example tried to subtract 1 from an empty object. The calculation makes no sense. The new feature had to catch the error and return its message as an ordinary result so the program could keep going.</p>
 <p>We gave Claude Sonnet 5.5 a $2.50 limit. The other setup started with Haiku 5.5 and could call on Sonnet if needed, with a $2 limit in total.</p>
 <h3>What the extra checks found</h3>
-<p><strong>Haiku scored 100% on the extra error handling examples for about 2 cents. Sonnet scored 91.7% for about 16 cents.</strong> Both passed the supplied check. When we tested earlier features, both scored 95.3%. Those misses alone don’t tell us whether the new work caused them.</p>
+<p><strong>Haiku scored 100% on the extra error handling examples for about 2 cents. Sonnet scored 91.7% for about 16 cents.</strong> Both passed the supplied check. When we tested earlier features, both scored 95.3%. We checked the starting project again and found the same two misses before either model touched it.</p>
 <p>Both models earned full marks on the new examples for fallback values, combining a sequence and returning each intermediate result. They also tied on unpacking nested values and filtering by type. One example asked for the lengths of all the strings in <code>[3,1,2]</code>. Since the list contains only numbers, the answer is <code>[]</code>.</p>
 <p>The sorting task included a list of numbers, <code>[3,1,2,1]</code>, and a request to group them by age. Numbers don’t have an age field. To match <code>jq</code>, the tool had to signal an error and print nothing.</p>
-<p><strong>Across the first 18 features, Haiku cost about $1 and took 72 minutes in total. Sonnet cost $3.40 and took 29½ minutes.</strong> Haiku passed every new example for all 18 features without calling on Sonnet. Sonnet did so for 16. The models tied on the earlier examples in every pair, and neither got all of those right.</p>
+<p><strong>Across 24 features, Haiku cost $1.34 and took 97 minutes in total. Sonnet cost $5.09 and took 47½ minutes.</strong> Haiku finished all 24 tasks without calling on Sonnet and passed every new example. Sonnet finished 23 tasks. Its saved work passed every new example on 22 tasks, including one that stopped early.</p>
+<p>We compared each result with its own starting project. <strong>Neither model broke a previously passing check in any of the 48 runs.</strong> The two existing misses stayed the same as the set of earlier checks grew. That’s why the percentages in the last column rise.</p>
 <p><strong>For pattern matching, Haiku finished sooner and cost less.</strong> Both models passed every new test. Haiku took about seven minutes and cost $0.21. Sonnet took nearly 11 minutes and cost $0.84.</p>
 <p>The next task included splitting <code>a,b, cd</code> at a capital <code>B</code> while ignoring case. The lowercase <code>b</code> disappears, but both commas and the space stay in place. Both models passed every new example and 98% of the earlier ones. This time Sonnet finished in about a minute for 14 cents. Haiku cost 7 cents but took nearly 14 minutes.</p>
 <p>One conversion example gave the model the text <code>" {} "</code>, with a space on each side of the braces. The tool had to read it as an empty JSON object, <code>{}</code>. Both models passed all the new conversion tests and 98.1% of the earlier checks. Sonnet was faster and cheaper here, taking under three minutes for 29 cents compared with Haiku’s 16½ minutes for 34 cents.</p>
@@ -182,6 +191,12 @@
 <tr><td>Convert and format dates</td><td>1029 · Sonnet · Failed</td><td>807.52</td><td>40</td><td>$1.019052600</td><td>100%</td><td>98.4%</td></tr>
 <tr><td>Pass values to the program</td><td>1028 · Sonnet</td><td>58.43</td><td>9</td><td>$0.149043300</td><td>100%</td><td>98.5%</td></tr>
 <tr><td>Pass values to the program</td><td>1028 · Haiku</td><td>80.56</td><td>13</td><td>$0.015295635</td><td>100%</td><td>98.5%</td></tr>
+<tr><td>Input and output options</td><td>1029 · Sonnet</td><td>92.73</td><td>15</td><td>$0.190418800</td><td>100%</td><td>98.5%</td></tr>
+<tr><td>Input and output options</td><td>1029 · Haiku</td><td>179.26</td><td>19</td><td>$0.030748355</td><td>100%</td><td>98.5%</td></tr>
+<tr><td>Try alternative data layouts</td><td>1028 · Haiku</td><td>243.65</td><td>27</td><td>$0.048854940</td><td>100%</td><td>98.6%</td></tr>
+<tr><td>Try alternative data layouts</td><td>1028 · Sonnet</td><td>35.20</td><td>8</td><td>$0.095820900</td><td>100%</td><td>98.6%</td></tr>
+<tr><td>Stop with or without an error</td><td>1029 · Haiku</td><td>126.94</td><td>19</td><td>$0.020672945</td><td>100%</td><td>98.6%</td></tr>
+<tr><td>Stop with or without an error</td><td>1029 · Sonnet</td><td>67.44</td><td>15</td><td>$0.177573400</td><td>100%</td><td>98.6%</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="minisql">
