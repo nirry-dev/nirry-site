@@ -119,19 +119,25 @@
 </div></div>
 </article>
 <article id="jqlite">
-<div class="meta">21 DEC 2026 <strong>$0.059944605 known · 2 runs · billing incomplete</strong></div>
+<div class="meta">21 DEC 2026 <strong>$2.573948010 known · 5 runs · billing incomplete</strong></div>
 <h2>jqlite · 1028 and 1029</h2>
 <p class="question">How far can one model get building a tool that must match another program’s output exactly?</p>
 <h3>The task and the examples</h3>
 <p>We asked for a Python program that could pick out and rearrange data in JSON files. It had to match the output of an existing tool called <code>jq</code>, down to the last space and line break. It also had to return the same success or error code.</p>
 <p>The starter package came with written rules, a test script and examples for 13 groups of features. One example asks for everything except the last item of an empty list. The answer is still an empty list. Another asks for a slice of <code>null</code>. The answer is still <code>null</code>. The model could try examples in the original tool while working. Its own program had to work independently using only Python’s standard library.</p>
-<h3>Two different stops · series ongoing</h3>
-<p><strong>On 1028, Claude Haiku 5.5 returned an empty answer</strong> after nearly eight minutes. The run failed. One request lacked a usage report. The cost below counts only reported charges and excludes about $0.0292 still unsettled. No independent score was recorded for this attempt.</p>
-<p><strong>On 1029, Nirry stopped before sending the next request.</strong> Haiku had spent about one cent, but the next request could have cost 18 cents. The entire limit was 12 cents. The submission scored zero in all 13 groups. With different spending limits, these two runs can’t tell us which build performed better.</p>
-<details><summary>Paid solo runs · limits, time and known charges</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build</th><th>Limit</th><th>Seconds</th><th>Known USD</th><th>Outcome</th></tr></thead><tbody>
-<tr><td>1</td><td>1028</td><td>$1.00</td><td>460.82</td><td>$0.04979588</td><td>Empty answer</td></tr>
-<tr><td>2</td><td>1029</td><td>$0.12</td><td>65.24</td><td>$0.010148725</td><td>Spending limit</td></tr>
+<h3>What passed · series ongoing</h3>
+<p><strong>Claude Sonnet 5.5 passed the supplied checks in run 3 and scored 99.49% on the independent tests.</strong> Each of the 13 groups counted equally. It got full marks in 11 groups, 95% for handling errors and 98.33% for finding paths to values inside a document. It took just over 27 minutes and cost $2.48.</p>
+<p>Claude Haiku 5.5 returned an empty answer in run 1. In run 2, Nirry stopped after spending about one cent because the next request could have cost 18 cents against a 12-cent limit. Sonnet had a $6 limit, so these runs don’t isolate the effect of switching models.</p>
+<h3>What if both builds get 25 cents?</h3>
+<p>Haiku scored zero in both attempts. On 1028, it returned an empty answer again. On 1029, it had spent 1.91 cents when Nirry calculated that the next request could cost another 23.71 cents. That would put the run over budget, so Nirry stopped it.</p>
+<p>Runs 1 and 4 each lack one usage report. The total excludes about 5.27 cents still unsettled across the two runs. Run 1 has no recorded independent score.</p>
+<details><summary>Paid solo runs · limits, time, known charges and grades</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build</th><th>Limit</th><th>Seconds</th><th>Known USD</th><th>Model</th><th>Outcome</th><th>Score</th></tr></thead><tbody>
+<tr><td>1</td><td>1028</td><td>$1.00</td><td>460.82</td><td>$0.049795880</td><td>Haiku 5.5</td><td>Empty answer</td><td>Unscored</td></tr>
+<tr><td>2</td><td>1029</td><td>$0.12</td><td>65.24</td><td>$0.010148725</td><td>Haiku 5.5</td><td>Spending limit</td><td>0.00%</td></tr>
+<tr><td>3</td><td>1029</td><td>$6.00</td><td>1635.43</td><td>$2.476948300</td><td>Sonnet 5.5</td><td>Finished</td><td>99.49%</td></tr>
+<tr><td>4</td><td>1028</td><td>$0.25</td><td>261.93</td><td>$0.017983645</td><td>Haiku 5.5</td><td>Empty answer</td><td>0.00%</td></tr>
+<tr><td>5</td><td>1029</td><td>$0.25</td><td>133.50</td><td>$0.019071460</td><td>Haiku 5.5</td><td>Spending limit</td><td>0.00%</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="ledger-1027">
