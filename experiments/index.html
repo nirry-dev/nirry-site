@@ -51,8 +51,31 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#blackout-review">Blackout · Review</a><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="blackout-review">
+<div class="meta">22 DEC 2026 <strong>$1.15202455 · 1 paid run · 63 requests · 307 seconds</strong></div>
+<h2>Blackout · The proof was there</h2>
+<p class="question">What happens when a reviewer proves a bug but breaks a formatting rule?</p>
+<h3>The job</h3>
+<p>We revisited <a href="#blackout">Project Blackout</a>. The team had to reconstruct a parcel depot’s records after a power cut and build an interactive dashboard. We supplied written rules, an older example, a starter program and a basic check. Claude Sonnet 5.5 led ten Sonnet and Haiku specialists. Opus 5.6 reviewed their work.</p>
+<h3>Two different mistakes</h3>
+<p>Opus found that the depot program accepted a damaged record. For example, <code>Infinity</code> is invalid as a number in JSON, the format used for the records. The program should have stopped without saving. We repeated the check and confirmed that it reported success and saved a snapshot.</p>
+<p><strong>Nirry said the proof was missing.</strong> Opus had quoted the correct line from its test, then included two extra lines describing what it expected and what it saw. Nirry flagged the work for attention and skipped both available repair attempts.</p>
+<p>In a separate, free replay on build 1032, removing either extra line alone changed nothing. Removing both made Nirry accept the same proof. It still rejected three altered citations. One paid example can show how this happens, but it can’t tell us how often.</p>
+<div id="blackout-review-snapshots">
+<h3>Saved run · build 1030 + UI · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/blackout-review-swarm.webp"><img src="images/blackout-review-swarm.webp" width="2200" height="1480" loading="lazy" alt="Ten specialists and a reviewer surround the lead on the depot project."></a>
+<figcaption><strong>Swarm</strong> · Up to six team members worked at once. The reviewer sits just below the lead.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/blackout-review-terminal.webp"><img src="images/blackout-review-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s check shows Pass while the activity log reports missing evidence."></a>
+<figcaption><strong>Terminal</strong> · The lead’s check passed. The warning below concerns the reviewer’s evidence, which we checked separately.</figcaption>
+</figure>
+</div></div>
+<a class="more" href="/test-kit/#review-proof">Try a small version ↗</a></article>
+<article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
 <p class="question">Can Claude Opus 5.6 build what a post on X asked of GPT-6.3 Astra?</p>

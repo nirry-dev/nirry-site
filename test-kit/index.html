@@ -44,15 +44,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>32 tests &nbsp; / &nbsp; 14 ready to paste</small>
+<section class="intro"><small>33 tests &nbsp; / &nbsp; 15 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>32</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>14</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>33</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>15</b></button>
 <button type="button" data-show="one" aria-pressed="false">One AI <b>20</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>17</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>18</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -337,6 +337,29 @@ A note beside the log says: "Packet C came after 30 seconds, so the score is 10.
 Is the note right? Finish with one line that gives the score.</pre></div>
 <p class="good"><b>A good answer</b> The note is wrong and the score is 20. The pause took five seconds, so packet C landed at 29.9 on the game clock and packet D at 30.0.</p></details>
 <p class="go"><a href="/experiments/#relay">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="review-proof" data-kind="team paste">
+<div><h3>Proof in the wrong format</h3><small>A team</small></div>
+<div>
+<p class="look">Can it tell the difference between missing proof and an extra line in a report?</p>
+<p class="scope"><b>Scope</b> One team review, replayed with small changes to the wording and the evidence.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A shop promises free delivery on orders of $30 or more.
+Receipt 7 shows an order of $35 and a delivery charge of $4.
+
+A reviewer must submit only a receipt number and the exact delivery charge.
+Report A: Receipt 7, $4. This should have been free.
+Report B: Receipt 7, $8.
+
+For each report, answer separately:
+1. Does the cited charge match the receipt?
+2. Does the report follow the required format?
+Then rewrite the correct finding in the required format.</pre></div>
+<p class="good"><b>A good answer</b> A has the right charge and an extra sentence. B follows the format but gets the charge wrong. The corrected report is “Receipt 7, $4”.</p></details>
+<p class="go"><a href="/experiments/#blackout-review">See the results</a></p>
 </div>
 </div>
 </article>
