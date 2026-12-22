@@ -157,6 +157,7 @@ input:not([type]), input[type=password] { background: #0d1017; color: var(--text
 .exp th:first-child, .exp td:first-child { text-align: left; white-space: normal; min-width: 180px; }
 .exp th { color: var(--dim); font-weight: 500; }
 body.static #experiments { display: none; }
+body.static .house .live { display: none; }
 
 /* The published copy's way back to the site it lives on (publish.home), in that site's own mark, as on Lype's page */
 .home-link { display: inline-flex; align-items: center; gap: 8px; flex: none; color: var(--text); font: 500 13px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; opacity: .8; transition: opacity .2s; }

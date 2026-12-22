@@ -19,6 +19,7 @@ let pickedIndex = -1; // -1 = latest
 const live = {}; // house -> { think, say }
 const nodes = {};
 let world = null;
+let worldReady = null; // settles once the 3D world is up, or has given way to the flat map
 let flat = false;
 try {
   flat = localStorage.getItem('fourfold.view') === 'flat';
@@ -37,8 +38,17 @@ function setView(toFlat) {
   } catch {}
 }
 async function startWorld() {
+  // A busy graphics card can take the 3D view away at any time: the flat map carries on from the same turn.
+  let lost = false;
+  $('#world').addEventListener('webglcontextlost', () => {
+    lost = true;
+    if (!world) return;
+    world.destroy();
+    world = null;
+    setView(flat);
+  });
   try {
-    world = await createWorld($('#world'), $('#overlay'), map, {
+    const made = await createWorld($('#world'), $('#overlay'), map, {
       onPick: (tid, owner) => {
         if (!owner) return;
         picked = owner;
@@ -47,6 +57,11 @@ async function startWorld() {
         renderInspect();
       },
     });
+    if (lost) {
+      made.destroy();
+      throw new Error('the graphics context was lost');
+    }
+    world = made;
     world.sync(snap);
   } catch (err) {
     console.warn('3D world unavailable:', err);
@@ -130,7 +145,7 @@ function renderHouses() {
     card.className = `house${active ? ' active' : ''}${h.alive ? '' : ' out'}${picked === seat.id ? ' picked' : ''}`;
     card.style.setProperty('--c', seat.color);
     card.innerHTML = `<div class="top"><span class="name">${h.house}</span><span class="stats">${h.alive ? `${st.territories} lands · ${st.troops} troops` : 'OUT'}${snap.winner === seat.id ? ' · WINNER' : ''}</span></div>
-      <div class="model">${esc(h.label)}${active ? ' — thinking…' : ''}${!STATIC && h.alive && snap.status === 'running' ? `<button class="swap ghost small" title="Put a different model behind this house">⇄</button>` : ''}</div>
+      <div class="model">${esc(h.label)}${active && !STATIC ? ' — thinking…' : ''}${!STATIC && h.alive && snap.status === 'running' ? `<button class="swap ghost small" title="Put a different model behind this house">⇄</button>` : ''}</div>
       <div class="live" id="live-${seat.id}"></div>`;
     const sw = card.querySelector('.swap');
     if (sw) sw.onclick = (e) => (e.stopPropagation(), openSwap(seat.id));
@@ -267,13 +282,18 @@ function renderDiplomacy() {
 
 function renderInspect() {
   const box = $('#inspect');
-  if (!picked) return void (box.innerHTML = '<p class="dim">Click a house to read its last turn: the orders it wrote, its private reasoning, what the world did with them, and its notebook.</p>');
   const mine = turns.filter((t) => t.house === picked);
+  if (!mine.length) delete box.dataset.turn;
+  if (!picked) return void (box.innerHTML = '<p class="dim">Click a house to read its last turn: the orders it wrote, its private reasoning, what the world did with them, and its notebook.</p>');
   $('#inspect-who').textContent = `${snap.houses[picked].house} (${snap.houses[picked].label})`;
   $('#inspect-who').style.color = houseColor(picked);
   if (!mine.length) return void (box.innerHTML = `<p class="dim">No turns yet.</p><h3>Notebook</h3><pre>${esc(snap.houses[picked].notebook || '(empty)')}</pre>`);
   const i = pickedIndex < 0 ? mine.length - 1 : Math.min(pickedIndex, mine.length - 1);
   const t = mine[i];
+  // Left alone while it shows the same turn, so what someone has opened to read stays open as play goes on.
+  const key = `${picked} ${t.round} ${mine.length}`;
+  if (box.dataset.turn === key) return;
+  box.dataset.turn = key;
   box.innerHTML = `<div class="turnnav"><button id="prev">‹</button> round ${t.round} · ${(t.ms / 1000).toFixed(1)}s${t.finish ? ` · ${t.finish}` : ''} <button id="next">›</button></div>
     <h3>What the world did</h3><pre>${t.report.map((r) => (/refused/.test(r) ? `<span class="refused">${esc(r)}</span>` : esc(r))).join('\n') || '—'}</pre>
     <h3>Its reply</h3><pre>${esc(t.text || t.error || '(nothing)')}</pre>
@@ -285,12 +305,11 @@ function renderInspect() {
 }
 
 function renderHeader() {
-  $('#round').textContent = `round ${snap.round}/${snap.rounds}`;
   const s = $('#status');
   const x = snap.meta?.experiment ? `experiment · match ${snap.meta.index + 1} · ` : '';
   const rules = (snap.features || []).filter((f) => f !== 'diplomacy').join(' · ');
-  $('#round').textContent = `${x}round ${snap.round}/${snap.rounds}${rules ? ` · ${rules}` : ''}`;
-  s.textContent = snap.status === 'over' ? 'over' : snap.paused ? 'paused' : snap.waiting ? snap.waiting : snap.running ? `${hname(snap.current)} to move` : 'stopped';
+  $('#round').textContent = `${x}round ${Math.min(snap.round, snap.rounds)}/${snap.rounds}${rules ? ` · ${rules}` : ''}`;
+  s.textContent = STATIC ? recordStatus() : snap.status === 'over' ? 'over' : snap.paused ? 'paused' : snap.waiting ? snap.waiting : snap.running ? `${hname(snap.current)} to move` : 'stopped';
   const b = $('#banner');
   b.hidden = snap.status !== 'over';
   if (snap.status === 'over') b.innerHTML = `<span style="color:${houseColor(snap.winner)}">${hname(snap.winner)}</span> wins — ${esc(snap.houses[snap.winner].label)}`;
@@ -318,7 +337,7 @@ function handle(msg) {
     map = msg.map;
     turns = msg.turns;
     drawMap();
-    if (first) startWorld();
+    if (first) worldReady = startWorld();
     else world?.sync(snap);
     $('#chronicle').innerHTML = '';
     allEvents = msg.events.slice();
@@ -341,7 +360,7 @@ function handle(msg) {
   } else if (msg.type === 'turn') {
     world?.play(msg.events);
     world?.sync(snap);
-    turns.push(msg.record);
+    if (msg.record) turns.push(msg.record);
     allEvents.push(...msg.events);
     if (turns.length > 400) turns.shift();
     addEvents(msg.events);
@@ -365,51 +384,91 @@ if (!STATIC) {
 } else startStatic();
 
 let record = null;
+let replaying = null; // the replay under way; showing the result, or starting again, takes its place
 async function startStatic() {
   document.body.classList.add('static');
-  record = await fetch('data/match.json', { cache: 'no-cache' }).then((r) => r.json());
-  handle({ type: 'hello', snapshot: record.snapshot, events: record.events, turns: record.turns, map: record.map });
-  const when = new Date(record.publishedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-  const who = map.seats.map((x) => record.snapshot.houses[x.id].label).join(', ');
+  $('#status').textContent = 'loading the match';
+  try {
+    record = await fetch('data/match.json', { cache: 'no-cache' }).then((r) => {
+      if (!r.ok) throw new Error(`match.json: ${r.status}`);
+      return r.json();
+    });
+  } catch (err) {
+    console.warn('The match did not load:', err);
+    $('#status').textContent = 'not loaded';
+    $('#banner').hidden = false;
+    $('#banner').innerHTML = 'The match didn’t load. <button class="small">Try again</button>';
+    $('#banner button').onclick = () => location.reload();
+    return;
+  }
+  const who = record.map.seats.map((x) => record.snapshot.houses[x.id].label).join(', ');
   const intro = document.createElement('p');
   intro.className = 'intro';
   intro.innerHTML = `<b>Four language models at one table.</b> ${esc(who)} play a game of territory and talk on one graphics card. Each is told only the rules: nobody coaches them, orders they get wrong are refused rather than fixed, and nothing makes them keep their word. Every public and private message is shown here, and you can click a house to read what it was thinking.`;
   document.querySelector('main').before(intro);
-  $('#status').textContent = record.snapshot.status === 'over' ? `final · published ${when}` : `recorded to round ${record.snapshot.round} · published ${when}`;
+  replay();
 }
 
-// Replays the recorded match on the board, one turn at a time.
-let replaying = false;
+function recordStatus() {
+  const when = new Date(record.publishedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  const what = replaying ? 'replay' : record.snapshot.status === 'over' ? 'final' : `recorded to round ${record.snapshot.round}`;
+  return `${what} · published ${when}`;
+}
+
+/** What one recorded event did to the board. */
+function applyEvent(board, e) {
+  if (e.type === 'place') board[e.to].troops += e.n;
+  else if (e.type === 'battle') {
+    board[e.from].troops -= e.sent;
+    if (e.won) board[e.to] = { owner: e.house, troops: e.survivors };
+    else board[e.to].troops = e.survivors;
+  } else if (e.type === 'move') {
+    board[e.from].troops -= e.n;
+    board[e.to].troops += e.n;
+  } else if (e.type === 'cede') board[e.territory].owner = e.recipient;
+}
+
+// Replays the recorded match turn by turn, through the same messages a live match sends.
 async function replay() {
-  if (!record || !world || replaying) return;
-  replaying = true;
-  $('#replay').textContent = 'Stop';
-  world.reset(record.initial);
-  $('#chronicle').innerHTML = '';
-  allEvents = [];
-  let turn = [];
+  const run = (replaying = {});
+  const stopped = () => replaying !== run;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $('#replay').textContent = 'Skip to the end';
+  const board = structuredClone(record.initial);
+  const houses = structuredClone(record.snapshot.houses);
+  for (const h of Object.values(houses)) Object.assign(h, { alive: true, notebook: '' });
+  const at = (round, current) => {
+    const territories = structuredClone(board);
+    const standings = Object.keys(houses).map((id) => {
+      const held = Object.values(territories).filter((t) => t.owner === id);
+      return { id, territories: held.length, troops: held.reduce((n, t) => n + t.troops, 0) };
+    });
+    return { ...record.snapshot, status: 'running', winner: null, round, current, territories, standings, houses: structuredClone(houses) };
+  };
+  world?.reset(board);
+  handle({ type: 'hello', snapshot: at(1, null), events: [], turns: [], map: record.map });
+  await worldReady;
+  let events = [];
   for (const e of record.events) {
-    if (!replaying) break;
-    turn.push(e);
-    if (e.type !== 'endturn' && e.type !== 'over') continue;
-    $('#round').textContent = `round ${e.round}/${record.snapshot.rounds}`;
-    world.play(turn);
-    allEvents.push(...turn);
-    addEvents(turn);
-    turn = [];
-    while (replaying && world.busy()) await new Promise((r) => setTimeout(r, 150));
-    await new Promise((r) => setTimeout(r, 500));
+    if (stopped()) return;
+    events.push(e);
+    applyEvent(board, e);
+    if (e.type === 'eliminated') houses[e.house].alive = false;
+    if (e.type !== 'endturn') continue;
+    handle({ type: 'turn', snapshot: at(e.round, e.house), events, record: record.turns.find((t) => t.round === e.round && t.house === e.house) });
+    if (!world) await wait(1000 + 300 * events.length); // no 3D world to keep time
+    while (!stopped() && world?.busy()) await wait(150);
+    await wait(500);
+    events = [];
   }
-  if (replaying) world.sync(record.snapshot);
-  else {
-    world.reset(record.snapshot.territories);
-    $('#chronicle').innerHTML = '';
-    allEvents = record.events.slice();
-    addEvents(record.events);
-  }
-  $('#round').textContent = `round ${record.snapshot.round}/${record.snapshot.rounds}`;
-  replaying = false;
+  if (!stopped()) showResult();
+}
+
+function showResult() {
+  replaying = null;
   $('#replay').textContent = 'Replay the match';
+  world?.reset(record.snapshot.territories);
+  handle({ type: 'hello', snapshot: record.snapshot, events: record.events, turns: record.turns.slice(), map: record.map });
 }
 
 const post = (p, data) =>
@@ -421,6 +480,6 @@ $('#pause').onclick = () => post('/api/pause');
 $('#new').onclick = () => openSetup({ cancellable: true, running: () => snap && snap.status === 'running' });
 $('#experiments').onclick = () => openResults();
 $('#view-toggle').onclick = () => setView(!flat);
-$('#replay').onclick = () => (replaying ? (replaying = false) : replay());
+$('#replay').onclick = () => record && (replaying ? showResult() : replay());
 $('#view-home').onclick = () => world?.overview();
 $('#quit').onclick = () => confirm('Stop Fourfold? The match is saved and picks up from this turn next time.') && post('/api/quit');
