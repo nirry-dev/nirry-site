@@ -43,3 +43,21 @@
 .pick button{padding:0 12px;font-size:12px}
 .prompt pre{padding-inline:14px;font-size:12.5px}
 }
+
+@media screen {
+  body:has(.archive)::after {background-image:url(/art/test-kit-scene.webp)}
+}
+@media screen and (min-width:600px) and (max-width:1023px) {
+  main > .intro p {width:48%}
+  body:has(.archive)::after {
+    background-size:min(74vw,100svh) auto;
+    background-position-x:calc(100% + min(11vw,16svh));
+  }
+}
+@media screen and (min-width:1024px) and (max-aspect-ratio:7/5) {
+  main > .intro p {width:48%}
+  body:has(.archive)::after {
+    background-size:75vw auto;
+    background-position-x:calc(100% + 10vw);
+  }
+}
