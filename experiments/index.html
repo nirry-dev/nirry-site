@@ -119,7 +119,7 @@
 </div></div>
 </article>
 <article id="jqlite-tickets">
-<div class="meta">22 DEC 2026 <strong>$4.679695100 · 39 runs · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$5.863086635 · 42 runs · ongoing</strong></div>
 <h2>jqlite · Adding one feature at a time</h2>
 <p class="question">Can a less expensive model add a feature without breaking what already works?</p>
 <h3>What the models received</h3>
@@ -135,7 +135,9 @@
 <p>The next task included splitting <code>a,b, cd</code> at a capital <code>B</code> while ignoring case. The lowercase <code>b</code> disappears, but both commas and the space stay in place. Both models passed every new example and 98% of the earlier ones. This time Sonnet finished in about a minute for 14 cents. Haiku cost 7 cents but took nearly 14 minutes.</p>
 <p>One conversion example gave the model the text <code>" {} "</code>, with a space on each side of the braces. The tool had to read it as an empty JSON object, <code>{}</code>. Both models passed all the new conversion tests and 98.1% of the earlier checks. Sonnet was faster and cheaper here, taking under three minutes for 29 cents compared with Haiku’s 16½ minutes for 34 cents.</p>
 <p>Another example asked the tool to start at 1 and keep doubling, returning only numbers below 10. The answer was <code>[1,2,4,8]</code>. Both models passed the supplied check for sequences. On the independent examples for that feature, Haiku scored 100% and Sonnet scored 96.7%.</p>
-<p>Both models passed all the new checks for converting streams of values. The date task included turning midnight UTC on leap day in 2000 into the number of seconds since the start of 1970. The expected answer was <code>951782400</code>. Haiku passed every new date check and 98.4% of the earlier checks.</p>
+<p>Both models passed all the new checks for converting streams of values. The date task included turning midnight UTC on leap day in 2000 into the number of seconds since the start of 1970. The expected answer was <code>951782400</code>. Haiku finished and passed every new date check and 98.4% of the earlier checks.</p>
+<p><strong>Sonnet’s date run failed even though its saved work earned the same independent scores.</strong> After spending $1.02, it had about $1.48 left. The next request could have cost $1.49 at full price, so Nirry stopped before recording a result for the supplied check.</p>
+<p>Another task asked the program to take <code>1</code> as text and keep it as <code>"1"</code> instead of turning it into a number. Both models passed all the new tests for passing values into the program. Haiku cost about 2 cents and Sonnet cost 15 cents.</p>
 <details><summary>Paid runs · time, cost and independent scores</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Build and model</th><th>Seconds</th><th>Requests</th><th>USD</th><th>New feature</th><th>Earlier features</th></tr></thead><tbody>
 <tr><td>Handle errors</td><td>1028 · Sonnet</td><td>71.47</td><td>8</td><td>$0.156036500</td><td>91.7%</td><td>95.3%</td></tr>
@@ -177,6 +179,9 @@
 <tr><td>Convert streams of values</td><td>1028 · Haiku</td><td>87.67</td><td>13</td><td>$0.011071955</td><td>100%</td><td>98.4%</td></tr>
 <tr><td>Convert streams of values</td><td>1028 · Sonnet</td><td>20.16</td><td>4</td><td>$0.056612900</td><td>100%</td><td>98.4%</td></tr>
 <tr><td>Convert and format dates</td><td>1029 · Haiku</td><td>800.57</td><td>39</td><td>$0.214296125</td><td>100%</td><td>98.4%</td></tr>
+<tr><td>Convert and format dates</td><td>1029 · Sonnet · Failed</td><td>807.52</td><td>40</td><td>$1.019052600</td><td>100%</td><td>98.4%</td></tr>
+<tr><td>Pass values to the program</td><td>1028 · Sonnet</td><td>58.43</td><td>9</td><td>$0.149043300</td><td>100%</td><td>98.5%</td></tr>
+<tr><td>Pass values to the program</td><td>1028 · Haiku</td><td>80.56</td><td>13</td><td>$0.015295635</td><td>100%</td><td>98.5%</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="minisql">
