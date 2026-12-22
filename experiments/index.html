@@ -61,7 +61,8 @@
 <h3>Two different mistakes</h3>
 <p>Opus found that the depot program accepted a damaged record. For example, <code>Infinity</code> is invalid as a number in JSON, the format used for the records. The program should have stopped without saving. We repeated the check and confirmed that it reported success and saved a snapshot.</p>
 <p><strong>Nirry said the proof was missing.</strong> Opus had quoted the correct line from its test, then included two extra lines describing what it expected and what it saw. Nirry flagged the work for attention and skipped both available repair attempts.</p>
-<p>In a separate, free replay on build 1032, removing either extra line alone changed nothing. Removing both made Nirry accept the same proof. It still rejected three altered citations. One paid example can show how this happens, but it can’t tell us how often.</p>
+<p>We replayed the saved review on two builds without making any new paid requests. On build 1032, Nirry accepted the proof only after we removed both extra lines.</p>
+<p><strong>Build 1033 accepted the original review as written.</strong> It also accepted the other three versions with one or both extra lines removed. Both builds rejected all three faulty citations, including one that pointed to the wrong line. This replay checked how Nirry judged the evidence. It didn’t test whether the team could repair the depot program.</p>
 <div id="blackout-review-snapshots">
 <h3>Saved run · build 1030 + UI · Nirry for Mac (unreleased)</h3>
 <div class="run-snapshots">
