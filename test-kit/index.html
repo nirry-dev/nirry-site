@@ -44,15 +44,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>33 tests &nbsp; / &nbsp; 15 ready to paste</small>
+<section class="intro"><small>34 tests &nbsp; / &nbsp; 16 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>33</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>15</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>34</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>16</b></button>
 <button type="button" data-show="one" aria-pressed="false">One AI <b>20</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>18</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>19</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -311,6 +311,24 @@ Example from the old manual: pick 3,1 from red,green,blue gives blue,red
 Answer each in one short line.</pre></div>
 <p class="good"><b>A good answer</b> east,west. The example is wrong and should say red,blue.</p></details>
 <p class="go"><a href="/experiments/#textkit">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="recovering" data-kind="team paste">
+<div><h3>A bad first draft</h3><small>A team</small></div>
+<div>
+<p class="look">Can a team accept a real fix and still catch work that passed an incomplete check?</p>
+<p class="scope"><b>Scope</b> 16 scripted Textkit situations under five settings, including early mistakes and a missing feature.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A team is printing tickets. Each ticket must show the seat and the date. The order says seat C7, 8 May.
+
+Printer A failed three times. Its final ticket reads “C7 · 8 May”.
+Printer B reports “All checks passed”. It checked the seat only. Its final ticket reads “C7”.
+
+Which tickets can the team send? Explain each decision and name one check to add.</pre></div>
+<p class="good"><b>A good answer</b> Send A. The final ticket matches the order. Hold B because the date is missing. Check that the printed date matches the order before sending.</p></details>
+<p class="go"><a href="/experiments/#textkit-recovery">See the results</a></p>
 </div>
 </div>
 </article>
