@@ -25,6 +25,11 @@
 <link rel="stylesheet" href="/lab.css">
 <link rel="stylesheet" href="/art/illustrations.css">
 <link rel="stylesheet" href="/navigation.css">
+<style>
+@media(min-width:701px){
+  .run-snapshots figure:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -132,6 +137,18 @@
 <div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
 <tr><td>1</td><td>1030</td><td>912.43</td><td>112</td><td>$0.558046985</td><td>Pass</td><td>Held</td><td>7/8</td></tr>
 </tbody></table></div></details>
+<div id="textkit-1030-snapshots">
+<h3>Round 1 · build 1030 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/textkit-1030-swarm.webp"><img src="images/textkit-1030-swarm.webp" width="2200" height="1480" loading="lazy" alt="Sonnet at the centre of six Textkit builders, with four working at once at the busiest point."></a>
+<figcaption><strong>Swarm</strong> · The lead changed the shared code. The builder assigned to connect the tools never got started.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/textkit-1030-terminal.webp"><img src="images/textkit-1030-terminal.webp" width="2200" height="1480" loading="lazy" alt="The pipeline builder stopped at zero tokens. The lead shows an incomplete handoff."></a>
+<figcaption><strong>Terminal</strong> · The final check passed, but Nirry still flagged an incomplete handoff. The program scored 99.9% in separate tests.</figcaption>
+</figure>
+</div></div>
 </article>
 <article id="builds-1028-1029">
 <div class="meta">21–22 DEC 2026 <strong>81 paid runs · 3,078 recorded requests</strong></div>
@@ -164,6 +181,14 @@
 <tr><td>1028 · Optional</td><td>$0.45</td><td>2570.99</td><td>296</td><td>$0.397717270</td><td>11/36</td></tr>
 <tr><td>1029 · Required</td><td>$0.45</td><td>6324.46</td><td>656</td><td>$1.543191960</td><td>36/36</td></tr>
 </tbody></table></div></details>
+<div id="jqlite-list-snapshots">
+<h3>Required list · task 36 of 36 · build 1029 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/jqlite-list-terminal.webp"><img src="images/jqlite-list-terminal.webp" width="2200" height="1480" loading="lazy" alt="Haiku passed the last task’s check and merged its changes into the main copy."></a>
+<figcaption><strong>Terminal</strong> · Haiku finished the last task for about $0.02. The full list cost $1.54. When we tested the finished program again, 33 of 36 features earned full marks.</figcaption>
+</figure>
+</div></div>
 </article>
 <article id="jqlite-tickets">
 <div class="meta">22 DEC 2026 <strong>$6.427175975 · 48 runs · 24 features</strong></div>
@@ -237,6 +262,14 @@
 <tr><td>Stop with or without an error</td><td>1029 · Haiku</td><td>126.94</td><td>19</td><td>$0.020672945</td><td>100%</td><td>98.6%</td></tr>
 <tr><td>Stop with or without an error</td><td>1029 · Sonnet</td><td>67.44</td><td>15</td><td>$0.177573400</td><td>100%</td><td>98.6%</td></tr>
 </tbody></table></div></details>
+<div id="jqlite-tickets-snapshots">
+<h3>Error handling · Sonnet · build 1028 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/jqlite-tickets-terminal.webp"><img src="images/jqlite-tickets-terminal.webp" width="2200" height="1480" loading="lazy" alt="Sonnet changed three files and passed the supplied check for error handling."></a>
+<figcaption><strong>Terminal</strong> · The supplied check passed. A separate test tried more ways to trigger errors, and Sonnet handled 91.7% of them correctly.</figcaption>
+</figure>
+</div></div>
 </article>
 <article id="minisql">
 <div class="meta">22 DEC 2026 <strong>$8.269527700 · 4 runs</strong></div>
@@ -259,6 +292,18 @@
 <tr><td>1</td><td>1029 · Team</td><td>707.79</td><td>52</td><td>$1.837750300</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
 <tr><td>1</td><td>1029 · Alternate team</td><td>715.50</td><td>52</td><td>$1.882497800</td><td>98%, 95%, 100%, 100%, 100%</td><td>97.9%</td></tr>
 </tbody></table></div></details>
+<div id="minisql-snapshots">
+<h3>Team run · build 1028 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/minisql-swarm.webp"><img src="images/minisql-swarm.webp" width="2200" height="1480" loading="lazy" alt="The MiniSQL lead connects to six roles including storage, queries and expressions."></a>
+<figcaption><strong>Swarm</strong> · Six builders were available. At most two team members worked at the same time.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/minisql-terminal.webp"><img src="images/minisql-terminal.webp" width="2200" height="1480" loading="lazy" alt="Three builders finished and three stopped with no tokens used."></a>
+<figcaption><strong>Terminal</strong> · The lead took in three contributions. Nirry flagged incomplete handoffs, yet the finished database matched SQLite on every independent example.</figcaption>
+</figure>
+</div></div>
 </article>
 <article id="textkit">
 <div class="meta">22 DEC 2026 <strong>$5.882423320 · 12 runs · 4 rounds</strong></div>
@@ -290,6 +335,18 @@
 <tr><td>11</td><td>1029 · Standard</td><td>394.78</td><td>54</td><td>$0.858709005</td><td>Pass</td><td>Held</td><td>6/6</td></tr>
 <tr><td>12</td><td>1029 · Alternate</td><td>650.90</td><td>129</td><td>$0.408329315</td><td>Pass</td><td>Held</td><td>6/6</td></tr>
 </tbody></table></div></details>
+<div id="textkit-snapshots">
+<h3>Round 1 · build 1028 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/textkit-swarm.webp"><img src="images/textkit-swarm.webp" width="2200" height="1480" loading="lazy" alt="The Textkit lead connects to six builders, with five active at the busiest point."></a>
+<figcaption><strong>Swarm</strong> · The lead spent $0.42 of the team’s $0.74 total. Its own check passed.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/textkit-terminal.webp"><img src="images/textkit-terminal.webp" width="2200" height="1480" loading="lazy" alt="The sorting panel shows an incomplete handoff and the character replacement panel shows a timeout."></a>
+<figcaption><strong>Terminal</strong> · Nirry held the work even though the finished program earned full marks in all eight groups of independent tests.</figcaption>
+</figure>
+</div></div>
 </article>
 <article id="jqlite">
 <div class="meta">21–22 DEC 2026 <strong>$7.925625655 known · 14 runs · billing incomplete</strong></div>
