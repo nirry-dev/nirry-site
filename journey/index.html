@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#nirry-stop-at-29">
+<a class="latest" href="#p17">
 <span>Latest entry · Dec 21</span>
-<strong>Why stop if all 29 programs passed?</strong>
+<strong>What if I never ship it?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -367,6 +367,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <a href="#p14">Can Nirry improve itself?</a>
 <a href="#p15">One writer</a>
 <a href="#nirry-switchboard">Who helped whom?</a>
+<a href="#nirry-astra-and-claude">Claude vs. Astra</a>
 </nav>
 </section>
 <div class="layout">
@@ -392,6 +393,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <li><a href="#p14"><span class="d">DEC 16–17</span>Can Nirry improve itself?</a></li>
 <li><a href="#p15"><span class="d">DEC 18–19</span>One writer</a></li>
 <li><a href="#p16"><span class="d">DEC 20–21</span>How could I tell who helped?</a></li>
+<li><a href="#p17"><span class="d">DEC 21</span>What if I never ship it?</a></li>
 <li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
 <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
 </ol>
@@ -789,6 +791,70 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>That left me with a question about the second AI’s checks. Which version of the invoice reader had it tested? In both runs, it was the old one.</p>
 <p>We tried checking the saved work again without paying for another round. The updated code passed. In one run we also found that the lead had written the monthly statement itself. The teammate assigned to it never started.</p>
 <div class="learned">If I want to know whether the statement adds up, I can check the numbers. If I want to know whether the team adapted to my change, I also need to see who did the work and which version they used.</div>
+</div>
+</section>
+<section class="phase" id="p17">
+<p class="ph-k"><span class="n">17</span> Dec 21</p>
+<h2>What if I never ship it?</h2>
+<p class="ph-lede">After <a href="#nirry-stop-at-29">stopping the invoice experiment at 29 runs</a>, we put together a local preview of build 1028 so Nirry could recheck changed parts on its own. Before going any further, I asked Gemini for an honest outside review of where Nirry stood—and of where Claude and Astra were pulling it in different directions.</p>
+<div class="entry" id="nirry-outside-review">
+<p class="when">Dec 21 · evening</p><h3>Fastest to build isn’t fastest to finish</h3>
+<p>Build 1027 was our saved checkpoint on the Mac, and build 1028 was waiting as a local preview. In 1028, if a late edit changed one part of a job, Nirry could recheck that part and everything downstream without paying for extra AI turns. It also held approval if a worker finished before reading my note, and cut automatic file notices from 300 to 6 across 15 scripted runs so workers weren’t sent files they already had.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I asked</p><blockquote><p>Please look at our Nirry app in it's current state, give it an honest independent review and evaluation, and comment on both Astra and Claude's design divergences at the current stage.</p></blockquote></div>
+<div class="reply"><p class="who">Gemini</p><blockquote><p>Across all paid trials to date, you have proven mechanical concurrency and fault containment, not yet a repeatable quality-per-dollar victory over a strong solo model.</p></blockquote></div>
+</figure>
+<p class="translation">Mechanical concurrency means several models really were working at the same time. Fault containment means the app caught mistakes instead of quietly waving them through.</p>
+<p>Gemini liked the rules underneath Nirry. A model saying it finished is never taken on trust. The app checks the files, reserves the budget before sending a request and keeps a model’s opinion separate from proof.</p>
+<p>Our own numbers gave the harder half of the answer. In the clean <a href="/experiments/#ledger-1027">invoice runs</a>, one strong model working alone finished in 21.0 seconds for under seven cents. The approved teams took a median of 61.0 seconds and about 27 cents. On those team runs, the lead spent 14 to 28 seconds reading the project and handing out jobs before the first helper even started—nearly as long as the solo model needed to finish the whole job.</p>
+<p>Gemini also spotted two quiet limits in build 1028. If I type a note asking to change how invoices are rounded without writing the exact name of the file, Nirry can’t match my note to that part and holds the run to stay safe. And if the lead edits a shared helper file that wasn’t assigned to a specific teammate, only the final project check is left to catch a mistake.</p>
+<div class="learned">A team can’t beat one fast model on a twenty-second job when the team leader spends twenty seconds just handing out the work. When every piece and its check are already set before we press start, Nirry itself could start the first workers right away.</div>
+</div>
+<div class="entry" id="nirry-astra-and-claude">
+<p class="when">Dec 21 · evening</p><h3>Two advisors, opposite instincts</h3>
+<p>Earlier in the week, Fable 5.2 (Claude) and GPT-6.3 (Astra) had both dug through the latest research on multi-agent teams and checked it against our runs. They read many of the same studies—and came back recommending opposite moves.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I wrote</p><blockquote><p>I have had both Fable 5.2 (Claude) and GPT-6.3 (Astra) do extensive research on my orchestration methods. … Don't make any changes, just give an informed opinion.</p></blockquote></div>
+<div class="reply"><p class="who">Gemini</p><blockquote><p>Left alone, Claude would prune Nirry into a very clean, safe, minimal 2-agent code-review wrapper … Left alone, Astra builds an astonishingly thorough, well-tested cathedral of verification seals, local indices, and UI toggles whose complexity outpaces empirical proof that the extra seats improve task outcomes.</p></blockquote></div>
+</figure>
+<p>Claude looked at the research showing two coders clashing on one shared job and said: <b>shrink the hand</b>. Start with one writer, one low-cost reader looking for a counterexample and one outside reviewer. Astra looked at the same losses and said: <b>fix the handoffs first</b>, so a missing file or a noisy warning doesn’t ruin the test before we find out what a larger team can actually do.</p>
+<figure class="finding">
+<figcaption>Where Claude and Astra pull Nirry in different directions</figcaption>
+<table aria-label="Design disagreements between Claude and Astra">
+<thead><tr><th scope="col">Choice</th><th scope="col">Claude · Fable 5.2</th><th scope="col">Astra · GPT-6.3</th></tr></thead>
+<tbody>
+<tr><th scope="row">Default team</th><td>Start with one writer and an outside check; drop extra job titles unless a test misses them</td><td>Build stage checks and automatic rechecks first so multi-part teams get a fair trial</td></tr>
+<tr><th scope="row">How teammates talk</th><td>One shared noticeboard every teammate can read</td><td>Quiet, targeted updates sent only along declared dependencies</td></tr>
+<tr><th scope="row">The team lead</th><td>Take coding off the lead on larger teams so one model doesn’t slow everyone down</td><td>Keep one hands-on lead and let Nirry collect and recheck work in the background</td></tr>
+<tr><th scope="row">Local PC models</th><td>Keep small local models out of judging roles and off the main path</td><td>Let local models qualify by test and suggest swaps after 30 project runs</td></tr>
+<tr><th scope="row">Automatic hints</th><td>Stop after roughly three reminders and ask a person; keep the launch menu simple</td><td>Repeat a hint only when the failure changes; put every lab switch on the panel</td></tr>
+</tbody>
+</table>
+<small>Gemini weighed <button class="jt ev" data-card="divergence" type="button">all seven design disagreements</button>, including how cloud accounts connect and how the 3D team map compares with a step-by-step stage view.</small>
+</figure>
+<p>Gemini didn’t pick one advisor across the board. Our own runs backed Claude on starting small for ordinary jobs, keeping small local models out of reviewer seats—where they twice ran out of room to give a verdict—and moving twelve lab switches out of one crowded menu. And they backed Astra on quiet dependency links instead of a noisy shared board, tracking distinct bugs instead of a three-hint cap, and building the stage checks we need to study larger jobs.</p>
+<p>On the visual side, Gemini liked the dark 3D constellation map and replay slider, then pointed out what a star-shaped orbit hides. When four parts depend on one another in a chain, a circle around the lead makes every link look like a spoke. Adding a flat stage-by-stage view—and letting me click a moment on the replay bar to branch off a “what-if” try from that exact saved state—would turn the map from a recording into an instrument.</p>
+<div class="learned">Having two strong models disagree turned out to be more useful than picking one favourite. Claude keeps asking whether one well-checked writer already wins. Astra builds the plumbing that keeps a bad handoff from muddying the measurement.</div>
+</div>
+<div class="entry" id="nirry-private-lab">
+<p class="when">Dec 21 · night</p><h3>From guessing the next word to checking the state</h3>
+<p>Reading Gemini’s review made something click. Half the chores bogging us down—digital signatures for strangers’ computers, keeping a duplicate Windows app in step with the Mac, auto-updaters, account rules for outside testers—only mattered if I was trying to ship a commercial app. That wasn’t why I started.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I wrote</p><blockquote><p>I'm honestly just trying to research AI. … I'm willing to sacrifice never releasing this app and keeping it private in order to pursue the fruits of knowledge and research.</p></blockquote></div>
+<div class="reply"><p class="who">Gemini</p><blockquote><p>Deciding that Nirry is a private research instrument rather than a commercial product is liberating—and it immediately resolves the largest underlying tension in your repository. … frontier labs do not possess a secret, magical multi-agent orchestration formula.</p></blockquote></div>
+</figure>
+<p>I’d assumed the big AI companies had a polished secret behind the scenes for making teams of models work smoothly. Hearing that their teams wrestle with the very same stalls, cache bills and bad handoffs we’ve been measuring made our small negative results feel worth keeping.</p>
+<p>I also told Gemini what fascinated me most about AI: the long road from early chatbots built on <b>Markov chains</b> to modern next-word probabilities, and why newer <b>JEPA</b> designs try to plan without guessing every word in advance.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I wrote</p><blockquote><p>I am fascinated by AI, and how they evolved from early Markov Chain chatbots.</p></blockquote></div>
+<div class="reply"><p class="who">Gemini</p><blockquote><p>When Agent A sends 30,000 tokens of raw reasoning prose, tentative diffs, or terminal output into Agent B's prompt, you are chaining noisy surface-token generators together. … You have restored the Markov property over verified abstract states, stripping away token-space noise at every handoff boundary.</p></blockquote></div>
+</figure>
+<p class="translation">A Markov chain predicts what comes next using only the current state, without needing the history of how it arrived there. JEPA (Joint-Embedding Predictive Architecture) plans using compact summaries of meaning rather than generating every word or pixel step by step.</p>
+<p>Here is how I picture that arc in plain terms. An old Markov chatbot looked at the last few words and picked the next one from a table. Ten words later, it had already forgotten the start of its own sentence.</p>
+<p>Today’s language models read the whole conversation so far and weigh the chances of the next small piece of text. That lets them write whole programs, but every word they pick becomes part of what they read on the next step. Over a long run, one early slip can snowball—and when five models pass giant walls of half-finished text to one another, they multiply each other’s drift.</p>
+<p>JEPA researchers ask whether a model can think in clean summary states first, checking whether a plan makes sense before turning it into words. Gemini pointed out that Nirry’s checked handoffs do something very close to that between teammates. The second worker doesn’t need the first worker’s twenty-five messy drafts. It only needs the agreed example, the finished file and proof that the check passed.</p>
+<p>Keeping Nirry private changes what my two computers do next. The Mac stays the control room. My Windows PC and its 16 GB graphics card don’t have to duplicate the desktop app anymore—they can test small prediction models that watch a run’s state and warn us when a path is starting to drift, before we pay for twenty more turns.</p>
+<div class="learned">I don’t have to ship an app to share what we learn. Keeping the workshop private lets me drop the packaging chores and test a cleaner question: do AI teammates work better when they pass verified states instead of conversations?</div>
 </div>
 </section>
 <section class="phase" id="now">
@@ -1426,6 +1492,24 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div data-viz="signal"></div>
 <div class="jc-sec no"><h3>What we can learn from one game each</h3><p>The cheaper team produced a playable game for about a tenth of a dollar. The frontier team had the earlier games to study, a longer brief and a reviewer that could run the game. The cheaper team started fresh and got a read-only review. Different games also put different numbers of packets and spikes in play. These tests expose easy ways to survive and missed inputs. They can’t decide which game is more fun or how much teamwork helped.</p></div>
 <p class="jc-more"><button class="jt ev" data-card="answerkey" type="button">An earlier look at hand-offs</button><button class="jt ev" data-card="firstteam" type="button">The first real team</button></p>
+</template>
+<template data-kicker="Dec 21 · Outside review" data-title="Where Claude and Astra pull Nirry apart" id="jc-divergence"><p class="plain-answer">Claude pushes to keep the team as small and simple as possible until a bigger one beats one strong writer. Astra builds strict stage checks so bigger teams don’t fail for administrative reasons before we can measure them.</p>
+<p>Gemini reviewed build 1027 and the local 1028 preview alongside Claude’s 2,000-line orchestration report and Astra’s December 20–21 studies. No files were changed and no paid model runs were launched during the review.</p>
+<table class="jtab">
+<thead><tr><th scope="col">Area</th><th scope="col">Claude (Fable 5.2)</th><th scope="col">Astra (GPT-6.3)</th><th scope="col">Gemini’s call</th></tr></thead>
+<tbody>
+<tr><td><b>1. Team size</b></td><td>Default to one writer, one reader and a reviewer; fold extra roles like fixer</td><td>Build stage contracts and automatic rechecks so multi-writer teams get a clean test</td><td>Claude for everyday tasks; Astra for building the research testbed</td></tr>
+<tr><td><b>2. Teammate chat</b></td><td>Replace private messages with one shared noticeboard</td><td>Keep point-to-point messages and send file notices only to direct dependents</td><td>Astra: shared boards bloat prompts and pull models toward early agreement</td></tr>
+<tr><td><b>3. The lead’s job</b></td><td>Keep the lead out of coding on larger teams; let workers resolve clashes first</td><td>Keep one hands-on lead and let Nirry collect and recheck work at zero turn cost</td><td>Astra up to ~6 seats; past ~10 seats the lead’s 14–28 s setup delay dominates</td></tr>
+<tr><td><b>4. Cloud accounts</b></td><td>Let Nirry run vendor tools directly so people can use monthly subscriptions</td><td>Keep Nirry’s own loop and per-token keys so permissions and bills stay exact</td><td>Astra for controlled experiments; outside tools hide steps and token counts</td></tr>
+<tr><td><b>5. Local models &amp; learning</b></td><td>Keep small PC models out of judging roles; don’t adapt teams automatically online</td><td>Let local reviewers qualify by test; compare the last 30 project runs in the app</td><td>Claude on local judging and cold-start history; Astra on passive routing logs</td></tr>
+<tr><td><b>6. Automatic hints</b></td><td>Stop after ~3 Watcher hints and ask a person</td><td>Deduplicate by failure signature so a fourth distinct bug still gets a hint</td><td>Astra: a fixed lifetime cap confuses one stuck loop with four separate bugs</td></tr>
+<tr><td><b>7. Controls &amp; visuals</b></td><td>Prune pre-launch switches to reduce friction</td><td>Expose every experimental lever alongside the 3D map and replay bar</td><td>Split everyday launch from a lab drawer; add a flat stage-chain view and “what-if” forks</td></tr>
+</tbody>
+</table>
+<div class="jc-sec"><h3>Why both voices help</h3><p>Since the December 18 reset, Astra has been the single writer moving the Mac lab from build 986 to 1028, while Claude steps in as an adversarial critic at checkpoints. Each catches the other’s blind spot: Claude challenges unproven complexity, and Astra turns vague handoff losses into reproducible checks.</p></div>
+<div class="jc-sec no"><h3>What this review does not prove</h3><p>An architectural review weighs existing data and code without adding new trials. Showing when a staged team beats one strong solo writer per dollar still needs larger multi-part tasks where the app starts independent pieces without waiting on the lead.</p></div>
+<p class="jc-more"><button class="jt ev" data-card="reset" type="button">Why we switched to one writer</button><button class="jt ev" data-card="switchboard" type="button">Compare four team shapes in Switchboard</button></p>
 </template>
 <!-- evidence: the one pop-out used by every card -->
 <dialog aria-labelledby="jc-title" aria-modal="true" class="jc" id="jc-dialog" role="dialog">
