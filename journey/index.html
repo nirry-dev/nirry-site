@@ -355,9 +355,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
 <p class="stamp">October 19 – December 21, 2026</p>
-<a class="latest" href="#nirry-replay-timing">
+<a class="latest" href="#nirry-stop-at-29">
 <span>Latest entry · Dec 21</span>
-<strong>How exact was the replay?</strong>
+<strong>Why stop if all 29 programs passed?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -777,6 +777,18 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p>I asked to move Replay up beside the tabs. The label beside the replay turned out to be the more interesting part.</p>
 <p>We knew the team took 171.9 seconds to finish that run. Nirry could put 532 events on a timeline. But some of those events had no exact time saved. All six Blackout replays carried the same warning.</p>
 <div class="learned">I can use the replay to find a teammate’s reply. If I want to know whether it arrived a second before someone else finished, I need the recorded times for both events. Watching the slider move won’t tell me that.</div>
+</div>
+<div class="entry" id="nirry-stop-at-29">
+<p class="when">Dec 21</p><h3>Why stop if all 29 programs passed?</h3>
+<p>We’d planned 30 runs of <a href="/experiments/#ledger-1027">an invoice experiment</a>. I’d asked Astra to stop if we kept hitting the same problem. We stopped one run short, even though every program had passed the independent tests.</p>
+<figure class="exchange">
+<div class="ask"><p class="who">I wrote</p><blockquote><p>… Pause whenever unresolved failures carry on over too many runs (triggers a fix and review round)</p></blockquote></div>
+<div class="reply"><p class="who">Astra</p><blockquote><p>… Trials 28 and 29 produced correct software but lost approval because dependent agents had worked against earlier file revisions. …</p></blockquote></div>
+</figure>
+<p>One AI wrote the part that reads invoices. Another used it to work out how much each customer owed. Then we asked for a change to the first part, after the second AI had already used it.</p>
+<p>That left me with a question about the second AI’s checks. Which version of the invoice reader had it tested? In both runs, it was the old one.</p>
+<p>We tried checking the saved work again without paying for another round. The updated code passed. In one run we also found that the lead had written the monthly statement itself. The teammate assigned to it never started.</p>
+<div class="learned">If I want to know whether the statement adds up, I can check the numbers. If I want to know whether the team adapted to my change, I also need to see who did the work and which version they used.</div>
 </div>
 </section>
 <section class="phase" id="now">

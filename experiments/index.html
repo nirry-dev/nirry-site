@@ -47,9 +47,9 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="ledger-1027">
-<div class="meta">21 DEC 2026 <strong>$4.9944896 · 20 of 30 runs · ongoing</strong></div>
+<div class="meta">21 DEC 2026 <strong>$7.0184844 · 29 of 30 runs · paused</strong></div>
 <h2>Ledger Relay · 1027</h2>
-<p class="question">Can an AI team pick up where it left off when work stops halfway through a job?</p>
+<p class="question">What happens when one builder changes a file another has already used?</p>
 <p>We started a fresh series with the monthly invoice task from <a href="#ledger-relay">the first five trials</a>. Those earlier charges and results are separate. Each new run gets a Python starter file, written rules, a worked sale and refund, and tests the builders can run themselves. One rule asks the program to count a repeated sale only once. Another asks it to reject a refund if the original sale is missing.</p>
 <p>Claude Sonnet 5.5 works alone or fills seven roles. Five builders each own a file, a lead puts the files together and an auditor checks the work without editing it. A separate grader tries 291 cases on each finished program.</p>
 <h3>Before any interruptions</h3>
@@ -60,7 +60,13 @@
 <p>The sample invoice showed a refund of two cents. The rules said to compare the balance before and after the refund. The converted balance fell from four cents to three, so the refund should be one cent. All five programs followed the rule. All four team auditors flagged the mismatch in their reports. None sent a direct message, so we can’t say the auditors changed the outcome.</p>
 <h3>A change to the export file</h3>
 <p>Four teams received and made a requested change to the export file. In run 16 the lead edited the file after the builder had checked it. Nirry held approval because the earlier check no longer covered that version. The solo run missed the change request, so its passing grade tells us only how it handled the original job.</p>
-<p><strong>Across these 20 runs, all 20 passed the supplied tests and all 291 independent cases. Nirry accepted 17.</strong> The total includes the three held runs and all 439 model requests.</p>
+<h3>Changing how invoices are read</h3>
+<p>We asked for a change to the code that reads incoming transactions. In the early round, four runs received the request. All four made the change and earned approval. In the late round, three runs received it and made the change. Only run 27 earned approval.</p>
+<p><strong>We paused after runs 28 and 29.</strong> Both teams had already used the earlier version to build the ledger. Nirry could no longer rely on those checks. Two holds in a row triggered the stopping rule, so run 30 never started.</p>
+<p>In a separate offline review, the revised code passed fresh checks. Run 28 still lacked a required delivery because the lead had done the statement builder’s job. Run 29 had every delivery and could go back for review. Both original decisions stand.</p>
+<h3>Three ways to count success</h3>
+<p><strong>29 programs passed the supplied tests and all 291 independent cases. Nirry approved 24. Only 21 also met the conditions we set for their runs.</strong> In runs 18, 21 and 26, we missed the window to send the change. Those programs passed the original task without having to adapt. A later set of 872 extra checks per program found no further errors.</p>
+<p>The total includes all 649 paid requests across the 29 runs. On the unchanged task, the three approved teams took a median of 61 seconds and cost a median of 27 cents. Solo took 21 seconds and cost seven cents. One small invoice task leaves open how the same teams would fare on a bigger project.</p>
 <details><summary>Paid runs · time, cost and checks</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Test</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Requests</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>1</td><td>Baseline</td><td>Solo</td><td>20.969</td><td>$0.0660350</td><td>4</td><td>Pass</td><td>291/291</td></tr>
@@ -83,6 +89,15 @@
 <tr><td>18</td><td>Change missed</td><td>Solo</td><td>19.445</td><td>$0.0397439</td><td>4</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>19</td><td>Export change</td><td>Early sharing</td><td>57.307</td><td>$0.2768837</td><td>29</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>20</td><td>Export change</td><td>Checked stages</td><td>61.038</td><td>$0.2714350</td><td>27</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>21</td><td>Early change missed</td><td>Lead collects</td><td>54.011</td><td>$0.2824713</td><td>28</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>22</td><td>Early change</td><td>Solo</td><td>31.830</td><td>$0.0563749</td><td>9</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>23</td><td>Early change</td><td>Early sharing</td><td>64.367</td><td>$0.2503105</td><td>23</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>24</td><td>Early change</td><td>Checked stages</td><td>72.096</td><td>$0.2540901</td><td>28</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>25</td><td>Early change</td><td>Sharing with example</td><td>74.409</td><td>$0.2972027</td><td>29</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>26</td><td>Late change missed</td><td>Solo</td><td>16.370</td><td>$0.0305566</td><td>3</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>27</td><td>Late change</td><td>Lead collects</td><td>65.468</td><td>$0.3347582</td><td>33</td><td>Pass</td><td>291/291</td></tr>
+<tr><td>28</td><td>Late change</td><td>Early sharing</td><td>55.109</td><td>$0.2769451</td><td>32</td><td>Held</td><td>291/291</td></tr>
+<tr><td>29</td><td>Late change</td><td>Sharing with example</td><td>56.048</td><td>$0.2412854</td><td>25</td><td>Held</td><td>291/291</td></tr>
 </tbody></table></div></details>
 <div id="ledger-1027-snapshots">
 <h3>Run 5 · lead collects files · Nirry for Mac (unreleased)</h3>
