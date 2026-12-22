@@ -119,7 +119,7 @@
 </div></div>
 </article>
 <article id="textkit">
-<div class="meta">22 DEC 2026 <strong>$0.741003745 · 1 run · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$2.618994995 · 5 runs · ongoing</strong></div>
 <h2>Textkit</h2>
 <p class="question">Can six builders keep their tools working together when one shared rule changes?</p>
 <h3>The job and the examples</h3>
@@ -127,10 +127,18 @@
 <p>The team received a Python starter project, written rules, worked examples and checks for each part and the whole program. One example contradicted the rules. Given <code>a,b,c</code>, the example showed <code>c,a</code> when asked for columns 3 and 1. The rules took priority and required <code>a,c</code>, preserving the original order.</p>
 <h3>What changed during the run</h3>
 <p>We asked the team to accept spaces and tabs as well as commas in column lists. For instance, <code>1 3-5</code> should select the same four columns as <code>1,3-5</code>.</p>
-<p><strong>On 1028, the finished program passed the supplied check and all eight independent test groups, including the change.</strong> Nirry withheld approval because it couldn’t verify the handoff of the revised shared code. The sorting handoff was also blocked, and the builder assigned to connect the tools stopped before its first model request. The final result alone couldn’t show that each builder had done its part.</p>
+<p>We repeated the task on two builds. In the alternate setup on 1029, Nirry could start builders directly and share shorter summaries of their work. We changed both settings together, so these runs can’t separate their effects.</p>
+<h3>What the checks caught</h3>
+<p><strong>Runs 1 and 2 earned full marks in all eight independent groups. Nirry withheld approval on all five runs.</strong> In the first two, the final program worked, but Nirry couldn’t verify the handoff of the revised shared code. The sorting handoff was also blocked, and the builder assigned to connect the tools stopped before its first model request.</p>
+<p>Runs 3 and 4 failed the supplied check. Each got full marks only for the original shared code. <strong>Run 5 passed the supplied check but missed the new requirement.</strong> It scored 98% for sorting and received no credit in either group testing the change. Five other groups earned full marks.</p>
+<p>Each setup had a $5 limit. The last column counts independent groups with a perfect score. A partial score doesn’t count as a full pass.</p>
 <details><summary>Paid team runs · time, cost and checks</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Change</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Nirry</th><th>Independent groups</th></tr></thead><tbody>
-<tr><td>1028</td><td>Column lists</td><td>964.75</td><td>120</td><td>$0.741003745</td><td>Held</td><td>8/8</td></tr>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
+<tr><td>1</td><td>1028 · Standard</td><td>964.75</td><td>120</td><td>$0.741003745</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
+<tr><td>2</td><td>1029 · Standard</td><td>945.04</td><td>141</td><td>$0.668684505</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
+<tr><td>3</td><td>1029 · Alternate</td><td>90.97</td><td>27</td><td>$0.203453425</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
+<tr><td>4</td><td>1029 · Standard</td><td>88.92</td><td>23</td><td>$0.304900725</td><td>Fail</td><td>Held</td><td>1/8</td></tr>
+<tr><td>5</td><td>1029 · Alternate</td><td>341.61</td><td>51</td><td>$0.700952595</td><td>Pass</td><td>Held</td><td>5/8</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="jqlite">
