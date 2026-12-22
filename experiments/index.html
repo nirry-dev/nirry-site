@@ -45,7 +45,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
@@ -118,8 +118,33 @@
 </figure>
 </div></div>
 </article>
+<article id="jqlite-tickets">
+<div class="meta">22 DEC 2026 <strong>$0.710634780 · 10 runs · ongoing</strong></div>
+<h2>jqlite · Adding one feature at a time</h2>
+<p class="question">Can a less expensive model add a feature without breaking what already works?</p>
+<h3>What the models received</h3>
+<p>Instead of <a href="#jqlite">building the whole tool</a>, each model started with an existing Python project, a list of supported features, a written request, example inputs and outputs, and a check to run. The model could compare its answers with <code>jq</code>, the original tool.</p>
+<p>One example tried to subtract 1 from an empty object. The calculation makes no sense. The new feature had to catch the error and return its message as an ordinary result so the program could keep going.</p>
+<p>We gave Claude Sonnet 5.5 a $2.50 limit. The other setup started with Haiku 5.5 and could call on Sonnet if needed, with a $2 limit in total.</p>
+<h3>What the extra checks found</h3>
+<p><strong>Haiku scored 100% on the extra error handling examples for about 2 cents. Sonnet scored 91.7% for about 16 cents.</strong> Both passed the supplied check. When we tested earlier features, both scored 95.3%. Those misses alone don’t tell us whether the new work caused them.</p>
+<p>Both models earned full marks on the new examples for fallback values, combining a sequence and returning each intermediate result. No run so far earned full marks on both the new and earlier examples.</p>
+<details><summary>Paid runs · time, cost and independent scores</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Build and model</th><th>Seconds</th><th>Requests</th><th>USD</th><th>New feature</th><th>Earlier features</th></tr></thead><tbody>
+<tr><td>Handle errors</td><td>1028 · Sonnet</td><td>71.47</td><td>8</td><td>$0.156036500</td><td>91.7%</td><td>95.3%</td></tr>
+<tr><td>Handle errors</td><td>1028 · Haiku</td><td>180.31</td><td>15</td><td>$0.022949675</td><td>100%</td><td>95.3%</td></tr>
+<tr><td>Fallback values</td><td>1029 · Sonnet</td><td>28.19</td><td>6</td><td>$0.088308500</td><td>100%</td><td>95.7%</td></tr>
+<tr><td>Fallback values</td><td>1029 · Haiku</td><td>42.26</td><td>11</td><td>$0.009060080</td><td>100%</td><td>95.7%</td></tr>
+<tr><td>Combine a sequence</td><td>1028 · Haiku</td><td>186.46</td><td>15</td><td>$0.020806115</td><td>100%</td><td>96.2%</td></tr>
+<tr><td>Combine a sequence</td><td>1028 · Sonnet</td><td>31.20</td><td>9</td><td>$0.101239700</td><td>100%</td><td>96.2%</td></tr>
+<tr><td>Show intermediate results</td><td>1029 · Haiku</td><td>78.50</td><td>19</td><td>$0.017952280</td><td>100%</td><td>96.4%</td></tr>
+<tr><td>Show intermediate results</td><td>1029 · Sonnet</td><td>43.29</td><td>10</td><td>$0.109012400</td><td>100%</td><td>96.4%</td></tr>
+<tr><td>Build objects</td><td>1028 · Sonnet</td><td>56.36</td><td>9</td><td>$0.151731200</td><td>100%</td><td>96.7%</td></tr>
+<tr><td>Build objects</td><td>1028 · Haiku</td><td>156.09</td><td>23</td><td>$0.033538330</td><td>100%</td><td>96.7%</td></tr>
+</tbody></table></div></details>
+</article>
 <article id="minisql">
-<div class="meta">22 DEC 2026 <strong>$6.387029900 · 3 runs · ongoing</strong></div>
+<div class="meta">22 DEC 2026 <strong>$8.269527700 · 4 runs · ongoing</strong></div>
 <h2>MiniSQL</h2>
 <p class="question">Can a team match SQLite more closely than one model working through the same six jobs?</p>
 <h3>The job and the examples</h3>
@@ -130,12 +155,14 @@
 <p>On build 1028, a Sonnet lead had six Sonnet builders available, one per part. The lead took in three contributions. The other three builders stopped. <strong>The finished database passed the supplied check and scored 100% in all five independent groups.</strong> Nirry still withheld approval because it couldn’t verify the handoff for the part that reads SQL commands.</p>
 <p>The 1028 team finished in about nine minutes, compared with nearly 29 minutes for the solo run. We also changed builds, so we can’t attribute that difference to teamwork alone.</p>
 <p><strong>On the same build, 1029, the team and solo runs both scored 99.7%.</strong> The team took just under 12 minutes and the solo run took nearly 29. The lead combined all six contributions and the program passed the supplied check. Nirry still couldn’t verify the handoff for the part that runs SQL commands. One comparison can’t tell us how often the team would finish faster.</p>
+<p>The alternate team on 1029 let Nirry start builders directly and pass along shorter summaries. Four contributions made it into the program and two builders stopped. It passed the supplied check but scored 98% and 95% in the two most heavily weighted groups, bringing the overall score to 97.9%. Nirry couldn’t verify the handoff for the part that calculates expressions.</p>
 <p>Each run had a $14 limit. The table shows recorded study costs. For the solo run, the seven task costs agree with the study ledger, but the separate request log shows a different amount. The final bill is unconfirmed.</p>
 <details><summary>Paid runs · time, cost and independent scores</summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Groups 1–5</th><th>Weighted score</th></tr></thead><tbody>
 <tr><td>1</td><td>1029 · Solo</td><td>1723.23</td><td>99</td><td>$2.926864600</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
 <tr><td>1</td><td>1028 · Team</td><td>545.19</td><td>51</td><td>$1.622415000</td><td>100%, 100%, 100%, 100%, 100%</td><td>100%</td></tr>
 <tr><td>1</td><td>1029 · Team</td><td>707.79</td><td>52</td><td>$1.837750300</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
+<tr><td>1</td><td>1029 · Alternate team</td><td>715.50</td><td>52</td><td>$1.882497800</td><td>98%, 95%, 100%, 100%, 100%</td><td>97.9%</td></tr>
 </tbody></table></div></details>
 </article>
 <article id="textkit">
