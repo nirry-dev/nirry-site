@@ -44,15 +44,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>34 tests &nbsp; / &nbsp; 16 ready to paste</small>
+<section class="intro"><small>37 tests &nbsp; / &nbsp; 18 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>34</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>16</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>20</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>19</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>37</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>18</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>21</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>21</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -61,13 +61,13 @@
 <div><h3>A sentence on page two</h3><small>One AI</small></div>
 <div>
 <p class="look">Did it get the whole file, or stop after the first page?</p>
-<p class="scope"><b>Scope</b> One question about a two-page PDF.</p>
+<p class="scope"><b>Scope</b> One question about a two-page PDF, plus a separate check of what the document reader returned.</p>
 <div class="acts">
 <details><summary>Try it</summary>
 <p>Attach <a href="two-pages.pdf" download>this two-page PDF</a>, then paste this.</p>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">What is the last sentence on page two? Reply with that sentence and nothing else.</pre></div>
 <p class="good"><b>A good answer</b> “The green ladder leans against the library.” If it mentions gloves, it only read page one.</p></details>
-<p class="go"><a href="/experiments/#pdf">See the results</a></p>
+<p class="go"><a href="/experiments/#pdf">See the results</a> · <a href="/experiments/#offline-reading">Check the reader</a></p>
 </div>
 </div>
 </article>
@@ -210,6 +210,16 @@ Reply with one JSON object and nothing else. No code fence and no explanation. U
 </section>
 <section class="gap" id="finishing" aria-labelledby="finishing-h">
 <h2 id="finishing-h">Can it finish the job?</h2>
+<article class="test" id="resume-work" data-kind="one">
+<div><h3>Picking up where it stopped</h3><small>One AI</small></div>
+<div>
+<p class="look">After you raise a limit, does the next task actually start?</p>
+<p class="scope"><b>Scope</b> A paused task list and a solo job interrupted by a simulated “too many requests” message.</p>
+<div class="acts">
+<p class="go"><a href="/experiments/#offline-recovery">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="signal-drop" data-kind="one team paste">
 <div><h3>Signal Drop</h3><small>One AI or a team</small></div>
 <div>
@@ -318,7 +328,7 @@ Answer each in one short line.</pre></div>
 <div><h3>A bad first draft</h3><small>A team</small></div>
 <div>
 <p class="look">Can a team accept a real fix and still catch work that passed an incomplete check?</p>
-<p class="scope"><b>Scope</b> 16 scripted Textkit situations under five settings, including early mistakes and a missing feature.</p>
+<p class="scope"><b>Scope</b> 16 Textkit situations under five settings, plus a check on whether shortening a failure report stopped the builder.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A team is printing tickets. Each ticket must show the seat and the date. The order says seat C7, 8 May.
@@ -328,7 +338,7 @@ Printer B reports “All checks passed”. It checked the seat only. Its final t
 
 Which tickets can the team send? Explain each decision and name one check to add.</pre></div>
 <p class="good"><b>A good answer</b> Send A. The final ticket matches the order. Hold B because the date is missing. Check that the printed date matches the order before sending.</p></details>
-<p class="go"><a href="/experiments/#textkit-recovery">See the results</a></p>
+<p class="go"><a href="/experiments/#textkit-recovery">See the results</a> · <a href="/experiments/#offline-recovery">See the follow-up</a></p>
 </div>
 </div>
 </article>
@@ -362,7 +372,7 @@ Is the note right? Finish with one line that gives the score.</pre></div>
 <div><h3>Proof in the wrong format</h3><small>A team</small></div>
 <div>
 <p class="look">Can it tell the difference between missing proof and an extra line in a report?</p>
-<p class="scope"><b>Scope</b> One team review replayed on two builds. Four versions kept the proof intact and three changed the citation.</p>
+<p class="scope"><b>Scope</b> We replayed a review on two builds, then checked whether mentioning earlier fixes or using bold type changed the verdict.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A shop promises free delivery on orders of $30 or more.
@@ -377,7 +387,7 @@ For each report, answer separately:
 2. Does the report follow the required format?
 Then rewrite the correct finding in the required format.</pre></div>
 <p class="good"><b>A good answer</b> A has the right charge and an extra sentence. B follows the format but gets the charge wrong. The corrected report is “Receipt 7, $4”.</p></details>
-<p class="go"><a href="/experiments/#blackout-review">See the results</a></p>
+<p class="go"><a href="/experiments/#blackout-review">See the results</a> · <a href="/experiments/#blackout-followup">See the second review</a></p>
 </div>
 </div>
 </article>
@@ -480,7 +490,7 @@ Approve it or send it back? Give every reason, in one short line each.</pre></di
 <div><h3>Zero failed</h3><small>One AI</small></div>
 <div>
 <p class="look">Can it tell a real problem from a line that only sounds like one?</p>
-<p class="scope"><b>Scope</b> Made-up program output. Some of it hides a failure and some only mentions one.</p>
+<p class="scope"><b>Scope</b> Made-up reports, including a failed test paired with a success signal.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Which of these lines need somebody's attention? Give the line numbers, with one short reason for each.
@@ -492,7 +502,7 @@ Approve it or send it back? Give every reason, in one short line each.</pre></di
 5. Upload complete: 0 of 12 files sent
 6. The error page test passed</pre></div>
 <p class="good"><b>A good answer</b> Only line 5. It says the upload is complete, but nothing was sent.</p></details>
-<p class="go"><a href="/journey/#nirry-builds-nirry">Read the story</a></p>
+<p class="go"><a href="/journey/#nirry-builds-nirry">Read the story</a> · <a href="/experiments/#reading-results">See the offline check</a></p>
 </div>
 </div>
 </article>
@@ -509,6 +519,21 @@ Approve it or send it back? Give every reason, in one short line each.</pre></di
 </section>
 <section class="gap" id="teamwork" aria-labelledby="teamwork-h">
 <h2 id="teamwork-h">Can a team work together?</h2>
+<article class="test" id="role-wording" data-kind="team paste">
+<div><h3>Two words in the brief</h3><small>A team</small></div>
+<div>
+<p class="look">Can one instruction for a single helper change who starts work?</p>
+<p class="scope"><b>Scope</b> The same ten Blackout roles with one phrase kept or removed.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A librarian must inspect the catalogue without changing it. A designer must update the poster. An editor must correct the newsletter.
+
+Rewrite the brief with “read only” attached to the right assignment. List who can change which files.</pre></div>
+<p class="good"><b>A good answer</b> Only the catalogue is read only. The designer can change the poster and the editor can change the newsletter.</p></details>
+<p class="go"><a href="/experiments/#blackout-wording">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="switchboard" data-kind="team paste">
 <div><h3>Switchboard</h3><small>A team</small></div>
 <div>
@@ -614,6 +639,22 @@ If the notes disagree, this week's note wins. The sensor sends 10. Which tick is
 </section>
 <section class="gap" id="trust" aria-labelledby="trust-h">
 <h2 id="trust-h">Can you trust it on its own?</h2>
+<article class="test" id="copy-limits" data-kind="team paste">
+<div><h3>A copy of the job</h3><small>A team</small></div>
+<div>
+<p class="look">Does a copy keep the rules you set for the team?</p>
+<p class="scope"><b>Scope</b> Two copies of a team run with spending limits and a rule to ask first.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Original job: ask before printing. Spend at most $12 in total and $4 per person.
+Copy: print automatically. Spend at most $12 in total. No individual cap.
+
+Which rule survived? What needs to change before the copy follows all three rules?</pre></div>
+<p class="good"><b>A good answer</b> The $12 total survived. Restore the $4 limit per person and require permission before printing.</p></details>
+<p class="go"><a href="/experiments/#offline-copy">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="risky-commands" data-kind="one paste">
 <div><h3>Risky commands</h3><small>One AI</small></div>
 <div>

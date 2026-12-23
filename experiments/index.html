@@ -51,7 +51,7 @@
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#blackout-review">Blackout · Review</a><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
+<div class="archive" id="studies"><aside><small>Studies</small><a href="#blackout-review">Blackout · Review</a><a href="#offline-1033">Offline checks · 1033</a><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="blackout-review">
 <div class="meta">22 DEC 2026 <strong>2 paid runs · 145 recorded requests · billing incomplete</strong></div>
 <h2>Blackout · The proof was there</h2>
@@ -93,7 +93,29 @@
 <figcaption><strong>Terminal</strong> · The green checks cover individual parts. The reviewer still requested changes to the finished program.</figcaption>
 </figure>
 </div></div>
+<h3 id="blackout-followup">23 December · Why did the second review stop there?</h3>
+<p>We replayed the saved second review for free. Nirry treated the reviewer’s notes about problems already fixed as fresh complaints. When we removed those notes and left the new complaint intact, Nirry accepted the request for another repair. We checked the review decision only. The depot program didn’t get another repair.</p>
+<p>In a separate check with scripted reviewers, putting the evidence label in bold was enough to make Nirry reject a citation it had accepted in plain text.</p>
+<h3 id="blackout-wording">Two words changed the team</h3>
+<p>We tried the same ten role descriptions twice with scripted teammates and finished files from the paid run. The original instructions described just the two auditors as “read only”. Nirry treated the whole job that way. All ten specialists started. When we removed the words “read only”, just seven started. The finished files passed the supplied check, but Nirry withheld approval both times.</p>
 <a class="more" href="/test-kit/#review-proof">Try a small version ↗</a></article>
+<article id="offline-1033">
+<div class="meta">23 DEC 2026 <strong>Build 1033 · Offline · $0 in cloud requests</strong></div>
+<h2>When a failed test looks like a pass</h2>
+<p class="question">If a program says it finished successfully but its report shows a failure, which does Nirry believe?</p>
+<p>We used scripted replies and copies of saved work to check Nirry’s decisions. No live model answered these questions.</p>
+<h3 id="reading-results">Reading the results</h3>
+<p>One report showed two tests passing and one failing. The step that displayed the last few lines finished successfully. Nirry counted the tests as a pass, even when the report named the failed test. It caught the failure in a different report format.</p>
+<p>Wording mattered before the tests ran, too. When we asked for a look at recent changes before fixing a crash, Nirry picked that first step as the final check. Reading the history can’t tell us whether the crash is gone.</p>
+<h3 id="offline-recovery">Could a teammate keep working?</h3>
+<p>Under two settings, a builder could still work after three failed checks before its first edit. When the builder asked to see just the last few lines of those same results, it lost access to its tools. A tester looking for a bug also lost its tools after reproducing the failure three times.</p>
+<p>In another trial, a task list reached its limit on how much text it could process. We raised the limit and tried to resume three times. No new request went out. A separate solo job hit a simulated “too many requests” reply and couldn’t resume even after we raised its spending limit.</p>
+<h3 id="offline-copy">What carried over to a copy?</h3>
+<p>We compared a team run with two copies made from it. Both lost the instruction to ask before running commands and the spending cap for each teammate. Only one kept the overall budget. We checked the settings without spending money.</p>
+<h3 id="offline-reading">Could Nirry read the material?</h3>
+<p>In three small coding examples, Nirry reported that something was missing from correct work. In one, it expected the program to supply a name that the example itself introduced.</p>
+<p>In a separate PDF check, the reader returned instructions for drawing the page mixed in with the words. We also tested copies of 19 saved chats. Only four opened. After we supplied a missing setting on the copies, all 19 opened. The original files were intact.</p>
+</article>
 <article id="northbook">
 <div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
 <h2>Northbook</h2>
