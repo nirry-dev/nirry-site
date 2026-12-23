@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://nirry.net/research/</id>
+  <title>Nirry Labs research</title>
+  <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
+  <updated>2026-12-23T17:35:00Z</updated>
+  <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
+  <link rel="self" href="https://nirry.net/research/feed.xml"/>
+  <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/research/plan/v0.1</id>
+    <title>The economics of collaborative intelligence · Draft study plan</title>
+    <link href="https://nirry.net/research/#plan"/>
+    <updated>2026-12-23T17:35:00Z</updated>
+    <summary>One team and a solo model tied on a database task, but only one got an extra test. How should the next comparison account for time, cost and independent verification? Feedback on the first draft is welcome.</summary>
+  </entry>
+</feed>

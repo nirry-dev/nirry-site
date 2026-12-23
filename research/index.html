@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research | Nirry Labs</title>
+<meta name="description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="Research | Nirry Labs">
+<meta property="og:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nirry.net/research/">
+<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research | Nirry Labs">
+<meta name="twitter:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta name="twitter:image" content="https://nirry.net/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M9 8 L9 24 L25 24 Z' fill='%232fe6d0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="research.css">
+<link rel="stylesheet" href="/navigation.css">
+<link rel="alternate" type="application/atom+xml" title="Nirry Labs research" href="/research/feed.xml">
+</head>
+<body>
+<header class="site-header">
+<div class="site-row">
+  <a class="site-logo" href="/" aria-label="Nirry — home"><span aria-hidden="true">◢</span>Nirry</a>
+  <nav class="site-links" aria-label="Primary">
+    <a href="/research/" aria-current="page">Research</a>
+    <a href="/journey/">Journey</a>
+    <a href="/projects/">Projects</a>
+    <a href="/experiments/">Experiments</a>
+    <a href="/test-kit/">Test Kit</a>
+    <a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a>
+    <a href="/contact/">Contact</a>
+    <a class="lype" href="/lype/#/place?lens=follow">Lype</a>
+  </nav>
+</div>
+</header>
+<main class="wrap">
+<header class="byline">
+  <small>◢ &nbsp; Nirry Labs &nbsp; / &nbsp; Research</small>
+  <a href="feed.xml" type="application/atom+xml">Follow via Atom ↗</a>
+</header>
+<section class="lead">
+  <div>
+    <h1>What does<br>teamwork <span>buy?</span></h1>
+    <p>I’m an independent researcher studying how AI models work together. My first question is whether a team of affordable models can solve more tasks than one frontier model for the same money.</p>
+    <a class="cta" href="#plan">Read the study plan ↓</a>
+  </div>
+  <figure aria-labelledby="figure-title">
+    <figcaption id="figure-title">MiniSQL &nbsp; / &nbsp; Build 1029 <b>One pair</b></figcaption>
+    <div class="plot">
+      <div class="plot-title">Recorded cost <span>USD</span></div>
+      <div class="bar"><b>Solo</b><div class="track"><div class="segment"></div><div class="extra"></div></div><strong>$2.93</strong></div>
+      <div class="bar"><b>Team</b><div class="track"><div class="team-cost"></div></div><strong>$1.84</strong></div>
+      <div class="key">Solo had an extra testing step (~$1.01).</div>
+      <div class="plot-title">Independent score <span>Weighted</span></div>
+      <div class="bar"><b>Solo</b><div class="track"><div class="score-bar"></div></div><strong>99.7%</strong></div>
+      <div class="bar"><b>Team</b><div class="track"><div class="score-bar"></div></div><strong>99.7%</strong></div>
+    </div>
+    <p>The scores tied. The extra test accounts for most of the $1.09 difference. This pair alone can’t tell us what teamwork saved.</p>
+    <div class="sources"><a href="/experiments/#minisql">Run notes ↗</a><a href="minisql.csv" download>All four runs ↓ CSV</a></div>
+  </figure>
+</section>
+<nav class="sections" aria-label="Research sections">
+  <a href="#plan">01 &nbsp; Study plan</a>
+  <a href="#prediction">02 &nbsp; Prediction</a>
+  <a href="#practice">03 &nbsp; Lab practice</a>
+</nav>
+<section class="paper" id="plan">
+  <div class="margin"><small>01 / First paper</small><h3>Draft protocol</h3><p>Version 0.1 <br>23 December 2026</p><a href="plan.txt" download>Download plan ↓</a></div>
+  <div class="text">
+    <h2>The economics of collaborative intelligence</h2>
+    <p class="question">When can a team of affordable AI models outperform one frontier model under a shared budget?</p>
+    <p>This is the working title and plan for my first paper. I’m inviting criticism before I lock the protocol. The earlier <a href="/experiments/">experiments</a> helped me design the comparison. They won’t count toward the main result.</p>
+    <h3>What changes between runs?</h3>
+    <p>Each task starts with the same files and instructions. One frontier model works alone, one lower-cost model works alone, and a team of copies of that same lower-cost model divides the work and checks it. The second solo run helps distinguish the effect of teamwork from the choice of model. Mixed teams would be a separate comparison.</p>
+    <h3>What stays the same?</h3>
+    <p>Each approach gets the same spending ceiling, wall-clock limit, tool access and opportunity to test. Each team shares one allowance across all its members. I’ll randomize run order and keep the final checks hidden from every participant.</p>
+    <h3>What counts as a win?</h3>
+    <p>The primary comparison is the difference in verified completion rates between the team and the frontier model. A submission must pass the same independent checks within both limits. A timeout or missing submission counts as a failed attempt. I’ll show the uncertainty across tasks, including results that leave the question open.</p>
+    <p>I’ll also report elapsed time and total model cost divided by verified completions. Failed attempts, reviews and retries all contribute to cost. If no attempt passes, I’ll report the spend and zero successes.</p>
+    <div class="pending"><strong>Still open</strong><p>Task selection, model versions, sample size, spending limits and the statistical decision rule. I’ll date and publish those choices before collecting the main results.</p></div>
+    <p class="reading">Related work &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2512.08296">Kim et al., Towards a Science of Scaling Agent Systems ↗</a></p>
+  </div>
+</section>
+<section class="paper" id="prediction">
+  <div class="margin"><small>02 / Next question</small><h3>Exploratory</h3></div>
+  <div class="text">
+    <h2>Can a team see trouble coming?</h2>
+    <p>A worker reports a successful check. The next model still can’t use the file. Could we have predicted that failure before asking another model to continue?</p>
+    <p>A joint-embedding predictive architecture (JEPA) learns to predict a representation of a target from context. <a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> explored this idea with images. A recent preprint, <a href="https://arxiv.org/abs/2612.35332">Language-Reasoning JEPA</a>, studies prediction for planning over language.</p>
+    <p>Nirry currently passes explicit records between workers. I’d like to test a learned predictor separately. Given only information available at the handoff, could it predict the next worker’s progress better than a simple rule based on the last check?</p>
+    <p>I’d start with held-out tasks, score missed failures and false alarms, and keep the predictions invisible to the team. Changing a live run would require a second experiment.</p>
+  </div>
+</section>
+<section class="paper" id="practice">
+  <div class="margin"><small>03 / Lab practice</small><h3>Independent research</h3></div>
+  <div class="text">
+    <h2>What I share</h2>
+    <p>I run Nirry Labs independently, without an institutional affiliation. I use AI assistants to help develop software, propose experiments and check analyses. I’m responsible for the work and any corrections.</p>
+    <p>I publish questions, methods, costs, limitations and results, including failed runs. I distinguish paid trials from scripted replays. For the paper I’ll document model versions, credits or outside support used, and any gaps in the records.</p>
+    <p>The research software, raw conversations and unreleased evaluation materials stay private. The <a href="/test-kit/">Test Kit</a> offers smaller public examples. They illustrate the questions without exposing hidden checks.</p>
+    <h3>Work with me</h3>
+    <p>I welcome independent replications, critiques of the plan and proposals for funded evaluations. For corrections, please include the study and the result you want me to check.</p>
+    <a class="cta" href="/contact/">Contact Nirry Labs →</a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><b>◢ NIRRY LABS</b><a href="/journey/">Journey</a><a href="feed.xml">Atom feed ↗</a></footer>
+</body></html>

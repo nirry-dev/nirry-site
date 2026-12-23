@@ -60,3 +60,17 @@
   html {scroll-padding-top:100px}
 }
 @media print {.site-header {display:none}}
+/* Make room for the research index alongside page-specific controls. */
+@media (min-width:821px) and (max-width:1160px) {
+  .site-header .sysclock {display:none}
+  .site-links {gap:clamp(10px,1.55vw,18px);letter-spacing:.04em}
+}
+@media (max-width:540px) {
+  .site-links a[href="https://github.com/nirry-dev"] {position:absolute;top:5px;left:104px;font-size:10px}
+  .site-links {font-size:clamp(8px,2.43vw,12px)}
+}
+@media (max-width:355px) {
+  .site-header .chapter-jump {font-size:9px;letter-spacing:0;margin-right:70px}
+  .site-links a[href="https://github.com/nirry-dev"] {left:92px;font-size:9px}
+  .site-links .lype {padding-inline:7px}
+}

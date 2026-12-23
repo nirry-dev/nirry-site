@@ -1,0 +1,62 @@
+.byline,figcaption,.plot-title,.sources,.sections {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.byline,figure,.sections,.margin {font:500 13px/1.55 var(--mono);color:var(--dim)}
+.byline {padding-top:42px}
+.lead,.paper {display:grid;align-items:center;grid-template-columns:1.05fr 1fr;gap:7%;padding:52px 0 70px}
+.lead h1 {font-size:clamp(50px,5.4vw,74px);margin-top:0}
+.lead p {font-size:19px;max-width:47ch}
+figure {border:1px solid #2e414d;border-radius:9px;background:#0a121bea;margin:0}
+figcaption,.plot,.sources,.lead figure p {padding:16px 24px}
+figcaption,.plot-title {font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+figcaption,.sources,.plot {border-bottom:1px solid var(--rule)}
+figcaption b,.sources a,.margin a,.text a:not(.cta) {color:var(--teal)}
+.plot {background:radial-gradient(#182734 0.8px,transparent 0.9px) 0 0/13px 13px;padding-block:22px}
+.plot-title {color:var(--ink);margin-bottom:11px}
+.plot-title span,.margin h3 {color:var(--dim)}
+.bar {display:grid;grid-template-columns:4ch 1fr 6ch;align-items:center;gap:15px;margin:7px 0;color:var(--ink)}
+.bar strong {text-align:right}
+.track {height:10px;display:flex;background:#1c2b38}
+.track div {background:var(--teal)}
+.track .segment {width:65.5%}
+.track .extra,.key::before {width:34.5%;background:repeating-linear-gradient(115deg,#b8a9ff 0 2px,#5d518e 2px 5px)}
+.team-cost {width:62.79%}
+.score-bar {width:99.7%}
+.key {font-size:12px;color:#cbbfff;margin:13px 0 25px}
+.key::before {content:"";width:11px;height:11px;display:inline-block;margin-right:8px;vertical-align:-1px}
+.lead figure p {font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;margin:0}
+.sources {border-top:1px solid var(--rule);border-bottom:0}
+.sections {border-block:1px solid var(--rule);padding:17px 0;flex-wrap:wrap}
+.paper {grid-template-columns:24% 1fr;align-items:start;border-bottom:1px solid var(--rule);padding:72px 0}
+.margin {position:sticky;top:106px}
+.margin h3 {margin:18px 0 6px}
+.margin p {margin:6px 0 18px}
+.text {max-width:66ch}
+.text p {font-size:18px;line-height:1.65}
+.text .question {font-size:23px;line-height:1.45;margin-block:20px}
+.text h3 {margin-top:35px}
+.text a:not(.cta):hover,.margin a:hover,.sources a:hover {text-decoration:underline}
+.pending {padding:3px 0 3px 20px;border-left:2px solid #bcafff;margin:28px 0}
+.pending strong {color:#cbbfff}
+.pending p {margin:4px 0}
+.text .reading {font-size:15px}
+@media(max-width:900px) {
+  .lead,.paper {grid-template-columns:1fr;gap:30px;padding:40px 0}
+  .lead h1 {font-size:clamp(40px,9vw,70px)}
+  .margin {position:static}
+  .margin h3 {display:inline;margin-left:12px}
+  .margin p {margin:9px 0}
+  .margin br {display:none}
+  .lead figure {max-width:590px}
+  .text p,.lead p {font-size:17px}
+  .text .question {font-size:20px}
+  .byline {padding-top:26px}
+}
+@media(max-width:520px){
+  .sections {flex-direction:column;align-items:start}
+  .byline,.byline small,.sources,.margin,.margin small,.margin h3 {font-size:11px;letter-spacing:0}
+  .byline {flex-wrap:wrap}
+  figcaption,.plot,.sources,.lead figure p {padding:14px}
+  .bar {gap:9px}
+  .key {font-size:11px}
+  .lead h1 {font-size:clamp(37px,10vw,52px)}
+}
+.site-header .site-row {margin-inline:auto}

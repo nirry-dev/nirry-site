@@ -142,3 +142,11 @@ html:has(.image-viewer[open]){overflow:hidden}
 .compare td:nth-child(2)::before{content:"Orthant"}
 .compare td:nth-child(3)::before{content:"Northbook"}
 }
+
+/* Public study and journal links */
+.study-link {border-top:1px solid var(--rule);padding:36px 0}
+.study-link h2 {font-size:clamp(30px,4vw,44px);margin:15px 0;max-width:25ch}
+.study-link p {margin:0;max-width:66ch}
+.trail {padding:20px 0;border-bottom:1px solid var(--rule)}
+.trail a {color:var(--teal)}
+.trail a:hover {text-decoration:underline}

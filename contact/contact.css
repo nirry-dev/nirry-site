@@ -19,3 +19,4 @@ p a:last-child,[role=status]{color:var(--teal)}
 [role=status]:empty{display:none}
 [role=status].error{color:#ffd29b}
 @media(max-width:520px){.pair{grid-template-columns:1fr;gap:12px}form{gap:12px;padding-top:23px}textarea{height:102px}p a:last-child{display:block}}
+.invite{font-size:16px;line-height:1.45;max-width:48ch;margin:auto}

@@ -1,0 +1,5 @@
+round,build,condition,seconds,requests,recorded_usd,group1_pct,group2_pct,group3_pct,group4_pct,group5_pct,weighted_pct,extra_testing_step
+1,1029,Solo,1723.23,99,2.926864600,99,100,100,100,100,99.7,yes
+1,1028,Team,545.19,51,1.622415000,100,100,100,100,100,100,no
+1,1029,Team,707.79,52,1.837750300,99,100,100,100,100,99.7,no
+1,1029,Alternate team,715.50,52,1.882497800,98,95,100,100,100,97.9,no

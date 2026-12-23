@@ -330,6 +330,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 }
 </style><link rel="stylesheet" href="/art/illustrations.css">
 <link rel="stylesheet" href="/navigation.css">
+<link rel="alternate" type="application/atom+xml" title="Nirry Labs research" href="/research/feed.xml">
 </head>
 <body>
 <div aria-hidden="true" class="grid"></div>
@@ -340,6 +341,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
   <a class="site-logo" href="/" aria-label="Nirry — home"><span aria-hidden="true">◢</span>Nirry</a>
   <a class="chapter-jump" href="#chapters">Chapters ↑</a>
   <nav class="site-links" aria-label="Primary">
+    <a href="/research/">Research</a>
     <a href="/journey/" aria-current="page">Journey</a>
     <a href="/projects/">Projects</a>
     <a href="/experiments/">Experiments</a>
@@ -850,10 +852,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="ask"><p class="who">I wrote</p><blockquote><p>I am fascinated by AI, and how they evolved from early Markov Chain chatbots.</p></blockquote></div>
 <div class="reply"><p class="who">Gemini</p><blockquote><p>When Agent A sends 30,000 tokens of raw reasoning prose, tentative diffs, or terminal output into Agent B's prompt, you are chaining noisy surface-token generators together. … You have restored the Markov property over verified abstract states, stripping away token-space noise at every handoff boundary.</p></blockquote></div>
 </figure>
-<p class="translation">A Markov chain predicts what comes next using only the current state, without needing the history of how it arrived there. JEPA (Joint-Embedding Predictive Architecture) plans using compact summaries of meaning rather than generating every word or pixel step by step.</p>
+<p class="translation">A Markov chain predicts what comes next using only the current state, without needing the history of how it arrived there. A joint-embedding predictive architecture (JEPA) learns to predict a representation of a target from context. Gemini’s claim about restoring the Markov property is a hypothesis. I haven’t established that a handoff preserves all the relevant history.</p>
 <p>Here is how I picture that arc in plain terms. An old Markov chatbot looked at the last few words and picked the next one from a table. Ten words later, it had already forgotten the start of its own sentence.</p>
 <p>Today’s language models read the whole conversation so far and weigh the chances of the next small piece of text. That lets them write whole programs, but every word they pick becomes part of what they read on the next step. Over a long run, one early slip can snowball—and when five models pass giant walls of half-finished text to one another, they multiply each other’s drift.</p>
-<p>JEPA researchers ask whether a model can think in clean summary states first, checking whether a plan makes sense before turning it into words. Gemini pointed out that Nirry’s checked handoffs do something very close to that between teammates. The second worker doesn’t need the first worker’s twenty-five messy drafts. It only needs the agreed example, the finished file and proof that the check passed.</p>
+<p>What I can test today is simpler. Can a teammate make a good decision with just an agreed example, the finished file and a check result? My handoffs use explicit records. A learned predictor would be a separate experiment. <a href="/research/#prediction">Read the research question →</a></p>
 <p>Keeping Nirry private changes what my two computers do next. The Mac stays the control room. My Windows PC and its 16 GB graphics card don’t have to duplicate the desktop app anymore—they can test small prediction models that watch a run’s state and warn us when a path is starting to drift, before we pay for twenty more turns.</p>
 <div class="learned">I don’t have to ship an app to share what we learn. Keeping the workshop private lets me drop the packaging chores and test a cleaner question: do AI teammates work better when they pass verified states instead of conversations?</div>
 </div>
