@@ -1,5 +1,7 @@
 # Nirry Labs
 
+[Contributors and attribution policy](CONTRIBUTORS.md) · Before committing, check the lab identity and credit each assistant that materially shaped the change.
+
 Static site at https://nirry.net, served from the root of main by GitHub Pages. No build step.
 
 - The homepage and Experiments share lab.css. The homepage forwards previous portfolio fragments to Projects.
@@ -11,7 +13,7 @@ Static site at https://nirry.net, served from the root of main by GitHub Pages. 
 
 Contact uses direct email links. Keep the confidential-material warning and test links without sending messages.
 
-Serve the repository root locally with `python3 -m http.server --bind 127.0.0.1`. Before publishing, run the publication check and verify the affected pages on desktop and mobile.
+Preview the repository root locally with `python3 -m http.server -b localhost`. Before publishing, run the publication check and verify the affected pages on desktop and mobile.
 
 ```
 python3 -I tools/publish-check.py index.html research/* experiments/index.html test-kit/index.html projects/index.html journey/index.html contact/index.html lype/index.html sibling/index.html
