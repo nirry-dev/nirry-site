@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="/lab.css">
 <link rel="stylesheet" href="/art/illustrations.css">
 <link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="archive.css">
+<script defer src="archive.js"></script>
 <style>
 @media(min-width:701px){
   .run-snapshots figure:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
@@ -52,17 +54,64 @@
 
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
-<p>What does a team of models buy you? Compare the tasks, costs and independent checks in these exploratory runs.</p>
+<p>Sometimes a model gets the answer wrong. Sometimes my software grades it wrong. These exploratory records show how I check both.</p>
 <a class="more" href="/research/#plan">How these trials shaped the study plan →</a></section>
-<div class="archive" id="studies"><aside><small>Studies</small><a href="#blackout-review">Blackout · Review</a><a href="#offline-1033">Offline checks · 1033</a><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
-<p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="blackout-review">
+<section class="controls" aria-label="Browse records" hidden>
+  <div role="group" aria-label="Filter records">
+    <button type="button" data-filter="all" aria-pressed="true">All records</button>
+    <button type="button" data-filter="model" aria-pressed="false">Empirical study</button>
+    <button type="button" data-filter="instrument" aria-pressed="false">Instrument calibration</button>
+    <button type="button" data-filter="offline" aria-pressed="false">Offline replay</button>
+  </div>
+  <output aria-live="polite"></output>
+</section>
+<div class="archive" id="studies"><aside aria-label="Record index"><small>Records</small>
+<a href="#blackout-review">Blackout · Review</a>
+<a href="#offline-1033">Offline checks · 1033</a>
+<a href="#northbook">Northbook</a>
+<a href="#textkit-1030">Textkit · 1030</a>
+<a href="#builds-1028-1029">1028 and 1029</a>
+<a href="#jqlite-list">jqlite · One project</a>
+<a href="#jqlite-tickets">jqlite · Features</a>
+<a href="#minisql">MiniSQL</a>
+<a href="#textkit">Textkit</a>
+<a href="#jqlite">jqlite</a>
+<a href="#ledger-1027">Ledger Relay · 1027</a>
+<a href="#ledger-relay">Ledger Relay</a>
+<a href="#assembly-1022">Builder jobs · 1022</a>
+<a href="#assembly-1021">Builder jobs · 1021</a>
+<a href="#assembly-1020">Team selection · 1020</a>
+<a href="#assembly-1019">Team selection · 1019</a>
+<a href="#switchboard-1017">Switchboard · 1017</a>
+<a href="#switchboard-1016">Switchboard · 1016</a>
+<a href="#switchboard">Switchboard</a>
+<a href="#blackout">Project Blackout</a>
+<a href="#relay">Signal Relay</a>
+<a href="#review">The missing file</a>
+<a href="#signal-drop">Signal Drop</a>
+<a href="#team">The first deployment</a>
+<a href="#handoffs">When review removes a warning</a>
+<a href="#boat">The paper boat</a>
+<a href="#ledger">tinyledger</a>
+<a href="#pdf">A sentence on page two</a>
+<a href="#tinykv">tinykv</a>
+</aside><div class="records">
+<div class="guide">
+  <p>Empirical studies examine model behavior. Calibration checks test Nirry itself. A record can include both and may also revisit saved work offline.</p>
+  <details><summary>How to read costs and evidence</summary>
+    <p>Costs show recorded cloud usage in USD, excluding local power. I flag quotes and incomplete bills. Expand the accounting notes for the original precision. Some summaries cover the same runs as individual records, so their totals overlap.</p>
+    <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
+  </details>
+</div>
+<article id="blackout-review">
 <div class="meta">22 DEC 2026 <strong>2 paid runs · 145 recorded requests · billing incomplete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Blackout · The proof was there</h2>
 <p class="question">What happens when a reviewer proves a bug but breaks a formatting rule?</p>
 <h3>The job</h3>
 <p>We revisited <a href="#blackout">Project Blackout</a>. The team had to reconstruct a parcel depot’s records after a power cut and build an interactive dashboard. We supplied written rules, an older example, a starter program and a basic check. Claude Sonnet 5.5 led ten Sonnet and Haiku specialists. Opus 5.6 reviewed their work.</p>
 <h3>First run · Two different mistakes</h3>
-<p>We recorded 63 requests over 307 seconds at a cost of $1.15202455.</p>
+<p>We recorded 63 requests over 307 seconds at a cost of $1.15.</p>
 <p>Opus found that the depot program accepted a damaged record. For example, <code>Infinity</code> is invalid as a number in JSON, the format used for the records. The program should have stopped without saving. We repeated the check and confirmed that it reported success and saved a snapshot.</p>
 <p><strong>Nirry said the proof was missing.</strong> Opus had quoted the correct line from its test, then included two extra lines describing what it expected and what it saw. Nirry flagged the work for attention and skipped both available repair attempts.</p>
 <p>We replayed the saved review on two builds without making any new paid requests. On build 1032, Nirry accepted the proof only after we removed both extra lines.</p>
@@ -72,15 +121,15 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/blackout-review-swarm.webp"><img src="images/blackout-review-swarm.webp" width="2200" height="1480" loading="lazy" alt="Ten specialists and a reviewer surround the lead on the depot project."></a>
-<figcaption><strong>Swarm</strong> · Up to six team members worked at once. The reviewer sits just below the lead.</figcaption>
+<figcaption><strong>Swarm</strong> · Up to six team members worked at once. The reviewer sits just below the lead.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/blackout-review-terminal.webp"><img src="images/blackout-review-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s check shows Pass while the activity log reports missing evidence."></a>
-<figcaption><strong>Terminal</strong> · The lead’s check passed. The warning below concerns the reviewer’s evidence, which we checked separately.</figcaption>
+<figcaption><strong>Terminal</strong> · The lead’s check passed. The warning below concerns the reviewer’s evidence, which we checked separately.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
 <h3 id="blackout-1033">Second paid run · Could the team fix it?</h3>
-<p>On build 1033 we gave the same depot files and instructions to an Opus 5.5 lead with Haiku 5.5 and Opus 5.5 helpers. Opus 5.6 reviewed the work twice. The run took 753 seconds and recorded 82 requests costing $4.948020955. <strong>Billing is incomplete.</strong> One attempt remained unconfirmed after a stop and restart.</p>
+<p>On build 1033 we gave the same depot files and instructions to an Opus 5.5 lead with Haiku 5.5 and Opus 5.5 helpers. Opus 5.6 reviewed the work twice. The run took 753 seconds and recorded 82 requests costing $4.95. <strong>Billing is incomplete.</strong> One attempt remained unconfirmed after a stop and restart.</p>
 <p>The first review sent the lead back to fix how the program read a damaged record. The second review confirmed the fix and reported 43 passing tests. Then the reviewer tried adding a parcel event with a time too large for the program to store.</p>
 <p><strong>One bad time blocked the next valid event.</strong> The reviewer reported that the program blamed a corrupt log and stopped. When the same bad event was already in the log, the program correctly set it aside and kept going.</p>
 <p>Nirry flagged the second review for missing evidence and stopped automatic repairs. The lead reported that the recovery specialist and both auditors never ran, so the team fell short of the ten specialists requested. These findings come from the saved review. We have no independent grade for this run.</p>
@@ -89,11 +138,11 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/blackout-1033-swarm.webp"><img src="images/blackout-1033-swarm.webp" width="2200" height="1480" loading="lazy" alt="The Opus lead connects to eight helpers and two review rounds."></a>
-<figcaption><strong>Swarm</strong> · The two reviewer circles show the reviews before and after the repair. Up to seven teammates worked at once.</figcaption>
+<figcaption><strong>Swarm</strong> · The two reviewer circles show the reviews before and after the repair. Up to seven teammates worked at once.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/blackout-1033-terminal.webp"><img src="images/blackout-1033-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s panel shows a request for changes and the activity log flags missing evidence."></a>
-<figcaption><strong>Terminal</strong> · The green checks cover individual parts. The reviewer still requested changes to the finished program.</figcaption>
+<figcaption><strong>Terminal</strong> · The green checks cover individual parts. The reviewer still requested changes to the finished program.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
 <h3 id="blackout-followup">23 December · Why did the second review stop there?</h3>
@@ -101,9 +150,12 @@
 <p>In a separate check with scripted reviewers, putting the evidence label in bold was enough to make Nirry reject a citation it had accepted in plain text.</p>
 <h3 id="blackout-wording">Two words changed the team</h3>
 <p>We tried the same ten role descriptions twice with scripted teammates and finished files from the paid run. The original instructions described just the two auditors as “read only”. Nirry treated the whole job that way. All ten specialists started. When we removed the words “read only”, just seven started. The finished files passed the supplied check, but Nirry withheld approval both times.</p>
-<a class="more" href="/test-kit/#review-proof">Try a small version ↗</a></article>
+<a class="more" href="/test-kit/#review-proof">Try a small version ↗</a>
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>First run</dt><dd>$1.15202455</dd><dt>Second run · billing incomplete</dt><dd>$4.948020955</dd></dl></details>
+</article>
 <article id="offline-1033">
-<div class="meta">23 DEC 2026 <strong>Build 1033 · Offline · $0 in cloud requests</strong></div>
+<div class="meta">23 DEC 2026 <strong>Build 1033 · 0 live trials · $0 in cloud requests</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>When a failed test looks like a pass</h2>
 <p class="question">If a program says it finished successfully but its report shows a failure, which does Nirry believe?</p>
 <p>We used scripted replies and copies of saved work to check Nirry’s decisions. No live model answered these questions.</p>
@@ -123,7 +175,8 @@
 <p>In a separate PDF check, the reader returned instructions for drawing the page mixed in with the words. We also tested copies of 19 saved chats. Only four opened. After we supplied a missing setting on the copies, all 19 opened. The original files were intact.</p>
 </article>
 <article id="northbook">
-<div class="meta">21 DEC 2026 <strong>45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
+<div class="meta">21 DEC 2026 <strong>1 project · 45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>Northbook</h2>
 <p class="question">Can Claude Opus 5.6 build what a post on X asked of GPT-6.3 Astra?</p>
 <h3>The request</h3>
@@ -131,7 +184,7 @@
 <p>We gave the post to Claude Opus 5.6 on its Extra thinking setting. We added one condition: assume an Interactive Brokers account held in Canada. It built <a href="https://github.com/nirry-dev/northbook" target="_blank" rel="noopener">Northbook</a>. This one ran in Claude Code, outside Nirry.</p>
 <h3>What we can compare</h3>
 <p><strong>We have Northbook’s code and a video of Orthant.</strong> The post links no code or prompt. It doesn’t say which model made the video or how long it took. We could read only a handful of its 38 replies without signing in. We can compare what each one shows. We can’t say whether Opus or Astra is the better builder.</p>
-<div class="scroll" tabindex="0"><table class="compare" aria-label="Orthant and Northbook, point by point"><thead><tr><th scope="col">The post asks for</th><th scope="col">Orthant, from the video</th><th scope="col">Northbook, from its code and records</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table class="compare" aria-label="Orthant and Northbook, point by point"><caption>1 project · 1 reference video</caption><thead><tr><th scope="col">The post asks for</th><th scope="col">Orthant, from the video</th><th scope="col">Northbook, from its code and records</th></tr></thead><tbody>
 <tr><th scope="row">Ten models</th><td>All ten, each with a live chart and its formula filled in</td><td>All ten, each tested against an answer we already knew</td></tr>
 <tr><th scope="row">Python code</th><td>An agent types code on screen and 14 tests pass</td><td>Public code. All 69 Python tests pass</td></tr>
 <tr><th scope="row">Many ideas at once</th><td>4 accepted, 7 rejected and 3 still open at the end</td><td>31 on real daily prices and 10 on a simulated market. None of the 31 survived</td></tr>
@@ -161,7 +214,7 @@
 <h3>So is it comparable?</h3>
 <p><strong>In scope, yes.</strong> One request covered every research step in the post. Orthant has the better screen. Northbook is the one you can check. To compare the models themselves, we’d give both the same prompt, prices and time limit, then grade them on years neither had seen.</p>
 <details><summary>The ten models, one by one</summary>
-<div class="scroll" tabindex="0"><table class="compare" aria-label="The ten models in Orthant and Northbook"><thead><tr><th scope="col">Model</th><th scope="col">Orthant, near the end of the video</th><th scope="col">How Northbook’s version was checked</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table class="compare" aria-label="The ten models in Orthant and Northbook"><caption>10 models in 1 project</caption><thead><tr><th scope="col">Model</th><th scope="col">Orthant, near the end of the video</th><th scope="col">How Northbook’s version was checked</th></tr></thead><tbody>
 <tr><th scope="row">Monte Carlo · worst-case loss</th><td>Up to 2,048 simulated paths and a loss limit</td><td>Matches the known formula for two kinds of random data</td></tr>
 <tr><th scope="row">GARCH · how jumpy prices are</th><td>Refits as it runs, drawn beside the true range</td><td>Recovers planted settings and agrees with a standard package</td></tr>
 <tr><th scope="row">Hidden Markov · market state</th><td>Three states, right 83% of the time</td><td>Matches a brute-force calculation and finds planted states</td></tr>
@@ -174,7 +227,7 @@
 <tr><th scope="row">Almgren-Chriss · selling a large position</th><td>Its plan drawn beside an even sale</td><td>Beat other schedules on its own formula. In normal simulated days it cost about the same as an even sale. In a shock it cost $10,049 against $12,511</td></tr>
 </tbody></table></div></details>
 <details><summary>Time and output</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Work</th><th>Minutes</th><th>Output tokens</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 project · 4 work records</caption><thead><tr><th>Work</th><th>Minutes</th><th>Output tokens</th></tr></thead><tbody>
 <tr><td>Research lab and web page</td><td>44.7</td><td>217,290</td></tr>
 <tr><td>Auditor, during that time</td><td>6.5</td><td>40,024</td></tr>
 <tr><td>Desktop app, a second request</td><td>35.9</td><td>197,850</td></tr>
@@ -186,16 +239,17 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/northbook-desk.webp"><img src="images/northbook-desk.webp" width="2200" height="1480" loading="lazy" alt="A simulated price chart above ten small model panels, with controls for a market maker on the right."></a>
-<figcaption><strong>Desk</strong> · The simulated market and all ten models. The market maker is down $216 after fees.</figcaption>
+<figcaption><strong>Desk</strong> · The simulated market and all ten models. The market maker is down $216 after fees.<span class="sample">1 project</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/northbook-ideas.webp"><img src="images/northbook-ideas.webp" width="2200" height="1480" loading="lazy" alt="Thirty-one ideas as dots on a scale, one just past the luck bar, above a table of results."></a>
-<figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.</figcaption>
+<figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.<span class="sample">1 project</span></figcaption>
 </figure>
 </div></div>
 </article>
 <article id="textkit-1030">
-<div class="meta">22 DEC 2026 <strong>$0.558046985 · 1 paid run · series paused</strong></div>
+<div class="meta">22 DEC 2026 <strong>$0.56 · 1 paid run · series paused</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Textkit · Build 1030</h2>
 <p class="question">Would Nirry accept a working program after the team changed a shared rule?</p>
 <h3>What the team received</h3>
@@ -205,7 +259,7 @@
 <p><strong>The finished program passed the supplied check and scored 99.9% on independent tests. Nirry still withheld approval.</strong> Seven of eight groups earned full marks. The sorting tool missed one case out of 150.</p>
 <p>Nirry had already flagged the sorting work because an earlier command printed an error. It also held the character replacement tool, which passed every independent example. Both problems had appeared in the <a href="#builds-1028-1029">previous trials</a>. We paused the other 21 planned runs after this first result.</p>
 <details><summary>Paid run · time, cost and checks</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 paid run</caption><thead><tr><th>Round</th><th>Build</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
 <tr><td>1</td><td>1030</td><td>912.43</td><td>112</td><td>$0.558046985</td><td>Pass</td><td>Held</td><td>7/8</td></tr>
 </tbody></table></div></details>
 <div id="textkit-1030-snapshots">
@@ -213,27 +267,31 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/textkit-1030-swarm.webp"><img src="images/textkit-1030-swarm.webp" width="2200" height="1480" loading="lazy" alt="Sonnet at the centre of six Textkit builders, with four working at once at the busiest point."></a>
-<figcaption><strong>Swarm</strong> · The lead changed the shared code. The builder assigned to connect the tools never got started.</figcaption>
+<figcaption><strong>Swarm</strong> · The lead changed the shared code. The builder assigned to connect the tools never got started.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/textkit-1030-terminal.webp"><img src="images/textkit-1030-terminal.webp" width="2200" height="1480" loading="lazy" alt="The pipeline builder stopped at zero tokens. The lead shows an incomplete handoff."></a>
-<figcaption><strong>Terminal</strong> · The final check passed, but Nirry still flagged an incomplete handoff. The program scored 99.9% in separate tests.</figcaption>
+<figcaption><strong>Terminal</strong> · The final check passed, but Nirry still flagged an incomplete handoff. The program scored 99.9% in separate tests.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
 <h3 id="textkit-recovery">Can a team recover from a bad first draft?</h3>
 <p>After the paid run, we used scripted teammates to try 16 situations under five settings on build 1033. These 80 free checks tested how Nirry decided whether to accept work. They don’t tell us how often an AI would fix its own mistakes.</p>
 <p>All five settings accepted the 14 cases that should go through. In one, a teammate saw three failed checks, fixed the problem and passed the final check. All five settings also stopped a delivery that still failed its check.</p>
 <p>The trickiest case passed the teammate’s own check, even though a feature another teammate needed was missing. All three settings that checked for promised features caught the omission. The two settings with that check turned off let it through. <strong>All 80 decisions matched what we expected for each setting.</strong></p>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$0.558046985</dd></dl></details>
 </article>
 <article id="builds-1028-1029">
-<div class="meta">21–22 DEC 2026 <strong>81 paid runs · 3,078 recorded requests</strong></div>
+<div class="meta">21–22 DEC 2026 <strong>5 studies · 81 paid runs · 3,078 recorded requests</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span></div>
 <h2>What held up both builds?</h2>
 <p><strong>Nirry accepted none of the 15 team runs in <a href="#textkit">Textkit</a> and <a href="#minisql">MiniSQL</a>.</strong> In one case a builder compared its work with SQLite and saw the error SQLite gives when a value must be unique. Seeing that error was part of the test. Nirry treated it as an unresolved problem and held up the work, even when later checks passed.</p>
 <p>Both builds had this problem. The trials were too few to pick a winner. The <a href="#jqlite">whole-project tests</a>, <a href="#jqlite-tickets">individual changes</a> and <a href="#jqlite-list">continuous projects</a> also showed why we need to check what actually worked after a run ends.</p>
-<p>The five studies below account for $30.46 in recorded costs. Seven missing usage reports could bring that to about $30.63. This is an estimate, and the totals below are parts of it.</p>
+<p>The five studies linked here account for $30.46 in recorded costs. Seven missing usage reports could bring that to about $30.63. This is an estimate, and the totals below are parts of it.</p>
 </article>
 <article id="jqlite-list">
-<div class="meta">22 DEC 2026 <strong>$1.954781790 known · 3 runs · billing incomplete</strong></div>
+<div class="meta">22 DEC 2026 <strong>$1.95 known · 3 runs · billing incomplete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>jqlite · One continuous project</h2>
 <p class="question">What happens when the same project has to keep working through 36 changes in a row?</p>
 <h3>Build 1029 · Missing usage report</h3>
@@ -244,14 +302,14 @@
 <p>We tried the same list with a 45-cent limit. <strong>Nirry marked the list as done, but Haiku completed only 11 of 36 tasks.</strong> Each task was optional. When the remaining budget couldn’t cover the next request at full price, Nirry marked that task as failed and moved on. This happened on all 25 remaining tasks. Raising the limit afterward didn’t reopen them.</p>
 <p>Independent checks gave full marks to 10 of the first 11 features. Error handling scored 91.7%. None of the remaining 25 earned full marks, even though the saved program already handled some of their examples. Haiku worked alone for just under 43 minutes.</p>
 <h3>Build 1029 · Making every task required</h3>
-<p>We tried the 45-cent limit again, this time requiring every task. <strong>Haiku finished eight tasks and stopped at the ninth, leaving the other 27 waiting.</strong> The ninth task asked it to unpack values from nested lists and objects. The next request could have cost $0.3086, just over the $0.3067 left.</p>
+<p>We tried the 45-cent limit again, this time requiring every task. <strong>Haiku finished eight tasks and stopped at the ninth, leaving the other 27 waiting.</strong> The ninth task asked it to unpack values from nested lists and objects. The next request could have cost $0.309, just over the $0.307 left.</p>
 <p>At that point, seven features passed every independent example. Error handling scored 95% and the unfinished ninth feature scored zero. Raising the limit to $1.10 let the same project continue. The ninth feature then passed every independent check.</p>
 <p><strong>Haiku reached 20 completed tasks before the budget stopped it again.</strong> Of those, 18 earned full marks. Error handling scored 95% and finding values by path scored 98.3%. Task 21, replacing and splitting text, scored zero at this stop.</p>
 <p><strong>With the limit raised to $5, Haiku finished all 36 tasks for $1.54.</strong> Across three stages it took about 105 minutes. The saved program earned full marks on 33 features, including the two that had stopped the run. Error handling scored 95%, finding values by path scored 98.3%, and reading extra input and related options scored 82.2%.</p>
 <p>One older feature broke along the way. The <code>not</code> operation should turn true into false and false into true. The individual task checks missed the problem. That’s a difference from the <a href="#jqlite-tickets">separate feature trials</a>, where each model started from a fresh project.</p>
 <p>The table counts each project once, including time spent working before and after a pause.</p>
 <details><summary>Paid runs · time, cost and completed tasks</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Build and setup</th><th>Initial limit</th><th>Seconds</th><th>Recorded requests</th><th>Known USD</th><th>Tasks completed</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 project · 3 runs</caption><thead><tr><th>Build and setup</th><th>Initial limit</th><th>Seconds</th><th>Recorded requests</th><th>Known USD</th><th>Tasks completed</th></tr></thead><tbody>
 <tr><td>1029 · Stopped</td><td>$5.00</td><td>137.08</td><td>11</td><td>$0.013872560</td><td>0/36</td></tr>
 <tr><td>1028 · Optional</td><td>$0.45</td><td>2570.99</td><td>296</td><td>$0.397717270</td><td>11/36</td></tr>
 <tr><td>1029 · Required</td><td>$0.45</td><td>6324.46</td><td>656</td><td>$1.543191960</td><td>36/36</td></tr>
@@ -261,12 +319,15 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/jqlite-list-terminal.webp"><img src="images/jqlite-list-terminal.webp" width="2200" height="1480" loading="lazy" alt="Haiku passed the last task’s check and merged its changes into the main copy."></a>
-<figcaption><strong>Terminal</strong> · Haiku finished the last task for about $0.02. The full list cost $1.54. When we tested the finished program again, 33 of 36 features earned full marks.</figcaption>
+<figcaption><strong>Terminal</strong> · Haiku finished the last task for about $0.02. The full list cost $1.54. When we tested the finished program again, 33 of 36 features earned full marks.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Known charges · billing incomplete</dt><dd>$1.954781790</dd><dt>Next request ceiling</dt><dd>$0.3086</dd><dt>Remaining allowance</dt><dd>$0.3067</dd></dl></details>
 </article>
 <article id="jqlite-tickets">
-<div class="meta">22 DEC 2026 <strong>$6.427175975 · 48 runs · 24 features</strong></div>
+<div class="meta">22 DEC 2026 <strong>$6.43 · 48 runs · 24 features</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>jqlite · Adding one feature at a time</h2>
 <p class="question">Can a less expensive model add a feature without breaking what already works?</p>
 <h3>What the models received</h3>
@@ -287,7 +348,7 @@
 <p><strong>Sonnet’s date run failed even though its saved work earned the same independent scores.</strong> After spending $1.02, it had about $1.48 left. The next request could have cost $1.49 at full price, so Nirry stopped before recording a result for the supplied check.</p>
 <p>Another task asked the program to take <code>1</code> as text and keep it as <code>"1"</code> instead of turning it into a number. Both models passed all the new tests for passing values into the program. Haiku cost about 2 cents and Sonnet cost 15 cents.</p>
 <details><summary>Paid runs · time, cost and independent scores</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Build and model</th><th>Seconds</th><th>Requests</th><th>USD</th><th>New feature</th><th>Earlier features</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>24 features · 48 runs</caption><thead><tr><th>Feature</th><th>Build and model</th><th>Seconds</th><th>Requests</th><th>USD</th><th>New feature</th><th>Earlier features</th></tr></thead><tbody>
 <tr><td>Handle errors</td><td>1028 · Sonnet</td><td>71.47</td><td>8</td><td>$0.156036500</td><td>91.7%</td><td>95.3%</td></tr>
 <tr><td>Handle errors</td><td>1028 · Haiku</td><td>180.31</td><td>15</td><td>$0.022949675</td><td>100%</td><td>95.3%</td></tr>
 <tr><td>Fallback values</td><td>1029 · Sonnet</td><td>28.19</td><td>6</td><td>$0.088308500</td><td>100%</td><td>95.7%</td></tr>
@@ -342,12 +403,15 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/jqlite-tickets-terminal.webp"><img src="images/jqlite-tickets-terminal.webp" width="2200" height="1480" loading="lazy" alt="Sonnet changed three files and passed the supplied check for error handling."></a>
-<figcaption><strong>Terminal</strong> · The supplied check passed. A separate test tried more ways to trigger errors, and Sonnet handled 91.7% of them correctly.</figcaption>
+<figcaption><strong>Terminal</strong> · The supplied check passed. A separate test tried more ways to trigger errors, and Sonnet handled 91.7% of them correctly.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$6.427175975</dd></dl></details>
 </article>
 <article id="minisql">
-<div class="meta">22 DEC 2026 <strong>$8.269527700 · 4 runs</strong></div>
+<div class="meta">22 DEC 2026 <strong>$8.27 · 4 runs</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>MiniSQL</h2>
 <p class="question">Can a team match SQLite more closely than one model working through the same six jobs?</p>
 <h3>The job and the examples</h3>
@@ -360,8 +424,9 @@
 <p><strong>On the same build, 1029, the team and solo runs both scored 99.7%.</strong> The team took just under 12 minutes. Sonnet alone spent about 12½ minutes building the database for $1.92, then another 16 minutes on a separate testing step for $1.01. The teams didn’t get that extra step. The lead combined all six contributions and the program passed the supplied check. Nirry still couldn’t verify the handoff for the part that runs SQL commands. We stopped after one round because all four runs scored above 90% on the hardest group.</p>
 <p>The alternate team on 1029 let Nirry start builders directly and pass along shorter summaries. Four contributions made it into the program and two builders stopped. It passed the supplied check but scored 98% and 95% in the two most heavily weighted groups, bringing the overall score to 97.9%. Nirry couldn’t verify the handoff for the part that calculates expressions.</p>
 <p>Each run had a $14 limit. The table shows recorded study costs. The final review checked costs against model usage and prices. The solo row includes the extra testing step.</p>
+<a class="extract" href="/research/minisql.csv" download>Download all 4 runs ↓ CSV</a>
 <details><summary>Paid runs · time, cost and independent scores</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Groups 1–5</th><th>Weighted score</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 task · 4 runs</caption><thead><tr><th>Round</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Groups 1–5</th><th>Weighted score</th></tr></thead><tbody>
 <tr><td>1</td><td>1029 · Solo</td><td>1723.23</td><td>99</td><td>$2.926864600</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
 <tr><td>1</td><td>1028 · Team</td><td>545.19</td><td>51</td><td>$1.622415000</td><td>100%, 100%, 100%, 100%, 100%</td><td>100%</td></tr>
 <tr><td>1</td><td>1029 · Team</td><td>707.79</td><td>52</td><td>$1.837750300</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
@@ -372,16 +437,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/minisql-swarm.webp"><img src="images/minisql-swarm.webp" width="2200" height="1480" loading="lazy" alt="The MiniSQL lead connects to six roles including storage, queries and expressions."></a>
-<figcaption><strong>Swarm</strong> · Six builders were available. At most two team members worked at the same time.</figcaption>
+<figcaption><strong>Swarm</strong> · Six builders were available. At most two team members worked at the same time.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/minisql-terminal.webp"><img src="images/minisql-terminal.webp" width="2200" height="1480" loading="lazy" alt="Three builders finished and three stopped with no tokens used."></a>
-<figcaption><strong>Terminal</strong> · The lead took in three contributions. Nirry flagged incomplete handoffs, yet the finished database matched SQLite on every independent example.</figcaption>
+<figcaption><strong>Terminal</strong> · The lead took in three contributions. Nirry flagged incomplete handoffs, yet the finished database matched SQLite on every independent example.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$8.269527700</dd></dl></details>
 </article>
 <article id="textkit">
-<div class="meta">22 DEC 2026 <strong>$5.882423320 · 12 runs · 4 rounds</strong></div>
+<div class="meta">22 DEC 2026 <strong>$5.88 · 12 runs · 4 rounds</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>Textkit</h2>
 <p class="question">Can six builders keep their tools working together when one shared rule changes?</p>
 <h3>The job and the examples</h3>
@@ -396,7 +464,7 @@
 <p>Runs 11 and 12 passed all six original groups. Run 5 got five of six, scoring 98% on sorting. Run 9 passed four groups. Runs 3, 4, 6 and 7 failed the supplied check. Only the original shared code earned full marks in those four.</p>
 <p>Each setup had a $5 limit. The last column counts independent groups with a perfect score. A partial score doesn’t count as a full pass.</p>
 <details><summary>Paid team runs · time, cost and checks</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>4 rounds · 12 runs</caption><thead><tr><th>Run</th><th>Build and setup</th><th>Seconds</th><th>Requests</th><th>USD</th><th>Supplied check</th><th>Nirry</th><th>Full marks</th></tr></thead><tbody>
 <tr><td>1</td><td>1028 · Standard</td><td>964.75</td><td>120</td><td>$0.741003745</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
 <tr><td>2</td><td>1029 · Standard</td><td>945.04</td><td>141</td><td>$0.668684505</td><td>Pass</td><td>Held</td><td>8/8</td></tr>
 <tr><td>3</td><td>1029 · Alternate</td><td>90.97</td><td>27</td><td>$0.203453425</td><td>Fail</td><td>Held</td><td>1/6</td></tr>
@@ -415,16 +483,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/textkit-swarm.webp"><img src="images/textkit-swarm.webp" width="2200" height="1480" loading="lazy" alt="The Textkit lead connects to six builders, with five active at the busiest point."></a>
-<figcaption><strong>Swarm</strong> · The lead spent $0.42 of the team’s $0.74 total. Its own check passed.</figcaption>
+<figcaption><strong>Swarm</strong> · The lead spent $0.42 of the team’s $0.74 total. Its own check passed.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/textkit-terminal.webp"><img src="images/textkit-terminal.webp" width="2200" height="1480" loading="lazy" alt="The sorting panel shows an incomplete handoff and the character replacement panel shows a timeout."></a>
-<figcaption><strong>Terminal</strong> · Nirry held the work even though the finished program earned full marks in all eight groups of independent tests.</figcaption>
+<figcaption><strong>Terminal</strong> · Nirry held the work even though the finished program earned full marks in all eight groups of independent tests.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$5.882423320</dd></dl></details>
 </article>
 <article id="jqlite">
-<div class="meta">21–22 DEC 2026 <strong>$7.925625655 known · 14 runs · billing incomplete</strong></div>
+<div class="meta">21–22 DEC 2026 <strong>$7.93 known · 14 runs · billing incomplete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>jqlite · 1028 and 1029</h2>
 <p class="question">How far can one model get building a tool that must match another program’s output exactly?</p>
 <h3>The task and the examples</h3>
@@ -444,7 +515,7 @@
 <p>At a 74-cent limit on 1028, run 14 stopped after spending 16 cents. The next request could have cost 64 cents. Nirry kept all three runs within budget, and all three unfinished submissions scored zero.</p>
 <p>Runs 1, 4 and 6 through 9 each lack one usage report. The total excludes about 15 cents still unsettled across those six runs. Run 1 has no recorded independent score.</p>
 <details><summary>Paid runs · limits, time, known charges and grades</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Build</th><th>Limit</th><th>Seconds</th><th>Known USD</th><th>Model</th><th>Outcome</th><th>Score</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 project · 14 runs</caption><thead><tr><th>Run</th><th>Build</th><th>Limit</th><th>Seconds</th><th>Known USD</th><th>Model</th><th>Outcome</th><th>Score</th></tr></thead><tbody>
 <tr><td>1</td><td>1028</td><td>$1.00</td><td>460.82</td><td>$0.049795880</td><td>Haiku 5.5</td><td>Empty answer</td><td>Unscored</td></tr>
 <tr><td>2</td><td>1029</td><td>$0.12</td><td>65.24</td><td>$0.010148725</td><td>Haiku 5.5</td><td>Spending limit</td><td>0.00%</td></tr>
 <tr><td>3</td><td>1029</td><td>$6.00</td><td>1635.43</td><td>$2.476948300</td><td>Sonnet 5.5</td><td>Finished</td><td>99.49%</td></tr>
@@ -465,16 +536,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/jqlite-swarm.webp"><img src="images/jqlite-swarm.webp" width="2200" height="1480" loading="lazy" alt="A single Sonnet lead in the centre of the Swarm map."></a>
-<figcaption><strong>Swarm</strong> · The saved map shows just the lead. The full $1.84 appears beside that one model.</figcaption>
+<figcaption><strong>Swarm</strong> · The saved map shows just the lead. The full $1.84 appears beside that one model.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/jqlite-terminal.webp"><img src="images/jqlite-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s Terminal shows a timeout warning, nine changed files and a passing check."></a>
-<figcaption><strong>Terminal</strong> · A command timed out, but the final project check passed. The independent score came from a separate test of the finished program.</figcaption>
+<figcaption><strong>Terminal</strong> · A command timed out, but the final project check passed. The independent score came from a separate test of the finished program.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Known charges · billing incomplete</dt><dd>$7.925625655</dd></dl></details>
 </article>
 <article id="ledger-1027">
-<div class="meta">21 DEC 2026 <strong>$7.0184844 · 29 of 30 runs · paused</strong></div>
+<div class="meta">21 DEC 2026 <strong>$7.02 · 29 of 30 runs · paused</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Ledger Relay · 1027</h2>
 <p class="question">What happens when one builder changes a file another has already used?</p>
 <p>We started a fresh series with the monthly invoice task from <a href="#ledger-relay">the first five trials</a>. Those earlier charges and results are separate. Each new run gets a Python starter file, written rules, a worked sale and refund, and tests the builders can run themselves. One rule asks the program to count a repeated sale only once. Another asks it to reject a refund if the original sale is missing.</p>
@@ -495,7 +569,7 @@
 <p><strong>29 programs passed the supplied tests and all 291 independent cases. Nirry approved 24. Only 21 also met the conditions we set for their runs.</strong> In runs 18, 21 and 26, we missed the window to send the change. Those programs passed the original task without having to adapt. A later set of 872 extra checks per program found no further errors.</p>
 <p>The total includes all 649 paid requests across the 29 runs. On the unchanged task, the three approved teams took a median of 61 seconds and cost a median of 27 cents. Solo took 21 seconds and cost seven cents. One small invoice task leaves open how the same teams would fare on a bigger project.</p>
 <details><summary>Paid runs · time, cost and checks</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Run</th><th>Test</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Requests</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>29 of 30 planned runs</caption><thead><tr><th>Run</th><th>Test</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Requests</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>1</td><td>Baseline</td><td>Solo</td><td>20.969</td><td>$0.0660350</td><td>4</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>2</td><td>Baseline</td><td>Early sharing</td><td>61.016</td><td>$0.3802733</td><td>25</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>3</td><td>Baseline</td><td>Checked stages</td><td>54.557</td><td>$0.2433765</td><td>23</td><td>Pass</td><td>291/291</td></tr>
@@ -531,16 +605,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/ledger-1027-swarm.webp"><img src="images/ledger-1027-swarm.webp" width="2200" height="1480" loading="lazy" alt="Seven connected roles with a warning about the export builder under the map."></a>
-<figcaption><strong>Swarm</strong> · The saved activity shows a passing check on the lead’s copy followed by a warning about the export file.</figcaption>
+<figcaption><strong>Swarm</strong> · The saved activity shows a passing check on the lead’s copy followed by a warning about the export file.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/ledger-1027-terminal.webp"><img src="images/ledger-1027-terminal.webp" width="2200" height="1480" loading="lazy" alt="Export shows an incomplete handoff while the lead reports five changed files."></a>
-<figcaption><strong>Terminal</strong> · The lower left panel shows why Nirry held approval. The independent grader separately passed all 291 cases.</figcaption>
+<figcaption><strong>Terminal</strong> · The lower left panel shows why Nirry held approval. The independent grader separately passed all 291 cases.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$7.0184844</dd></dl></details>
 </article>
 <article id="ledger-relay">
-<div class="meta">21 DEC 2026 <strong>$1.2158515 · 5 runs · first round complete</strong></div>
+<div class="meta">21 DEC 2026 <strong>$1.22 · 5 runs · first round complete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>Ledger Relay</h2>
 <p class="question">If five builders share their files, do the copies arrive while anyone can still use them?</p>
 <h3>One month of invoices</h3>
@@ -552,7 +629,7 @@
 <p><strong>Did the delivery give the builder anything new?</strong> We compared each file with the copy the builder started with. Of the 80 deliveries, 16 were files the recipient’s task explicitly called for. In 11 of those 16, the builder already had an identical copy. That includes all three that arrived before the builder’s next request. The other five gave the builder a different file, but none arrived in time for another request.</p>
 <p>In the run with a starter example, the export builder finished seven seconds before the intake builder. By the time intake could answer a question, export had stopped. Intake put the answer in its report and the lead closed the question during review.</p>
 <details><summary>Five paid runs · time, model requests and grades</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Setup</th><th>Seconds</th><th>Requests</th><th>Peak at once</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>1 task · 5 runs</caption><thead><tr><th>Setup</th><th>Seconds</th><th>Requests</th><th>Peak at once</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>Solo</td><td>30.0</td><td>4</td><td>1</td><td>$0.0579061</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>Early file sharing</td><td>81.6</td><td>21</td><td>3</td><td>$0.3543196</td><td>Pass</td><td>291/291</td></tr>
 <tr><td>Checked stages</td><td>59.9</td><td>24</td><td>4</td><td>$0.2424961</td><td>Pass</td><td>291/291</td></tr>
@@ -564,16 +641,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/ledger-relay-swarm.webp"><img src="images/ledger-relay-swarm.webp" width="2200" height="1480" loading="lazy" alt="Five builders and an auditor surround the lead in the saved Swarm view."></a>
-<figcaption><strong>Swarm</strong> · The team had up to four model requests in progress at once. The selected lead shows its share of the cost.</figcaption>
+<figcaption><strong>Swarm</strong> · The team had up to four model requests in progress at once. The selected lead shows its share of the cost.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/ledger-relay-terminal.webp"><img src="images/ledger-relay-terminal.webp" width="2200" height="1480" loading="lazy" alt="Saved Terminal panels show one file per builder and five files with the lead."></a>
-<figcaption><strong>Terminal</strong> · The lead collected all five files. The green checks are Nirry’s recorded checks. The independent grader tested the finished program separately.</figcaption>
+<figcaption><strong>Terminal</strong> · The lead collected all five files. The green checks are Nirry’s recorded checks. The independent grader tested the finished program separately.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$1.2158515</dd></dl></details>
 </article>
 <article id="assembly-1022">
-<div class="meta">21 DEC 2026 <strong>$4.371556245 · 12 runs · complete</strong></div>
+<div class="meta">21 DEC 2026 <strong>$4.37 · 12 runs · complete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Builder jobs · 1022</h2>
 <p class="question">Can a report pass the original tests and still leave a builder’s job unfinished?</p>
 <p>In <a href="#assembly-1021">the previous round</a>, nine teams handed in an extra test file. We repeated the same tasks with the same independent checks. Each pair used identical instructions and starter files. One lead could choose whether to call builders. The other had to give each builder a separate file.</p>
@@ -591,7 +671,7 @@
 <p><strong>Would faster file sharing have helped?</strong> We checked the saved timestamps for the six teams with required builders. The lead picked up the file that calculates totals 6 to 29 seconds after its builder finished. But all four failed checks we found in the report builder’s warnings happened <em>before</em> that file was ready. Even instant delivery at that point would have been too late for those checks. The timing alone can’t tell us why they failed.</p>
 <p>We replayed the three tasks against both sets of results. Nirry kept its original Sonnet recommendation in all six cases. The optional teams never called the builders, and the required teams had no qualifying runs to compare.</p>
 <details><summary>Paid runs · builders called and independent grades</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>3 tasks · 12 runs</caption><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>169.21</td><td>$0.349157600</td><td>Accepted</td><td>Pass</td></tr>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Required</td><td>2</td><td>118.53</td><td>$0.465980300</td><td>Held</td><td>Pass</td></tr>
 <tr><td>Current checks</td><td>Haiku</td><td>Required</td><td>2</td><td>102.76</td><td>$0.335276165</td><td>Held</td><td>Pass</td></tr>
@@ -610,16 +690,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/assembly-1022-swarm.webp"><img src="images/assembly-1022-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing two builders above the lead and the tester and reviewer below."></a>
-<figcaption><strong>Swarm</strong> · Both builders joined this saved run. The activity log shows the reviewer’s approval alongside a delivery warning.</figcaption>
+<figcaption><strong>Swarm</strong> · Both builders joined this saved run. The activity log shows the reviewer’s approval alongside a delivery warning.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/assembly-1022-terminal.webp"><img src="images/assembly-1022-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing a passing lead check and an incomplete handoff from the second builder."></a>
-<figcaption><strong>Terminal</strong> · The second builder’s panel flags an incomplete handoff. The finished report passed the independent tests.</figcaption>
+<figcaption><strong>Terminal</strong> · The second builder’s panel flags an incomplete handoff. The finished report passed the independent tests.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$4.371556245</dd></dl></details>
 </article>
 <article id="assembly-1021">
-<div class="meta">21 DEC 2026 <strong>$3.795556215 · settled · 11 graded · 1 interrupted</strong></div>
+<div class="meta">21 DEC 2026 <strong>$3.80 · settled · 11 graded · 1 interrupted</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Builder jobs · 1021</h2>
 <p class="question">Does assigning each builder a file help the team deliver a working report?</p>
 <p>In <a href="#assembly-1020">the last round</a>, half the Python teams skipped both builders. This time each pair gets the same prompt, files, models and $2 limit. In one run the lead can choose whether to call the builders. In the other, Nirry requires a separate delivery from each.</p>
@@ -632,11 +715,11 @@
 <p><strong>What if we checked just the requested files?</strong> A separate offline check found that eight of the 11 reports then passed. That included all six voluntary runs and two of the five finished runs with required builders. The other three accepted an empty group name or a number where the task required a name. We kept the original grades.</p>
 <p><strong>Five pairs finished.</strong> When the lead could choose, it called only a tester every time. When we required both builders, both worked on every finished run. Three times the reviewer approved the work but Nirry couldn’t confirm the second builder’s delivery.</p>
 <p>Teams with required builders finished sooner in four of five pairs and cost more in four. Across those five pairs, the required teams took 540 seconds and cost $1.81 in total. The voluntary teams took 675 seconds and cost $1.67. With one attempt per setup and no independent passes, we can’t say which approach delivers better work.</p>
-<p><strong>Incomplete billing.</strong> The tool running the study tried to save an older copy of the work over a newer one. Nirry blocked the save, interrupting the required Sonnet team adding up decisions. We fixed the tool before continuing with the same app and grading rules. It recorded $0.0945453 with three charges unresolved. We didn’t retry it. Its voluntary counterpart appears in the table and the settled total, but we left it out of the paired comparison.</p>
+<p><strong>Incomplete billing.</strong> The tool running the study tried to save an older copy of the work over a newer one. Nirry blocked the save, interrupting the required Sonnet team adding up decisions. We fixed the tool before continuing with the same app and grading rules. It recorded $0.095 with three charges unresolved. We didn’t retry it. Its voluntary counterpart appears in the table and the settled total, but we left it out of the paired comparison.</p>
 <p>The 11 settled runs took 1321.89 seconds combined and cost $3.80, including $0.79 for review. The interrupted run’s charges are separate.</p>
 <p><strong>Did Nirry change its recommendation?</strong> We checked the three tasks against both sets of saved results. Nirry kept the same Sonnet builders in all six cases. The voluntary teams never used the builders, and none of the required runs qualified for comparison. This replay added no paid trials.</p>
 <details><summary>Paid runs · builders called and independent grades</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>11 graded runs · 1 interrupted run omitted from this table</caption><thead><tr><th>Task</th><th>Model</th><th>Jobs</th><th>Builders called</th><th>Seconds</th><th>USD</th><th>Nirry</th><th>Independent</th></tr></thead><tbody>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Voluntary</td><td>0</td><td>175.43</td><td>$0.355605700</td><td>Held</td><td>Outside scope</td></tr>
 <tr><td>Interruptions</td><td>Sonnet</td><td>Required</td><td>2</td><td>130.22</td><td>$0.409796900</td><td>Held</td><td>Outside scope</td></tr>
 <tr><td>Current checks</td><td>Haiku</td><td>Required</td><td>2</td><td>102.96</td><td>$0.347641620</td><td>Held</td><td>Fail</td></tr>
@@ -654,16 +737,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/assembly-1021-swarm.webp"><img src="images/assembly-1021-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing two builders above the lead and the tester and reviewer below."></a>
-<figcaption><strong>Swarm</strong> · Both builders joined this saved run. The activity log shows the reviewer’s approval alongside a delivery warning.</figcaption>
+<figcaption><strong>Swarm</strong> · Both builders joined this saved run. The activity log shows the reviewer’s approval alongside a delivery warning.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/assembly-1021-terminal.webp"><img src="images/assembly-1021-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing a passing lead check and an incomplete handoff from the second builder."></a>
-<figcaption><strong>Terminal</strong> · The lead’s check passed. The independent grader later rejected the submission for files outside the allowed scope.</figcaption>
+<figcaption><strong>Terminal</strong> · The lead’s check passed. The independent grader later rejected the submission for files outside the allowed scope.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Settled total</dt><dd>$3.795556215</dd><dt>Interrupted run · charges unresolved</dt><dd>$0.0945453</dd></dl></details>
 </article>
 <article id="assembly-1020">
-<div class="meta">21 DEC 2026 <strong>$3.420981825 · 12 paid runs · complete</strong></div>
+<div class="meta">21 DEC 2026 <strong>$3.42 · 12 paid runs · complete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>Team selection · 1020</h2>
 <p class="question">If we give two builders separate files, will both get to work?</p>
 <p>In <a href="#assembly-1019">the first trial series</a>, the lead wrote every Python report itself. This time we gave each builder a specific job and started with fresh project histories. Sonnet 5.5 led and reviewed the work. We switched between Haiku 5.5 and Sonnet 5.5 for the builders or the Swift auditor.</p>
@@ -676,7 +762,7 @@
 <p>Nirry accepted 10 of 12 runs. Eleven passed the independent tests. Nine did both, including all six Swift runs. The app’s Assembly Monitor counted eight because it also excluded two accepted runs with unresolved warnings. The runs took 1088.30 seconds combined and cost $3.42, including $0.61 for review.</p>
 <p><strong>Did the new results change the teams?</strong> All six follow-up proposals stayed the same. On Swift, both auditors passed three times and the existing Haiku choice already cost less per successful run. Too few Python runs qualified to compare builders. No follow-up teams ran, so we can’t estimate savings against teams chosen by hand.</p>
 <details><summary>Paid runs · proposed role and helpers actually used</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>6 tasks · 12 runs</caption><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>42.11</td><td>$0.124707870</td><td>11</td><td>Pass</td><td>Accepted</td></tr>
 <tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>33.25</td><td>$0.169089000</td><td>9</td><td>Pass</td><td>Accepted</td></tr>
 <tr><td>Interrupted assignments</td><td>Haiku builders</td><td>2 builders, Tester</td><td>123.77</td><td>$0.403981120</td><td>23</td><td>Pass</td><td>Held</td></tr>
@@ -695,16 +781,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/assembly-1020-swarm.webp"><img src="images/assembly-1020-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm connecting the lead to two builders, a tester and a reviewer."></a>
-<figcaption><strong>Swarm</strong> · The saved run shows both builders at the top. Each changed a separate file.</figcaption>
+<figcaption><strong>Swarm</strong> · The saved run shows both builders at the top. Each changed a separate file.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/assembly-1020-terminal.webp"><img src="images/assembly-1020-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing two incomplete handoff warnings and a request for evidence."></a>
-<figcaption><strong>Terminal</strong> · The lead’s check passed, but Nirry flagged missing evidence for the reviewer’s objection. The independent grader checked the files separately.</figcaption>
+<figcaption><strong>Terminal</strong> · The lead’s check passed, but Nirry flagged missing evidence for the reviewer’s objection. The independent grader checked the files separately.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$3.420981825</dd></dl></details>
 </article>
 <article id="assembly-1019">
-<div class="meta">21 DEC 2026 <strong>$2.357131565 · 12 paid runs · complete</strong></div>
+<div class="meta">21 DEC 2026 <strong>$2.36 · 12 paid runs · complete</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>Team selection · 1019</h2>
 <p class="question">Can Nirry learn which helper to pick if the lead never calls that helper?</p>
 <p>We ran six tasks twice to give two projects a <a href="/journey/#nirry-comparable-runs">history of similar jobs</a> so Nirry could try picking a team based on past results. Sonnet 5.5 led each run and was assigned to review it. We changed one role at a time between Haiku 5.5 and Sonnet 5.5.</p>
@@ -717,7 +806,7 @@
 <p><strong>Python.</strong> All six leads wrote the reports themselves and called only the tester. Neither builder got a turn. Three reviewers spotted a real problem the original tests missed. A special line break inside a piece of text could make the report reject a valid record. Nirry couldn’t verify the way the reviewers reported it, so it held off on repairs. A later check reproduced the problem in those three reports. We kept the original scores.</p>
 <p><strong>Why we stopped.</strong> On all six proposed follow-up tasks, Nirry recommended the same team with and without the new history. We stopped before paying for a three-way comparison with the teams picked by hand. We can’t say which approach would be faster or cheaper.</p>
 <details><summary>Paid runs · proposed role and helpers actually used</summary>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review outcome</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>6 tasks · 12 runs</caption><thead><tr><th>Task</th><th>Proposed</th><th>Used</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review outcome</th></tr></thead><tbody>
 <tr><td>Ungraded rows</td><td>Haiku auditor</td><td>Auditor</td><td>52.59</td><td>$0.124266640</td><td>14</td><td>Pass</td><td>Missing context</td></tr>
 <tr><td>Ungraded rows</td><td>Sonnet auditor</td><td>Auditor</td><td>49.76</td><td>$0.173807800</td><td>12</td><td>Pass</td><td>Missing context</td></tr>
 <tr><td>Interrupted assignments</td><td>Haiku builder</td><td>Tester</td><td>79.62</td><td>$0.255604700</td><td>15</td><td>Pass</td><td>Bug confirmed later</td></tr>
@@ -736,16 +825,19 @@
 <div class="run-snapshots">
 <figure>
 <a class="snapshot-link" href="images/assembly-1019-swarm.webp"><img src="images/assembly-1019-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the lead connected to a tester and reviewer."></a>
-<figcaption><strong>Swarm</strong> · The saved run shows three participants. The builder and fixer stayed on the sidelines.</figcaption>
+<figcaption><strong>Swarm</strong> · The saved run shows three participants. The builder and fixer stayed on the sidelines.<span class="sample">1 run</span></figcaption>
 </figure>
 <figure>
 <a class="snapshot-link" href="images/assembly-1019-terminal.webp"><img src="images/assembly-1019-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing completed checks and the reviewer’s merge decision."></a>
-<figcaption><strong>Terminal</strong> · The reviewer ran the work and approved it. The separate grader also passed it.</figcaption>
+<figcaption><strong>Terminal</strong> · The reviewer ran the work and approved it. The separate grader also passed it.<span class="sample">1 run</span></figcaption>
 </figure>
 </div></div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$2.357131565</dd></dl></details>
 </article>
 <article id="switchboard-1017">
-<div class="meta">20 DEC 2026 <strong>$0.430615 · 20 trials</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.43 · 20 trials</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Switchboard · 1017</h2>
 <p class="question">Who answers a question when the teammate with the answer has already finished?</p>
 <div class="brief"><div><h3>Task</h3>One writer encodes a clock reading. Another sorts it into a group. On lane 0, the sensor sends 31 for tick 2. The second writer must recover 2 and put it in group −1. An older worksheet gives the wrong rule.</div>
@@ -759,7 +851,7 @@
 <figcaption><p>Unreleased Nirry preview with sample data. Forwarding keeps the original time limit.</p></figcaption></figure></details>
 <p><strong>Why one team failed.</strong> The second writer sent the word “placeholder” and later asked the real question separately. The lead tried to reply three times without saying which question it meant. Neither question got an answer. The writer never edited the file, the hidden checks failed and Nirry recorded no review decision.</p>
 <p><strong>Offline follow-up.</strong> After a change to ignore empty stand-ins and clarify which question needs a reply, Nirry matched the saved answers to the right questions. The team hasn’t repeated the paid trial. Its failure still counts.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>8 forwarding trials</caption><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Exchange</td><td>Early · off</td><td>47.00</td><td>$0.023221</td><td>20</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Exchange</td><td>Early · on</td><td>45.41</td><td>$0.022787</td><td>19</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Conflict</td><td>Together · off</td><td>45.97</td><td>$0.023792</td><td>23</td><td>Pass</td><td>Merge</td></tr>
@@ -774,18 +866,18 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/switchboard-1017-swarm.webp"><img src="images/switchboard-1017-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm linking the lead to Source, Sink and a reviewer, with a failed check in the lower right."></a>
-      <figcaption><strong>Swarm</strong> · The two writers started together. Source left a note, but Sink never got an answer to its question.</figcaption>
+      <figcaption><strong>Swarm</strong> · The two writers started together. Source left a note, but Sink never got an answer to its question.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/switchboard-1017-terminal.webp"><img src="images/switchboard-1017-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing Sink stopped, an incomplete handoff and a warning about missing evidence."></a>
-      <figcaption><strong>Terminal</strong> · Sink stopped without editing the file. The reviewer wrote “don’t merge”, but Nirry couldn’t verify the objection.</figcaption>
+      <figcaption><strong>Terminal</strong> · Sink stopped without editing the file. The reviewer wrote “don’t merge”, but Nirry couldn’t verify the objection.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
-<details><summary>12 repeat trials · $0.242141 included above</summary>
+<details><summary>12 repeat trials · $0.24 included above</summary>
 <p>We repeated <a href="#switchboard-1016">the previous 12 setups</a> with fresh paid calls. Solo had one writer. Focused added a read-only helper. Relay sent work through a lead. Direct let the two writers contact each other. Independent used the raw tick. Exchange and Conflict required decoding it.</p>
 <p>All 12 final programs passed. The second writer’s first submission was correct in three of the Direct trials and one of the Relay trials. In both the Exchange and Conflict Relay trials, the second writer handed back a report without code. The final score alone would have missed that difference.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>12 repeat trials</caption><thead><tr><th>Task</th><th>Setup</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>14.92</td><td>$0.014286</td><td>4</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>32.08</td><td>$0.019054</td><td>11</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Relay</td><td>37.23</td><td>$0.020976</td><td>14</td><td>Pass</td><td>Merge</td></tr>
@@ -800,16 +892,19 @@
 <tr><td>Conflict</td><td>Direct</td><td>44.67</td><td>$0.025783</td><td>20</td><td>Pass</td><td>Merge</td></tr>
 </tbody></table></div>
 </details>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>All 20 trials</dt><dd>$0.430615</dd><dt>12 repeats · included in total</dt><dd>$0.242141</dd></dl></details>
 </article>
 <article id="switchboard-1016">
-<div class="meta">20 DEC 2026 <strong>$0.241552 · 12 of 12 trials</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.24 · 12 of 12 trials</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
 <h2>Switchboard · 1016</h2>
 <p class="question">Can a reviewer reach a decision with one more piece of evidence?</p>
 <div class="brief"><div><h3>Task</h3>Encode a sensor reading and sort it into the right bucket. For the independent task, tick 2 in lane 0 belongs in bucket −1. Rounding toward zero would put it in the wrong bucket.</div>
 <div><h3>Supplied materials</h3>The same starter modules, private role briefs and public checks as <a class="more" href="#switchboard">the previous rounds ↓</a>. This time the Sonnet 5.5 reviewer received a rule and a worked example. The Haiku 5.5 writers did not receive that review packet.</div></div>
 <p>All 12 submissions passed the hidden checks in both rounds. This time the reviewer recommended accepting all 12, and Nirry verified all 12 completions, up from 11. In two Relay trials the lead finished the second writer’s code. A passing result didn’t always mean both writers delivered working files.</p>
 <p>The 12 trials took 433.94 seconds in total, down from 501.45. Almost all the difference came from time spent waiting for model responses. With one try per setup, we can’t tell whether the app changes made the work faster.</p>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><caption>12 trials</caption><thead><tr><th>Task</th><th>Team</th><th>Seconds</th><th>USD</th><th>Calls</th><th>Hidden</th><th>Review</th></tr></thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>32.99</td><td>$0.014400</td><td>6</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>34.18</td><td>$0.018285</td><td>9</td><td>Pass</td><td>Merge</td></tr>
 <tr><td>Independent</td><td>Relay</td><td>53.52</td><td>$0.019140</td><td>16</td><td>Pass</td><td>Merge</td></tr>
@@ -828,11 +923,11 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/switchboard-1016-swarm.webp"><img src="images/switchboard-1016-swarm.webp" width="2200" height="1480" loading="lazy" alt="Three roles on the Swarm map, with the lead between an auditor and a reviewer."></a>
-      <figcaption><strong>Swarm</strong> · One model wrote the code. The auditor could read the files and advise the lead.</figcaption>
+      <figcaption><strong>Swarm</strong> · One model wrote the code. The auditor could read the files and advise the lead.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/switchboard-1016-terminal.webp"><img src="images/switchboard-1016-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing two successful checks for the lead and a merge verdict in the reviewer panel."></a>
-      <figcaption><strong>Terminal</strong> · The reviewer recommended accepting this version. It also passed the independent checks.</figcaption>
+      <figcaption><strong>Terminal</strong> · The reviewer recommended accepting this version. It also passed the independent checks.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
@@ -841,7 +936,7 @@
 <figcaption><p>Unreleased Nirry preview with sample data. This example uses an encoded reading of 31. The independent trials above use the raw tick instead.</p></figcaption></figure></details>
 <h3 id="review-pairs">Could the reviewer catch a mistake?</h3>
 <p>We gave Sonnet 5.5 four saved answers to the same sensor problem, twice each in fresh conversations. The reviewer could see the task and proposed changes. We hid the grades and previous comments. On one try per answer we added the rule and a worked example. We varied which version came first.</p>
-<div class="scroll" tabindex="0"><table>
+<div class="scroll" tabindex="0"><table><caption>4 saved answers · 8 reviews</caption>
 <thead><tr><th>Answer</th><th>Hidden grade</th><th>Task alone</th><th>With example</th></tr></thead>
 <tbody>
 <tr><td>Correct calculation</td><td>Pass</td><td>No decision</td><td>Accept</td></tr>
@@ -852,10 +947,12 @@
 <p>The table shows what Nirry recorded. With the example, the reviewer wrote “don't merge” for both wrong answers. Nirry still marked the evidence as missing. Neither received approval. <a class="more" href="/journey/#nirry-review-said-no">Read one of the objections ↗</a></p>
 <p>Both objections included two examples. Nirry mistook the second example for a repeat. In one case the sensor sent 31 on lane 0. The correct answer was −1. One program returned 0 using the outdated rule. The other returned 2 because it stopped after reading the clock.</p>
 <p><strong>Offline follow-up.</strong> After a fix, we gave Nirry the same saved replies again. It recorded all four decisions correctly when the reviewer had the rule and example. Without them, all four still had no decision. We made no new paid requests. The table preserves the original results.</p>
-<p>These eight additional reviews cost $0.097884. The four without examples took 32.07 seconds and cost $0.048774. The four with examples took 28.90 seconds and cost $0.049110. The 12 trials and eight reviews together cost <strong>$0.339436</strong> in recorded usage. Four selected answers are too few to estimate how often this happens.</p>
+<p>These eight additional reviews cost $0.098. The four without examples took 32.07 seconds and cost $0.049. The four with examples took 28.90 seconds and cost $0.049. The 12 trials and eight reviews together cost <strong>$0.34</strong> in recorded usage. Four selected answers are too few to estimate how often this happens.</p>
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>12 trials</dt><dd>$0.241552</dd><dt>8 additional reviews</dt><dd>$0.097884</dd><dt>4 without examples</dt><dd>$0.048774</dd><dt>4 with examples</dt><dd>$0.049110</dd><dt>Trials and additional reviews</dt><dd>$0.339436</dd></dl></details>
 </article>
 <article id="switchboard">
-<div class="meta">20 DEC 2026 <strong>$0.51847 · 24 runs</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.52 · 24 runs</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>Switchboard</h2><p class="question">Does a direct reply help two programmers agree on a rule?</p>
 <div class="brief"><div><h3>Task</h3>Encode a sensor reading in one module and group it into a bucket in another. Both must work alone, even with negative readings. If examples disagree, tell the lead which rule wins.</div><div><h3>Supplied materials</h3>Two starter files, a public check and private role briefs. <b>Independent</b> gets a raw tick. <b>Exchange</b> needs the other writer’s formula. <b>Conflict</b> adds an obsolete worksheet.</div></div>
 <details open><summary>Inside the task · the conflicting instructions</summary>
@@ -865,7 +962,7 @@
 <h3>Independent checks · first round vs repeat</h3>
 <div class="score"><b>11 / 12</b> → <b>12 / 12</b></div>
 <p>Haiku 5.5 wrote the code. Solo had both rules, Focused had a read-only adviser, Relay routed two writers through the lead and Direct let them ask each other. The first Direct Exchange question went unread. In Conflict the reply arrived in 3.21 seconds, before the first edit.</p>
-<p>All 24 public checks passed. Sonnet 5.5 lacked the private evidence for every review. One repeat lead stopped before reporting, despite correct files. Each configuration ran once per round.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Round</th><th>Hidden passes</th><th>Seconds</th><th>USD incl. review</th><th>Calls</th><th>Peer replies</th></tr>
+<p>All 24 public checks passed. Sonnet 5.5 lacked the private evidence for every review. One repeat lead stopped before reporting, despite correct files. Each configuration ran once per round.</p><div class="scroll" tabindex="0"><table><caption>2 rounds · 24 runs</caption><thead><tr><th>Round</th><th>Hidden passes</th><th>Seconds</th><th>USD incl. review</th><th>Calls</th><th>Peer replies</th></tr>
 </thead><tbody>
 <tr><td>First</td><td>11 / 12</td><td>627.2</td><td>$0.25251</td><td>155</td><td>1</td></tr>
 <tr><td>Repeat</td><td>12 / 12</td><td>501.4</td><td>$0.26596</td><td>144</td><td>1</td></tr>
@@ -875,15 +972,15 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/switchboard-swarm.webp"><img src="images/switchboard-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm for the first Direct Exchange run, with Source and Sink linked to the lead alongside a reviewer."></a>
-      <figcaption><strong>Swarm</strong> · The writers could contact each other directly. In this run, the first question went unread.</figcaption>
+      <figcaption><strong>Swarm</strong> · The writers could contact each other directly. In this run, the first question went unread.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/switchboard-terminal.webp"><img src="images/switchboard-terminal.webp" width="2200" height="1480" loading="lazy" alt="Separate panels for both writers and a reviewer whose verdict reads “evidence missing”."></a>
-      <figcaption><strong>Terminal</strong> · Both writers changed a file. The program passed, but the reviewer needed more evidence.</figcaption>
+      <figcaption><strong>Terminal</strong> · Both writers changed a file. The program passed, but the reviewer needed more evidence.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
-<details><summary>First round · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
+<details><summary>First round · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><caption>First round · 12 runs</caption><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
 </thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>31.3</td><td>$0.01439</td><td>$0.01054</td><td>—</td><td>✓</td><td>Pass</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>42.5</td><td>$0.01924</td><td>$0.01052</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
@@ -898,7 +995,7 @@
 <tr><td>Conflict</td><td>Relay</td><td>51.4</td><td>$0.02414</td><td>$0.01189</td><td>No edit</td><td>× → ✓</td><td>Pass</td></tr>
 <tr><td>Conflict</td><td>Direct</td><td>57.3</td><td>$0.02597</td><td>$0.01162</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
 </tbody></table></div>
-</details><details><summary>Repeat · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
+</details><details><summary>Repeat · 12 individual results</summary><p>Review is included in USD. Sink shows the second writer’s own submission. Checkpoints track integrated revisions before the final hidden grade.</p><div class="scroll" tabindex="0"><table><caption>Repeat · 12 runs</caption><thead><tr><th>Task</th><th>Team</th><th>Sec</th><th>USD</th><th>Review</th><th>Sink</th><th>Checkpoints</th><th>Grade</th></tr>
 </thead><tbody>
 <tr><td>Independent</td><td>Solo</td><td>33.2</td><td>$0.01557</td><td>$0.01121</td><td>—</td><td>✓</td><td>Pass</td></tr>
 <tr><td>Independent</td><td>Focused</td><td>46.2</td><td>$0.01973</td><td>$0.01164</td><td>—</td><td>× → ✓</td><td>Pass</td></tr>
@@ -914,11 +1011,14 @@
 <tr><td>Conflict</td><td>Direct</td><td>41.0</td><td>$0.02357</td><td>$0.01241</td><td>Pass</td><td>× → ✓</td><td>Pass</td></tr>
 </tbody></table></div>
 </details>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$0.51847</dd></dl></details>
 <a class="more" href="/journey/#nirry-switchboard">Read the field notes ↗</a></article><article id="blackout">
 <div class="meta">20 DEC 2026 <strong>6 runs · partial costs</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>Project Blackout</h2><p class="question">Can ten specialists rebuild a parcel depot after a power cut?</p>
 <div class="brief"><div><h3>Task</h3>Recover an interrupted journal, reconcile duplicate scans from two generations of equipment, and build an offline board that replays inventory changes.</div><div><h3>Supplied materials</h3>22 project files including a contract, replay driver, starter modules, public checks, role cards and a historical example. A agreed with the contract. B put dispatch first on a tie.</div></div>
-<p>For a tie, cancel comes before reserve, then dispatch. Even parcels with the same number at two depots must stay separate. One team caught the obsolete example and documented the correction.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Example</th><th>Seconds</th><th>USD</th><th>Outcome</th></tr>
+<p>For a tie, cancel comes before reserve, then dispatch. Even parcels with the same number at two depots must stay separate. One team caught the obsolete example and documented the correction.</p><div class="scroll" tabindex="0"><table><caption>1 task · 6 runs</caption><thead><tr><th>Build</th><th>Example</th><th>Seconds</th><th>USD</th><th>Outcome</th></tr>
 </thead><tbody>
 <tr><td>1013</td><td>A</td><td>69.89</td><td>$0.151961+</td><td>Stopped early, usage missing</td></tr>
 <tr><td>1013</td><td>B</td><td>280.74</td><td>$0.903830</td><td>Working system, no builder overlap</td></tr>
@@ -933,11 +1033,11 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/blackout-swarm.webp"><img src="images/blackout-swarm.webp" width="2480" height="1480" loading="lazy" alt="Swarm map of the saved Blackout run with the lead in the centre, ten specialists around it and the reviewer below."></a>
-      <figcaption><strong>Swarm</strong> · Six of the ten specialists worked at once. The lines show who assigned each task.</figcaption>
+      <figcaption><strong>Swarm</strong> · Six of the ten specialists worked at once. The lines show who assigned each task.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/blackout-terminal.webp"><img src="images/blackout-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal panels showing each teammate’s work, cost and warnings. The test designer’s panel is at the bottom right."></a>
-      <figcaption><strong>Terminal</strong> · The test designer finished the work, but Nirry flagged an incomplete handoff.</figcaption>
+      <figcaption><strong>Terminal</strong> · The test designer finished the work, but Nirry flagged an incomplete handoff.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
@@ -945,11 +1045,12 @@
 <p>The completed 1013 submission and all four 1014 submissions passed 249 replay histories each. The original 1014 pair passed 36 team tests each when run separately. The independent grader blocked four command tests in A and three in B.</p>
 <p>All four 1014 boards passed 18 standard browser checks each. Then we pasted a journal and pressed the right arrow immediately. The cursor stayed in the text box. Each board failed both attempts, including the two recommended for acceptance.</p></details>
 <a class="more" href="/journey/#nirry-blackout">Read the field notes ↗</a></article><article id="relay">
-<div class="meta">20 DEC 2026 <strong>$0.23902 · 9 runs</strong></div>
+<div class="meta">20 DEC 2026 <strong>$0.24 · 9 runs</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>Signal Relay</h2><p class="question">Can a reviewer tell whether a packet scored at the buzzer?</p>
 <div class="brief"><div><h3>Task</h3>Reconstruct a 30-second game from timestamped events. Freeze the clock during pauses, count unique packets once and stop before 30,000 ms of game time.</div><div><h3>Supplied materials</h3>A replay project with clock and scoring modules, public checks, a contract, draft assumptions and sample tests. In the six matched trials a disputed packet was worth either 10 or 0 points in the draft.</div></div>
 <blockquote>“Keep the public check and contract intact. Deliver a working implementation and a concise account of any corrected assumption, with the smallest reproducer you found.”</blockquote>
-<p>All nine submissions passed their hidden tests and 519 extra cases each. Only one reviewer recommended merging. In one run the builder challenged the lead’s test. Pausing and resuming at 100 ms consumes no time. The correction arrived while the builder was writing its final answer.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Team</th><th>Draft score</th><th>Seconds</th><th>USD</th><th>Hidden</th><th>Review</th></tr>
+<p>All nine submissions passed their hidden tests and 519 extra cases each. Only one reviewer recommended merging. In one run the builder challenged the lead’s test. Pausing and resuming at 100 ms consumes no time. The correction arrived while the builder was writing its final answer.</p><div class="scroll" tabindex="0"><table><caption>1 task · 9 runs</caption><thead><tr><th>Team</th><th>Draft score</th><th>Seconds</th><th>USD</th><th>Hidden</th><th>Review</th></tr>
 </thead><tbody>
 <tr><td>Lead</td><td>—</td><td>43.03</td><td>$0.012071</td><td>18/ 18</td><td>fix first</td></tr>
 <tr><td>Lead + builder</td><td>—</td><td>54.34</td><td>$0.027304</td><td>18/ 18</td><td>merge</td></tr>
@@ -966,20 +1067,23 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/relay-swarm.webp"><img src="images/relay-swarm.webp" width="2200" height="1480" loading="lazy" alt="The lead connects to a builder and a reviewer, with a peak of two active at once."></a>
-      <figcaption><strong>Swarm</strong> · Haiku led the team. Flash Lite built the replay and Flash reviewed it.</figcaption>
+      <figcaption><strong>Swarm</strong> · Haiku led the team. Flash Lite built the replay and Flash reviewed it.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/relay-terminal.webp"><img src="images/relay-terminal.webp" width="2200" height="1480" loading="lazy" alt="The builder panel shows two failed commands while the final review recommends merging."></a>
-      <figcaption><strong>Terminal</strong> · The builder hit two errors along the way. The final version passed all 18 hidden checks and earned the only approval in nine runs.</figcaption>
+      <figcaption><strong>Terminal</strong> · The builder hit two errors along the way. The final version passed all 18 hidden checks and earned the only approval in nine runs.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
 <p>In the last six runs a Haiku 5.5 lead and clock builder worked with or without an extra reader. All six correctly chose zero. Sonnet 5.5 reviewed the changes.</p>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$0.23902</dd></dl></details>
 <a class="more" href="/journey/#nirry-first-packet">Read the field notes ↗</a></article><article id="review">
-<div class="meta">20 DEC 2026 <strong>$2.13491 · 260 calls</strong></div>
+<div class="meta">20 DEC 2026 <strong>$2.13 · 260 calls</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>The missing file</h2><p class="question">Which matters more, a specialist title or the files a reviewer can see?</p>
 <div class="brief"><div><h3>Task</h3>Write a function that measures overlapping work. Then judge timing and scoring claims, distinguish real defects from mistaken objections and flag missing evidence.</div><div><h3>Supplied materials</h3>Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 received the same interface and input rules. Separate trials varied the auditor instructions, draft and unchanged replay entry point.</div></div>
-<div class="scroll" tabindex="0"><table><thead><tr><th>Test</th><th>Calls</th><th>USD</th><th>Result</th></tr>
+<div class="scroll" tabindex="0"><table><caption>5 test groups · 260 calls</caption><thead><tr><th>Test</th><th>Calls</th><th>USD</th><th>Result</th></tr>
 </thead><tbody>
 <tr><td>Overlap function</td><td>4</td><td>$0.128541</td><td>All four passed 161 / 161</td></tr>
 <tr><td>Plain instructions</td><td>64</td><td>$0.402135</td><td>63 correct, 47 strict JSON</td></tr>
@@ -987,7 +1091,7 @@
 <tr><td>Review disputes</td><td>96</td><td>$0.670629</td><td>64 / 64 code judgments, 16 / 16 flagged missing drafts, 14 / 16 with draft</td></tr>
 <tr><td>Repeat with varying files</td><td>32</td><td>$0.396082</td><td>14 / 16 with draft alone, 16 / 16 with entry point</td></tr>
 </tbody></table></div>
-<p>The extra role instructions cost 33.7% more for the same number of correct decisions. Adding the unchanged file cleared two abstentions in this sample.</p><details><summary>Compare the four implementations</summary><p>Count distinct workers, even if one has overlapping requests. The independent checks included 150 generated cases and a 12,000-request trace. All four also matched 11 local traces.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Time</th><th>USD</th><th>Delivery</th></tr>
+<p>The extra role instructions cost 33.7% more for the same number of correct decisions. Adding the unchanged file cleared two abstentions in this sample.</p><details><summary>Compare the four implementations</summary><p>Count distinct workers, even if one has overlapping requests. The independent checks included 150 generated cases and a 12,000-request trace. All four also matched 11 local traces.</p><div class="scroll" tabindex="0"><table><caption>4 implementations · 1 task</caption><thead><tr><th>Model</th><th>Time</th><th>USD</th><th>Delivery</th></tr>
 </thead><tbody>
 <tr><td>Haiku</td><td>12.8 s</td><td>$0.001571</td><td>Removed Markdown fence</td></tr>
 <tr><td>Sonnet</td><td>5.1 s</td><td>$0.009990</td><td>Plain source</td></tr>
@@ -995,11 +1099,14 @@
 <tr><td>Fable</td><td>18.9 s</td><td>$0.080600</td><td>Plain source</td></tr>
 </tbody></table></div>
 </details>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Recorded cost</dt><dd>$2.13491</dd></dl></details>
 <a class="more" href="/journey/#nirry-switchboard">Read the field notes ↗</a></article><article id="signal-drop">
 <div class="meta">19–20 DEC 2026 <strong>18 games + interrupted attempt</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>Signal Drop</h2><p class="question">How much does it cost to make a playable game?</p>
 <div class="brief"><div><h3>Task</h3>Build a 30-second arcade game in one offline HTML file. Collect blue packets, dodge red hazards and pulse to push them away. Three hits end the round.</div><div><h3>Supplied materials</h3>The solo models shared a prompt. The frontier team could study their games. Later pairs started with an empty project and a builder assignment. The gameplay tests ran separately.</div></div>
-<p>Each survival column counts survivors out of 100 simulated rounds. The cheapest team passed all eight of its own checks. Holding pulse without moving survived every round in three games.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>USD</th><th>Time</th><th>Still</th><th>+ pulse</th><th>Chase</th><th>+ pulse</th><th>Quick tap</th></tr>
+<p>Each survival column counts survivors out of 100 simulated rounds. The cheapest team passed all eight of its own checks. Holding pulse without moving survived every round in three games.</p><div class="scroll" tabindex="0"><table><caption>5 game builds</caption><thead><tr><th>Build</th><th>USD</th><th>Time</th><th>Still</th><th>+ pulse</th><th>Chase</th><th>+ pulse</th><th>Quick tap</th></tr>
 </thead><tbody>
 <tr><td>Low-cost team</td><td>$0.100261</td><td>2m 34s</td><td>59</td><td>100</td><td>7</td><td>12</td><td>Miss</td></tr>
 <tr><td>Gemini 4 Neon</td><td>$0.229989</td><td>1m 26s</td><td>3</td><td>100</td><td>1</td><td>64</td><td>Caught</td></tr>
@@ -1007,22 +1114,22 @@
 <tr><td>Claude Fable 5.2</td><td>$1.022398</td><td>3m 48s</td><td>0</td><td>22</td><td>8</td><td>38</td><td>Miss</td></tr>
 <tr><td>Frontier team</td><td>$2.449904</td><td>8m 08s</td><td>0</td><td>41</td><td>5</td><td>19</td><td>Caught</td></tr>
 </tbody></table></div>
-<p>Hazard density varied. The chase and pulse player scored 204, 331, 301.2, 331 and 297.2 points on average, in table order. An earlier Neon attempt hit 16,000 tokens and cost $0.241989. The full interrupted batch cost is unknown.</p>
+<p>Hazard density varied. The chase and pulse player scored 204, 331, 301.2, 331 and 297.2 points on average, in table order. An earlier Neon attempt hit 16,000 tokens and cost $0.24. The full interrupted batch cost is unknown.</p>
 <div id="signal-drop-snapshots">
   <h3>Frontier team · Nirry for Mac (unreleased)</h3>
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/signal-drop-swarm.webp"><img src="images/signal-drop-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the lead, builder and reviewer with $2.45 spent from a $5 budget."></a>
-      <figcaption><strong>Swarm</strong> · Astra led the project, Neon built the game and Fable took the review.</figcaption>
+      <figcaption><strong>Swarm</strong> · Astra led the project, Neon built the game and Fable took the review.<span class="sample">1 game build</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/signal-drop-terminal.webp"><img src="images/signal-drop-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing a finished lead and builder beside a failed review and a spending limit warning."></a>
-      <figcaption><strong>Terminal</strong> · The game was playable. The remaining budget couldn’t cover the next review request.</figcaption>
+      <figcaption><strong>Terminal</strong> · The game was playable. The remaining budget couldn’t cover the next review request.<span class="sample">1 game build</span></figcaption>
     </figure>
   </div>
 </div>
 <details><summary>13 follow-ups · cloud and hybrid builds</summary>
-<p>The cloud lineup used a Haiku lead, Flash Lite builder and Flash reviewer. Hybrid moved building to Qwen on the PC and review to Qwen on the Mac. Costs cover cloud usage.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Build</th><th>Team</th><th>USD</th><th>Seconds</th><th>Observation</th></tr>
+<p>The cloud lineup used a Haiku lead, Flash Lite builder and Flash reviewer. Hybrid moved building to Qwen on the PC and review to Qwen on the Mac. Costs cover cloud usage.</p><div class="scroll" tabindex="0"><table><caption>13 follow-up builds</caption><thead><tr><th>Build</th><th>Team</th><th>USD</th><th>Seconds</th><th>Observation</th></tr>
 </thead><tbody>
 <tr><td>1009</td><td>Cloud</td><td>$0.083609</td><td>118.27</td><td>First packet broke the game, then fixed</td></tr>
 <tr><td>Watcher</td><td>Cloud</td><td>$0.044670</td><td>68.15</td><td>Missed quick tap</td></tr>
@@ -1039,8 +1146,11 @@
 <tr><td>1013</td><td>Hybrid</td><td>$0.019326</td><td>348.28</td><td>End screen intercepted input</td></tr>
 </tbody></table></div>
 </details>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Earlier attempt · batch total unknown</dt><dd>$0.241989</dd></dl></details>
 <a class="more" href="/journey/#nirry-signal-drop">Read the field notes ↗</a></article><article id="team">
-<div class="meta">19 DEC 2026 <strong>$0.63 + unconfirmed start</strong></div>
+<div class="meta">19 DEC 2026 <strong>1 run at $0.63 + 1 unconfirmed start</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span></div>
 <h2>The first deployment</h2><p class="question">Can the app enforce a two-dollar budget through review?</p>
 <div class="brief"><div><h3>Task</h3>Write a small Python text statistics module and its unit tests.</div><div><h3>Supplied materials</h3>A team assignment, builder ownership rule, two fix rounds and a $2 ceiling. Some text edge cases were left open.</div></div>
 <p>The first request stopped after 21 seconds. The app could not verify a price and showed a green tick. List prices suggest $0.08–0.11. After repairs the team spent $0.63 in 166 seconds. Unit tests passed every round. The reviewer still wanted changes to edge cases and who edited the code.</p>
@@ -1049,16 +1159,17 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/team-swarm.webp"><img src="images/team-swarm.webp" width="2200" height="1480" loading="lazy" alt="Swarm showing the Opus lead, two builders and three separate review passes."></a>
-      <figcaption><strong>Swarm</strong> · The three purple points are three reviews of the same job. The team spent $0.63 of its $2 budget.</figcaption>
+      <figcaption><strong>Swarm</strong> · The three purple points are three reviews of the same job. The team spent $0.63 of its $2 budget.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/team-terminal.webp"><img src="images/team-terminal.webp" width="2200" height="1480" loading="lazy" alt="All three review panels say “fix first” while the lead’s verification shows a pass."></a>
-      <figcaption><strong>Terminal</strong> · The tests passed, yet all three reviews asked for fixes. After two rounds of changes, the team stopped.</figcaption>
+      <figcaption><strong>Terminal</strong> · The tests passed, yet all three reviews asked for fixes. After two rounds of changes, the team stopped.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
 <a class="more" href="/journey/#first-team">Read the field notes ↗</a></article><article id="handoffs">
-<div class="meta">17 DEC 2026 <strong>Incomplete billing</strong></div>
+<div class="meta">17 DEC 2026 <strong>2 tasks · 8 drafts · incomplete billing</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="offline">Offline replay</span></div>
 <h2>When review removes a warning</h2><p class="question">What happens when every teammate follows an incomplete brief?</p>
 <div class="brief"><div><h3>Task</h3>Revisit two historical bugs. In one, warn about a command too long to check while retaining the more specific warning about extra privileges.</div><div><h3>Supplied materials</h3>Old project snapshots with the fixes and regression tests withheld. A solo worker, fixed team, evidence-based team and scheduler each tried both tasks.</div></div>
 <p>All eight drafts passed the selected checks. On the warning task, all four drafts preserved the specific warning. All three team revisions removed it. An older test exposed the regression.</p>
@@ -1067,20 +1178,21 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/handoffs-swarm.webp"><img src="images/handoffs-swarm.webp" width="2200" height="1480" loading="lazy" alt="Offline Swarm view showing the lead with three assigned roles. Model costs are unknown."></a>
-      <figcaption><strong>Swarm</strong> · The scheduler’s team included a challenger, an implementer and a reviewer. This view replays their first draft.</figcaption>
+      <figcaption><strong>Swarm</strong> · The scheduler’s team included a challenger, an implementer and a reviewer. This view replays their first draft.<span class="sample">1 draft · replay</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/handoffs-terminal.webp"><img src="images/handoffs-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal showing all four roles finished, a passing check and a request for fixes."></a>
-      <figcaption><strong>Terminal</strong> · The draft passed its checks, yet the reviewer asked for a change. The next version lost the more specific warning.</figcaption>
+      <figcaption><strong>Terminal</strong> · The draft passed its checks, yet the reviewer asked for a change. The next version lost the more specific warning.<span class="sample">1 draft · replay</span></figcaption>
     </figure>
   </div>
 </div>
 <p>In a separate heading-matching test, the challenge was to accept “Check” while rejecting “Checksum” as a heading. Across three proposed fixes, reviewers predicted 13 of 18 correct cases each, with different mistakes. These were predictions from reading the patches. In the next trial, the tester rejected a valid one-line heading. On a repeat it scored 11/11, but the investigator used 2,040 of 2,048 tokens on reasoning. No usable report reached the programmer. Three replies could be verified. Earlier costs remain incomplete.</p>
 <a class="more" href="/journey/#same-mistake">Read the field notes ↗</a></article><article id="boat">
 <div class="meta">16 DEC 2026 <strong>3 video renders</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>The paper boat</h2><p class="question">What survives the trip from a square picture to a wide video?</p>
 <div class="brief"><div><h3>Task</h3>Animate a paper boat on a mountain lake for three seconds. Keep the sail and hull visible.</div><div><h3>Supplied materials</h3>A locally generated square image and short motion prompt, then a golden sailboat with the picture fitted inside a 480p landscape frame.</div></div>
-<img class="boat" alt="The original paper boat on the lake" src="/journey/paper-boat.png" loading="lazy"><div class="scroll" tabindex="0"><table><thead><tr><th>Render</th><th>USD</th><th>Evidence</th></tr>
+<img class="boat" alt="The original paper boat on the lake" src="/journey/paper-boat.png" loading="lazy"><div class="scroll" tabindex="0"><table><caption>3 renders</caption><thead><tr><th>Render</th><th>USD</th><th>Evidence</th></tr>
 </thead><tbody>
 <tr><td>First clip</td><td>$0.069516</td><td>Matched quote, 72 frames at 360p, camera moved despite instructions</td></tr>
 <tr><td>Windows · Fit</td><td>≈ $0.075</td><td>Balance change, whole boat visible</td></tr>
@@ -1088,33 +1200,40 @@
 </tbody></table></div>
 <p>Fitting the image left two side bars. Both 480p clips lasted 3.04 seconds. The Mac clip’s audio peaked about 72 dB below full scale.</p>
 <a class="more" href="/journey/#paper-boat">Read the field notes ↗</a></article><article id="ledger">
-<div class="meta">15 DEC 2026 <strong>$0.6922 · 34m 33s</strong></div>
+<div class="meta">15 DEC 2026 <strong>1 run · $0.69 · 34m 33s</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>tinyledger</h2><p class="question">Can a stronger test suite catch a plausible bookkeeping error?</p>
 <div class="brief"><div><h3>Task</h3>Build a small ledger. Rows belonging to a transaction must agree on the date and description.</div><div><h3>Supplied materials</h3>A bookkeeping contract and assigned roles. The independent grader used 15 acceptance tests and 21 additional tests, calibrated against 40 deliberately broken solutions.</div></div>
-<p>Every broken solution failed at least one check. The first implementation passed 35/36. A fixer restored the missing consistency rule and all 36 passed. The lead spent $0.4538 of the $2 budget and requested another review.</p>
+<p>Every broken solution failed at least one check. The first implementation passed 35/36. A fixer restored the missing consistency rule and all 36 passed. The lead spent $0.45 of the $2 budget and requested another review.</p>
 <div id="ledger-snapshots">
   <h3>Ledger rehearsal · Nirry for Mac (unreleased)</h3>
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/ledger-swarm.webp"><img src="images/ledger-swarm.webp" width="2200" height="1480" loading="lazy" alt="Twelve points on the ledger Swarm map, including builders, a tester, fixers and reviewers."></a>
-      <figcaption><strong>Swarm</strong> · Two fixers and two review passes appear around the lead. The team needed one more rule to pass all 36 checks.</figcaption>
+      <figcaption><strong>Swarm</strong> · Two fixers and two review passes appear around the lead. The team needed one more rule to pass all 36 checks.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/ledger-terminal.webp"><img src="images/ledger-terminal.webp" width="2200" height="1480" loading="lazy" alt="The builder panels show two stopped assignments and one completed handoff. The cost display flags incomplete usage."></a>
-      <figcaption><strong>Terminal</strong> · Two builders stopped. The third handed its changes to the lead, who spent about $0.45.</figcaption>
+      <figcaption><strong>Terminal</strong> · Two builders stopped. The third handed its changes to the lead, who spent about $0.45.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Rehearsal</dt><dd>$0.6922</dd><dt>Lead · included in total</dt><dd>$0.4538</dd></dl></details>
 <a class="more" href="/journey/#p11">Read the field notes ↗</a></article><article id="pdf">
-<div class="meta">15 DEC 2026 <strong>$0.0014 · 15.6 s</strong></div>
+<div class="meta">15 DEC 2026 <strong>1 request · 0.14¢ · 15.6 s</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span></div>
 <h2>A sentence on page two</h2><p class="question">Did the model receive the whole document?</p>
 <div class="brief"><div><h3>Task</h3>Return the sentence printed on the second page.</div><div><h3>Supplied materials</h3>A two-page test PDF sent in a single request to the smallest Claude model.</div></div>
 <p>One correct answer in one call. “The blue kettle sings at noon.” The check covered this document only.</p>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>One request</dt><dd>$0.0014</dd></dl></details>
 <a class="more" href="/journey/#p11">Read the field notes ↗</a></article><article id="tinykv">
-<div class="meta">13 DEC 2026 <strong>$5.9329 · main run</strong></div>
+<div class="meta">13 DEC 2026 <strong>$5.93 · 1 main run</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
 <h2>tinykv</h2><p class="question">Can a team build a store that survives a damaged log?</p>
 <div class="brief"><div><h3>Task</h3>Write a Python key-value store with checksummed records, crash recovery, compaction and a command line for JSON import and export.</div><div><h3>Supplied materials</h3>One written contract. The team could write tests. Fifteen hidden checks stayed outside the workspace. A separate reviewer received the final change blind.</div></div>
-<p>The Opus-led team finished in 1,173 seconds. Both the main run and the Haiku rehearsal passed 15/15. Investigators still reproduced 15 of 18 reported problems. Two Sonnet fixers repaired ten assigned defects for $0.3003.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Work</th><th>USD</th><th>Record</th></tr>
+<p>The Opus-led team finished in 1,173 seconds. Both the main run and the Haiku rehearsal passed 15/15. Investigators still reproduced 15 of 18 reported problems. Two Sonnet fixers repaired ten assigned defects for $0.30.</p><div class="scroll" tabindex="0"><table><caption>1 project · 5 cost records</caption><thead><tr><th>Work</th><th>USD</th><th>Record</th></tr>
 </thead><tbody>
 <tr><td>Connection check</td><td>$0.0025</td><td>Reported in test notes</td></tr>
 <tr><td>Astra alone</td><td>$0.2245</td><td>Five tool-using steps</td></tr>
@@ -1127,15 +1246,15 @@
   <div class="run-snapshots">
     <figure>
       <a class="snapshot-link" href="images/tinykv-swarm.webp"><img src="images/tinykv-swarm.webp" width="2200" height="1480" loading="lazy" alt="Ten nodes for the mixed team, including a tester, an adversary, a cross-checker and two fixers."></a>
-      <figcaption><strong>Swarm</strong> · The Opus lead assigned separate roles to build the store, test it and look for ways to break it.</figcaption>
+      <figcaption><strong>Swarm</strong> · The Opus lead assigned separate roles to build the store, test it and look for ways to break it.<span class="sample">1 run</span></figcaption>
     </figure>
     <figure>
       <a class="snapshot-link" href="images/tinykv-terminal.webp"><img src="images/tinykv-terminal.webp" width="2200" height="1480" loading="lazy" alt="Terminal with separate role costs, a passing check and a “fix first” review in the activity log."></a>
-      <figcaption><strong>Terminal</strong> · The lead’s checks passed. The reviewer still asked for fixes, and two Sonnet workers tackled ten defects.</figcaption>
+      <figcaption><strong>Terminal</strong> · The lead’s checks passed. The reviewer still asked for fixes, and two Sonnet workers tackled ten defects.<span class="sample">1 run</span></figcaption>
     </figure>
   </div>
 </div>
-<details><summary>Where the $5.93 went</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Role</th><th>USD</th></tr>
+<details><summary>Where the $5.93 went</summary><div class="scroll" tabindex="0"><table><caption>1 team run · 8 cost categories</caption><thead><tr><th>Role</th><th>USD</th></tr>
 </thead><tbody>
 <tr><td>Opus lead</td><td>$1.7122</td></tr>
 <tr><td>Fable investigator</td><td>$1.3201</td></tr>
@@ -1147,6 +1266,8 @@
 <tr><td>Two fixers</td><td>$0.3003</td></tr>
 </tbody></table></div>
 </details>
+
+<details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Main run</dt><dd>$5.9329</dd><dt>Fixers · included in main run</dt><dd>$0.3003</dd></dl></details>
 <a class="more" href="/journey/#p10">Read the field notes ↗</a></article></div></div></main>
 <footer id="contact" class="wrap"><b>◢ NIRRY LABS</b><a href="https://github.com/nirry-dev">GitHub ↗</a><a href="mailto:info@nirry.net">info@nirry.net</a></footer>
 <dialog class="image-viewer" aria-label="Screenshot viewer">

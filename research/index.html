@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research | Nirry Labs</title>
-<meta name="description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta name="description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Research | Nirry Labs">
-<meta property="og:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta property="og:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirry.net/research/">
 <meta property="og:image" content="https://nirry.net/og.jpg">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Research | Nirry Labs">
-<meta name="twitter:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, compare a pilot pair and explore future work on prediction.">
+<meta name="twitter:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
 <meta name="twitter:image" content="https://nirry.net/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070a'/%3E%3Cpath d='M9 8 L9 24 L25 24 Z' fill='%232fe6d0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@
     <a class="cta" href="#plan">Read the study plan ↓</a>
   </div>
   <figure aria-labelledby="figure-title">
-    <figcaption id="figure-title">MiniSQL &nbsp; / &nbsp; Build 1029 <b>One pair</b></figcaption>
+    <figcaption id="figure-title">MiniSQL &nbsp; / &nbsp; Build 1029 <b>1 task · 1 pair</b></figcaption>
     <div class="plot">
       <div class="plot-title">Recorded cost <span>USD</span></div>
       <div class="bar"><b>Solo</b><div class="track"><div class="segment"></div><div class="extra"></div></div><strong>$2.93</strong></div>
@@ -71,28 +71,107 @@
 </section>
 <nav class="sections" aria-label="Research sections">
   <a href="#plan">01 &nbsp; Study plan</a>
-  <a href="#prediction">02 &nbsp; Prediction</a>
-  <a href="#practice">03 &nbsp; Lab practice</a>
+  <a href="#publications">02 &nbsp; Publications</a>
+  <a href="#prediction">03 &nbsp; Prediction</a>
+  <a href="#practice">04 &nbsp; Lab practice</a>
 </nav>
 <section class="paper" id="plan">
-  <div class="margin"><small>01 / First paper</small><h3>Draft protocol</h3><p>Version 0.1 <br>23 December 2026</p><a href="plan.txt" download>Download plan ↓</a></div>
+  <div class="margin">
+    <small>01 / Study 01</small><h3>Open draft · v0.2</h3>
+    <p><time datetime="2026-12-23">23 December 2026</time><br> Not yet locked</p>
+    <div class="resources"><a href="plan.txt" download>Download plan ↓</a><a href="#publications">Versions &amp; citation ↓</a></div>
+  </div>
   <div class="text">
     <h2>The economics of collaborative intelligence</h2>
-    <p class="question">When can a team of affordable AI models outperform one frontier model under a shared budget?</p>
-    <p>This is the working title and plan for my first paper. I’m inviting criticism before I lock the protocol. The earlier <a href="/experiments/">experiments</a> helped me design the comparison. They won’t count toward the main result.</p>
-    <h3>What changes between runs?</h3>
-    <p>Each task starts with the same files and instructions. One frontier model works alone, one lower-cost model works alone, and a team of copies of that same lower-cost model divides the work and checks it. The second solo run helps distinguish the effect of teamwork from the choice of model. Mixed teams would be a separate comparison.</p>
-    <h3>What stays the same?</h3>
-    <p>Each approach gets the same spending ceiling, wall-clock limit, tool access and opportunity to test. Each team shares one allowance across all its members. I’ll randomize run order and keep the final checks hidden from every participant.</p>
+    <p class="question">If one affordable model gets the same budget to test and repair its work, what does a team add?</p>
+    <p>I haven’t frozen the software or started the Study 01 pilot or main evaluation. I’m sharing the design now so you can challenge it before I run it.</p>
+    <p>In the earlier <a href="/experiments/#minisql">MiniSQL comparison</a>, only the solo model got an extra testing step. This time I’ll give everyone the same chance to check their work. I’ll also save the affordable solo model’s first attempt so I can measure what the extra tries buy.</p>
+    <h3>Five ways to tackle the same task</h3>
+    <dl class="arms">
+      <div><dt>A</dt><dd><strong>Frontier solo</strong>One frontier model builds, tests and repairs its work.</dd></div>
+      <div><dt>B</dt><dd><strong>Affordable solo</strong>One copy of the team’s builder works alone. I’ll save the files, cost and time after its first check (B₁) and at the end (B*). If the first check passes, the two snapshots are identical.</dd></div>
+      <div><dt>C</dt><dd><strong>Team with written handoffs</strong>Copies of B’s model divide the work, pass written explanations and describe failed checks. A separate reviewer runs checks.</dd></div>
+      <div><dt>D</dt><dd><strong>Team with symbolic handoffs</strong>Keep C’s team, timing rules and repair opportunities. Change only the handoff and repair messages to structured records of the work and any failures, without narrative.</dd></div>
+      <div><dt>E</dt><dd><strong>Reviewer from another family</strong>Keep D’s setup. Swap only the reviewer for a model from another provider family at the same or a lower list-price tier.</dd></div>
+    </dl>
+    <p>Each run gets the same starting files, tools, public checks and limits for that task. A team shares one dollar cap across all its members. The clock keeps running through reviews and retries. Risk estimates stay passive.</p>
     <h3>What counts as a win?</h3>
-    <p>The primary comparison is the difference in verified completion rates between the team and the frontier model. A submission must pass the same independent checks within both limits. A timeout or missing submission counts as a failed attempt. I’ll show the uncertainty across tasks, including results that leave the question open.</p>
-    <p>I’ll also report elapsed time and total model cost divided by verified completions. Failed attempts, reviews and retries all contribute to cost. If no attempt passes, I’ll report the spend and zero successes.</p>
-    <div class="pending"><strong>Still open</strong><p>Task selection, model versions, sample size, spending limits and the statistical decision rule. I’ll date and publish those choices before collecting the main results.</p></div>
+    <p>A submission has to arrive within both limits and pass independent hidden checks. Timeouts, missing work, unresolved holds, truncated final answers and budget stops count as failures. I’ll keep the costs of failed attempts in the totals.</p>
+    <dl class="pairs" aria-label="Four primary comparisons of verified completion">
+      <div><dt>E − A</dt><dd>Can the team beat a frontier model?</dd></div>
+      <div><dt>C − B*</dt><dd>Does teamwork beat solo repair with the same model?</dd></div>
+      <div><dt>D − C</dt><dd>Does changing the handoff channel help?</dd></div>
+      <div><dt>E − D</dt><dd>Does switching the reviewer help?</dd></div>
+    </dl>
+    <p>I’ll average the repeats for each task, then give each task the same weight. All four comparisons use the difference in verified completion rates. The question of <em>where</em> teamwork helps most comes second.</p>
+    <details class="method">
+      <summary>Task selection and run order</summary>
+      <p>I’m proposing 15 tasks each for multi-component construction, sequential refactoring, bug finding and repair, and reconciling several specifications. Sequential work is the negative control because one step depends on the previous one.</p>
+      <p>I’ll aim for 30%–75% solo completion on separate calibration examples. All 60 locked tasks stay in the analysis regardless of the solo score. Within each task and repeat, the five conditions run in a seeded random order. If a pinned model changes or disappears, I’ll halt, report the incomplete study and preserve every assignment and charge. Complete blocks alone can only support a sensitivity check.</p>
+    </details>
+    <details class="method">
+      <summary>Uncertainty and the four decisions</summary>
+      <p>I’ll use two-sided paired tests of mean differences within a stratified design. Holm–Bonferroni controls the chance of a false positive across the four tests at 5% under the test assumptions. I’ll estimate precision separately with 10,000 resamples of whole tasks within categories and unadjusted 95% BCa intervals.</p>
+      <p>I’ll also compare the teamwork gain on sequential tasks with the other three groups, measure B* − B₁ and examine errors that reviewers accepted. These secondary checks can help explain a result. <a href="plan.txt">Sections 4 and 5 of the plan</a> give the decision rules and limitations.</p>
+    </details>
+    <details class="method">
+      <summary>Costs and spending limits</summary>
+      <p>I’ll divide all attempts’ costs at fixed list prices by verified completions. If none pass, I’ll show the spend and zero successes. I’ll report actual bills separately, along with the peak amount reserved for pending requests. I’ll keep reasoning settings and output limits fixed. If the next request could exceed the remaining budget, the run stops before I send it.</p>
+      <p>At an average of $0.50–$0.95 per run, 900 runs would cost $450–$855. At $0.80–$1.50, they would cost $720–$1,350. Those examples exclude the pilot and local computing costs.</p>
+    </details>
+    <div class="pending"><strong>Before I lock the study</strong><p>The target is 60 tasks × 5 conditions × 3 repeats, or 900 runs. After freezing the software, I’ll need separate approval for a five-task pilot (25 runs) to check costs and reservations. I’ll set the final sample, model versions and caps before registration. The pilot, <a href="/experiments/">earlier experiments</a> and private exploratory work stay outside the study.</p></div>
+    <p><a href="plan.txt">Read the full plan ↗</a> &nbsp; · &nbsp; <a href="/contact/">Suggest a change ↗</a></p>
     <p class="reading">Related work &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2512.08296">Kim et al., Towards a Science of Scaling Agent Systems ↗</a></p>
   </div>
 </section>
+<section class="paper" id="publications">
+  <div class="margin"><small>02 / Publications</small><h3>Study 01</h3><p>Nirry · Nirry Labs</p><a href="feed.xml">Updates via Atom ↗</a></div>
+  <div class="text">
+    <h2>Study records</h2>
+    <p>Study 01 is open for comment. The pilot and main evaluation haven’t started. You can cite a specific draft now. I’ll keep each version here so you can see what changed before the first main run.</p>
+    <article class="record" id="draft-v0.2">
+      <header><h3>Study plan</h3><small>Open draft</small></header>
+      <p><a href="plan-v0.2.txt">v0.2 ↗</a> &nbsp; · &nbsp; <time datetime="2026-12-23">23 December 2026</time></p>
+      <p>Five conditions, a solo repair checkpoint and four primary comparisons.</p>
+      <details class="cite">
+        <summary>Cite this draft · BibTeX</summary>
+        <pre><code>@misc{nirry2026study01v02,
+  author = {Nirry},
+  institution = {Nirry Labs},
+  title = {The economics of collaborative intelligence},
+  year = {2026},
+  howpublished = {Nirry Labs, Study 01},
+  note = {Open draft study plan v0.2, 23 December 2026},
+  url = {https://nirry.net/research/plan-v0.2.txt}
+}</code></pre>
+        <a href="plan-v0.2.bib" download>Download BibTeX ↓</a>
+      </details>
+      <p class="earlier" id="draft-v0.1"><a href="plan-v0.1.txt">v0.1 ↗</a> &nbsp; · &nbsp; 23 December 2026 &nbsp; · &nbsp; Initial three-condition design</p>
+    </article>
+    <h3>Planned records</h3>
+    <p>These numbers are reserved by the lab. The study has no locked registration or published report yet.</p>
+    <article class="record" id="NL-PR-2027-01">
+      <header><h3>Pre-registration</h3><a href="#NL-PR-2027-01">NL-PR-2027-01</a></header>
+      <dl class="metadata">
+        <div><dt>Version</dt><dd>v1.0 planned</dd></div>
+        <div><dt>Lock date</dt><dd>Pending pilot and review</dd></div>
+        <div><dt>Zenodo DOI</dt><dd>Pending registration</dd></div>
+      </dl>
+    </article>
+    <article class="record" id="NL-TR-2027-01">
+      <header><h3>Technical report</h3><a href="#NL-TR-2027-01">NL-TR-2027-01</a></header>
+      <dl class="metadata">
+        <div><dt>Version &amp; release</dt><dd>Planned after analysis</dd></div>
+        <div><dt>Zenodo DOI</dt><dd>Pending deposit</dd></div>
+        <div><dt>Author</dt><dd>Nirry · ORCID unlinked</dd></div>
+        <div><dt>Reproduction files</dt><dd>Manifest and GitHub archive planned</dd></div>
+      </dl>
+    </article>
+    <p class="reading">I’ll date revisions and link corrections to the affected version here and in the <a href="feed.xml">Atom feed</a>. <a href="/contact/">Report an error ↗</a></p>
+  </div>
+</section>
 <section class="paper" id="prediction">
-  <div class="margin"><small>02 / Next question</small><h3>Exploratory</h3></div>
+  <div class="margin"><small>03 / Next question</small><h3>Exploratory</h3></div>
   <div class="text">
     <h2>Can a team see trouble coming?</h2>
     <p>A worker reports a successful check. The next model still can’t use the file. Could we have predicted that failure before asking another model to continue?</p>
@@ -102,11 +181,12 @@
   </div>
 </section>
 <section class="paper" id="practice">
-  <div class="margin"><small>03 / Lab practice</small><h3>Independent research</h3></div>
+  <div class="margin"><small>04 / Lab practice</small><h3>Independent research</h3></div>
   <div class="text">
     <h2>What I share</h2>
-    <p>I run Nirry Labs independently, without an institutional affiliation. I use AI assistants to help develop software, propose experiments and check analyses. I’m responsible for the work and any corrections.</p>
-    <p>I publish questions, methods, costs, limitations and results, including failed runs. I distinguish paid trials from scripted replays. For the paper I’ll document model versions, credits or outside support used, and any gaps in the records.</p>
+    <p>I run Nirry Labs independently, without an institutional affiliation. My long-term goal is to make capable, collaborative artificial intelligence more accessible to everyone.</p>
+    <p>I use AI assistants to help develop software, propose experiments and check analyses. I’m responsible for the work and any corrections.</p>
+    <p>For each study I publish the question, methods, costs, limitations and results, including failed runs. I label <a href="/experiments/">model experiments and instrument checks</a> separately. Private exploratory runs stay outside the formal study sample. For the paper I’ll document model versions, credits or outside support used, and any gaps in the records.</p>
     <p>The research software, raw conversations and unreleased evaluation materials stay private. The <a href="/test-kit/">Test Kit</a> offers smaller public examples. They illustrate the questions without exposing hidden checks.</p>
     <h3>Work with me</h3>
     <p>I welcome independent replications, critiques of the plan and proposals for funded evaluations. For corrections, please include the study and the result you want me to check.</p>

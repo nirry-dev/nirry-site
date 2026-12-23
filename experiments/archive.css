@@ -1,0 +1,33 @@
+.controls:not([hidden]),.controls [role=group],.kinds {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.controls {padding:16px 0;border-bottom:1px solid var(--rule);justify-content:space-between}
+.controls button {font:500 14px/1.45 "IBM Plex Sans",system-ui,sans-serif;min-height:40px;padding:8px 14px;border:1px solid #344454;border-radius:5px;background:#0a111a;color:#c7d2dd;cursor:pointer}
+.controls button:hover {border-color:var(--teal);color:var(--ink)}
+.controls button[aria-pressed=true] {background:#103333;border-color:#44e3cf;color:#87f5e7}
+.controls output,.sample,caption {font:500 12px/1.55 var(--mono);color:var(--dim)}
+.archive [hidden] {display:none}
+.guide {font-size:15px;padding-bottom:22px}
+.guide p {margin:0;max-width:76ch}
+.guide details {border:0;padding:8px 0 0}
+.guide details p {margin-top:10px}
+.kinds {margin-bottom:15px}
+.kinds span {background:#0c2c2b;border:1px solid #205752;color:#72edda;border-radius:4px;font:500 12px/1.4 var(--mono);padding:4px 9px}
+.kinds [data-kind=instrument] {color:#cfbdff;background:#211936;border-color:#4a3965}
+.kinds [data-kind=offline] {color:#c5d4e6;background:#141e29;border-color:#324456}
+.sample {display:block;margin-top:6px;letter-spacing:.04em;text-transform:uppercase}
+caption {text-align:left;padding:0 0 10px;white-space:normal}
+.charges dl {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;max-width:560px;color:var(--dim);font-size:15px}
+.charges dd {font:14px/1.65 var(--mono);margin:0;text-align:right;color:var(--ink)}
+.extract {display:inline-block;color:var(--teal);margin-top:10px}
+.extract:hover {text-decoration:underline}
+@media(max-width:900px) {
+  .controls output {padding:4px 0}
+  .archive {padding-top:14px}
+  aside {max-height:none}
+}
+@media(max-width:580px) {
+  .controls [role=group] {width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .controls button {font-size:13px;padding:6px 4px;min-height:44px}
+  .charges dd {font-size:12px}
+  .charges dl {font-size:14px;gap:8px}
+  .kinds span {font-size:11px;padding:4px 6px}
+}

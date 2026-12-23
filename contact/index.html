@@ -42,22 +42,35 @@
   </nav>
 </div>
 </header>
-<main>
-  <div class="mascot"><img src="blonde.webp" alt="A smiling blonde with a high ponytail holding up the form" width="960" height="640"></div>
-  <form action="https://formsubmit.co/requests@nirry.net" method="post">
-    <h1>Contact Nirry Labs<span>.</span></h1>
-    <p class="invite">I welcome questions, corrections and proposals for joint research or paid evaluations. If you tried a test, tell me what you ran and what surprised you.</p>
-    <input type="hidden" name="_subject" value="Nirry Labs contact form">
-    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-    <div class="pair">
-      <label>Name <small>(optional)</small><input name="name" autocomplete="name" maxlength="100"></label>
-      <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-    </div>
-    <label>Message<textarea name="message" rows="4" required maxlength="5000" placeholder="Please leave out confidential material."></textarea></label>
-    <button type="submit">Send message <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button>
-    <div role="status"></div>
-    <p>Delivered via <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a>. Prefer email? <a href="mailto:requests@nirry.net">requests@nirry.net</a></p>
-  </form>
+<main class="wrap">
+  <header class="intro">
+    <small>◢ &nbsp; Nirry Labs &nbsp; / &nbsp; Contact</small>
+    <h1>Get in <span>touch.</span></h1>
+    <p>I welcome replication notes, corrections and proposals for independent evaluations. Your email comes directly to me.</p>
+  </header>
+  <div class="correspondence">
+    <section aria-labelledby="direct">
+      <h2 id="direct">Research email</h2>
+      <a class="address" href="mailto:labs@nirry.net">labs@nirry.net <span aria-hidden="true">↗</span></a>
+      <p>For general requests, write to <a href="mailto:requests@nirry.net">requests@nirry.net</a>.</p>
+      <p class="privacy"><strong>Before you send</strong> Please leave out confidential material, private logs, credentials and hidden test answers. A short description or public link is enough.</p>
+    </section>
+    <section aria-labelledby="topics">
+      <h2 id="topics">What to include</h2>
+      <div>
+        <h3><a href="mailto:labs@nirry.net?subject=Replication%20notes">Replication notes <span aria-hidden="true">↗</span></a></h3>
+        <p>Which task did you try? Tell me what you changed, what you expected and what you observed.</p>
+      </div>
+      <div>
+        <h3><a href="mailto:labs@nirry.net?subject=Correction">Corrections <span aria-hidden="true">↗</span></a></h3>
+        <p>Link to the study or table, identify the result and explain what I should check.</p>
+      </div>
+      <div>
+        <h3><a href="mailto:labs@nirry.net?subject=Funded%20evaluation">Funded evaluations <span aria-hidden="true">↗</span></a></h3>
+        <p>Outline the research question, timeline, funding and any expectations for sharing results.</p>
+      </div>
+    </section>
+  </div>
 </main>
-<script src="contact.js"></script>
+<footer class="wrap"><b>◢ NIRRY LABS</b><a href="/research/">Research ↗</a><a href="/experiments/">Experiments ↗</a></footer>
 </body></html>

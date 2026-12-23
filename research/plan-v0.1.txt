@@ -1,0 +1,59 @@
+Nirry Labs
+The economics of collaborative intelligence
+Draft study plan v0.1 · 23 December 2026
+https://nirry.net/research/#plan
+
+This working document invites critique. The study design remains open.
+The exploratory runs at https://nirry.net/experiments/ are excluded from
+the planned evaluation. This document reports no new experimental results.
+
+Question
+Can a team of lower-cost AI models complete more software tasks than a
+single frontier model when given the same total spending and time limits?
+
+Design
+Give each condition a fresh copy of each held-out task. Match instructions,
+starting files, time, total spend, available tools and testing opportunities.
+Randomize order within tasks. Keep answers, hidden checks and other runs
+out of every working context. Record versions, date, price schedule and
+how much testing each condition actually used.
+
+A. A frontier model works alone.
+B. A lower-cost model works alone.
+C. Lower-cost models divide the work and check one another.
+
+The primary contrast is C minus A. B provides a second point of comparison.
+Use the same lower-cost model in B and C to isolate collaboration. Treat
+mixed-model teams as a separate extension if the composition changes.
+Never give each worker an independent copy of the team's total allowance.
+
+Outcome and analysis
+Use identical independent checks on anonymous submissions. Count a task
+as complete only when the output passes within both limits. Include all
+assigned attempts in the denominator. Count missing submissions, holds
+without a verified result and timeouts as failures. Record infrastructure
+problems separately and define retry rules before collecting outcomes.
+
+Average repeated attempts within each task and condition. Estimate the
+mean paired difference in success rates across tasks, giving each task
+equal weight. Report paired uncertainty at the task level. A wide interval
+can leave the answer unresolved. Report regressions alongside gains.
+
+Report elapsed time, model usage and the sum of costs across all attempts
+divided by verified completions. Include coordination, retries and reviews.
+If nothing passes, report total spend and zero successes. Flag missing
+billing. Separate list-price estimates from actual payments and credits.
+Show local hardware or compute expenses separately when relevant.
+
+Before collecting the main sample
+Lock the task pool and its selection criteria, model identifiers, allowed
+retries, repeats, sample size rationale, time and spending ceilings,
+minimum meaningful difference, uncertainty method and decision rule.
+Date the frozen plan and record every subsequent deviation. Document
+external support and AI assistance. Release aggregate results and enough
+public examples to inspect the method, including inconclusive findings.
+
+Background
+Kim et al. https://arxiv.org/abs/2512.08296
+Pilot evidence https://nirry.net/experiments/#minisql
+Feedback https://nirry.net/contact/

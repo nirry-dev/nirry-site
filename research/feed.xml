@@ -3,14 +3,23 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-23T17:35:00Z</updated>
+  <updated>2026-12-23T21:12:33Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
   <entry>
+    <id>https://nirry.net/research/plan/v0.2</id>
+    <title>The economics of collaborative intelligence · Open draft v0.2</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/research/#draft-v0.2"/>
+    <link rel="related" type="text/plain" title="Full draft v0.2" href="https://nirry.net/research/plan-v0.2.txt"/>
+    <updated>2026-12-23T21:12:33Z</updated>
+    <category term="draft"/>
+    <summary>What does teamwork add when one affordable model can spend the same budget on repairs? The revised plan compares five conditions on verified completion. The software is still under review. Neither the Study 01 pilot nor the main evaluation has begun.</summary>
+  </entry>
+  <entry>
     <id>https://nirry.net/research/plan/v0.1</id>
     <title>The economics of collaborative intelligence · Draft study plan</title>
-    <link href="https://nirry.net/research/#plan"/>
+    <link href="https://nirry.net/research/plan-v0.1.txt"/>
     <updated>2026-12-23T17:35:00Z</updated>
     <summary>One team and a solo model tied on a database task, but only one got an extra test. How should the next comparison account for time, cost and independent verification? Feedback on the first draft is welcome.</summary>
   </entry>

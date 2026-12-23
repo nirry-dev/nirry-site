@@ -60,3 +60,46 @@ figcaption b,.sources a,.margin a,.text a:not(.cta) {color:var(--teal)}
   .lead h1 {font-size:clamp(37px,10vw,52px)}
 }
 .site-header .site-row {margin-inline:auto}
+
+/* Study design and versioned records */
+.paper > .text {min-width:0;width:100%}
+.resources {display:flex;flex-wrap:wrap;gap:8px 1.5em;flex-direction:column}
+.arms,.pairs,.metadata {margin:18px 0 24px}
+.arms div,.pairs div,.metadata div {display:grid;align-items:baseline;gap:15px;padding:13px 0;border-top:1px solid var(--rule)}
+.arms div {grid-template-columns:2rem 1fr}
+.pairs div {grid-template-columns:5rem 1fr;padding:10px 0}
+.arms,.pairs {border-bottom:1px solid var(--rule)}
+.arms dt,.pairs dt,.record header a,.metadata dt {font:500 14px/1.5 var(--mono);color:var(--teal)}
+.arms dt {text-align:center;padding:4px 0;background:#10282b;border:1px solid #235053;border-radius:4px}
+.arms strong {display:block;font-size:18px;color:var(--ink)}
+.paper dd {margin:0;color:var(--dim)}
+.method {border-bottom:1px solid var(--rule)}
+.paper summary {cursor:pointer;color:var(--teal);padding-block:13px;font-weight:500}
+.paper summary:hover {color:var(--ink)}
+.method p,.record p {font-size:16px}
+.record {padding:20px 24px;margin:18px 0;border:1px solid #2e414d;border-radius:9px;background:#0a121bea}
+.record header {display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.record header h3 {margin:0;color:var(--ink);font-size:14px}
+.record header small {color:#cbbfff}
+.record .earlier {font-size:14px;margin:0;padding-top:15px;border-top:1px solid var(--rule)}
+.cite {border-top:1px solid var(--rule)}
+.cite pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#060b10;margin:0;padding:15px}
+.cite code {font:13px/1.65 var(--mono)}
+.cite a {display:inline-block;margin-block:12px}
+.metadata {margin-bottom:0}
+.metadata div {grid-template-columns:38% 1fr;padding:9px 0}
+.metadata div:last-child {padding-bottom:0}
+.metadata dt {color:var(--dim)}
+.metadata dd {font-size:16px;color:var(--ink)}
+.record:target {border-color:var(--teal)}
+@media(max-width:900px) {
+  .resources {flex-direction:row}
+}
+@media(max-width:520px) {
+  .record {padding:16px}
+  .metadata div {grid-template-columns:1fr;gap:3px}
+  .arms div {gap:12px}
+  .pairs div {gap:6px;grid-template-columns:4.5rem 1fr}
+  .paper dd {font-size:16px}
+  .record header h3 {font-size:12px}
+}

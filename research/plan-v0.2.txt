@@ -1,0 +1,233 @@
+Nirry Labs · Study 01
+The economics of collaborative intelligence
+Open draft v0.2 · 23 December 2026 · Not yet locked
+Nirry · https://nirry.net/research/#plan
+
+Can a team of affordable AI models solve more software tasks than a
+frontier model with the same time and money? And how much can one
+affordable model gain if it gets to spend that budget checking its work?
+
+I propose five ways to attempt each task. The primary outcome is verified
+completion. I haven’t frozen the software or started the Study 01
+pilot or main evaluation. The rules below describe the proposed study.
+Earlier experiments, private exploration, calibration tasks and the
+pilot stay outside the main sample. I welcome criticism before registration.
+
+1. Tasks and assignments
+
+The target is 60 held-out tasks, 15 in each of four groups.
+
+  • Modular construction across several components
+  • Sequential refactoring where later steps depend on earlier state
+    (a negative control for the benefits of dividing work)
+  • Finding and repairing deliberately introduced bugs
+  • Reconciling specifications with information spread across documents
+
+I’ll use separate calibration examples to aim for 30%–75% solo completion
+when choosing task difficulty. After registration every locked task stays
+in the analysis, however easy or hard it turns out to be. Before locking
+the pool I’ll check each grader against a reference solution and at least
+ten deliberately faulty variants. The evaluation tasks and final checks
+stay sealed.
+
+The proposed design has 60 tasks × 5 conditions × 3 repeats = 900 runs,
+or 180 per condition. I’ll assign permanent IDs such as S01-T01-A-R1
+before starting. Each task and repeat forms a block. All five conditions
+run consecutively in a seeded random order within that block. I’ll save
+the schedule, seeds, requested and served model versions, and timestamps.
+
+Each run starts from a clean copy of the same files and task instructions.
+It gets the same tools, sandbox permissions, public checks, repair rules,
+wall-clock limit and task-specific dollar cap. The clock includes waiting,
+testing, reviews and retries. Every member of a team draws on one shared
+allowance. No run sees another run’s work or hidden grading feedback.
+Risk estimates are logged only. They cannot stop work, change a model
+or trigger an extra attempt.
+
+2. Five conditions
+
+A   Frontier solo
+    One frontier model builds, tests and repairs its own work.
+
+B   Affordable solo
+    One copy of the team’s lower-cost builder uses the same reasoning
+    setting as the builders and the same testing and repair allowance as A.
+    Neither solo condition has another model to help or review.
+
+    B₁ saves the workspace revision, cumulative cost and elapsed time
+    after the first build and public check, before the first repair.
+    B* saves the same fields at the end of the run. Stop at a public
+    pass, the fixed repair limit, the spending limit or the time limit,
+    whichever comes first. A first-pass success makes B* equal to B₁.
+    Both checkpoints belong to one run. Grade them independently after
+    submission. Only B* represents B in the primary comparisons.
+
+C   Team with prose handoffs
+    Copies of the affordable model lead, build and review. The host
+    schedules the stages from the start. A separate reviewer executes
+    checks. Workers pass written explanations and repair feedback.
+
+D   Team with symbolic handoffs
+    Keep C’s models, roles, headcount, reasoning settings, scheduling,
+    review and repair triggers. Change only the information passed on.
+    Structured artifact records replace prose between stages. On repair,
+    the next worker receives structured evidence of failure without the
+    previous worker’s narrative.
+
+E   Team with a reviewer from another model family
+    Keep D unchanged except for the executing reviewer. That seat uses a
+    different provider family at an equal or lower per-token list-price
+    tier. This comparison measures the effect of that specific swap.
+
+3. Scoring and interruptions
+
+A timely submission within the dollar cap earns 1 only if it passes all
+required independent checks. A separate grader runs the same hidden
+checks on anonymized submissions after the run. Passing public checks or
+convincing the team’s reviewer alone earns no credit.
+
+For the planned intention-to-treat analysis, keep every assigned attempt.
+Timeouts, empty or malformed submissions, unresolved holds, unmerged
+work and stops at budget admission score 0. Reject responses cut short
+by an output limit, including those cut short mid-run. Do not retry
+that request or give the condition an extra repair round. A truncated
+final submission scores 0. Retain all incurred costs.
+
+A transient rate limit or server error before output starts gets only
+bounded retries within the original limits. Flag provider outages and
+retain failed attempts as zeros. Show a separate per-protocol sensitivity
+analysis excluding entire outage-affected blocks under a rule fixed
+before collection. Never retry a run because its score was poor.
+
+Pin dated model snapshots. If a snapshot is retired or a served version
+differs from the requested version, stop new dispatches immediately.
+Report a truncated study. Preserve the full assignment ledger, partial
+work and charges. Tabulate completed, in-flight or partial, and never
+dispatched assignments separately. Flag mismatched runs and keep versions
+separate. Leave unrun outcomes unknown. Do not claim the planned primary
+analysis succeeded on a smaller sample. Comparisons of complete five-arm
+blocks before the change are sensitivity analyses only.
+
+4. Four primary comparisons
+
+Average the binary outcomes across repeats within each task and condition.
+Subtract the two rates on each task, then average those paired differences
+across all tasks with equal task weights. Report percentage points. A
+positive difference favors the first condition in each comparison.
+
+  H1   E − A    Can the cross-family team beat the frontier solo model?
+  H2   C − B*   Does teamwork beat iterative solo work with the same model?
+  H3   D − C    Does changing the handoff and repair channel help?
+  H4   E − D    Does changing only the reviewer improve completion?
+
+The task is the independent unit. Repeats reduce within-task noise.
+For each comparison, test a zero mean difference with a two-sided
+stratified paired t test. Let N be the total locked task count (target
+60). For each group of n tasks, set w = n / N. Let s² be the sample
+variance of that group’s paired task differences and set v = w²s² / n.
+The standard error is the square root of the sum of v across groups.
+Use Welch–Satterthwaite degrees of freedom, (sum v)² / sum[v² / (n − 1)].
+This is an approximation. Check its calibration before registration.
+
+Apply Holm–Bonferroni to exactly four p-values at family-wise level 0.05.
+Compare sorted p-values to 0.05 divided by 4, 3, 2 and 1 in turn. Stop
+rejecting at the first missed threshold. Report direction, magnitude and
+adjusted p-values. If the standard error is zero or fewer than five tasks
+have nonzero differences, report the counts and estimate, make no claim
+for that contrast and use 1 in its Holm slot. Keep the family size fixed.
+
+For uncertainty, draw 10,000 paired bootstrap samples. Resample whole
+tasks with replacement within each group, retaining all conditions and
+repeats together. Report unadjusted 95% bias-corrected and accelerated
+(BCa) intervals for effect sizes. If the correction is undefined, label
+a percentile fallback. If the distribution is constant or a ratio is
+undefined, flag the interval as unavailable. Only the Holm decisions
+govern primary claims. A paired Wilcoxon signed-rank analysis using
+midranks and omitting zero differences is a sensitivity check on the
+distribution of paired differences under a symmetry assumption.
+
+5. Scale and secondary questions
+
+For planning, suppose the standard deviation of task differences is
+0.32–0.38. At 80% power, a two-sided normal approximation at the first
+Holm threshold (0.0125) gives roughly 14–16 percentage points for 60
+tasks and 28–33 points for 15. These are illustrative detectable effects.
+They do not guarantee power or define a practically useful difference.
+
+I’ll report the following secondary estimates with the same resampling
+scheme and 95% intervals where defined. None adds a primary test.
+
+  • B* − B₁ measures the gain from iterative solo testing and repair.
+  • Compare C − B* on the 45 non-sequential tasks with C − B* on the
+    15 sequential tasks by subtracting the latter from the former.
+    Show all four group profiles. Explore patterns against A’s observed
+    completion rate without using it to remove tasks or choose cutoffs.
+  • Compare cost per verified completion, elapsed time ratios and
+    reservation stops. Report failures alongside savings.
+  • Among reviewed submissions that fail independent checks, report the
+    fraction the reviewer accepted. Grade the exact revision reviewed.
+    Show the denominator and missing reviews. This is descriptive because
+    the condition can change which errors reach review.
+
+6. Spending, reservations and feasibility
+
+Use a fixed public list-price schedule for the primary economic measure.
+Count uncached input, cache reads, cache writes and output separately
+for each run and model. Itemize writes by cache duration wherever the
+price depends on it. Include coordination, reviews, retries and failed
+attempts. Reconcile actual billed USD separately, record credits and
+support, and flag unsettled or missing charges.
+Never treat missing usage as free. Report local compute separately.
+
+Before a request starts, reserve its maximum possible list-price cost.
+The remaining allowance must cover that request and all outstanding
+reservations. Keep the assigned reasoning setting and output limit fixed.
+If a request cannot fit under those settings, stop before sending it.
+Report realized spend, peak simultaneous reservations and the number
+of runs halted for insufficient headroom. A reservation can stop a run
+even when its final bill falls below the cap.
+
+For each condition, divide total normalized spend across all attempts
+by the number of verified completions. With zero completions, report
+total spend, zero successes and no finite cost per completion. Keep
+checkpoint costs cumulative and count B’s run cost only once.
+
+Illustrative totals for 900 main runs, excluding pilot and local costs
+
+  Mean per run       Total at that mean
+  $0.50 to $0.95     $450 to $855
+  $0.80 to $1.50     $720 to $1,350
+
+These examples assume average usage. Maximum normalized exposure is
+five times the repeat count times the sum of the per-task dollar caps.
+Actual bills can differ. This draft makes no spending commitment.
+
+7. Before collecting the main sample
+
+First verify and freeze the measurement software. Then, with separate
+approval and a hard budget, run five excluded pilot tasks once under
+each condition (25 runs). Use spending and peak holds by condition to
+assess feasibility. Keep pilot outcomes out of the main analysis.
+
+Before the main study, publish a dated v1.0 registration on Zenodo.
+Fix the task pool, sample size, repeats, time and spending ceilings,
+repair and retry limits, outage rules, exact model versions, reasoning
+settings, temperature, prices, verification criteria, randomization,
+analysis code and minimum effect worth acting on. Require verifiable
+cost limits and separate cache accounting for every selected provider.
+Recalculate power if the design changes. Keep the instrument fixed
+through collection and document deviations and corrections publicly.
+
+I’ll report losses, ties and inconclusive findings as well as gains.
+I’ll document AI assistance, external support and limitations, and
+share aggregate records, analysis materials and public examples that
+protect the held-out tasks and private conversations.
+
+Revision history
+v0.2 expands the three-condition draft to five, adds a matched solo
+repair comparison and separates the four primary tests from diagnostics.
+v0.1 is archived at https://nirry.net/research/plan-v0.1.txt
+
+Related work   https://arxiv.org/abs/2512.08296
+Earlier runs   https://nirry.net/experiments/#minisql
+Feedback       https://nirry.net/contact/
