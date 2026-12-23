@@ -110,6 +110,9 @@
 <h3 id="offline-recovery">Could a teammate keep working?</h3>
 <p>Under two settings, a builder could still work after three failed checks before its first edit. When the builder asked to see just the last few lines of those same results, it lost access to its tools. A tester looking for a bug also lost its tools after reproducing the failure three times.</p>
 <p>In another trial, a task list reached its limit on how much text it could process. We raised the limit and tried to resume three times. No new request went out. A separate solo job hit a simulated “too many requests” reply and couldn’t resume even after we raised its spending limit.</p>
+<h3 id="offline-handoff">Did the teammate’s work make it into the project?</h3>
+<p>We tried four ways to describe a teammate’s assignment in a plan. The teammate changed two files. When the plan named both files, Nirry kept both changes. When the plan used a folder or a pattern to describe the work, Nirry left both changes out in all three trials.</p>
+<p>This was a small handoff test with example files. It shows why we need to check what reached the shared project even when a teammate finished the job.</p>
 <h3 id="offline-copy">What carried over to a copy?</h3>
 <p>We compared a team run with two copies made from it. Both lost the instruction to ask before running commands and the spending cap for each teammate. Only one kept the overall budget. We checked the settings without spending money.</p>
 <h3 id="offline-reading">Could Nirry read the material?</h3>

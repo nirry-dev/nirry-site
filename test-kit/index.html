@@ -44,15 +44,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>37 tests &nbsp; / &nbsp; 18 ready to paste</small>
+<section class="intro"><small>38 tests &nbsp; / &nbsp; 19 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>37</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>18</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>38</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>19</b></button>
 <button type="button" data-show="one" aria-pressed="false">One AI <b>21</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>21</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>22</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -519,6 +519,24 @@ Approve it or send it back? Give every reason, in one short line each.</pre></di
 </section>
 <section class="gap" id="teamwork" aria-labelledby="teamwork-h">
 <h2 id="teamwork-h">Can a team work together?</h2>
+<article class="test" id="handoff-files" data-kind="team paste">
+<div><h3>What made it into the project?</h3><small>A team</small></div>
+<div>
+<p class="look">Can a teammate finish the work and still have every change left out?</p>
+<p class="scope"><b>Scope</b> Two changed files and four ways of describing the assignment.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">An editor updated every poster in the lobby folder to show a 7 pm start. The printer takes exact filenames only and ignores folder names.
+
+The folder contains jazz.pdf, folk.pdf and a price list called prices.txt. Only the PDFs are posters.
+The print order lists “lobby” and “lobby/jazz.pdf”.
+
+Which poster will be missing? Rewrite the order so both posters print exactly once and the price list stays out.</pre></div>
+<p class="good"><b>A good answer</b> The folk poster will be missing. List only lobby/jazz.pdf and lobby/folk.pdf, once each.</p></details>
+<p class="go"><a href="/experiments/#offline-handoff">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="role-wording" data-kind="team paste">
 <div><h3>Two words in the brief</h3><small>A team</small></div>
 <div>
