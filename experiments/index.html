@@ -53,12 +53,13 @@
 <p>What does a team of models buy you? Compare the tasks, the files each model saw and what passed when we checked the work ourselves.</p></section>
 <div class="archive" id="studies"><aside><small>Studies</small><a href="#blackout-review">Blackout · Review</a><a href="#textkit-1030">Textkit · 1030</a><a href="#builds-1028-1029">1028 and 1029</a><a href="#jqlite-list">jqlite · One project</a><a href="#jqlite-tickets">jqlite · Features</a><a href="#minisql">MiniSQL</a><a href="#textkit">Textkit</a><a href="#northbook">Northbook</a><a href="#jqlite">jqlite</a><a href="#ledger-1027">Ledger Relay · 1027</a><a href="#ledger-relay">Ledger Relay</a><a href="#assembly-1022">Builder jobs · 1022</a><a href="#assembly-1021">Builder jobs · 1021</a><a href="#assembly-1020">Team selection · 1020</a><a href="#assembly-1019">Team selection · 1019</a><a href="#switchboard-1017">Switchboard · 1017</a><a href="#switchboard-1016">Switchboard · 1016</a><a href="#switchboard">Switchboard</a><a href="#blackout">Project Blackout</a><a href="#relay">Signal Relay</a><a href="#review">The missing file</a><a href="#signal-drop">Signal Drop</a><a href="#team">The first deployment</a><a href="#handoffs">When review removes a warning</a><a href="#boat">The paper boat</a><a href="#ledger">tinyledger</a><a href="#pdf">A sentence on page two</a><a href="#tinykv">tinykv</a></aside><div class="records">
 <p class="note">Costs in USD use recorded cloud usage, rounded where shown. Local power is excluded. Quotes and incomplete charges are marked. Task briefs summarize the original prompts. Snapshots show saved runs in Nirry’s current interface. Private details are hidden.</p><article id="blackout-review">
-<div class="meta">22 DEC 2026 <strong>$1.15202455 · 1 paid run · 63 requests · 307 seconds</strong></div>
+<div class="meta">22 DEC 2026 <strong>2 paid runs · 145 recorded requests · billing incomplete</strong></div>
 <h2>Blackout · The proof was there</h2>
 <p class="question">What happens when a reviewer proves a bug but breaks a formatting rule?</p>
 <h3>The job</h3>
 <p>We revisited <a href="#blackout">Project Blackout</a>. The team had to reconstruct a parcel depot’s records after a power cut and build an interactive dashboard. We supplied written rules, an older example, a starter program and a basic check. Claude Sonnet 5.5 led ten Sonnet and Haiku specialists. Opus 5.6 reviewed their work.</p>
-<h3>Two different mistakes</h3>
+<h3>First run · Two different mistakes</h3>
+<p>We recorded 63 requests over 307 seconds at a cost of $1.15202455.</p>
 <p>Opus found that the depot program accepted a damaged record. For example, <code>Infinity</code> is invalid as a number in JSON, the format used for the records. The program should have stopped without saving. We repeated the check and confirmed that it reported success and saved a snapshot.</p>
 <p><strong>Nirry said the proof was missing.</strong> Opus had quoted the correct line from its test, then included two extra lines describing what it expected and what it saw. Nirry flagged the work for attention and skipped both available repair attempts.</p>
 <p>We replayed the saved review on two builds without making any new paid requests. On build 1032, Nirry accepted the proof only after we removed both extra lines.</p>
@@ -73,6 +74,23 @@
 <figure>
 <a class="snapshot-link" href="images/blackout-review-terminal.webp"><img src="images/blackout-review-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s check shows Pass while the activity log reports missing evidence."></a>
 <figcaption><strong>Terminal</strong> · The lead’s check passed. The warning below concerns the reviewer’s evidence, which we checked separately.</figcaption>
+</figure>
+</div></div>
+<h3 id="blackout-1033">Second paid run · Could the team fix it?</h3>
+<p>On build 1033 we gave the same depot files and instructions to an Opus 5.5 lead with Haiku 5.5 and Opus 5.5 helpers. Opus 5.6 reviewed the work twice. The run took 753 seconds and recorded 82 requests costing $4.948020955. <strong>Billing is incomplete.</strong> One attempt remained unconfirmed after a stop and restart.</p>
+<p>The first review sent the lead back to fix how the program read a damaged record. The second review confirmed the fix and reported 43 passing tests. Then the reviewer tried adding a parcel event with a time too large for the program to store.</p>
+<p><strong>One bad time blocked the next valid event.</strong> The reviewer reported that the program blamed a corrupt log and stopped. When the same bad event was already in the log, the program correctly set it aside and kept going.</p>
+<p>Nirry flagged the second review for missing evidence and stopped automatic repairs. The lead reported that the recovery specialist and both auditors never ran, so the team fell short of the ten specialists requested. These findings come from the saved review. We have no independent grade for this run.</p>
+<div id="blackout-1033-snapshots">
+<h3>Saved second run · build 1033 · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/blackout-1033-swarm.webp"><img src="images/blackout-1033-swarm.webp" width="2200" height="1480" loading="lazy" alt="The Opus lead connects to eight helpers and two review rounds."></a>
+<figcaption><strong>Swarm</strong> · The two reviewer circles show the reviews before and after the repair. Up to seven teammates worked at once.</figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/blackout-1033-terminal.webp"><img src="images/blackout-1033-terminal.webp" width="2200" height="1480" loading="lazy" alt="The lead’s panel shows a request for changes and the activity log flags missing evidence."></a>
+<figcaption><strong>Terminal</strong> · The green checks cover individual parts. The reviewer still requested changes to the finished program.</figcaption>
 </figure>
 </div></div>
 <a class="more" href="/test-kit/#review-proof">Try a small version ↗</a></article>
