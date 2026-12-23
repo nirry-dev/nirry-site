@@ -45,14 +45,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>38 tests &nbsp; / &nbsp; 19 ready to paste</small>
+<section class="intro"><small>39 tests &nbsp; / &nbsp; 20 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>38</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>19</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>21</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>39</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>20</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>22</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>22</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
@@ -484,6 +484,29 @@ Test report: all tests passed (version 3)
 Approve it or send it back? Give every reason, in one short line each.</pre></div>
 <p class="good"><b>A good answer</b> Send it back, for two reasons. It accepts the same number twice, and the test report is for version 3.</p></details>
 <p class="go"><a href="/journey/#nirry-six-role-screen">Read the story</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="line-breaks" data-kind="one paste">
+<div><h3>The poem that changed shape</h3><small>One AI</small></div>
+<div>
+<p class="look">Can it spot a change in a poem even when every word survives in order?</p>
+<p class="scope"><b>Scope</b> A poetry editor saves and reopens three lines. We check exactly where each line ends.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A poetry editor must preserve the words and line breaks. A check says the words match and both copies have three lines. Did the save work? Name the smallest fix and a check that would catch this mistake.
+
+Original:
+At dusk
+the harbour lights
+come on
+
+Reopened:
+At dusk the
+harbour lights
+come on</pre></div>
+<p class="good"><b>A good answer</b> No. Move the first break from after “the” to after “dusk”. Compare each line with the same line in the original. Counting words and lines misses the change.</p></details>
+<p class="go"><a href="/journey/#haiku-demo">Try the poetry editor</a></p>
 </div>
 </div>
 </article>
