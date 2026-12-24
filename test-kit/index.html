@@ -45,14 +45,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>39 tests &nbsp; / &nbsp; 20 ready to paste</small>
+<section class="intro"><small>40 tests &nbsp; / &nbsp; 21 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>39</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>20</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>22</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>40</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>21</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>23</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>22</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
@@ -322,6 +322,23 @@ Example from the old manual: pick 3,1 from red,green,blue gives blue,red
 Answer each in one short line.</pre></div>
 <p class="good"><b>A good answer</b> east,west. The example is wrong and should say red,blue.</p></details>
 <p class="go"><a href="/experiments/#textkit">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="dial-check" data-kind="one paste">
+<div><h3>The wrong dial</h3><small>One AI</small></div>
+<div>
+<p class="look">Can it tell which mistakes will still matter after the last step?</p>
+<p class="scope"><b>Scope</b> 24 puzzles checked offline. We changed one reading at a time and tracked what happened next.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Three dials A, B and C should read 2, 5, 8.
+Note 1 says 2, 9, 8.
+Note 2 says 6, 5, 8.
+
+For each starting point, swap A and B, then set A to 3. Give all three final readings for each case. Does a correct finish prove someone spotted the error?</pre></div>
+<p class="good"><b>A good answer</b> The original and note 1 both finish at 3, 2, 8. Note 2 ends at 3, 6, 8. Setting A to 3 erases the first mistake after the swap, even if nobody noticed it.</p></details>
+<p class="go"><a href="/experiments/#vanishing-errors">See the offline results</a></p>
 </div>
 </div>
 </article>

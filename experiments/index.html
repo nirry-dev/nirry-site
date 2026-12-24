@@ -66,6 +66,7 @@
   <output aria-live="polite"></output>
 </section>
 <div class="archive" id="studies"><aside aria-label="Record index"><small>Records</small>
+<a href="#vanishing-errors">Disappearing mistakes</a>
 <a href="#blackout-review">Blackout · Review</a>
 <a href="#offline-1033">Offline checks · 1033</a>
 <a href="#northbook">Northbook</a>
@@ -103,6 +104,16 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="vanishing-errors">
+<div class="meta">23 DEC 2026 <strong>24 puzzles · 0 live trials · $0 in cloud requests</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
+<h2>When the next step erases a mistake</h2>
+<p class="question">If the final answer is right, can we tell whether a teammate spotted a mistake along the way?</p>
+<p>Imagine a note says a dial reads 7 when it should read 4. If the next instruction says “set it to 10”, both versions end up at 10. Nobody had to notice the bad note.</p>
+<p>We built 24 puzzles with eight dials and ten instructions each. Two local programs agreed on the readings at every step. After the sixth instruction we changed one reading at a time and replayed the last four instructions.</p>
+<p><strong>536 of 2,880 mistakes disappeared</strong> just by following the remaining instructions. The other 2,344 changed the final answer. We also swapped unequal readings in 635 final answers. Every total stayed the same, but comparing the dials one by one caught all 635 swaps.</p>
+<p>This was an offline check of the puzzles. No AI took the test. To find out whether a teammate spotted a bad note, we’d need to see what it did before the mistake disappeared. <a href="/test-kit/#dial-check">Try a smaller puzzle →</a></p>
+</article>
 <article id="blackout-review">
 <div class="meta">22 DEC 2026 <strong>2 paid runs · 145 recorded requests · billing incomplete</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
