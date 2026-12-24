@@ -164,5 +164,6 @@ body.static .house .live { display: none; }
 .home-link:hover, .home-link:focus-visible { opacity: 1; }
 .kit-link { padding: 6px 4px; color: var(--text); font: 500 13px/1 var(--mono); text-decoration: none; opacity: .8; transition: opacity .2s; }
 .kit-link:hover, .kit-link:focus-visible { opacity: 1; color: #2fe6d0; }
-.home-mark { color: #2fe6d0; letter-spacing: 0; }
+.home-link span { color: #2fe6d0; }
+.home-mark { letter-spacing: 0; }
 .home-sep { flex: none; color: var(--dim); font: 14px/1 var(--mono); }
