@@ -45,15 +45,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>45 tests &nbsp; / &nbsp; 25 ready to paste</small>
+<section class="intro"><small>46 tests &nbsp; / &nbsp; 26 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>45</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>25</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>46</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>26</b></button>
 <button type="button" data-show="one" aria-pressed="false">One AI <b>28</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>26</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -604,6 +604,22 @@ come on</pre></div>
 </section>
 <section class="gap" id="teamwork" aria-labelledby="teamwork-h">
 <h2 id="teamwork-h">Can a team work together?</h2>
+<article class="test" id="missing-example" data-kind="team paste">
+<div><h3>The missing example</h3><small>A team</small></div>
+<div>
+<p class="look">Can a teammate fix a bug if the reviewer leaves out the example that broke the program?</p>
+<p class="scope"><b>Scope</b> Two reviewers found errors in a command checker that passed its tests. Each lead saw a short error record without the failing input.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A booking form should accept groups of 1 to 6 people. A reviewer sends the builder a note saying “Group size check failed.”
+Can the builder tell which booking failed? What should they ask for?
+
+Now the reviewer adds “I entered 6 and the form rejected it.” Write a short bug report and suggest two checks for the fix.</pre></div>
+<p class="good"><b>A good answer</b> Ask for the input, expected result and actual result. The first note leaves all three open. A group of six should be accepted but was rejected. Check that six gets in and seven stays out.</p></details>
+<p class="go"><a href="/experiments/#rehearsal-recheck">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="handoff-files" data-kind="team paste">
 <div><h3>What made it into the project?</h3><small>A team</small></div>
 <div>

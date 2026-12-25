@@ -106,7 +106,7 @@
   </details>
 </div>
 <article id="study-rehearsal">
-<div class="meta">25 DEC 2026 <strong>Live rehearsal · $11.45 reported at list prices</strong></div>
+<div class="meta">25 DEC 2026 <strong>Live rehearsal · $11.45 reported + $6.14 follow-up</strong></div>
 <div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="model">Empirical study</span></div>
 <h2>Ten programs passed. Why did only four count?</h2>
 <p class="question">Before comparing AI teams, could we trust the software keeping score?</p>
@@ -148,9 +148,25 @@
 <p>In a second set of 12 questions, 5.5 refused none and 5.6 refused two, on breaking text into tokens and choosing a training method. When we allowed a substitute, both of those replies came from 5.5 and hit the length limit. Counting them as 5.6 answers would have changed the comparison.</p>
 <h3 id="rehearsal-critique">Could a reviewer find a flaw in the plan?</h3>
 <p>We gave Opus 5.5 a draft plan and paper outline. At high and medium reasoning settings it used up to 16,000 output tokens without returning a written critique. At a lower setting it pointed out that an early stop could leave some kinds of work overrepresented. It also suggested reporting jobs finished per $100, which still gives a useful number when nobody finishes.</p>
-<details class="charges"><summary>Reported costs and a 28¢ discrepancy · USD</summary>
+<details class="charges"><summary>First rehearsal costs and a 28¢ discrepancy · USD</summary>
 <p>The report totals $11.4526 at list prices. The two saved model comparisons add up to $2.9848 ($0.7257 and $2.2591), leaving $0.28 of that report line unexplained. We can account for $11.1726 from the other reported amounts and those two files. Neither figure is a confirmed invoice. The simulated 80¢ reservation in the shutdown test is excluded.</p>
 <dl><dt>Warm-up · first attempt</dt><dd>$0.0961</dd><dt>Warm-up · corrected</dt><dd>$0.4567</dd><dt>Invoice and commands</dt><dd>$3.6195</dd><dt>Four spending limits</dt><dd>$2.8665</dd><dt>Stop and resume</dt><dd>$0.3223</dd><dt>Model comparison · reported</dt><dd>$3.2648</dd><dt>Plan review</dt><dd>$0.8267</dd></dl></details>
+<h3 id="rehearsal-recheck">What did the hidden checks miss?</h3>
+<p>We gave the same five setups the invoice, command checker and data pipeline again, then repeated the invoice after a repair to Nirry. This time we allowed $2.75 per run. None of the 20 runs stopped for lack of money. <strong>All 36 anonymous submissions passed the hidden checks. Nirry counted 18 of the 20 runs as complete.</strong> A run could produce more than one submission.</p>
+<p>On the command checker, both reviewers working with structured records found problems the tests missed. One example was a command split across two lines. Both reviewers asked for a fix. The leads received a short error record without the example that triggered it. Neither changed the code. Both runs counted as complete even though the reviewers still had objections.</p>
+<div class="scroll" tabindex="0"><table><caption>Follow-up · outcome, seconds and list price in USD for each run</caption>
+<thead><tr><th>Setup</th><th>Invoice</th><th>Commands</th><th>Pipeline</th><th>Invoice again</th></tr></thead><tbody>
+<tr><th scope="row">Opus alone</th><td>Counted · 43.8s · $0.1939</td><td>Counted · 125.8s · $0.4328</td><td>Counted · 16.7s · $0.0951</td><td>Counted · 38.7s · $0.1729</td></tr>
+<tr><th scope="row">Sonnet alone</th><td>Counted · 20.5s · $0.0658</td><td>Counted · 45.2s · $0.1104</td><td>Counted · 9.5s · $0.0381</td><td>Counted · 20.0s · $0.0639</td></tr>
+<tr><th scope="row">Written notes</th><td>Counted · 54.9s · $0.2439</td><td>Counted · 102.4s · $0.3155</td><td>Counted · 38.5s · $0.2243</td><td>Counted · 59.1s · $0.2526</td></tr>
+<tr><th scope="row">Structured · Sonnet review</th><td>Counted · 54.5s · $0.2411</td><td>Counted · 113.4s · $0.3876</td><td>Counted · 36.8s · $0.2203</td><td>Counted · 60.4s · $0.2614</td></tr>
+<tr><th scope="row">Structured · Gemini review</th><td>Held · 299.4s · $0.9294</td><td>Counted · 206.4s · $0.6155</td><td>Counted · 83.2s · $0.3332</td><td>Timed out · 302.5s · $0.9383</td></tr>
+</tbody></table></div>
+<p>Both unfinished runs involved the invoice. First, Nirry kept a teammate waiting because an early check had failed, even after the tax calculation passed a later check. We changed Nirry to check the current file again before handing it on.</p>
+<p>On the second try, the handoff worked. Gemini spent 224 seconds testing rounding and found a one-cent error. Sonnet fixed it, and both the tax calculation and the invoice passed their checks. The five-minute deadline cut off Gemini’s second review. We added a warning for short time limits. These runs don’t tell us whether more time would have been enough.</p>
+<details class="charges"><summary>Follow-up costs and an unsettled amount · USD</summary>
+<p>The first 15 runs used $4.4469 at list prices and the five invoice repeats used $1.6891. The total before rounding each group was $6.1361. The timed-out review left another $0.2948 reserved. Final billing is incomplete, so we haven’t counted that reservation as spending.</p></details>
+<a class="more" href="/test-kit/#missing-example">Try the reviewer handoff ↗</a>
 <a class="more" href="/test-kit/#money-left">Try a budget puzzle ↗</a>
 </article>
 <article id="vanishing-errors">
