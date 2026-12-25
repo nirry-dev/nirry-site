@@ -66,6 +66,7 @@
   <output aria-live="polite"></output>
 </section>
 <div class="archive" id="studies"><aside aria-label="Record index"><small>Records</small>
+<a href="#study-rehearsal">Study 01 · Rehearsal</a>
 <a href="#vanishing-errors">Disappearing mistakes</a>
 <a href="#blackout-review">Blackout · Review</a>
 <a href="#offline-1033">Offline checks · 1033</a>
@@ -104,6 +105,54 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="study-rehearsal">
+<div class="meta">25 DEC 2026 <strong>Live rehearsal · $11.45 reported at list prices</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="model">Empirical study</span></div>
+<h2>Ten programs passed. Why did only four count?</h2>
+<p class="question">Before comparing AI teams, could we trust the software keeping score?</p>
+<p>We rehearsed the <a href="/research/#plan">Study 01 plan</a> on practice problems. These trials took place before the main study. Its reserved tasks stayed closed.</p>
+<div class="brief"><div><h3>Invoice calculator</h3>We supplied three starter files with written rules and tests. Apply two discounts in sequence, split a coupon across items and calculate tax without losing a cent.</div><div><h3>Command checker</h3>Two files described how to spot risky commands. Could the program distinguish a quoted example from an instruction and put a serious warning ahead of a complaint about length?</div></div>
+<p>Each task went to five setups with a $1.20 limit apiece. Opus 5.5 and Sonnet 5.5 each worked alone. Three Sonnet teams passed work along using either written notes or structured records. Sonnet reviewed both formats. A third team used structured records with Gemini 4 Hydrogen as reviewer.</p>
+<p><strong>All ten submissions passed the separate hidden checks.</strong> Four runs stopped because Nirry couldn’t reserve enough money for another reply. In two others, Nirry rejected the reviewer’s evidence. On the invoice job, the reviewer cited the wrong attempt. On the command checker, a reference back to an earlier finding tripped the evidence check. Passing the tests didn’t guarantee a clean review.</p>
+<div class="scroll" tabindex="0"><table><caption>10 runs · Nirry’s final decision and elapsed seconds</caption>
+<thead><tr><th>Setup</th><th>Invoice</th><th>Commands</th></tr></thead><tbody>
+<tr><td>Opus alone</td><td>Counted · 42.2</td><td>Budget stop · 119.5</td></tr>
+<tr><td>Sonnet alone</td><td>Counted · 19.7</td><td>Counted · 62.2</td></tr>
+<tr><td>Written notes</td><td>Counted · 61.2</td><td>Budget stop · 197.6</td></tr>
+<tr><td>Structured records</td><td>Evidence rejected · 76.8</td><td>Evidence rejected · 169.5</td></tr>
+<tr><td>Structured records with Gemini</td><td>Budget stop · 202.4</td><td>Budget stop · 222.3</td></tr>
+</tbody></table></div>
+<h3 id="rehearsal-budget">How can a team stop with money left?</h3>
+<p>We gave the same five setups a new job. Four pieces of a Python program read different data formats and calculated statistics. A fifth joined them together. We supplied starter files, rules for each piece and checks for the finished program.</p>
+<p>At a 65¢ limit, each team spent about 17¢ and produced code that passed the hidden checks. All three still stopped. Nirry had to set aside enough for the longest allowed reply before it could ask the next question. Only Sonnet working alone counted as finished at that price.</p>
+<div class="scroll" tabindex="0"><table><caption>20 assignments · five per limit, including six that spent nothing</caption>
+<thead><tr><th>Limit each</th><th>Budget stops</th><th>Hidden checks passed</th><th>Counted</th><th>Total USD</th></tr></thead><tbody>
+<tr><td>$0.30</td><td>5</td><td>None graded</td><td>0</td><td>$0</td></tr>
+<tr><td>$0.65</td><td>4</td><td>4 of 4 graded</td><td>1</td><td>$0.5533752</td></tr>
+<tr><td>$1.25</td><td>0</td><td>5 of 5</td><td>3</td><td>$1.146566325</td></tr>
+<tr><td>$2.50</td><td>0</td><td>5 of 5</td><td>3</td><td>$1.166524475</td></tr>
+</tbody></table></div>
+<p>At both higher limits, Nirry counted both solo models and the team using written notes. Nirry rejected the structured team’s review evidence and held back the Gemini team’s delivery. At $2.50, Gemini asked for a repair, then approved it. Nirry still treated one part as unverified. That run took 170 seconds and cost $0.55. These scoring problems make it too early to rank the teams.</p>
+<h3>Saved $2.50 trial · Gemini review · Nirry for Mac (unreleased)</h3>
+<div class="run-snapshots">
+<figure><a class="snapshot-link" href="images/rehearsal-pipeline-swarm.webp"><img src="images/rehearsal-pipeline-swarm.webp" width="2200" height="1480" loading="lazy" alt="A Sonnet lead connects to five builders and two Gemini review rounds."></a>
+<figcaption><strong>Swarm</strong> · The two reviewer nodes show the checks before and after the repair.<span class="sample">1 run</span></figcaption></figure>
+<figure><a class="snapshot-link" href="images/rehearsal-pipeline-terminal.webp"><img src="images/rehearsal-pipeline-terminal.webp" width="2200" height="1480" loading="lazy" alt="The activity log shows Gemini’s approval followed by a hold on the delivery."></a>
+<figcaption><strong>Terminal</strong> · The green checks show work recorded in the app. The separate hidden grade came from the study records.<span class="sample">1 run</span></figcaption></figure>
+</div>
+<h3 id="rehearsal-restart">Could we stop and resume safely?</h3>
+<p>In a small two-file warm-up, the solo runs worked but all three teams stopped almost immediately. We had given a single step the same check as the whole job. After we separated them, all five setups finished successfully.</p>
+<p>We then tried a normal stop and a forced shutdown. The normal stop let active work finish. After the forced stop, Nirry marked the interrupted job as partial and moved on without sending it twice. Nirry blocked grading while results were still coming in and refused to grade altered test materials or a changed submission. Both providers rejected invalid credentials. In 12 checks of the first request of a run, we saw no reuse of saved input from an earlier run.</p>
+<h3 id="rehearsal-model">Did the requested model answer?</h3>
+<p>We compared Opus 5.5 and 5.6 on programming and machine learning questions. With a short response limit, 59 of 60 replies hit the limit and one 5.6 request ended in a refusal. That told us little about answer quality.</p>
+<p>In a second set of 12 questions, 5.5 refused none and 5.6 refused two, on breaking text into tokens and choosing a training method. When we allowed a substitute, both of those replies came from 5.5 and hit the length limit. Counting them as 5.6 answers would have changed the comparison.</p>
+<h3 id="rehearsal-critique">Could a reviewer find a flaw in the plan?</h3>
+<p>We gave Opus 5.5 a draft plan and paper outline. At high and medium reasoning settings it used up to 16,000 output tokens without returning a written critique. At a lower setting it pointed out that an early stop could leave some kinds of work overrepresented. It also suggested reporting jobs finished per $100, which still gives a useful number when nobody finishes.</p>
+<details class="charges"><summary>Reported costs and a 28¢ discrepancy · USD</summary>
+<p>The report totals $11.4526 at list prices. The two saved model comparisons add up to $2.9848 ($0.7257 and $2.2591), leaving $0.28 of that report line unexplained. We can account for $11.1726 from the other reported amounts and those two files. Neither figure is a confirmed invoice. The simulated 80¢ reservation in the shutdown test is excluded.</p>
+<dl><dt>Warm-up · first attempt</dt><dd>$0.0961</dd><dt>Warm-up · corrected</dt><dd>$0.4567</dd><dt>Invoice and commands</dt><dd>$3.6195</dd><dt>Four spending limits</dt><dd>$2.8665</dd><dt>Stop and resume</dt><dd>$0.3223</dd><dt>Model comparison · reported</dt><dd>$3.2648</dd><dt>Plan review</dt><dd>$0.8267</dd></dl></details>
+<a class="more" href="/test-kit/#money-left">Try a budget puzzle ↗</a>
+</article>
 <article id="vanishing-errors">
 <div class="meta">23 DEC 2026 <strong>24 puzzles · 0 live trials · $0 in cloud requests</strong></div>
 <div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>

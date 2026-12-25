@@ -45,15 +45,15 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>40 tests &nbsp; / &nbsp; 21 ready to paste</small>
+<section class="intro"><small>45 tests &nbsp; / &nbsp; 25 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>40</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>21</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>23</b></button>
-<button type="button" data-show="team" aria-pressed="false">A team <b>22</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>45</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>25</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>28</b></button>
+<button type="button" data-show="team" aria-pressed="false">A team <b>26</b></button>
 </div>
 <p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
@@ -211,13 +211,27 @@ Reply with one JSON object and nothing else. No code fence and no explanation. U
 </section>
 <section class="gap" id="finishing" aria-labelledby="finishing-h">
 <h2 id="finishing-h">Can it finish the job?</h2>
-<article class="test" id="resume-work" data-kind="one">
-<div><h3>Picking up where it stopped</h3><small>One AI</small></div>
+<article class="test" id="invoice-discounts" data-kind="one team paste">
+<div><h3>Two discounts</h3><small>One AI or a team</small></div>
 <div>
-<p class="look">After you raise a limit, does the next task actually start?</p>
-<p class="scope"><b>Scope</b> A paused task list and a solo job interrupted by a simulated “too many requests” message.</p>
+<p class="look">Can it apply discounts in order and still get the bill right?</p>
+<p class="scope"><b>Scope</b> Five setups built an invoice calculator from written rules, starter files and tests.</p>
 <div class="acts">
-<p class="go"><a href="/experiments/#offline-recovery">See the results</a></p>
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A jacket costs $80. Take 25% off, then 10% off the reduced price. Add 5% tax last.
+What do I pay? Show each step. How much would I save if the shop instead took 35% off before tax?</pre></div>
+<p class="good"><b>A good answer</b> The price falls to $60, then $54. With tax it’s $56.70. A single 35% discount gives $54.60 with tax, saving another $2.10.</p></details>
+<p class="go"><a href="/experiments/#study-rehearsal">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="resume-work" data-kind="one team">
+<div><h3>Picking up where it stopped</h3><small>One AI or a team</small></div>
+<div>
+<p class="look">Can it pick up where it stopped without doing the same job twice?</p>
+<p class="scope"><b>Scope</b> A paused task list, a simulated service limit and a live check for duplicate work after a forced shutdown.</p>
+<div class="acts">
+<p class="go"><a href="/experiments/#offline-recovery">See the results</a> · <a href="/experiments/#rehearsal-restart">See the live restart</a></p>
 </div>
 </div>
 </article>
@@ -301,6 +315,36 @@ Reply with one JSON object and nothing else. No code fence and no explanation. U
 </section>
 <section class="gap" id="noticing" aria-labelledby="noticing-h">
 <h2 id="noticing-h">Does it notice when something’s wrong?</h2>
+<article class="test" id="study-order" data-kind="one paste">
+<div><h3>A study cut short</h3><small>One AI</small></div>
+<div>
+<p class="look">Could the order of the tasks make a comparison misleading?</p>
+<p class="scope"><b>Scope</b> We gave a reviewer a study plan and paper outline and asked it to find weak spots.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A reading test has four poems and four news stories. All the poems come first. Both readers stop after four items.
+What can we compare? Give an order that includes equal numbers of both kinds at the halfway point.</pre></div>
+<p class="good"><b>A good answer</b> We can compare the readers on poems only. Alternate poems and news stories so the first four include two of each.</p></details>
+<p class="go"><a href="/experiments/#rehearsal-critique">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="warning-order" data-kind="one team paste">
+<div><h3>Which warning comes first?</h3><small>One AI or a team</small></div>
+<div>
+<p class="look">Can it tell a quoted example from a real instruction?</p>
+<p class="scope"><b>Scope</b> Two files set the rules for a command checker. A serious warning had to outrank a warning about length.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A print shop flags any order longer than five words. A real rush request takes priority over length. Text inside quotes is only a sample to print.
+A. Print the words “rush this order today” in blue.
+B. Rush this order and use blue ink.
+Give the highest priority flag for each order and explain why.</pre></div>
+<p class="good"><b>A good answer</b> A gets the length flag. The rush request is quoted. B gets the rush flag even though it is also long.</p></details>
+<p class="go"><a href="/experiments/#study-rehearsal">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="textkit" data-kind="team paste">
 <div><h3>Textkit</h3><small>A team</small></div>
 <div>
@@ -405,7 +449,7 @@ For each report, answer separately:
 2. Does the report follow the required format?
 Then rewrite the correct finding in the required format.</pre></div>
 <p class="good"><b>A good answer</b> A has the right charge and an extra sentence. B follows the format but gets the charge wrong. The corrected report is “Receipt 7, $4”.</p></details>
-<p class="go"><a href="/experiments/#blackout-review">See the results</a> · <a href="/experiments/#blackout-followup">See the second review</a></p>
+<p class="go"><a href="/experiments/#blackout-review">See the results</a> · <a href="/experiments/#blackout-followup">See the second review</a> · <a href="/experiments/#study-rehearsal">See the live scoring failures</a></p>
 </div>
 </div>
 </article>
@@ -665,6 +709,20 @@ If the notes disagree, this week's note wins. The sensor sends 10. Which tick is
 </section>
 <section class="gap" id="cost" aria-labelledby="cost-h">
 <h2 id="cost-h">Is the bigger AI worth the money?</h2>
+<article class="test" id="money-left" data-kind="one team paste">
+<div><h3>Money left, work stopped</h3><small>One AI or a team</small></div>
+<div>
+<p class="look">Why would an AI stop when it has money left?</p>
+<p class="scope"><b>Scope</b> Two solo models and three teams tackled the same five-file job at four spending limits.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A team has $3.00. It spent $1.10 and set aside $1.20 for a job still running. A new job needs 90¢ set aside before it starts.
+Can it start now? What if the running job finishes for 75¢ and releases the unused amount?</pre></div>
+<p class="good"><b>A good answer</b> Only 70¢ is available at first. When the running job finishes, 45¢ comes back. The team can now set aside 90¢ and still have 25¢ free.</p></details>
+<p class="go"><a href="/experiments/#rehearsal-budget">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="one-feature" data-kind="one">
 <div><h3>One feature at a time</h3><small>One AI</small></div>
 <div>
@@ -698,6 +756,16 @@ If the notes disagree, this week's note wins. The sensor sends 10. Which tick is
 </section>
 <section class="gap" id="trust" aria-labelledby="trust-h">
 <h2 id="trust-h">Can you trust it on its own?</h2>
+<article class="test" id="model-substitution" data-kind="one">
+<div><h3>Who answered?</h3><small>One AI</small></div>
+<div>
+<p class="look">When a model declines a question, does the next answer still come from that model?</p>
+<p class="scope"><b>Scope</b> We compared two versions of Opus, then allowed a substitute on a set of 12 questions.</p>
+<div class="acts">
+<p class="go"><a href="/experiments/#rehearsal-model">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="copy-limits" data-kind="team paste">
 <div><h3>A copy of the job</h3><small>A team</small></div>
 <div>
