@@ -41,7 +41,6 @@ p{color:var(--dim);margin:14px 0}
 .paths span{float:right;font-weight:400}
 .paths p{max-width:46ch;margin-bottom:0}
 footer.wrap{gap:20px;padding:38px 0;text-transform:none;letter-spacing:.03em}
-footer b{margin-right:auto}
 .intro{padding:65px 0 32px;border-bottom:1px solid var(--rule)}
 .intro p{max-width:63ch;font-size:20px}
 .archive{display:grid;grid-template-columns:218px minmax(0,1fr);gap:6%;padding-top:34px}
