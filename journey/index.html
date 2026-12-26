@@ -334,6 +334,50 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 .study-ways ol{margin:8px 0 2px;padding-left:1.65em;color:#c3cad6}
 .study-ways li{padding:5px 0 5px 5px}
 .study-ways li::marker{color:var(--cyan);font-family:var(--f-mono)}
+.proof{padding:0;overflow:hidden}
+.proof [hidden]{display:none}
+.proof figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line)}
+.proof-score{font:500 .78rem/1.4 var(--f-mono);letter-spacing:.03em;text-transform:none}
+.proof-modes{display:flex;min-width:0;gap:3px;margin:14px 16px 0;padding:3px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg)}
+.proof-modes label{position:relative;flex:1;display:flex;cursor:pointer}
+.proof-modes input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.proof-modes span{flex:1;display:grid;place-items:center;text-align:center;color:#bdc7d5;min-height:44px;padding:5px;font:500 .91rem/1.2 var(--f-body);border-radius:3px;border:1px solid transparent}
+.proof-modes label:hover span{color:var(--fg);background:var(--panel-2)}
+.proof-modes input:checked+span{color:var(--cyan);background:rgba(47,230,208,.09);border-color:rgba(47,230,208,.38)}
+.proof-modes input:focus-visible+span,.proof-controls input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.proof-pages{display:grid;grid-template-columns:1fr 1fr;padding:20px 0}
+.proof-pages>div{padding:0 18px}
+.proof-pages>div+div{border-left:1px solid var(--line-2)}
+.proof-label{display:block;font:500 .68rem/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#9daec1;margin-bottom:7px}
+.proof-verse{white-space:pre-line;font:italic 1.1rem/1.65 Georgia,serif}
+.proof mark{background:rgba(255,154,60,.1);color:#ffc388;border-bottom:1px solid var(--amber)}
+.proof-controls{display:flex;align-items:center;justify-content:space-between;gap:0 16px;flex-wrap:wrap;padding:3px 16px;background:var(--panel-2);border-block:1px solid var(--line)}
+.proof-controls label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:.93rem;color:var(--fg);cursor:pointer}
+.proof-controls input{width:17px;height:17px;margin:0;accent-color:var(--cyan);cursor:pointer;flex-shrink:0}
+.proof-results{display:flex;flex-wrap:wrap;gap:5px 16px;padding:8px 0;font:.8rem/1.45 var(--f-mono);color:var(--cyan)}
+.proof-results .off{color:#a3afc0}
+.proof .miss{color:var(--amber)}
+.proof-answer{padding:12px 16px;font-size:.94rem;line-height:1.5;color:#c3cad6}
+.proof-answer .vh{white-space:normal}
+.jc-copies h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.jc-copies h3::after{content:"";width:calc(var(--copies) * 7px);height:10px;background:repeating-linear-gradient(90deg,var(--cyan-dim) 0 5px,transparent 5px 7px)}
+@media(max-width:650px){
+  .proof-pages{grid-template-columns:1fr;padding:0}
+  .proof-pages>div{padding:13px 15px}
+  .proof-pages>div+div{border-left:0;border-top:1px solid var(--line)}
+  .proof-modes{margin:12px 10px 0}
+  .proof-modes span{font-size:.84rem;min-height:46px;padding:4px}
+  .proof-verse{font-size:1.04rem}
+  .proof figcaption,.proof-controls,.proof-answer{padding-inline:14px}
+}
+@media(max-width:380px){
+  .proof-modes span{font-size:.8rem}
+  .proof-verse{font-size:1rem}
+  .proof-results{font-size:.75rem;gap:5px 12px}
+  .proof figcaption{font-size:.68rem;letter-spacing:.08em;padding-inline:10px}
+}
+@media(forced-colors:active){.proof-modes input:checked+span{border:2px solid Highlight}.proof mark{text-decoration:underline}}
+@media print{.proof,.proof *{background:white!important;color:#151821!important}.proof-modes,.proof-controls{display:none}.proof mark{text-decoration:underline}}
 @media(max-width:500px){.verse-demo .poem{font-size:1.02rem;padding-inline:12px}.verse-demo .verse-tools{padding:12px}.verse-demo button{width:100%}}
 @media print{.verse-demo button{display:none}.verse-demo .poem,.verse-demo [role=status],.study-ways summary,.study-ways li{color:#151821}.verse-demo,.verse-demo .verse-tools{background:white}}
 @media print{
@@ -373,10 +417,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
-<p class="stamp">October 19 – December 23, 2026</p>
-<a class="latest" href="#p19">
-<span>Latest entry · Dec 23</span>
-<strong>The price of a Fable</strong>
+<p class="stamp">October 19 – December 25, 2026</p>
+<a class="latest" href="#p20">
+<span>Latest entry · Dec 25</span>
+<strong>Who checks the test?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -415,6 +459,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <li><a href="#p17"><span class="d">DEC 21</span>What if I never ship it?</a></li>
 <li><a href="#p18"><span class="d">DEC 23</span>How often did they need me?</a></li>
 <li><a href="#p19"><span class="d">DEC 23</span>The price of a Fable</a></li>
+<li><a href="#p20"><span class="d">DEC 25</span>Who checks the test?</a></li>
 <li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
 <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
 </ol>
@@ -949,6 +994,61 @@ Where did the breaks go?</div>
 <div class="learned">A fable usually ends with a moral. I’m trying very hard to leave that part blank until I’ve run the experiment.</div>
 </div>
 </section>
+<!-- 20 -->
+<section class="phase" id="p20">
+<p class="ph-k"><span class="n">20</span> Dec 25 · Study 01 rehearsal</p>
+<h2>Who checks the test?</h2>
+<p class="ph-lede">Two days after I made up <a href="#p19">a poetry editor that lost its line breaks</a>, a reviewer found a bug in one of our practice programs. The example that exposed it ran over two lines.</p>
+<div class="entry">
+<p class="when">Dec 25 · A little experiment</p>
+<h3>What if I count the lines, too?</h3>
+<p>That seemed like an easy fix for my poetry test. Check that all 16 words come back in order and that I still have three lines. Can you sneak a bad copy past both checks?</p>
+<figure class="finding proof" id="poem-test">
+<figcaption>Poetry editor · example <span class="proof-score" hidden></span></figcaption>
+<fieldset class="proof-modes" hidden>
+<legend class="vh">Choose what the editor does when it reopens the poem</legend>
+<label><input type="radio" name="copy" value="same" checked/><span>Original</span></label>
+<label><input type="radio" name="copy" value="swap"/><span>Swap words</span></label>
+<label><input type="radio" name="copy" value="move"/><span>Move a break</span></label>
+</fieldset>
+<div class="proof-pages">
+<div><span class="proof-label">Before saving</span>
+<div class="proof-verse" id="proof-source">Three lines in a file
+Every word is still in place
+Where did the breaks go?</div></div>
+<div><span class="proof-label">After reopening</span>
+<div class="proof-verse" id="proof-copy">Three lines in a file Every
+word is still in place
+Where did the breaks go?</div></div>
+</div>
+<div class="proof-controls" hidden>
+<div class="proof-results"></div>
+<label><input type="checkbox"/> Also check where the lines end</label>
+</div>
+<div class="proof-answer" role="status" aria-atomic="true">Both checks pass. The first line ends one word late. Checking where the lines end catches the mistake.</div>
+</figure>
+</div>
+<div class="entry">
+<p class="when">Dec 25 · Practice runs</p>
+<h3>Ten passes, four finished jobs</h3>
+<p>Gemini and I tried the five setups from Study 01 on two practice jobs. Two models working alone and three teams each built an invoice calculator and a program that checks commands for mistakes.</p>
+<p>All ten programs passed the tests we’d kept hidden from the builders. Nirry counted <a href="/experiments/#study-rehearsal">only four runs as complete</a>.</p>
+<p>Four times, Nirry stopped because it couldn’t set aside enough money for the longest reply we’d allowed. Twice, it rejected a reviewer’s evidence. One reviewer had pointed us to the wrong attempt.</p>
+<p>We changed how Nirry handled reviews and repairs and raised the limit from $1.20 to $2.75 per run. This time we included a job that combined data from several files. We ran the invoice job twice.</p>
+<p>That gave us 20 runs and <a id="practice-copies" href="/experiments/#rehearsal-recheck">36 saved copies</a> to grade. Every copy passed. Nirry counted <b>18 runs</b> as complete. The two that didn’t finish were both invoice runs.</p>
+</div>
+<div class="entry">
+<p class="when">Dec 25 · The handoff</p>
+<h3>What did the team lead get to see?</h3>
+<p>The two runs I keep coming back to are <em>in the 18</em>.</p>
+<p>On the command checker, a Sonnet reviewer and a Gemini reviewer each found a problem our tests missed. One involved a command split across two lines. Both asked for a fix. Each team lead got a short record of the error <a href="/test-kit/#missing-example">without the example that triggered it</a>. Neither lead changed the code.</p>
+<p>Which note would you rather get about the poem? <i>Check the line breaks.</i> Or <i>When I reopened the file, “Every” had moved from the start of the second line to the end of the first.</i></p>
+<p>Would either lead have fixed the bug if we’d passed the example along? We didn’t try that comparison.</p>
+<p>In the last chapter I said I’d add up what we spent and divide by the number of working solutions. I thought the tricky part would be adding up the money. Now I’m looking at that 18.</p>
+<p><a href="/research/#plan">Study 01</a> is still an open draft. The pilot hasn’t started. We kept the main tasks sealed throughout these rehearsals.</p>
+<div class="learned">Before I trust a test, I want to give it a copy I know is wrong, watch it fail, then put the right copy back and watch it pass.</div>
+</div>
+</section>
 <section class="phase" id="now">
 <div class="now">
 <p class="ph-k"><span class="n">NEXT</span> The design question</p>
@@ -992,6 +1092,77 @@ Where did the breaks go?</div>
     button.textContent=after?"Restore original":"Save and reopen";
   });
   button.hidden=false;
+})();
+</script>
+<script>
+(function(){
+  var demo=document.getElementById("poem-test"), source=document.getElementById("proof-source");
+  var copy=document.getElementById("proof-copy"), original=source.textContent;
+  var versions={same:original,swap:original.replace("is still","still is"),move:copy.textContent};
+  var extra=demo.querySelector('[type="checkbox"]'), score=demo.querySelector(".proof-score");
+  var results=demo.querySelector(".proof-results"), answer=demo.querySelector(".proof-answer");
+
+  function words(text){ return text.trim().split(/\s+/); }
+  function breaks(text){
+    var at=0;
+    return text.split("\n").slice(0,-1).map(function(line){ at+=words(line).length; return at; });
+  }
+  function paint(el,text,phrase){
+    var i=phrase?text.indexOf(phrase):-1;
+    if(i<0){ el.textContent=text; return; }
+    var mark=document.createElement("mark");
+    mark.textContent=phrase;
+    el.replaceChildren(text.slice(0,i),mark,text.slice(i+phrase.length));
+  }
+  function update(){
+    var mode=demo.querySelector('input:checked[type="radio"]').value, saved=versions[mode];
+    var checkWords=words(original).join(" ")===words(saved).join(" ");
+    var checkLines=original.split("\n").length===saved.split("\n").length;
+    var checkBreaks=breaks(original).join(",")===breaks(saved).join(",");
+    var checks=[["Words",checkWords],["Lines",checkLines]];
+    if(extra.checked) checks.push(["Breaks",checkBreaks]);
+    paint(source,original,mode==="swap"?"is still":mode==="move"?"Every":"");
+    paint(copy,saved,mode==="swap"?"still is":mode==="move"?"Every":"");
+    results.replaceChildren();
+    checks.forEach(function(pair){
+      var tag=document.createElement("span");
+      if(!pair[1]) tag.className="miss";
+      tag.textContent=(pair[1]?"✓ ":"✕ ")+pair[0];
+      results.appendChild(tag);
+    });
+    if(!extra.checked){
+      var off=document.createElement("span");
+      off.className="off";
+      off.textContent="– Breaks";
+      results.appendChild(off);
+    }
+    var count=checks.filter(function(pair){ return pair[1]; }).length;
+    score.textContent=count+" of "+checks.length+" passed";
+    score.classList.toggle("miss",count!==checks.length);
+    var message="The copy matches the original. Try changing it.";
+    if(!checkWords) message="The word order check caught the swap. Both copies still have three lines.";
+    else if(!checkBreaks) message=extra.checked
+      ?"Caught it. The first line should end after “file”, one word earlier."
+      :"“Every” moved up a line and the copy still passes. Try checking where the lines end.";
+    var announcement=document.createElement("span");
+    announcement.className="vh";
+    announcement.textContent=score.textContent+". ";
+    answer.replaceChildren(announcement,message);
+  }
+  demo.addEventListener("change",update);
+  update();
+  demo.querySelectorAll("[hidden]").forEach(function(el){ el.hidden=false; });
+
+  // Leave a direct link to the evidence when the shared dialog is unavailable.
+  var link=document.getElementById("practice-copies");
+  if(link && typeof HTMLDialogElement!=="undefined" && HTMLDialogElement.prototype.showModal){
+    var card=document.createElement("button");
+    card.type="button";
+    card.className="jt ev";
+    card.dataset.card=link.id;
+    card.textContent=link.textContent;
+    link.replaceWith(card);
+  }
 })();
 </script>
 <script>
@@ -1618,6 +1789,16 @@ Where did the breaks go?</div>
 <div class="jc-sec"><h3>Why both voices help</h3><p>Since the December 18 reset, Astra has been the single writer moving the Mac lab from build 986 to 1028, while Claude steps in as an adversarial critic at checkpoints. Each catches the other’s blind spot: Claude challenges unproven complexity, and Astra turns vague handoff losses into reproducible checks.</p></div>
 <div class="jc-sec no"><h3>What this review does not prove</h3><p>An architectural review weighs existing data and code without adding new trials. Showing when a staged team beats one strong solo writer per dollar still needs larger multi-part tasks where the app starts independent pieces without waiting on the lead.</p></div>
 <p class="jc-more"><button class="jt ev" data-card="reset" type="button">Why we switched to one writer</button><button class="jt ev" data-card="switchboard" type="button">Compare four team shapes in Switchboard</button></p>
+</template>
+<template id="jc-practice-copies" data-kicker="Dec 25 · Follow-up rehearsal" data-title="How did 20 runs produce 36 copies?">
+<p class="plain-answer">The grader checked saved versions of the work. Nirry counted each run once. Sometimes two copies contained exactly the same code.</p>
+<div class="jc-copies">
+<div class="jc-sec"><h3 style="--copies:20">20 final copies</h3><p>Five setups tried three practice jobs. We repeated the invoice job with all five setups after fixing a handoff in Nirry. That gave us 15 runs plus 5 more.</p></div>
+<div class="jc-sec"><h3 style="--copies:4">4 first drafts</h3><p>We also saved the affordable solo model’s work after its first check. In all four runs that copy matched its final submission.</p></div>
+<div class="jc-sec"><h3 style="--copies:12">12 reviewed copies</h3><p>Three of the five setups used teams. For each team run we saved the exact version the reviewer checked.</p></div>
+</div>
+<div class="jc-sec no"><h3>Why two runs didn’t count</h3><p>Both were invoice runs. On the first try, Nirry kept a teammate waiting even after a failed check had passed on a later attempt. On the repeat, the team fixed a one-cent error, then ran out of time during the second review. Both submissions passed the hidden checks.</p></div>
+<p class="jc-more"><a href="/experiments/#rehearsal-recheck">See all 20 runs, timings and costs →</a></p>
 </template>
 <!-- evidence: the one pop-out used by every card -->
 <dialog aria-labelledby="jc-title" aria-modal="true" class="jc" id="jc-dialog" role="dialog">
@@ -2563,7 +2744,8 @@ Where did the breaks go?</div>
 <script id="jc-evening-data" type="application/json">{"mediacheck": {"rows": [["Submitted", 1], ["Status checks", 2], ["Downloaded", 1]]}, "directcheck": {"rows": [["Text requests", 2], ["Replies", 0]], "cols": null, "table": null}, "songspan": {"rows": [["Before · same", 4.45], ["Inside · changed", 4.6], ["After · same", 20.95]], "cols": ["Section", "First frame", "Frames"], "table": [["Before", 0, 213600], ["Selected", 213600, 220800], ["After", 434400, 1005600]]}, "firstsend": {"rows": [["Earlier · attempts", 6], ["New · attempts", 0], ["Earlier · drafts kept", 0], ["New · drafts kept", 5]], "cols": ["Setup", "Earlier", "New"], "table": [["Offline", 1, 0], ["Empty list", 1, 0], ["Choice missing", 1, 0], ["List failed", 1, 0], ["Local down + cloud", 2, 0]]}, "setupnames": {"rows": [["Earlier · controls", 8], ["New · controls", 0], ["Earlier · groups", 9], ["New · groups", 9]], "cols": null, "table": null}, "eveningchecks": {"rows": [["Offline and keyboard", 51], ["Empty list", 33], ["Populated list", 33]], "cols": ["Mac checks", "Passed", "Run"], "table": [["Core", 1783, 1783], ["App", 16, 16], ["Release stand-ins", 85, 85]]}, "pairedmedia": {"rows": [["Mac · OpenRouter", 1], ["Mac · fal.ai", 1], ["Windows · OpenRouter", 1], ["Windows · fal.ai", 1]]}, "cancelmedia": {"rows": [["Mac · cancelled", 2], ["Windows · cancelled", 2], ["Mac · approved", 0], ["Windows · approved", 0]]}, "boatpixels": {"rows": [["PC original", 1559322], ["Mac export", 1165852]]}, "readyboat": {"rows": [["Same generator", 1], ["Windows app changed", 0]]}, "previewboat": {"rows": [["Windows · made", 1], ["Mac · received", 1], ["Still waiting", 0]]}, "desktopboat": {"rows": [["Windows PNG", 1642250], ["Mac export", 1234563]]}, "boatresume": {"rows": [["Start job", 1], ["Check status", 1], ["Fetch clip", 1]]}, "boatoom": {"rows": [["Available", 0], ["Needed", 1154.64]]}, "compactroom": {"rows": [["Graphics", 1084], ["RAM", 7900], ["Commit", 5827]], "cols": ["MiB", "Free", "Minimum"], "table": [["Graphics", "13,252", "14,336"], ["RAM", "16,676", "24,576"], ["Commit", "26,941", "32,768"]]}, "boatclip": {"rows": [["Estimate", 6.95], ["Reported", 6.95]], "cols": ["Cost", "USD"], "table": [["Estimate", "$0.069516"], ["Reported", "$0.069516"]]}, "boatquote": {"rows": [["360p", 6.95], ["720p", 20.85]], "cols": ["Size", "USD per second", "USD for 3 s"], "table": [["360p", "$0.023172", "$0.069516"], ["720p", "$0.069504", "$0.208512"]]}, "priceonly": {"rows": [["List", 7.5], ["Account", 7.5]], "cols": ["Estimate", "USD"], "table": [["List", "$0.075"], ["Account", "$0.075"]]}, "boatfit": {"rows": [["Left strip", 280], ["Picture", 720], ["Right strip", 280]], "cols": ["Part of frame", "Width in pixels"], "table": [["Left strip", "280"], ["Picture", "720"], ["Right strip", "280"]]}, "samequote": {"rows": [["Mac", 7.5], ["Windows", 7.5]], "cols": ["Computer", "List (USD)", "Account (USD)"], "table": [["Mac", "$0.075", "$0.075"], ["Windows", "$0.075", "$0.075"]]}, "boataudio": {"rows": [["Mac", 72.4], ["Windows", 71.2]], "cols": ["Clip", "Peak (dBFS)", "Result"], "table": [["Mac", "−72.4", "Very quiet"], ["Windows", "−71.2", "Very quiet"]]}}</script>
 <script>
   (function(){
-    var J=window.JourneyCards, cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
+    var J=window.JourneyCards; if(!J) return;
+    var cards=JSON.parse(document.getElementById("jc-evening-data").textContent);
     Object.keys(cards).forEach(function(key){
       J.viz[key]=function(el){
         var card=cards[key];
