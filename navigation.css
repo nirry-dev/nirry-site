@@ -30,7 +30,9 @@
   white-space:nowrap;
 }
 .site-header .site-logo {font-weight:600;font-size:16px;letter-spacing:.18em;gap:9px;color:#ebf0f6}
-.site-logo span,.site-header a[aria-current],.site-header a:hover {color:#44e3cf}
+.site-logo img {width:1cap;height:1cap;vertical-align:baseline;margin-right:.18em}
+.site-logo span:first-child {color:inherit}
+.site-logo span:last-child,.site-header a[aria-current],.site-header a:hover {color:#44e3cf}
 .site-header a:focus-visible {outline:2px solid #44e3cf;outline-offset:2px}
 .site-links {margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
 .site-links .lype {
@@ -54,6 +56,7 @@
   .site-header .chapter-jump {display:inline-flex;font-size:11px;color:#44e3cf;letter-spacing:.03em}
   .site-row {gap:12px}
   .site-header .site-logo {font-size:14px;letter-spacing:.12em;gap:7px}
+  .site-logo img {margin-right:.12em}
   .site-links {gap:14px;font-size:11px;letter-spacing:.05em}
 }
 @media (max-width:820px) {
