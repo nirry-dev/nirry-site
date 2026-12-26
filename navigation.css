@@ -80,3 +80,31 @@
   .site-links {letter-spacing:0;gap:2px}
   .site-links .lype {padding-inline:7px}
 }
+
+/* Shared X profile link in Contact and the site footers. */
+a.lab-social {
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  text-transform:none;
+  white-space:nowrap;
+}
+footer a.lab-social::before {
+  content:"";
+  width:1em;
+  height:1em;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.4-7.1L4.9 22H1.8l7.8-8.9L1.3 2h7l4.9 6.5zM4.8 3.8l12.6 16.4h2L6.9 3.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+footer a.lab-social,.correspondence p a.lab-social {color:#44e3cf}
+footer a.lab-social:hover,.correspondence p a.lab-social:hover {color:#ebf0f6}
+footer.log-footer {align-items:center}
+.log-footer > span {margin-right:auto}
+@media screen and (max-width:600px) {
+  footer.wrap,footer#contact,footer.log-footer {display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:0 12px}
+  footer.wrap a,footer#contact a,footer.log-footer a {display:inline-flex;align-items:center;min-height:44px}
+  footer a.lab-social {grid-area:1/2;justify-self:end}
+  footer a:nth-child(3) {justify-self:end}
+  footer.log-footer {font-size:10px;letter-spacing:.04em;grid-template-columns:minmax(0,1fr) auto}
+  .log-footer > span {max-width:21ch;line-height:1.6}
+}
