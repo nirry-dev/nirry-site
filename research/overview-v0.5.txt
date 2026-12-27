@@ -1,0 +1,84 @@
+Nirry Labs · Study 01
+The economics of collaborative intelligence
+Draft overview v0.5 · 26 December 2026 · Under review
+Nirry · https://nirry.net/research/#overview-v0.5
+
+This is a proposal under revision. The study has not been registered.
+Neither the pilot nor the main evaluation has started. The latest
+published study plan is v0.2. Its dated text remains available below.
+
+What would make a team worth using?
+
+A second model can notice a mistake. It also takes time and money to
+explain the job and check its answer. I want to know when that trade
+pays off and how much one affordable model could do on its own if it
+got the same chance to revise its work.
+
+In an earlier database experiment, a solo model and a team both scored
+99.7%. One extra test for the solo model accounted for most of the
+difference in cost. That is a reason to run a fairer comparison. It
+doesn't tell us which approach saves money.
+
+What I propose to compare
+
+I propose 60 software tasks in four groups of 15. They cover building
+connected parts, changing code in sequence, repairing bugs and bringing
+together requirements from several documents. Each setup would attempt
+each task three times, giving 900 planned runs across five setups.
+
+A  One frontier model builds, checks and repairs its answer.
+B  One affordable model does the same. I save its first checked attempt
+   and final answer to see what it gained or lost by trying again.
+C  Copies of the affordable model share the work, pass written notes
+   and review each other's changes.
+D  The same team passes structured records of changes and failed checks
+   in place of those notes. The code still passes between teammates.
+E  The same setup as D changes just the reviewer to a model from a
+   different family.
+
+Each setup gets the same files, instructions, public checks, time limit
+and spending limit for that task. A team shares one allowance. Work
+must arrive within both limits and pass independent hidden checks.
+If the grader breaks, I need to establish what happened before assigning
+a score. A task that never ran has no observed outcome.
+
+Four questions about completion
+
+E versus A   How does the team compare with the frontier model?
+C versus B*  Does teamwork help beyond the affordable model's own repairs?
+D versus C   Does changing how models pass work along help?
+E versus D   What difference does this particular reviewer swap make?
+
+B* means the final answer from B. Its first checked answer (B₁) is a
+checkpoint in that run. It does not create another run or another bill.
+
+The price question
+
+Could E solve at least as many tasks as A at half the cost per verified
+solution or less? I would count that as a useful saving on these tasks.
+I would still show what the affordable model did by itself. If it matched
+the team's savings, I couldn't credit the saving to teamwork alone.
+
+For each setup, divide the cost of all its attempts, including failures,
+by its verified solutions. Value usage at the same fixed list prices
+throughout. Report actual bills, credits and local computing separately.
+With zero successes, report the spend and no price per solution. When
+charges are missing, show a subtotal and leave the comparison open.
+
+What this can tell us
+
+I will compare the setups on each task after averaging its three tries.
+The 900 runs still represent only 60 tasks. A small gain may be hard to
+detect. The method for judging uncertainty across the four comparisons
+is under review. An observed tie does not establish equivalence.
+
+The research software and grading process still need review. A proposed
+five-task pilot would cover all five setups once each. Those 25 runs and
+all earlier trials stay outside the main sample. I plan to register the
+rules before the main study and report losses and inconclusive results
+as well as gains.
+
+Published plan v0.2   https://nirry.net/research/plan-v0.2.txt
+Earlier comparison    https://nirry.net/experiments/#minisql
+Practice runs         https://nirry.net/experiments/#study-rehearsal
+Comments              https://nirry.net/contact/#feedback

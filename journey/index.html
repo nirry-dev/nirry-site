@@ -4,16 +4,23 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Learning AI, in the open — Nirry</title>
-<meta content="I started with one graphics card. Now I’m building Nirry and asking whether a team of affordable AI models can do better work for less. Here’s how I plan to find out." name="description"/>
+<title>Learning AI, in the open — Nirry Labs</title>
+<meta content="Follow the questions, replies and mistakes that took me from trying one AI on my computer to studying what a team can do on the same budget." name="description"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#06070a" name="theme-color"/>
-<meta content="Learning AI, in the open — Nirry" property="og:title"/>
-<meta content="I started with one graphics card. Now I’m building Nirry and asking whether a team of affordable AI models can do better work for less. Here’s how I plan to find out." property="og:description"/>
+<meta content="Learning AI, in the open — Nirry Labs" property="og:title"/>
+<meta content="Follow the questions, replies and mistakes that took me from trying one AI on my computer to studying what a team can do on the same budget." property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="https://nirry.net/journey/" property="og:url"/>
-<meta content="https://nirry.net/og.jpg" property="og:image"/>
+<meta content="https://nirry.net/og.jpg?research" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model." property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
+<meta content="Learning AI, in the open — Nirry Labs" name="twitter:title"/>
+<meta content="Follow the questions, replies and mistakes that took me from trying one AI on my computer to studying what a team can do on the same budget." name="twitter:description"/>
+<meta content="https://nirry.net/og.jpg?research" name="twitter:image"/>
+<meta content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model." name="twitter:image:alt"/>
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -163,6 +170,11 @@ h1 .hl{color:var(--cyan)}
 
 .now{background:linear-gradient(180deg,rgba(47,230,208,.06),transparent);border:1px solid var(--line-2);border-radius:6px;padding:22px 22px 20px;margin:6px 0 0}
 .now .ph-k{margin-bottom:8px}
+.now .ph-lede,.hero .lede{color:#bdc8d6}
+.now .ph-lede{margin-bottom:16px}
+.now details{border-top:1px solid var(--line-2);padding:0}
+.now summary{cursor:pointer;padding:14px 0 0;color:var(--cyan)}
+.now details[open] summary{margin-bottom:14px}
 .entry ul,.now ul{margin:0 0 12px;padding:0 0 0 18px;color:#c3cad6}
 .entry li,.now li{margin:0 0 6px}
 .now ul{color:var(--muted);font-size:1.02rem}
@@ -416,7 +428,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <section class="hero">
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
-<p class="lede">I wanted to run an AI on my own computer. A few weeks later I was asking three of them to check each other’s work. Now I’m building Nirry, an app where you can put together a team of your own. <b>How do you know when to trust the answer?</b></p>
+<p class="lede">I started with one AI on my computer. Soon I had three checking each other’s work. I built Nirry to follow their decisions and the bill. <b>When did the extra help actually pay off?</b></p>
 <p class="stamp">October 19 – December 27, 2026</p>
 <a class="latest" href="#p22">
 <span>Latest entry · Dec 26–27</span>
@@ -431,6 +443,8 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <a href="#p15">One writer</a>
 <a href="#nirry-switchboard">Who helped whom?</a>
 <a href="#nirry-astra-and-claude">Claude vs. Astra</a>
+<a href="#nirry-private-lab">Why Nirry stays private</a>
+<a href="#p19">The price of a Fable</a>
 </nav>
 </section>
 <div class="layout">
@@ -462,7 +476,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <li><a href="#p20"><span class="d">DEC 25</span>Who checks the test?</a></li>
 <li><a href="#p21"><span class="d">DEC 26</span>Would a tie count?</a></li>
 <li><a href="#p22"><span class="d">DEC 26–27</span>Half a world model</a></li>
-<li><a href="#now"><span class="d">NEXT</span>Who decides?</a></li>
+<li><a href="#now"><span class="d">NEXT</span>What would I pay for?</a></li>
 <li><a href="#lessons"><span class="d">SO FAR</span>What I'd tell myself</a></li>
 </ol>
 </aside>
@@ -567,11 +581,11 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <section class="phase" id="p7">
 <p class="ph-k"><span class="n">07</span> Oct 26 – Nov 16</p>
 <h2>Why was my computer slow?</h2>
-<p class="ph-lede">Every big idea seemed to run into the same 16 GB graphics card. I kept asking what I should buy. Eventually I learned to ask which part of the job I was waiting for.</p>
-<div class="entry"><p class="when">Oct 26 – Nov 3</p><h3>Room to fit and speed to read</h3><p>I asked how many Mac minis it would take to match a big Mac Studio. I’d been adding up the gigabytes (GB) of memory as if that would tell me how fast an answer would appear.</p><p>A model has to fit somewhere. That’s <b>capacity</b>. While it writes, the computer has to read a lot of the same numbers again and again. How quickly it can move them is called <b>bandwidth</b>.</p><p>One program I liked could keep parts of a large model on a fast drive. It still needed 128 GB of working memory. I had 32. That settled that one.</p></div>
+<p class="ph-lede">Every big idea seemed to run into the limits of my graphics card. I kept asking what I should buy. Eventually I learned to ask which part of the job I was waiting for.</p>
+<div class="entry"><p class="when">Oct 26 – Nov 3</p><h3>Room to fit and speed to read</h3><p>I asked how many Mac minis it would take to match a big Mac Studio. I’d been adding up the gigabytes (GB) of memory as if that would tell me how fast an answer would appear.</p><p>A model has to fit somewhere. That’s <b>capacity</b>. While it writes, the computer has to read a lot of the same numbers again and again. How quickly it can move them is called <b>bandwidth</b>.</p><p>One program I liked could keep parts of a large model on a fast drive. It still needed four times as much working memory as I had. That settled that one.</p></div>
 <div class="entry"><p class="when">Nov 8 – 16</p><h3>Could my Mac and PC share the work?</h3><p>I’d found a model that used only a few of its parts to write each piece of an answer. People call those parts “experts.” All of them still needed somewhere to live. Could I put some of the work on another computer?</p><p>I tried the same question with an image generator.</p><figure class="exchange">
 <div class="ask"><p class="who">I asked</p><blockquote><p>Can the mac act as the brain for a larger diffusion model on the PC's VRAM?</p></blockquote></div>
-<div class="reply"><p class="who">Claude</p><blockquote><p>Yes. In current diffusion models the "brain" really is an LLM: the text encoder … It runs once per prompt and passes the denoiser a few MB of embeddings, so it's the part worth moving to the Mac. The denoiser runs at every step and is limited by raw compute, so it stays on the 4070 Ti SUPER.</p></blockquote></div>
+<div class="reply"><p class="who">Claude</p><blockquote><p>Yes. In current diffusion models the "brain" really is an LLM: the text encoder … It runs once per prompt and passes the denoiser a few MB of embeddings, so it's the part worth moving to the Mac. The denoiser runs at every step and is limited by raw compute …</p></blockquote></div>
 </figure><p class="translation">VRAM is the memory on my graphics card. A diffusion model builds an image in small steps.</p><p>The appealing part was how rarely the two computers would have to talk. The Mac could read my description once and send the result across. The PC could do the many rounds of drawing. Sending something back and forth for every word of a chat would be a different story.</p><p>I bought a smaller Mac with 48 GB of memory and kept the PC.</p><div class="learned">Before I split a job between machines, I ask how often one will have to wait for the other.</div></div>
 </section>
 <!-- interlude -->
@@ -617,9 +631,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="ph-k"><span class="n">09</span> Dec 5 – 13</p>
 <h2>Getting two computers to work together</h2>
 <p class="ph-lede">I thought I’d move everything to the Mac when it arrived. A day later I wanted to keep the PC. I liked the idea of sitting with the laptop and letting the bigger graphics card at home do the drawing.</p>
-<div class="entry"><p class="when">Dec 5 – 10</p><h3>Two programs wanted the same graphics card</h3><p>First the computers couldn’t find each other. My privacy software was blocking connections inside the house. Once we fixed that, I had another problem. Each program on the PC acted as if it had the graphics card to itself.</p><figure class="exchange">
+<div class="entry"><p class="when">Dec 5 – 10</p><h3>Two programs wanted the same graphics card</h3><p>Once the computers could talk to each other, I ran into another problem. Each program acted as if it had the graphics card to itself.</p><figure class="exchange">
 <div class="ask"><p class="who">I asked</p><blockquote><p>Is this a convoluted way of achieving our desired outcome? What solution is the smallest footprint, and how does our stack differ from it?</p></blockquote></div>
-<div class="reply"><p class="who">Claude</p><blockquote><p>Yes, partly. … the PC runs two AI stacks that grew up separately and share one 16 GB card … Since none of them share a queue, the only way to put the Mac first is to referee the others.</p></blockquote></div>
+<div class="reply"><p class="who">Claude</p><blockquote><p>Yes, partly. … the PC runs two AI stacks that grew up separately … Since none of them share a queue, the only way to put the Mac first is to referee the others.</p></blockquote></div>
 </figure><p class="translation">The stack was my name for all the programs I’d put together to run the models.</p><p>We gave the programs one queue. Requests from the Mac went first. If I wanted to play a game, one switch cleared the card <button class="jt ev" data-card="phase9" data-focus="jc-p9-pause" type="button">in about nine seconds</button>.</p><p>One picture seemed to take only seven seconds to make. Then we found out we’d been given an old copy. With fresh descriptions it took 13 to 16 seconds.</p><div class="learned">If I want to time a new drawing, I need to ask for a picture the computer hasn’t seen before.</div></div>
 <div class="entry"><p class="when">Dec 7 – 10</p><h3>The difference a line number made</h3><p>I asked a small model to find things in code. It got 10 of 18 right. Changing its settings got it to 11. Then we showed it the same files with the lines numbered. It got <button class="jt ev" data-card="phase9" data-focus="jc-p9-lines" type="button">all 18 right</button>.</p><figure class="exchange">
 <div class="ask"><p class="who">I asked</p><blockquote><p>Is this what people mean when they add small "adapters" to the model?</p></blockquote></div>
@@ -905,24 +919,22 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="learned">Having two strong models disagree turned out to be more useful than picking one favourite. Claude keeps asking whether one well-checked writer already wins. Astra builds the plumbing that keeps a bad handoff from muddying the measurement.</div>
 </div>
 <div class="entry" id="nirry-private-lab">
-<p class="when">Dec 21 · night</p><h3>From guessing the next word to checking the state</h3>
-<p>Reading Gemini’s review made something click. Half the chores bogging us down—digital signatures for strangers’ computers, keeping a duplicate Windows app in step with the Mac, auto-updaters, account rules for outside testers—only mattered if I was trying to ship a commercial app. That wasn’t why I started.</p>
+<p class="when">Dec 21 · night</p><h3>What if I never ship it?</h3>
+<p>Reading Gemini’s review made something click. I was working out how people would install Nirry, update it and get help if it broke. What if I kept it as a tool for my own research?</p>
 <figure class="exchange">
 <div class="ask"><p class="who">I wrote</p><blockquote><p>I'm honestly just trying to research AI. … I'm willing to sacrifice never releasing this app and keeping it private in order to pursue the fruits of knowledge and research.</p></blockquote></div>
 <div class="reply"><p class="who">Gemini</p><blockquote><p>Deciding that Nirry is a private research instrument rather than a commercial product is liberating—and it immediately resolves the largest underlying tension in your repository. … frontier labs do not possess a secret, magical multi-agent orchestration formula.</p></blockquote></div>
 </figure>
-<p>I’d assumed the big AI companies had a polished secret behind the scenes for making teams of models work smoothly. Hearing that their teams wrestle with the very same stalls, cache bills and bad handoffs we’ve been measuring made our small negative results feel worth keeping.</p>
-<p>I also told Gemini what fascinated me most about AI: the long road from early chatbots built on <b>Markov chains</b> to modern next-word probabilities, and why newer <b>JEPA</b> designs try to plan without guessing every word in advance.</p>
+<p>I’d assumed the big AI companies had a secret for making teams of models work smoothly. I can’t see inside their labs. I can show what happens in mine when a job stalls or a model hands the next one the wrong information.</p>
+<p>I told Gemini I’d been reading about early chatbots. How much of the past does a model need to make a good next move?</p>
 <figure class="exchange">
 <div class="ask"><p class="who">I wrote</p><blockquote><p>I am fascinated by AI, and how they evolved from early Markov Chain chatbots.</p></blockquote></div>
 <div class="reply"><p class="who">Gemini</p><blockquote><p>When Agent A sends 30,000 tokens of raw reasoning prose, tentative diffs, or terminal output into Agent B's prompt, you are chaining noisy surface-token generators together. … You have restored the Markov property over verified abstract states, stripping away token-space noise at every handoff boundary.</p></blockquote></div>
 </figure>
-<p class="translation">A Markov chain predicts what comes next using only the current state, without needing the history of how it arrived there. A joint-embedding predictive architecture (JEPA) learns to predict a representation of a target from context. Gemini’s claim about restoring the Markov property is a hypothesis. I haven’t established that a handoff preserves all the relevant history.</p>
-<p>Here is how I picture that arc in plain terms. An old Markov chatbot looked at the last few words and picked the next one from a table. Ten words later, it had already forgotten the start of its own sentence.</p>
-<p>Today’s language models read the whole conversation so far and weigh the chances of the next small piece of text. That lets them write whole programs, but every word they pick becomes part of what they read on the next step. Over a long run, one early slip can snowball—and when five models pass giant walls of half-finished text to one another, they multiply each other’s drift.</p>
-<p>What I can test today is simpler. Can a teammate make a good decision with just an agreed example, the finished file and a check result? My handoffs use explicit records. A learned predictor would be a separate experiment. <a href="/research/#prediction">Read the research question →</a></p>
-<p>Keeping Nirry private changes what my two computers do next. The Mac stays the control room. My Windows PC and its 16 GB graphics card don’t have to duplicate the desktop app anymore—they can test small prediction models that watch a run’s state and warn us when a path is starting to drift, before we pay for twenty more turns.</p>
-<div class="learned">I don’t have to ship an app to share what we learn. Keeping the workshop private lets me drop the packaging chores and test a cleaner question: do AI teammates work better when they pass verified states instead of conversations?</div>
+<p class="translation">Imagine predicting the next word using only the last two words. That’s one way to use a Markov chain. The tricky part is deciding what information you can safely leave out.</p>
+<p>Take a bug report. If I tell a teammate “the test failed,” I’ve given them a fact. I may also have left out the one example they need to fix it.</p>
+<p>Can a model pick up a job from a file and a short record of the checks, or does it need the other model’s explanation too? <a href="/research/#plan">That’s one of the comparisons in Study 01 →</a></p>
+<div class="learned">I can keep the app private and still show the question, the checks and the mistakes.</div>
 </div>
 <div class="entry" id="nirry-northbook">
 <p class="when">Dec 21 · late</p><h3>Which number would you believe?</h3>
@@ -992,7 +1004,7 @@ Where did the breaks go?</div>
 </details>
 <p>I’m proposing 60 software tasks, five ways to try each one and three repeats. That’s 900 runs. For each task, everyone gets the same deadline and spending limit. The whole team shares one allowance. A separate grader will run hidden tests without knowing who wrote each solution.</p>
 <p>First I’ll count how many jobs each approach finishes correctly within those limits. Then comes Astra’s question. <b>What did one working solution cost?</b> I’ll add up the cost of every attempt at fixed list prices, including reviews, retries and failures, and divide by the number that passed. If none pass, I’ll show what I spent and the zero beside it.</p>
-<p><a href="/research/#plan">Study 01 · The economics of collaborative intelligence</a> is open for comment. I haven’t frozen the software or started the pilot. You can <a href="/research/plan-v0.2.txt">read draft v0.2</a> and <a href="/contact/">tell me what I’ve missed</a>.</p>
+<p>On December 23 I shared <a href="/research/plan-v0.2.txt">draft v0.2 of Study 01</a>. You can still read that version or <a href="/research/#plan">see how the plan has changed</a>.</p>
 <div class="learned">A fable usually ends with a moral. I’m trying very hard to leave that part blank until I’ve run the experiment.</div>
 </div>
 </section>
@@ -1105,11 +1117,13 @@ Where did the breaks go?</div></div>
 </section>
 <section class="phase" id="now">
 <div class="now">
-<p class="ph-k"><span class="n">NEXT</span> The design question</p>
-<h2>Who decides?</h2>
-<p class="ph-lede" style="margin-top:12px">I’d pictured one more AI on the team whose job was to organise all the others. Reading about <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA’s Decision model</a> and <a href="https://github.com/NVIDIA-NeMo/Switchyard">Switchyard</a> left me with two different questions.</p>
-<p class="ph-lede">Who would be good at this job? I’m happy to take a suggestion. Who has permission to send my files or spend my money? That’s a decision I want to make myself. I’d like to be able to click a name on the team screen and see how that model got the job.</p>
-<p class="ph-lede" style="margin-bottom:0">We’ve paused the experiment where Nirry tries to improve itself. On the <a href="#same-mistake">two problems we tried</a>, letting the app decide what to revisit led to the same choices as the team that showed its test results. I still want to see what happens on a job none of us has seen before.</p>
+<p class="ph-k"><span class="n">NEXT</span> Study 01</p>
+<h2>What would I pay for?</h2>
+<p class="ph-lede">Suppose one AI spends $12 and solves six problems. A team spends $6 and solves three. The bill fell by half. Each working answer still costs $2.</p>
+<p class="ph-lede">Those numbers are made up. <a href="/research/#cost-example">Try changing them</a> to see what it would take to save money without solving fewer problems. I’m still revising <a href="/research/#plan">Study 01</a>. The pilot and main study are still ahead.</p>
+<details><summary>Who decides what the team can do?</summary>
+<p class="ph-lede">Who would be good at this job? I’m happy to take a suggestion. Who has permission to send my files or spend my money? That’s a decision I want to make myself.</p>
+<p class="ph-lede">On the <a href="#same-mistake">two problems we tried</a>, letting the app decide what to revisit led to the same choices as the team that showed its test results. I still want to see what happens on a job none of us has seen before.</p></details>
 </div>
 </section>
 <!-- lessons -->

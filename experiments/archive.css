@@ -31,3 +31,7 @@ caption {text-align:left;padding:0 0 10px;white-space:normal}
   .charges dl {font-size:14px;gap:8px}
   .kinds span {font-size:11px;padding:4px 6px}
 }
+
+.guide-link {display:flex;flex-wrap:wrap;gap:8px 25px}
+.guide a,.guide-link a,.extract-inline {color:var(--teal);text-decoration:underline;text-decoration-color:#2d6563;text-underline-offset:4px}
+.guide a:hover,.guide-link a:hover,.extract-inline:hover {text-decoration-color:currentColor}

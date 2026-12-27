@@ -61,3 +61,5 @@
     background-position-x:calc(100% + 10vw);
   }
 }
+
+.records .note a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}

@@ -3,10 +3,19 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-23T21:12:33Z</updated>
+  <updated>2026-12-27T17:07:50Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/research/overview/v0.5</id>
+    <title>Study 01 · Draft overview v0.5 for discussion</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/research/#overview-v0.5"/>
+    <link rel="related" type="text/plain" title="Draft overview v0.5" href="https://nirry.net/research/overview-v0.5.txt"/>
+    <updated>2026-12-27T17:07:50Z</updated>
+    <category term="overview"/>
+    <summary>Could a team match the solo score at half the cost per verified solution? This proposed comparison would describe the tasks we tried. The methods are under revision. The published plan remains v0.2. Neither the pilot nor the main study has started.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/research/plan/v0.2</id>
     <title>The economics of collaborative intelligence · Open draft v0.2</title>

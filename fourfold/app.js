@@ -1,6 +1,5 @@
-// The spectator's view: the world (3D, or a flat map), the four minds as they think, and everything they said.
+// Replay the saved match, including the map, messages and decisions.
 import { createWorld } from './world3d.js';
-import { openResults, openSetup, openSwap } from './setup.js';
 const $ = (s) => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => {
@@ -16,7 +15,6 @@ let snap = null;
 let turns = [];
 let picked = null;
 let pickedIndex = -1; // -1 = latest
-const live = {}; // house -> { think, say }
 const nodes = {};
 let world = null;
 let worldReady = null; // settles once the 3D world is up, or has given way to the flat map
@@ -141,31 +139,23 @@ function renderHouses() {
     const h = snap.houses[seat.id];
     const st = snap.standings.find((s) => s.id === seat.id);
     const active = snap.current === seat.id && snap.status === 'running';
-    const card = document.createElement('div');
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.setAttribute('aria-pressed', String(picked === seat.id));
     card.className = `house${active ? ' active' : ''}${h.alive ? '' : ' out'}${picked === seat.id ? ' picked' : ''}`;
-    card.style.setProperty('--c', seat.color);
-    card.innerHTML = `<div class="top"><span class="name">${h.house}</span><span class="stats">${h.alive ? `${st.territories} lands · ${st.troops} troops` : 'OUT'}${snap.winner === seat.id ? ' · WINNER' : ''}</span></div>
-      <div class="model">${esc(h.label)}${active && !STATIC ? ' — thinking…' : ''}${!STATIC && h.alive && snap.status === 'running' ? `<button class="swap ghost small" title="Put a different model behind this house">⇄</button>` : ''}</div>
-      <div class="live" id="live-${seat.id}"></div>`;
-    const sw = card.querySelector('.swap');
-    if (sw) sw.onclick = (e) => (e.stopPropagation(), openSwap(seat.id));
+    card.style.setProperty('--accent', seat.color);
+    card.innerHTML = `<span class="top"><span class="name">${esc(h.house)}</span><span class="stats">${h.alive ? `${st.territories} lands · ${st.troops} troops` : 'OUT'}${snap.winner === seat.id ? ' · WINNER' : ''}</span></span>
+      <span class="model">${esc(h.label)}</span>`;
     card.onclick = () => {
       picked = seat.id;
       pickedIndex = -1;
+      const keyboard = card.matches(':focus-visible');
       renderHouses();
+      if (keyboard) box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
       renderInspect();
     };
     box.appendChild(card);
-    paintLive(seat.id);
   }
-}
-
-function paintLive(id) {
-  const box = document.getElementById(`live-${id}`);
-  if (!box || !live[id]) return;
-  const { think, say } = live[id];
-  box.innerHTML = `${think ? `<span class="think">${esc(think.slice(-1800))}</span>\n` : ''}${esc(say.slice(-2400))}`;
-  box.scrollTop = box.scrollHeight;
 }
 
 function line(e) {
@@ -270,14 +260,16 @@ function renderDiplomacy() {
   const group = says.filter((e) => Array.isArray(e.to) && e.to.length > 1).length;
   const stat = (k, v) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`;
   const statuses = list.reduce((a, p) => ((a[p.status] = (a[p.status] || 0) + 1), a), {});
-  box.innerHTML = `<div class="stats">${stat('messages', says.length)}${stat('private', priv)}${stat('group', group)}${stat('forwarded', count('forward'))}${stat('agreements', list.length)}${stat('in force', statuses.active || 0)}${stat('broken by attack', statuses.broken || 0)}${stat('gifts', count('give'))}${stat('territories handed over', count('cede'))}</div>
-    ${list.length ? '' : '<p class="dim">No agreements yet.</p>'}
+  box.innerHTML = `<div class="stats">${stat('messages', says.length)}${stat('private', priv)}${stat('group', group)}${stat('forwarded', count('forward'))}${stat('proposals', list.length)}${stat('in force', statuses.active || 0)}${stat('broken by attack', statuses.broken || 0)}${stat('gifts', count('give'))}${stat(count('cede') === 1 ? 'territory handed over' : 'territories handed over', count('cede'))}</div>
+    ${list.length ? '' : '<p class="dim">No proposals yet.</p>'}
     <ul class="pacts">${list
       .map(
-        (p) => `<li class="pact ${p.status}" data-house="${p.by}" data-round="${p.round}"><span class="pid">${p.id}</span> <span class="st">${p.status === 'active' ? 'in force' : p.status}</span> ${p.parties.map(H).join(' · ')} <span class="r">R${p.round}${p.endedRound ? `–R${p.endedRound}${p.endedBy ? ` by ${hname(p.endedBy)}` : ''}` : ''}</span><div class="terms">“${esc(p.terms)}”</div></li>`,
+        (p) => `<li><button type="button" class="pact ${p.status}" data-house="${p.by}" data-round="${p.round}"><span class="pid">${p.id}</span> <span class="st">${p.status === 'active' ? 'in force' : p.status}</span> ${p.parties.map(H).join(' · ')} <span class="r">R${p.round}${p.endedRound ? `–R${p.endedRound}${p.endedBy ? ` by ${hname(p.endedBy)}` : ''}` : ''}</span><span class="terms">“${esc(p.terms)}”</span></button></li>`,
       )
       .join('')}</ul>`;
-  box.querySelectorAll('.pact').forEach((li) => (li.onclick = () => openTurn(li.dataset.house, Number(li.dataset.round))));
+  box.querySelectorAll('.pact').forEach((button) => {
+    button.onclick = () => openTurn(button.dataset.house, Number(button.dataset.round));
+  });
 }
 
 function renderInspect() {
@@ -294,7 +286,7 @@ function renderInspect() {
   const key = `${picked} ${t.round} ${mine.length}`;
   if (box.dataset.turn === key) return;
   box.dataset.turn = key;
-  box.innerHTML = `<div class="turnnav"><button id="prev">‹</button> round ${t.round} · ${(t.ms / 1000).toFixed(1)}s${t.finish ? ` · ${t.finish}` : ''} <button id="next">›</button></div>
+  box.innerHTML = `<div class="turnnav"><button id="prev" aria-label="Previous turn">‹</button> round ${t.round} · ${(t.ms / 1000).toFixed(1)}s${t.finish ? ` · ${t.finish}` : ''} <button id="next" aria-label="Next turn">›</button></div>
     <h3>What the world did</h3><pre>${t.report.map((r) => (/refused/.test(r) ? `<span class="refused">${esc(r)}</span>` : esc(r))).join('\n') || '—'}</pre>
     <h3>Its reply</h3><pre>${esc(t.text || t.error || '(nothing)')}</pre>
     ${t.reasoning ? `<details><summary class="dim">Hidden reasoning (${t.reasoning.length} chars)</summary><pre>${esc(t.reasoning)}</pre></details>` : ''}
@@ -309,27 +301,21 @@ function renderHeader() {
   const x = snap.meta?.experiment ? `experiment · match ${snap.meta.index + 1} · ` : '';
   const rules = (snap.features || []).filter((f) => f !== 'diplomacy').join(' · ');
   $('#round').textContent = `${x}round ${Math.min(snap.round, snap.rounds)}/${snap.rounds}${rules ? ` · ${rules}` : ''}`;
-  s.textContent = STATIC ? recordStatus() : snap.status === 'over' ? 'over' : snap.paused ? 'paused' : snap.waiting ? snap.waiting : snap.running ? `${hname(snap.current)} to move` : 'stopped';
+  s.textContent = recordStatus();
   const b = $('#banner');
   b.hidden = snap.status !== 'over';
   if (snap.status === 'over') b.innerHTML = `<span style="color:${houseColor(snap.winner)}">${hname(snap.winner)}</span> wins — ${esc(snap.houses[snap.winner].label)}`;
 }
 
 function renderAll() {
-  if (!snap) {
-    $('#round').textContent = 'no match';
-    $('#status').textContent = 'set one up';
-    return;
-  }
+  if (!snap) return;
   renderHeader();
   paintMap();
   renderHouses();
   renderInspect();
 }
 
-// A published copy (on the web) has no server behind it: it opens on the saved record and can replay it.
-const STATIC = Boolean(document.querySelector('meta[name="fourfold-static"]'));
-const es = STATIC ? { close() {} } : new EventSource('/api/stream');
+// Display the saved board or advance it by one recorded turn.
 function handle(msg) {
   if (msg.snapshot) snap = msg.snapshot;
   if (msg.type === 'hello') {
@@ -343,20 +329,6 @@ function handle(msg) {
     allEvents = msg.events.slice();
     addEvents(msg.events);
     renderAll();
-    if (!snap && !STATIC) openSetup({ cancellable: false, running: () => false });
-  } else if (msg.type === 'quit') {
-    es.close();
-    $('#goodbye').hidden = false;
-  } else if (msg.type === 'reset') {
-    location.reload();
-  } else if (msg.type === 'thinking') {
-    world?.sync(snap);
-    live[msg.house] = { think: '', say: '' };
-    renderAll();
-  } else if (msg.type === 'token') {
-    const l = (live[msg.house] ||= { think: '', say: '' });
-    l[msg.kind] += msg.d;
-    paintLive(msg.house);
   } else if (msg.type === 'turn') {
     world?.play(msg.events);
     world?.sync(snap);
@@ -365,28 +337,12 @@ function handle(msg) {
     if (turns.length > 400) turns.shift();
     addEvents(msg.events);
     renderAll();
-  } else if (msg.type === 'events') {
-    world?.play(msg.events);
-    allEvents.push(...msg.events);
-    addEvents(msg.events);
-    renderAll();
-  } else if (msg.type === 'error') {
-    const l = (live[msg.house] ||= { think: '', say: '' });
-    l.say += `\n[error: ${msg.error}]`;
-    paintLive(msg.house);
-  } else {
-    renderAll();
   }
 }
-if (!STATIC) {
-  es.onmessage = (m) => handle(JSON.parse(m.data));
-  es.onerror = () => ($('#status').textContent = 'disconnected');
-} else startStatic();
 
 let record = null;
 let replaying = null; // the replay under way; showing the result, or starting again, takes its place
 async function startStatic() {
-  document.body.classList.add('static');
   $('#status').textContent = 'loading the match';
   try {
     record = await fetch('data/match.json', { cache: 'no-cache' }).then((r) => {
@@ -404,8 +360,9 @@ async function startStatic() {
   const who = record.map.seats.map((x) => record.snapshot.houses[x.id].label).join(', ');
   const intro = document.createElement('p');
   intro.className = 'intro';
-  intro.innerHTML = `<b>Four language models at one table.</b> ${esc(who)} play a game of territory and talk on one graphics card. Each is told only the rules: nobody coaches them, orders they get wrong are refused rather than fixed, and nothing makes them keep their word. Every public and private message is shown here, and you can click a house to read what it was thinking.`;
+  intro.innerHTML = `<b>When does a promise change a move?</b> In this recorded match, ${esc(who)} negotiate over territory. The game rejects illegal moves but lets players break promises. Compare the messages with the moves in <a href="#diplomacy-panel">Diplomacy</a>. This game is separate from Study 01.`;
   document.querySelector('main').before(intro);
+  $('#replay').disabled = false;
   replay();
 }
 
@@ -428,7 +385,7 @@ function applyEvent(board, e) {
   } else if (e.type === 'cede') board[e.territory].owner = e.recipient;
 }
 
-// Replays the recorded match turn by turn, through the same messages a live match sends.
+// Replay the recorded match one turn at a time.
 async function replay() {
   const run = (replaying = {});
   const stopped = () => replaying !== run;
@@ -471,15 +428,8 @@ function showResult() {
   handle({ type: 'hello', snapshot: record.snapshot, events: record.events, turns: record.turns.slice(), map: record.map });
 }
 
-const post = (p, data) =>
-  fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}) })
-    .then((r) => r.json())
-    .then((j) => (j.error && alert(j.error), j));
-$('#play').onclick = () => post('/api/play');
-$('#pause').onclick = () => post('/api/pause');
-$('#new').onclick = () => openSetup({ cancellable: true, running: () => snap && snap.status === 'running' });
-$('#experiments').onclick = () => openResults();
 $('#view-toggle').onclick = () => setView(!flat);
 $('#replay').onclick = () => record && (replaying ? showResult() : replay());
 $('#view-home').onclick = () => world?.overview();
-$('#quit').onclick = () => confirm('Stop Fourfold? The match is saved and picks up from this turn next time.') && post('/api/quit');
+
+startStatic();

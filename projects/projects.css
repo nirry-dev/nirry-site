@@ -117,3 +117,5 @@ iframe{width:100%;height:min(68dvh,680px);display:block;border:0}
 body:has(.shelf).show-tools::after{opacity:.06}
 @media(prefers-reduced-motion:no-preference){body:has(.shelf)::after{transition:opacity .28s}}
 @media(max-width:1023px){main.shell:has(.shelf)::before{inset-inline:calc(50% - 50vw)}}
+
+.hero .project-intro{max-width:48ch;margin:0 0 20px;color:#c7d1de;line-height:1.55;text-shadow:0 1px 5px #07090d}

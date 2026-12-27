@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research | Nirry Labs</title>
-<meta name="description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
+<meta name="description" content="Can a team of AI models solve as many problems for less? Explore Study 01, its published plan, an earlier database trial and a worked cost example.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Research | Nirry Labs">
-<meta property="og:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
+<meta property="og:description" content="Can a team of AI models solve as many problems for less? Explore Study 01, its published plan, an earlier database trial and a worked cost example.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirry.net/research/">
-<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta property="og:image" content="https://nirry.net/og.jpg?research">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Research | Nirry Labs">
-<meta name="twitter:description" content="When does a team of AI models outperform one model on the same budget? Read the study plan, see the earlier MiniSQL comparison and explore future work on prediction.">
-<meta name="twitter:image" content="https://nirry.net/og.jpg">
+<meta name="twitter:description" content="Can a team of AI models solve as many problems for less? Explore Study 01, its published plan, an earlier database trial and a worked cost example.">
+<meta name="twitter:image" content="https://nirry.net/og.jpg?research">
+<meta name="twitter:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +53,11 @@
 <section class="lead">
   <div>
     <h1>What does<br>teamwork <span>buy?</span></h1>
-    <p>I’m an independent researcher studying how AI models work together. My first question is whether a team of affordable models can solve more tasks than one frontier model for the same money.</p>
-    <a class="cta" href="#plan">Read the study plan ↓</a>
+    <p>Could a team of affordable AI models solve as many problems as one top model at half the cost per solution? Could one affordable model do just as well if it had time to check its work?</p>
+    <a class="cta" href="#plan">Explore Study 01 ↓</a>
   </div>
   <figure aria-labelledby="figure-title">
-    <figcaption id="figure-title">MiniSQL &nbsp; / &nbsp; Build 1029 <b>1 task · 1 pair</b></figcaption>
+    <figcaption id="figure-title">MiniSQL · Earlier trial <b>1 task · 2 runs</b></figcaption>
     <div class="plot">
       <div class="plot-title">Recorded cost <span>USD</span></div>
       <div class="bar"><b>Solo</b><div class="track"><div class="segment"></div><div class="extra"></div></div><strong>$2.93</strong></div>
@@ -65,72 +67,102 @@
       <div class="bar"><b>Solo</b><div class="track"><div class="score-bar"></div></div><strong>99.7%</strong></div>
       <div class="bar"><b>Team</b><div class="track"><div class="score-bar"></div></div><strong>99.7%</strong></div>
     </div>
-    <p>The scores tied. The extra test accounts for most of the $1.09 difference. This pair alone can’t tell us what teamwork saved.</p>
-    <div class="sources"><a href="/experiments/#minisql">Run notes ↗</a><a href="minisql.csv" download>All four runs ↓ CSV</a></div>
+    <p>Both scored 99.7%. The extra test explains most of the $1.09 gap. I can’t tell how much teamwork itself saved.</p>
+    <div class="sources"><a href="/experiments/#minisql">Build 1029 notes ↗</a><a href="minisql.csv" download>All four runs ↓ CSV</a></div>
   </figure>
 </section>
 <nav class="sections" aria-label="Research sections">
-  <a href="#plan">01 &nbsp; Study plan</a>
-  <a href="#publications">02 &nbsp; Publications</a>
-  <a href="#prediction">03 &nbsp; Prediction</a>
+  <a href="#plan">01 &nbsp; Study 01</a>
+  <a href="#publications">02 &nbsp; Versions</a>
+  <a href="#prediction">03 &nbsp; Next question</a>
   <a href="#practice">04 &nbsp; Lab practice</a>
 </nav>
 <section class="paper" id="plan">
   <div class="margin">
-    <small>01 / Study 01</small><h3>Open draft · v0.2</h3>
-    <p><time datetime="2026-12-23">23 December 2026</time><br> Not yet locked</p>
-    <div class="resources"><a href="plan.txt" download>Download plan ↓</a><a href="#publications">Versions &amp; citation ↓</a></div>
+    <small>01 / Study 01</small><h3>Draft overview · v0.5</h3>
+    <p><time datetime="2026-12-26">26 December 2026</time><br> Under review</p>
+    <div class="resources"><a href="overview-v0.5.txt" download>Download draft overview ↓</a><a href="#cost-example">Try the cost example ↓</a><a href="#publications">Versions &amp; citation ↓</a></div>
   </div>
   <div class="text">
     <h2>The economics of collaborative intelligence</h2>
-    <p class="question">If one affordable model gets the same budget to test and repair its work, what does a team add?</p>
-    <p>I haven’t frozen the software or started the Study 01 pilot or main evaluation. I’m sharing the design now so you can challenge it before I run it.</p>
-    <p>In the earlier <a href="/experiments/#minisql">MiniSQL comparison</a>, only the solo model got an extra testing step. This time I’ll give everyone the same chance to check their work. I’ll also save the affordable solo model’s first attempt so I can measure what the extra tries buy.</p>
+    <p class="question">When does it pay to give a model a teammate instead of another try?</p>
+    <p>I’m still revising this proposal. The study hasn’t been registered, and neither the pilot nor the main study has started. The latest <a href="#draft-v0.2">published plan is v0.2</a>.</p>
+    <p>In <a href="/experiments/#minisql">MiniSQL</a>, the solo model got an extra test. In a <a href="/experiments/#rehearsal-recheck">practice run</a>, reviewers found bugs our tests missed. So I want to give every setup a fair chance to repair its work and check its answer independently.</p>
+    <dl class="design" aria-label="Proposed main study">
+      <div><dt>Tasks</dt><dd>60</dd></div>
+      <div><dt>Setups</dt><dd>5</dd></div>
+      <div><dt>Repeats</dt><dd>3</dd></div>
+      <div><dt>Planned runs</dt><dd>900</dd></div>
+    </dl>
     <h3>Five ways to tackle the same task</h3>
     <dl class="arms">
-      <div><dt>A</dt><dd><strong>Frontier solo</strong>One frontier model builds, tests and repairs its work.</dd></div>
-      <div><dt>B</dt><dd><strong>Affordable solo</strong>One copy of the team’s builder works alone. I’ll save the files, cost and time after its first check (B₁) and at the end (B*). If the first check passes, the two snapshots are identical.</dd></div>
-      <div><dt>C</dt><dd><strong>Team with written handoffs</strong>Copies of B’s model divide the work, pass written explanations and describe failed checks. A separate reviewer runs checks.</dd></div>
-      <div><dt>D</dt><dd><strong>Team with symbolic handoffs</strong>Keep C’s team, timing rules and repair opportunities. Change only the handoff and repair messages to structured records of the work and any failures, without narrative.</dd></div>
-      <div><dt>E</dt><dd><strong>Reviewer from another family</strong>Keep D’s setup. Swap only the reviewer for a model from another provider family at the same or a lower list-price tier.</dd></div>
+      <div><dt>A</dt><dd><strong>Frontier solo</strong>One high-end model builds, tests and repairs its work.</dd></div>
+      <div><dt>B</dt><dd><strong>Affordable solo</strong>The builder works alone. I’ll save its first checked answer (B₁) and its final one (B*). They come from the same run, so I’ll count the cost once.</dd></div>
+      <div><dt>C</dt><dd><strong>Team with written handoffs</strong>Copies of B’s model divide the work and leave notes for each other. Another copy runs checks and reports what failed.</dd></div>
+      <div><dt>D</dt><dd><strong>Team with structured handoffs</strong>The team still shares code. Lists of changes and failed checks replace the written explanations.</dd></div>
+      <div><dt>E</dt><dd><strong>Reviewer from another family</strong>Only the reviewer changes. A model from a different family runs the checks. Its price per token, a small piece of text, is the same or lower.</dd></div>
     </dl>
-    <p>Each run gets the same starting files, tools, public checks and limits for that task. A team shares one dollar cap across all its members. The clock keeps running through reviews and retries. Risk estimates stay passive.</p>
-    <h3>What counts as a win?</h3>
-    <p>A submission has to arrive within both limits and pass independent hidden checks. Timeouts, missing work, unresolved holds, truncated final answers and budget stops count as failures. I’ll keep the costs of failed attempts in the totals.</p>
+    <p>Each setup gets the same task, files, tools and public checks. The whole team shares the time and budget one model gets alone. The clock keeps running through reviews, retries and waiting.</p>
+    <h3>What counts as a solution?</h3>
+    <p>The work must arrive within both limits and pass independent checks that the models never see. A reviewer’s approval alone earns no credit. If the grading software fails, I need to resolve that before I can score the answer.</p>
+    <h3>Four comparisons</h3>
     <dl class="pairs" aria-label="Four primary comparisons of verified completion">
       <div><dt>E − A</dt><dd>Can the team beat a frontier model?</dd></div>
       <div><dt>C − B*</dt><dd>Does teamwork beat solo repair with the same model?</dd></div>
-      <div><dt>D − C</dt><dd>Does changing the handoff channel help?</dd></div>
-      <div><dt>E − D</dt><dd>Does switching the reviewer help?</dd></div>
+      <div><dt>D − C</dt><dd>Does it help to pass a list of changes instead of written notes?</dd></div>
+      <div><dt>E − D</dt><dd>Does this particular change of reviewer help?</dd></div>
     </dl>
-    <p>I’ll average the repeats for each task, then give each task the same weight. All four comparisons use the difference in verified completion rates. The question of <em>where</em> teamwork helps most comes second.</p>
+    <p>Each comparison asks how often a setup finishes correctly. A win for E over A alone can’t tell me whether teamwork helped. That’s why I’m also comparing the same affordable model with and without teammates.</p>
+    <h3 id="cost-example">Would a tie count?</h3>
+    <p>For the price question, yes. The goal is for team E to solve at least as many tasks as model A at half the cost per verified solution or less. A tie on these tasks wouldn’t prove the two are equally capable on other jobs.</p>
+    <figure class="example" aria-labelledby="example-label">
+      <figcaption id="example-label">Illustration only <b>10 attempts each</b></figcaption>
+      <div class="example-body">
+        <table>
+          <caption>These figures are made up. Each bill includes failed attempts.</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Solved</th><th scope="col">Spent</th><th scope="col">Per solution</th></tr></thead>
+          <tbody><tr><th scope="row">Solo</th><td>6</td><td>$12</td><td>$2.00</td></tr>
+          <tr><th scope="row">Team</th><td id="solved">6</td><td id="spent">$6</td><td id="unit">$1.00</td></tr></tbody>
+        </table>
+        <div class="adjust" hidden>
+          <div><label for="wins">Team solved</label><input type="range" id="wins" min="0" max="10" step="1" value="6"><output for="wins" aria-live="off">6</output></div>
+          <div><label for="bill">Team spent</label><input type="range" id="bill" min="1" max="18" step="1" value="6"><output for="bill" aria-live="off">$6</output></div>
+        </div>
+        <p class="verdict" aria-live="polite" aria-atomic="true">Both solved six. At $1.00 per solution, the team met the half-price goal in this example.</p>
+      </div>
+    </figure>
+    <p>For each setup I’ll divide the cost of <strong>all attempts</strong> by the number of verified solutions. If nothing passes, I’ll show the spend and zero successes. There’s no price per solution to report.</p>
     <details class="method">
-      <summary>Task selection and run order</summary>
-      <p>I’m proposing 15 tasks each for multi-component construction, sequential refactoring, bug finding and repair, and reconciling several specifications. Sequential work is the negative control because one step depends on the previous one.</p>
-      <p>I’ll aim for 30%–75% solo completion on separate calibration examples. All 60 locked tasks stay in the analysis regardless of the solo score. Within each task and repeat, the five conditions run in a seeded random order. If a pinned model changes or disappears, I’ll halt, report the incomplete study and preserve every assignment and charge. Complete blocks alone can only support a sensitivity check.</p>
+      <summary>Which tasks will we compare?</summary>
+      <p>Fifteen tasks in each group will cover building several connected parts, changing code in a fixed sequence, repairing bugs and combining rules from different documents. I expect less room for teamwork when one step depends on the last.</p>
+      <p>I’ll keep every assigned task, even if it turns out to be much easier or harder than I expected. If collection stops, I’ll separate finished work, partial attempts and jobs that never started. A partial sample won’t stand in for the planned study.</p>
     </details>
     <details class="method">
-      <summary>Uncertainty and the four decisions</summary>
-      <p>I’ll use two-sided paired tests of mean differences within a stratified design. Holm–Bonferroni controls the chance of a false positive across the four tests at 5% under the test assumptions. I’ll estimate precision separately with 10,000 resamples of whole tasks within categories and unadjusted 95% BCa intervals.</p>
-      <p>I’ll also compare the teamwork gain on sequential tasks with the other three groups, measure B* − B₁ and examine errors that reviewers accepted. These secondary checks can help explain a result. <a href="plan.txt">Sections 4 and 5 of the plan</a> give the decision rules and limitations.</p>
+      <summary>What could 60 tasks tell us?</summary>
+      <p>Each task gets three tries per setup. I’ll average those tries and compare the setups on the same task, giving every task equal weight. That leaves 60 task comparisons for each question, even though the plan calls for 900 runs.</p>
+      <p>Sixty tasks may leave a small advantage unresolved. I’ll show the size and direction of each gap and how uncertain it is. The method for assessing all four comparisons together is under review. Failing to detect a difference won’t establish a tie.</p>
     </details>
     <details class="method">
-      <summary>Costs and spending limits</summary>
-      <p>I’ll divide all attempts’ costs at fixed list prices by verified completions. If none pass, I’ll show the spend and zero successes. I’ll report actual bills separately, along with the peak amount reserved for pending requests. I’ll keep reasoning settings and output limits fixed. If the next request could exceed the remaining budget, the run stops before I send it.</p>
-      <p>At an average of $0.50–$0.95 per run, 900 runs would cost $450–$855. At $0.80–$1.50, they would cost $720–$1,350. Those examples exclude the pilot and local computing costs.</p>
+      <summary>What goes on the bill?</summary>
+      <p>I’ll value work at a common set of list prices, including reviews, repeat requests and failures. I’ll show actual charges, credits and local computing separately. If a charge is missing, the known amount is a subtotal and the price comparison stays open.</p>
     </details>
-    <div class="pending"><strong>Before I lock the study</strong><p>The target is 60 tasks × 5 conditions × 3 repeats, or 900 runs. After freezing the software, I’ll need separate approval for a five-task pilot (25 runs) to check costs and reservations. I’ll set the final sample, model versions and caps before registration. The pilot, <a href="/experiments/">earlier experiments</a> and private exploratory work stay outside the study.</p></div>
-    <p><a href="plan.txt">Read the full plan ↗</a> &nbsp; · &nbsp; <a href="/contact/">Suggest a change ↗</a></p>
+    <div class="pending"><strong>Before the main study</strong><p>I still need to revise the methods and decide which version of the software to use. A separate pilot would try five tasks once per setup. Those 25 runs will stay out of the main results. I plan to register the rules before collecting the main sample.</p></div>
+    <p><a href="/journey/#p21">How the price question came up ↗</a> &nbsp; · &nbsp; <a href="/contact/#feedback">Challenge the design ↗</a></p>
     <p class="reading">Related work &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2512.08296">Kim et al., Towards a Science of Scaling Agent Systems ↗</a></p>
   </div>
 </section>
 <section class="paper" id="publications">
-  <div class="margin"><small>02 / Publications</small><h3>Study 01</h3><p>Nirry · Nirry Labs</p><a href="feed.xml">Updates via Atom ↗</a></div>
+  <div class="margin"><small>02 / Versions</small><h3>Study 01</h3><p>Nirry · Nirry Labs</p><a href="feed.xml">Updates via Atom ↗</a></div>
   <div class="text">
     <h2>Study records</h2>
-    <p>Study 01 is open for comment. The pilot and main evaluation haven’t started. You can cite a specific draft now. I’ll keep each version here so you can see what changed before the first main run.</p>
+    <p>The overview explains what I’m considering. If you cite the published plan, use the dated version below. Neither document is a registration or a report of results.</p>
+    <article class="record" id="overview-v0.5">
+      <header><h3>Draft overview · v0.5</h3><small>Under review</small></header>
+      <p><a href="overview-v0.5.txt">Read the overview ↗</a> &nbsp; · &nbsp; <time datetime="2026-12-26">26 December 2026</time></p>
+      <p>The draft adds a price question. Could a team solve at least as many tasks as the top model at half the cost per solution? It also explains why I’d keep a broken test separate from a wrong answer.</p>
+    </article>
     <article class="record" id="draft-v0.2">
-      <header><h3>Study plan</h3><small>Open draft</small></header>
+      <header><h3>Published plan · v0.2</h3><small>Open draft</small></header>
       <p><a href="plan-v0.2.txt">v0.2 ↗</a> &nbsp; · &nbsp; <time datetime="2026-12-23">23 December 2026</time></p>
       <p>Five conditions, a solo repair checkpoint and four primary comparisons.</p>
       <details class="cite">
@@ -174,10 +206,10 @@
   <div class="margin"><small>03 / Next question</small><h3>Exploratory</h3></div>
   <div class="text">
     <h2>Can a team see trouble coming?</h2>
-    <p>A worker reports a successful check. The next model still can’t use the file. Could we have predicted that failure before asking another model to continue?</p>
-    <p>A joint-embedding predictive architecture (JEPA) learns to predict a representation of a target from context. <a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> explored this idea with images. A recent preprint, <a href="https://arxiv.org/abs/2612.35332">Language-Reasoning JEPA</a>, studies prediction for planning over language.</p>
-    <p>Nirry currently passes explicit records between workers. I’d like to test a learned predictor separately. Given only information available at the handoff, could it predict the next worker’s progress better than a simple rule based on the last check?</p>
-    <p>I’d start with held-out tasks, score missed failures and false alarms, and keep the predictions invisible to the team. Changing a live run would require a second experiment.</p>
+    <p>Imagine one model reports that its checks passed. The next model still can’t use the file. Was there an earlier clue that the work would stall?</p>
+    <p>In <a href="/experiments/#rehearsal-recheck">one rehearsal</a>, two reviewers found problems. The next model heard that something was wrong but didn’t get the example that exposed it. Neither team changed the code.</p>
+    <p>I’d like to test whether the record of a job so far predicts a failure better than its last check alone. I’d keep the prediction hidden from the team and count both false alarms and missed failures. Whether showing the team a warning helps is a separate question.</p>
+    <p><a href="/test-kit/#missing-example">Try passing on a better bug report ↗</a></p>
     <h3>A local sandbox in Lype and Orea</h3>
     <p>While Study 01 stays focused on matched-budget coding teams, I’ve started exploring latent world models locally on a single graphics card using <a href="/projects/#lype">Lype</a> and <a href="/projects/#orea">Orea</a>—two persistent minds with 2,411 saved turns, 3D towns and 102 night-sealed letters between them. Offline replays showed that active correspondence sustained a far richer state space than solitary life, and caught both a small-batch collapse failure and a 3D camera mismatch before any live trial (<a href="/experiments/#lype-jepa">see the offline notes ↗</a>).</p>
     <p>I’m now running local exploratory experiments with small groups of co-resident minds sharing that card at $0 in cloud spend. Any live conditions, intervention rules and evaluation checks that could become part of a future study stay private until a separate study plan is ready to register.</p>
@@ -187,10 +219,10 @@
   <div class="margin"><small>04 / Lab practice</small><h3>Independent research</h3></div>
   <div class="text">
     <h2>What I share</h2>
-    <p>I run Nirry Labs independently, without an institutional affiliation. My long-term goal is to make capable, collaborative artificial intelligence more accessible to everyone.</p>
+    <p>I run Nirry Labs independently. I want people with limited budgets to know when a second model is worth paying for and when one will do.</p>
     <p>I use AI assistants to help develop software, propose experiments and check analyses. I’m responsible for the work and any corrections.</p>
-    <p>For each study I publish the question, methods, costs, limitations and results, including failed runs. I label <a href="/experiments/">model experiments and instrument checks</a> separately. Private exploratory runs stay outside the formal study sample. For the paper I’ll document model versions, credits or outside support used, and any gaps in the records.</p>
-    <p>The research software, raw conversations and unreleased evaluation materials stay private. The <a href="/test-kit/">Test Kit</a> offers smaller public examples. They illustrate the questions without exposing hidden checks.</p>
+    <p>I publish <a href="/experiments/">early experiments and checks on my software</a> separately from formal studies. For Study 01 I’ll report the methods, model versions, costs, support received and limits of the evidence. I’ll include failed attempts, solo wins, ties and inconclusive comparisons.</p>
+    <p>Nirry is my private research software. I keep the original conversations, evaluation files and hidden checks private. You can try smaller examples in the <a href="/test-kit/">Test Kit</a>.</p>
     <h3>Work with me</h3>
     <p>I welcome independent replications, critiques of the plan and proposals for funded evaluations. For corrections, please include the study and the result you want me to check.</p>
     <a class="cta" href="/contact/">Contact Nirry Labs →</a>
@@ -198,4 +230,5 @@
 </section>
 </main>
 <footer class="wrap"><a class="site-logo" href="/" aria-label="Nirry Labs — home"><span><img src="/art/nirry-mark.svg" width="11" height="11" alt="N">irry</span> <span>Labs</span></a><a href="/journey/">Journey</a><a href="feed.xml">Atom feed ↗</a><a class="lab-social" href="https://x.com/nirrylabs" rel="me noopener" target="_blank" aria-label="@nirrylabs on X">@nirrylabs</a></footer>
+<script src="example.js"></script>
 </body></html>

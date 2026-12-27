@@ -103,3 +103,40 @@ figcaption b,.sources a,.margin a,.text a:not(.cta) {color:var(--teal)}
   .paper dd {font-size:16px}
   .record header h3 {font-size:12px}
 }
+
+/* Study size and a small, independent cost illustration. */
+.paper .design {display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0;border-block:1px solid var(--rule)}
+.design div {display:flex;flex-direction:column-reverse;gap:3px;padding:16px 0}
+.design dt,.example caption,.example thead {font:500 12px/1.5 var(--mono);color:var(--dim)}
+.paper .design dd {font:600 30px/1.15 Archivo,system-ui,sans-serif;color:var(--ink)}
+.paper .design div:last-child dd,.example tbody tr:last-child,.example b {color:var(--teal)}
+.example {margin:24px 0;overflow:hidden}
+.example figcaption {padding:16px 22px;flex-wrap:wrap}
+.example-body {padding:18px 22px 0}
+.example table {border-collapse:collapse;width:100%;font:500 16px/1.4 var(--mono);color:var(--ink);text-align:right}
+.example caption {text-align:left;padding:0 0 14px;letter-spacing:0}
+.example th,.example td {min-width:0;white-space:normal}
+.example th {font-weight:500}
+.example th:first-child {text-align:left}
+.example td,.example th {padding:8px 4px;border-bottom:1px solid var(--rule)}
+.adjust {padding:14px 0 6px}
+.adjust > div {display:grid;align-items:center;grid-template-columns:12ch 1fr 3ch;gap:14px;min-height:44px}
+.adjust input {width:100%;margin:0;min-width:0;height:36px;cursor:pointer;accent-color:var(--teal)}
+.adjust output {text-align:right;color:var(--ink)}
+.text .example .verdict {margin:8px 0 0;color:var(--ink);font:400 17px/1.45 "IBM Plex Sans",system-ui,sans-serif;min-height:4.6em;padding:12px 0 18px;border-top:1px solid var(--rule)}
+@media(max-width:540px){
+  .paper .design {grid-template-columns:repeat(2,1fr)}
+  .design div {padding:11px 0}
+  .example-body,.example figcaption {padding:14px 12px 0}
+  .example figcaption {padding-bottom:12px}
+  .example table {font-size:14px}
+  .example thead,.example figcaption {font-size:11px}
+  .adjust > div {font-size:12px;gap:6px}
+  .example table {table-layout:fixed}
+  .example th:first-child {width:19%}
+  .example th:last-child {width:36%}
+  .example thead th {font-size:11px}
+  .lead figcaption {font-size:11px;letter-spacing:.04em;flex-wrap:wrap;gap:4px 10px}
+  .sources {flex-wrap:wrap;gap:6px 12px}
+  .text .example .verdict {font-size:16px;min-height:6em}
+}

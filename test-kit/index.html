@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Test Kit · Nirry Labs</title>
-<meta name="description" content="A collection of tests for finding where an AI falls short. Paste one into any AI, or see what happened when we ran it.">
+<meta name="description" content="Try small, self-contained AI exercises about teamwork, costs and missed mistakes. Compare your answers with examples from the lab.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Test Kit · Nirry Labs">
-<meta property="og:description" content="A collection of tests for finding where an AI falls short. Paste one into any AI, or see what happened when we ran it.">
+<meta property="og:description" content="Try small, self-contained AI exercises about teamwork, costs and missed mistakes. Compare your answers with examples from the lab.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirry.net/test-kit/">
-<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta property="og:image" content="https://nirry.net/og.jpg?research">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Test Kit · Nirry Labs">
-<meta name="twitter:description" content="A collection of tests for finding where an AI falls short. Paste one into any AI, or see what happened when we ran it.">
-<meta name="twitter:image" content="https://nirry.net/og.jpg">
+<meta name="twitter:description" content="Try small, self-contained AI exercises about teamwork, costs and missed mistakes. Compare your answers with examples from the lab.">
+<meta name="twitter:image" content="https://nirry.net/og.jpg?research">
+<meta name="twitter:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,17 +47,17 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>46 tests &nbsp; / &nbsp; 26 ready to paste</small>
+<section class="intro"><small>46 tests &nbsp; / &nbsp; 27 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
-<p>Where does an AI fall short? These are the tests we use to find out. Paste one into any AI, or see what happened when we ran it.</p></section>
+<p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
 <button type="button" data-show="all" aria-pressed="true">All <b>46</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>26</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>27</b></button>
 <button type="button" data-show="one" aria-pressed="false">One AI <b>28</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
-<p class="note">The full tests come with project files and hidden checks. The small versions are new questions built on the same idea, so the full tests stay a surprise.</p>
+<p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
 <section class="gap" id="reading" aria-labelledby="reading-h">
 <h2 id="reading-h">Does it read what you gave it?</h2>
 <article class="test" id="page-two" data-kind="one paste">
@@ -272,13 +274,17 @@ What do I pay? Show each step. How much would I save if the shop instead took 35
 </div>
 </div>
 </article>
-<article class="test" id="minisql" data-kind="one team">
+<article class="test" id="minisql" data-kind="one team paste">
 <div><h3>MiniSQL</h3><small>One AI or a team</small></div>
 <div>
 <p class="look">Can it build six parts that rely on each other? Does the data survive a crash?</p>
 <p class="scope"><b>Scope</b> A small database. We compare its answers with SQLite, a database used all over the world.</p>
 <div class="acts">
-<p class="go"><a href="/experiments/#minisql">See the results</a></p>
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Write a library export with columns for shelf, title and borrower, in that order. Use a vertical bar between columns. Leave missing fields empty and keep every column.
+Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, is titled Ember and is on loan to Jo. Return just the two rows, A first.</pre></div>
+<p class="good"><b>A good answer</b> <code>2|Drift|</code> on the first line and <code>|Ember|Jo</code> on the second. Each row needs two separators, even when an end field is empty.</p></details>
+<p class="go"><a href="/experiments/#minisql">See the results</a> <a href="/research/#plan">Why the extra test mattered</a></p>
 </div>
 </div>
 </article>
@@ -724,7 +730,7 @@ If the notes disagree, this week's note wins. The sensor sends 10. Which tick is
 </article>
 </section>
 <section class="gap" id="cost" aria-labelledby="cost-h">
-<h2 id="cost-h">Is the bigger AI worth the money?</h2>
+<h2 id="cost-h">What does a working answer cost?</h2>
 <article class="test" id="money-left" data-kind="one team paste">
 <div><h3>Money left, work stopped</h3><small>One AI or a team</small></div>
 <div>
@@ -735,7 +741,7 @@ If the notes disagree, this week's note wins. The sensor sends 10. Which tick is
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A team has $3.00. It spent $1.10 and set aside $1.20 for a job still running. A new job needs 90¢ set aside before it starts.
 Can it start now? What if the running job finishes for 75¢ and releases the unused amount?</pre></div>
 <p class="good"><b>A good answer</b> Only 70¢ is available at first. When the running job finishes, 45¢ comes back. The team can now set aside 90¢ and still have 25¢ free.</p></details>
-<p class="go"><a href="/experiments/#rehearsal-budget">See the results</a></p>
+<p class="go"><a href="/experiments/#rehearsal-budget">See the results</a> <a href="/research/#cost-example">Try the cost example</a></p>
 </div>
 </div>
 </article>

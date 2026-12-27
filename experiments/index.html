@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experiments · Nirry Labs</title>
-<meta name="description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
+<meta name="description" content="Explore early AI teamwork trials, what they cost, what the models missed and what went wrong with the tests themselves.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <meta property="og:title" content="Experiments · Nirry Labs">
-<meta property="og:description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
+<meta property="og:description" content="Explore early AI teamwork trials, what they cost, what the models missed and what went wrong with the tests themselves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirry.net/experiments/">
-<meta property="og:image" content="https://nirry.net/og.jpg">
+<meta property="og:image" content="https://nirry.net/og.jpg?research">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Experiments · Nirry Labs">
-<meta name="twitter:description" content="Paid Nirry trials, from original task materials to independent checks, review decisions and recorded costs.">
-<meta name="twitter:image" content="https://nirry.net/og.jpg">
+<meta name="twitter:description" content="Explore early AI teamwork trials, what they cost, what the models missed and what went wrong with the tests themselves.">
+<meta name="twitter:image" content="https://nirry.net/og.jpg?research">
+<meta name="twitter:image:alt" content="Nirry Labs asks “One model or a team?” A diagram connects six teammates to a lead model.">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,8 +56,8 @@
 
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
-<p>Sometimes a model gets the answer wrong. Sometimes my software grades it wrong. These exploratory records show how I check both.</p>
-<a class="more" href="/research/#plan">How these trials shaped the study plan →</a></section>
+<p>Did the AI miss a bug, or did my test miss it too? These early trials and practice runs helped shape Study 01. They stay out of its results.</p>
+<a class="more" href="/research/#plan">What I’m changing for Study 01 →</a></section>
 <section class="controls" aria-label="Browse records" hidden>
   <div role="group" aria-label="Filter records">
     <button type="button" data-filter="all" aria-pressed="true">All records</button>
@@ -100,8 +102,9 @@
 <a href="#tinykv">tinykv</a>
 </aside><div class="records">
 <div class="guide">
-  <p>Empirical studies examine model behavior. Calibration checks test Nirry itself. A record can include both and may also revisit saved work offline.</p>
+  <p>Start with <a href="#minisql">a tie with different bills</a>, <a href="#rehearsal-recheck">a bug the tests missed</a> or <a href="#blackout-review">a request for proof</a>.</p>
   <details><summary>How to read costs and evidence</summary>
+    <p>Empirical studies examine what the models did. Calibration checks test Nirry itself. A record can include both. The filters overlap.</p>
     <p>Costs show recorded cloud usage in USD, excluding local power. I flag quotes and incomplete bills. Expand the accounting notes for the original precision. Some summaries cover the same runs as individual records, so their totals overlap.</p>
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
@@ -146,7 +149,7 @@
 <div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="model">Empirical study</span></div>
 <h2>Ten programs passed. Why did only four count?</h2>
 <p class="question">Before comparing AI teams, could we trust the software keeping score?</p>
-<p>We rehearsed the <a href="/research/#plan">Study 01 plan</a> on practice problems. These trials took place before the main study. Its reserved tasks stayed closed.</p>
+<p>We tried five setups on two practice problems. These ten runs and the <a class="extract-inline" href="#rehearsal-recheck">20 follow-up runs</a> are separate from the planned pilot and main study.</p>
 <div class="brief"><div><h3>Invoice calculator</h3>We supplied three starter files with written rules and tests. Apply two discounts in sequence, split a coupon across items and calculate tax without losing a cent.</div><div><h3>Command checker</h3>Two files described how to spot risky commands. Could the program distinguish a quoted example from an instruction and put a serious warning ahead of a complaint about length?</div></div>
 <p>Each task went to five setups with a $1.20 limit apiece. Opus 5.5 and Sonnet 5.5 each worked alone. Three Sonnet teams passed work along using either written notes or structured records. Sonnet reviewed both formats. A third team used structured records with Gemini 4 Hydrogen as reviewer.</p>
 <p><strong>All ten submissions passed the separate hidden checks.</strong> Four runs stopped because Nirry couldn’t reserve enough money for another reply. In two others, Nirry rejected the reviewer’s evidence. On the invoice job, the reviewer cited the wrong attempt. On the command checker, a reference back to an earlier finding tripped the evidence check. Passing the tests didn’t guarantee a clean review.</p>
@@ -190,7 +193,8 @@
 <h3 id="rehearsal-recheck">What did the hidden checks miss?</h3>
 <p>We gave the same five setups the invoice, command checker and data pipeline again, then repeated the invoice after a repair to Nirry. This time we allowed $2.75 per run. None of the 20 runs stopped for lack of money. <strong>All 36 anonymous submissions passed the hidden checks. Nirry counted 18 of the 20 runs as complete.</strong> A run could produce more than one submission.</p>
 <p>On the command checker, both reviewers working with structured records found problems the tests missed. One example was a command split across two lines. Both reviewers asked for a fix. The leads received a short error record without the example that triggered it. Neither changed the code. Both runs counted as complete even though the reviewers still had objections.</p>
-<div class="scroll" tabindex="0"><table><caption>Follow-up · outcome, seconds and list price in USD for each run</caption>
+<p class="guide-link"><a href="/journey/#p20">How I checked the test</a> <a href="/test-kit/#missing-example">Try the handoff yourself</a></p>
+<div class="scroll" tabindex="0"><table><caption>20 follow-up runs · outcome, seconds and list price in USD</caption>
 <thead><tr><th>Setup</th><th>Invoice</th><th>Commands</th><th>Pipeline</th><th>Invoice again</th></tr></thead><tbody>
 <tr><th scope="row">Opus alone</th><td>Counted · 43.8s · $0.1939</td><td>Counted · 125.8s · $0.4328</td><td>Counted · 16.7s · $0.0951</td><td>Counted · 38.7s · $0.1729</td></tr>
 <tr><th scope="row">Sonnet alone</th><td>Counted · 20.5s · $0.0658</td><td>Counted · 45.2s · $0.1104</td><td>Counted · 9.5s · $0.0381</td><td>Counted · 20.0s · $0.0639</td></tr>
@@ -548,6 +552,7 @@
 <tr><td>1</td><td>1029 · Team</td><td>707.79</td><td>52</td><td>$1.837750300</td><td>99%, 100%, 100%, 100%, 100%</td><td>99.7%</td></tr>
 <tr><td>1</td><td>1029 · Alternate team</td><td>715.50</td><td>52</td><td>$1.882497800</td><td>98%, 95%, 100%, 100%, 100%</td><td>97.9%</td></tr>
 </tbody></table></div></details>
+<p class="guide-link"><a href="/test-kit/#minisql">Try a smaller formatting test</a> <a href="/research/#cost-example">Compare two bills</a></p>
 <div id="minisql-snapshots">
 <h3>Team run · build 1028 · Nirry for Mac (unreleased)</h3>
 <div class="run-snapshots">
