@@ -110,3 +110,64 @@ footer.log-footer {align-items:center}
   footer.log-footer {font-size:10px;letter-spacing:.04em;grid-template-columns:minmax(0,1fr) auto}
   .log-footer > span {max-width:21ch;line-height:1.6}
 }
+
+/* The world switch lives beside the viewer's recording status, above its own tabs. */
+.world-switch {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  padding:3px;
+  border:1px solid #363344;
+  border-radius:999px;
+  background:#101117;
+  flex:none;
+}
+.world-switch a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:82px;
+  min-height:32px;
+  padding:2px 12px 0;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#bbb9c7;
+  font:500 18px/1 var(--serif);
+  letter-spacing:.01em;
+  text-decoration:none;
+}
+.world-switch .brand-name {font:inherit}
+.world-switch a[aria-current] {
+  background:#28253a;
+  border-color:#5e527d;
+  color:#f4f0ff;
+}
+.world-switch .brand-dot,.world-switch a:not([aria-current])::before {
+  width:10px;
+  height:10px;
+  margin-top:-2px;
+  border-radius:50%;
+}
+.world-switch a:not([aria-current])::before {
+  content:"";
+  box-sizing:border-box;
+  border:1px solid #817c98;
+}
+.world-switch a:not([aria-current]):hover {background:#22222e;color:#fff}
+.world-switch a:focus-visible {outline:2px solid #55e5cf;outline-offset:1px}
+.world-switch + #brand-version {
+  padding:0;
+  border:0;
+  color:#aaa1c3;
+  font-weight:400;
+}
+.world-switch ~ .status {flex:1 1 0;min-width:8px;max-width:260px;justify-content:flex-end}
+.world-switch ~ .tabs #pal-tab::before {content:"Mail with "}
+/* The viewer applies the incoming camera after the scene loads. An earlier tap would be lost. */
+html:not(.embed) .place.walking:has(#place-inspect:empty) :is(.walk-lens,.walk-mini) {visibility:hidden}
+@media(max-width:640px) {
+  .site-header ~ .top:has(.world-switch) {column-gap:9px}
+  .world-switch a {min-width:68px;min-height:36px;gap:6px;padding-inline:7px;font-size:17px}
+  .world-switch + #brand-version {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
