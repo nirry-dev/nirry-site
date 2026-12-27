@@ -1,9 +1,9 @@
 // The viewer: what it is doing right now, its whole journey, who it has become, and the letter box.
-import { createAtlas } from './atlas.js?v=20261227175556';
-import { verifyChain } from './lib/seal.js?v=20261227175556';
-import { cleanSvg } from './lib/svgclean.js?v=20261227175556';
-import { createPresence, moodColor } from './presence.js?v=20261227175556';
-import { createWalk } from './world.js?v=20261227175556';
+import { createAtlas } from './atlas.js?v=20261227190706';
+import { verifyChain } from './lib/seal.js?v=20261227190706';
+import { cleanSvg } from './lib/svgclean.js?v=20261227190706';
+import { createPresence, moodColor } from './presence.js?v=20261227190706';
+import { createWalk } from './world.js?v=20261227190706';
 
 // ---------- tiny DOM helpers ----------
 
@@ -2109,8 +2109,14 @@ async function renderStill(current) {
     return;
   }
   await app.walk.show(app.world, walkLook());
-  app.walk.lens('above');
-  app.walk.frame();
+  const inspectId = app.params.get('inspect');
+  const angle = app.params.get('angle');
+  if ((inspectId || angle) && app.walk.inspect) {
+    app.walk.inspect(inspectId, angle || 'iso_ne');
+  } else {
+    app.walk.lens('above');
+    app.walk.frame();
+  }
   await app.walk.ready();
   document.documentElement.dataset.still = 'ready';
 }
