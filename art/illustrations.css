@@ -123,8 +123,16 @@
     opacity:.74;
   }
   .hero .latest {padding-left:20px}
-  .opening {align-items:start;padding-block:clamp(68px,10vh,126px) 60px}
-  .welcome {margin-top:max(134px,28vh)}
+  /* Reserve the right side for the portrait. The text and TinyKV share one row. */
+  .opening {max-width:67vw}
+  body:has(.opening)::after {
+    --portrait:min(110vh,56vw);
+    background-size:auto var(--portrait);
+    background-position:calc(100% + var(--portrait) * .3) top;
+    mask-image:linear-gradient(to left,black calc(var(--portrait) * .46),transparent calc(var(--portrait) * .7)),
+               linear-gradient(black calc(var(--portrait) * .75),transparent var(--portrait));
+    mask-composite:intersect;
+  }
   .welcome .instrument {background:rgba(8,14,21,.75);backdrop-filter:blur(5px)}
   main > .intro p {width:56%}
   body:has(.archive)::after {
@@ -163,25 +171,22 @@
   main:has(.opening)::before {top:calc(38vh + 418px)}
   /* Frame the glasses and hands above the first row of panels. */
   @media (max-width:1799px), (max-aspect-ratio: 17/10) {
-    body:has(.opening,.archive,.shelf)::after {
+    body:has(.archive,.shelf)::after {
       mask-image:linear-gradient(to right, transparent max(37%,100% - 78vh), #000 max(68%,100% - 60vh)),linear-gradient(black 72%,transparent 91%);
       mask-composite:intersect;
       background-size:auto 96vh;
       background-position-y:-5vh;
     }
-    .welcome {margin-top:max(134px,32vh)}
     main > .intro {min-height:51vh}
     main:has(.archive)::before {top:calc(51vh - 95px)}
   }
   @media (min-width:1800px) and (min-aspect-ratio: 17/10) {
-    body:has(.opening)::after {background-position-x:calc(100% + 21vh)}
     main > .intro {min-height:47vh}
     main:has(.archive)::before {top:calc(47vh - 90px)}
-    .welcome {margin-top:16vh}
     main:has(.opening)::before {top:calc(26vh + 418px)}
   }
   @media (max-aspect-ratio: 7/5) {
-    body:has(.opening, .archive, .latest, .shelf)::after {
+    body:has(.archive, .latest, .shelf)::after {
       background-size:auto 105vh;
       background-position:calc(100% + 65vh - 30vw) top;
     }

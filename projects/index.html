@@ -300,11 +300,6 @@
   <p hidden>No matching projects or pages.</p>
 </dialog>
 <script>
-const toolsBanner = document.querySelector("#tools");
-new IntersectionObserver(([entry]) => {
-  document.body.classList.toggle("show-tools", entry.isIntersecting);
-}).observe(toolsBanner);
-
 const clock = document.querySelector('#clock');
 function updateClock() {
   clock.textContent = 'ONLINE ' + new Date().toISOString().slice(11,19) + ' UTC';

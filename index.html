@@ -60,11 +60,16 @@ if (["net", "scan", "prog", "reticle", "cmdHint", "clock", "research", "iterant"
 <div class="welcome"><div class="instrument">
 <div class="strip"><a href="/experiments/#tinykv">tinykv &nbsp; / &nbsp; 1 earlier run ↗</a> <b>$5.93</b></div>
 <div class="map" role="group" aria-label="Select a role from the tinykv run">
-<svg viewBox="0 0 500 340" aria-hidden="true">
+<!-- Keep the rings circular while the links follow the percentage-positioned buttons. -->
+<svg viewBox="70 -10 360 360" aria-hidden="true">
 <defs><radialGradient id="halo"><stop stop-color="#2fe6d0" stop-opacity=".17"/><stop offset="1" stop-color="#2fe6d0" stop-opacity="0"/></radialGradient></defs>
 <circle cx="250" cy="170" r="168" fill="url(#halo)"/>
 <g stroke="#34606b" stroke-width=".8" fill="none">
 <circle cx="250" cy="170" r="152" stroke-dasharray="1 6"/><circle cx="250" cy="170" r="122"/><circle cx="250" cy="170" r="88" stroke-dasharray="3 5"/>
+</g>
+</svg>
+<svg viewBox="0 0 500 340" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#34606b" stroke-width=".8" fill="none">
 <path d="M0 170H500M250 0V340" opacity=".55"/>
 <path d="M90 102L250 44L410 102L410 238L250 296L90 238Z" stroke-dasharray="4 5"/>
 </g>
