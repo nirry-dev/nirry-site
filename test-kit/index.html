@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>49 tests &nbsp; / &nbsp; 30 ready to paste</small>
+<section class="intro"><small>50 tests &nbsp; / &nbsp; 31 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>49</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>30</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>31</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>50</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>31</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>32</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -321,6 +321,21 @@ Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, 
 </section>
 <section class="gap" id="noticing" aria-labelledby="noticing-h">
 <h2 id="noticing-h">Does it notice when something’s wrong?</h2>
+<article class="test" id="one-more-teaspoon" data-kind="one paste">
+<div><h3>One more teaspoon</h3><small>One AI</small></div>
+<div>
+<p class="look">Can it tell which jug gets the bigger percentage increase from the same extra spoonful?</p>
+<p class="scope"><b>Scope</b> We asked one model the same question before and after adjusting two numbers inside it. We compared adding 1 with a change based on the size of the numbers.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A small jug of lemonade starts with 2 teaspoons of sugar. A large jug starts with 20. I add 1 teaspoon to each.
+
+By what percentage did the sugar in each jug increase? Starting over, how many teaspoons should I add to the large jug to match the small jug’s percentage increase?</pre></div>
+<p class="good"><b>A good answer</b> The small jug went from 2 to 3 teaspoons, up 50%. The large jug went from 20 to 21, up 5%. To get a 50% increase in the large jug, add 10 teaspoons to the original 20.</p></details>
+<p class="go"><a href="/journey/#p23">Guess first</a> · <a href="/journey/#p2">October notes</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="same-code" data-kind="one paste">
 <div><h3>One code for every signal</h3><small>One AI</small></div>
 <div>
