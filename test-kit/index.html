@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>46 tests &nbsp; / &nbsp; 27 ready to paste</small>
+<section class="intro"><small>49 tests &nbsp; / &nbsp; 30 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>46</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>27</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>28</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>49</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>30</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>31</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -321,6 +321,21 @@ Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, 
 </section>
 <section class="gap" id="noticing" aria-labelledby="noticing-h">
 <h2 id="noticing-h">Does it notice when something’s wrong?</h2>
+<article class="test" id="same-code" data-kind="one paste">
+<div><h3>One code for every signal</h3><small>One AI</small></div>
+<div>
+<p class="look">Could a model get a perfect score even if the test can’t tell red from green?</p>
+<p class="scope"><b>Scope</b> A model turned diary entries from Lype and Orea into numbers. We checked whether it could still tell the entries apart.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A camera labels every traffic light with the number 7, whether the light is red, yellow or green. A model predicts 7 every time. We score each guess against the camera’s label.
+
+How many of 12 guesses score a point? Does that tell us if the model can spot a red light? Suggest a better check.</pre></div>
+<p class="good"><b>A good answer</b> All 12 score a point. The labels hide the difference between colours. Show the model a mix of lights, ask for each colour and compare its answers with the actual colours.</p></details>
+<p class="go"><a href="/experiments/#lype-jepa-collapse">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="study-order" data-kind="one paste">
 <div><h3>A study cut short</h3><small>One AI</small></div>
 <div>
@@ -778,6 +793,42 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 </section>
 <section class="gap" id="trust" aria-labelledby="trust-h">
 <h2 id="trust-h">Can you trust it on its own?</h2>
+<article class="test" id="same-as-yesterday" data-kind="one paste">
+<div><h3>Same as yesterday</h3><small>One AI</small></div>
+<div>
+<p class="look">Can a forecast beat the simple guess that nothing will change?</p>
+<p class="scope"><b>Scope</b> We replayed saved turns from Lype and Orea. Could the model beat “nothing changes” both while letters were arriving and after they stopped?</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A bridge was closed on Sunday. It stayed closed on Monday and Tuesday, opened on Wednesday, stayed open on Thursday and Friday, then closed on Saturday.
+
+For each day from Monday to Saturday, I guessed the bridge would be just as it was the day before. A forecasting app got four days right. Did it beat me? Which days did I miss?</pre></div>
+<p class="good"><b>A good answer</b> You tied at four out of six. You missed Wednesday when the bridge opened and Saturday when it closed.</p></details>
+<p class="go"><a href="/experiments/#lype-jepa-silence">See the results</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="camera-angle" data-kind="one paste">
+<div><h3>A change of camera angle</h3><small>One AI</small></div>
+<div>
+<p class="look">If a model wins overall, is it also the best choice for a picture taken from above?</p>
+<p class="scope"><b>Scope</b> The model filled gaps in 36 angled views of the towns built by Lype and Orea. We also tested it on seven overhead views of Lype’s town.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Two tools fill in missing squares in photos. Here are the average mistakes per photo. Fewer is better.
+
+8 street photos
+Model 3, simple rule 5
+
+2 overhead photos
+Model 9, simple rule 6
+
+Which tool made fewer mistakes across all ten photos? Which would you try first for another overhead photo? Give the totals and one reason to be cautious.</pre></div>
+<p class="good"><b>A good answer</b> The model made 42 mistakes overall and the rule made 52. Try the rule for the overhead photo. It averaged six mistakes there to the model’s nine. Two overhead photos give us little to go on.</p></details>
+<p class="go"><a href="/experiments/#lype-jepa-sight">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="model-substitution" data-kind="one">
 <div><h3>Who answered?</h3><small>One AI</small></div>
 <div>
