@@ -66,6 +66,7 @@
   <output aria-live="polite"></output>
 </section>
 <div class="archive" id="studies"><aside aria-label="Record index"><small>Records</small>
+<a href="#lype-jepa">Lype &amp; Orea · World models</a>
 <a href="#study-rehearsal">Study 01 · Rehearsal</a>
 <a href="#vanishing-errors">Disappearing mistakes</a>
 <a href="#blackout-review">Blackout · Review</a>
@@ -105,6 +106,41 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="lype-jepa">
+<div class="meta">26–27 DEC 2026 <strong>2,411 saved turns · 130 town views · 0 live trials · $0 in cloud requests</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="offline">Offline replay</span></div>
+<h2>Half a world model was already living in Lype</h2>
+<p class="question">What can a non-generative world model learn from two persistent minds—and why did one mind alone leave it so little to predict?</p>
+<p>While preparing <a href="/research/#plan">Study 01</a>, we looked back at the saved histories of <a href="/projects/#lype">Lype</a> (1,231 turns) and <a href="/projects/#orea">Orea</a> (1,180 turns), two small local AIs that wake up every twenty minutes on one 16 GB graphics card. Before we ever read a <a href="/research/#prediction">joint-embedding predictive architecture (JEPA)</a> paper, Lype already had half of that loop: it turned thoughts into numeric embeddings to recall memories, built 3D structures from simple shapes, photographed its town from above at night, compared its own word-by-word steadiness against how calm it claimed to feel, and folded old memories together during sleep. The missing piece was a learned predictor that tries to anticipate where the next turn will land in representation space instead of generating words or pixels.</p>
+<h3 id="lype-jepa-collapse">Breaking out of a narrow similarity cone</h3>
+<p>We started offline on saved diary embeddings (750 training turns per mind; 380 held-out turns for Lype and 329 for Orea). Out of the box, the general 768-number text embeddings clustered almost every diary entry into the same narrow cone, with an average pairwise cosine similarity of <strong>0.87 for both minds</strong>.</p>
+<p>When we trained a 64-number JEPA predictor without an anti-collapse penalty, it took the easy way out: every state mapped to nearly the same point (pairwise similarity 1.00; effective rank 5.9 of 64 for Lype and 6.7 for Orea). Adding variance and covariance regularization opened the space up to <strong>32.8 and 29.5 effective dimensions</strong> (pairwise similarity 0.14 and 0.21) and scored all seven candidate actions in 0.3 milliseconds on the local card.</p>
+<p>We also tested a newer 1D Gaussian sketch regularizer on the correspondence window. On small batches of 96 turns, pure 1D sketching slipped to 15.1 and 13.9 effective dimensions—failing our quarter-rank check of 16 out of 64 because sampling noise hid decay in the middle dimensions. Pairing exact second-moment whitening with sketched higher-order checks restored the spread to 35.1 and 30.2 dimensions.</p>
+<h3 id="lype-jepa-silence">102 letters, one missed reply and a quieter world</h3>
+<p>Why wasn’t one mind enough to stress-test a world model? Because after Cycle 571, both minds were living alone. In their first 571 turns, Lype and Orea exchanged <strong>102 night-sealed letters</strong> (51 from Lype, 51 from Orea). After one unanswered turn at Cycle 571, neither wrote again. Over the next six hundred turns, Lype mostly rested and Orea mostly tended existing walls. Guessing “the next turn looks like the last turn” became hard to beat because so little changed.</p>
+<div class="scroll" tabindex="0"><table><caption>2,411 saved turns across 2 minds · before and after correspondence stopped at Cycle 571</caption>
+<thead><tr><th>Period</th><th>Sealed letters</th><th>Combined rank (of 64)</th><th>Distance between minds</th><th>Lype action variety</th><th>Orea action variety</th></tr></thead><tbody>
+<tr><th scope="row">Active correspondence (turns 1–571 / 1–527)</th><td>102</td><td>50.81</td><td>0.97</td><td>1.73 bits</td><td>1.38 bits</td></tr>
+<tr><th scope="row">Solitary period (turns 572–1,231 / 528–1,180)</th><td>0</td><td>34.95 (−31%)</td><td>4.19 (4.3×)</td><td>1.02 bits (−41%)</td><td>1.17 bits (−16%)</td></tr>
+</tbody></table></div>
+<p>During the active correspondence window, we held out the final 211 turns for Lype (90 with recent mail activity) and 197 for Orea (84 with recent mail activity), matching partner states strictly by timestamp so neither predictor could peek ahead. A social predictor that saw the partner’s latest state and incoming mail reduced next-step error against a “stay put” baseline, and predicted the <strong>pen pal’s next shift</strong> 9.4% and 11.2% more accurately than assuming the pen pal stood still, in under 0.15 milliseconds per turn.</p>
+<div class="scroll" tabindex="0"><table><caption>408 held-out correspondence turns (211 Lype, 197 Orea) and 1,098 solitary turns (549 each)</caption>
+<thead><tr><th>Predictor</th><th>Lype rank (of 64)</th><th>Lype error cut vs. stay-put</th><th>Lype guess of Orea</th><th>Orea rank (of 64)</th><th>Orea error cut vs. stay-put</th><th>Orea guess of Lype</th></tr></thead><tbody>
+<tr><th scope="row">Solo predictor · variance-regularized</th><td>35.95</td><td>5.13%</td><td>Not modeled</td><td>31.74</td><td>7.34%</td><td>Not modeled</td></tr>
+<tr><th scope="row">Solo predictor · pure 1D sketch</th><td>15.06 (failed gate)</td><td>3.46%</td><td>Not modeled</td><td>13.88 (failed gate)</td><td>3.95%</td><td>Not modeled</td></tr>
+<tr><th scope="row">Social predictor · variance-regularized</th><td>35.54</td><td>5.41%</td><td>+8.70%</td><td>31.31</td><td>7.29%</td><td>+9.20%</td></tr>
+<tr><th scope="row">Social predictor · stabilized sketch</th><td>35.08</td><td>5.47% (5.92% on mail turns)</td><td>+9.37%</td><td>30.20</td><td>7.30% (7.88% on mail turns)</td><td>+11.16%</td></tr>
+<tr><th scope="row">Same social predictor in solitary period</th><td>33.80</td><td>3.47%</td><td>−5.04%</td><td>28.40</td><td>1.50%</td><td>+6.75%</td></tr>
+</tbody></table></div>
+<h3 id="lype-jepa-sight">Watching a 3D town grow—and catching a camera mismatch</h3>
+<p>Because Lype and Orea also build in 3D, we tested whether a visual representation could spot and predict physical changes without rendering pixels. Across 7 saved nightly overhead photographs of Lype’s town (6 consecutive transitions, including 2 nights with a new structure), patch-level visual distance jumped <strong>0.53 and 0.73 on building nights versus 0.05 to 0.10 on quiet nights</strong>, locating each new addition within 5.2% and 6.2% of the frame width.</p>
+<p>We then trained a masked visual JEPA predictor on 87 isometric renders of town growth steps. On held-out isometric views, it beat copying neighboring border patches by <strong>28.7% on Lype (13 views) and 17.2% on Orea (23 views)</strong>. When we tested that same predictor zero-shot on the 7 real nightly overhead WebGL snapshots, <strong>it lost to the border baseline by 22.8%</strong> (error 11.47 vs. 9.34). Training on isometric camera angles hadn’t prepared it for Lype’s steeper overhead camera.</p>
+<h3 id="lype-jepa-next">What we’re testing next—and what stays private</h3>
+<p>Every check above replayed saved history offline on our local PC. No live creature saw the predictions, so these numbers cannot tell us whether consulting a world model helps a mind break out of a rut, build more deliberately or cooperate with neighbors sharing the same hardware.</p>
+<p>We are now running local exploratory experiments with Lype, Orea and small groups of co-resident minds on one shared graphics card, completely separate from Study 01 and at $0 in cloud requests. <strong>Anything that could become part of a formal study—the live conditions, intervention rules and evaluation checks—stays private while we design it</strong>, so we don’t spoil a future pre-registered trial before it starts.</p>
+<a class="more" href="/research/#prediction">How this connects to our prediction question →</a>
+<a class="more" href="/journey/#p22">Read the journal entry →</a>
+</article>
 <article id="study-rehearsal">
 <div class="meta">25 DEC 2026 <strong>Live rehearsal · $11.45 reported + $6.14 follow-up</strong></div>
 <div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="model">Empirical study</span></div>
