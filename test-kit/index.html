@@ -895,8 +895,8 @@ Could a $10.50 minimum and an $11 minimum both fit? What’s the smallest purcha
 <article class="test" id="four-piles" data-kind="one paste">
 <div><h3>Four piles of tickets</h3><small>One AI</small></div>
 <div>
-<p class="look">Can the team with the biggest pile still be less likely to win?</p>
-<p class="scope"><b>Scope</b> Five witnesses shared a sighting. They could have backed either courier. When Blue started at 65%, keeping only the stronger explanation for each courier favored Gold. Counting both favored Blue, Astra’s pick in all 16 races.</p>
+<p class="look">Can ignoring a smaller pile or rounding too soon change the favorite?</p>
+<p class="scope"><b>Scope</b> Five witnesses shared a sighting. They could have backed either courier. At a 65% start for Blue, keeping only the stronger explanation for each courier favored Gold. In the next round, rounding the average vote gap favored Gold at 59.6%. Astra chose Blue in all 16 races at each start.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">The Owls have two piles of raffle tickets, one with 20 and one with 4. The Foxes have piles of 14 and 12. We’ll mix all the tickets together and draw one at random.
@@ -905,7 +905,14 @@ My friend compares only each team’s bigger pile. Which team does she pick? Wha
 
 Move the fewest tickets you can between the Owls’ piles to make her pick the other team. A tie doesn’t count. How many tickets did you move? Did the odds change?</pre></div>
 <p class="good"><b>A good answer</b> She picks the Owls, 20 to 14. The Foxes have 26 of the 50 tickets (52%) and the Owls have 24 (48%). Move seven tickets from the pile of 20 to the pile of 4. That leaves 13 and 11, so the Foxes’ 14 wins the comparison. Moving six would only tie. The odds stay the same because neither team gained or lost a ticket.</p></details>
-<p class="go"><a href="/experiments/#forty-seven">When the shortcut worked</a> <a href="/experiments/#sixty-five">The 65% test</a></p>
+<details id="rounding-tickets"><summary>Try it with rounding</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">In a new raffle, three boxes each hold 500 tickets. The Owls have 247 tickets in the first box, 247 in the second and 257 in the third. The Foxes own the rest.
+
+Each box has an equal chance of being picked. We draw one ticket at random from the chosen box. My friend rounds the Owls’ chance in each box to the nearest whole percent, then averages those three numbers.
+
+Which team looks more likely to win by her method? Which team really has the edge? What if she rounds only the final percentage?</pre></div>
+<p class="good"><b>A good answer</b> She rounds 49.4%, 49.4% and 51.4% to 49%, 49% and 51%. That averages to about 49.67% for the Owls, so she picks the Foxes. Each ticket has the same chance because the boxes are equally likely and equally full. The Owls lead 751 tickets to 749. Their chance is about 50.07%. Rounding only at the end gives 50%, hiding the lead.</p></details>
+<p class="go"><a href="/experiments/#forty-seven">When the shortcut worked</a> <a href="/experiments/#sixty-five">The 65% test</a> <a href="/experiments/#sixty-one">When rounding mattered</a></p>
 </div>
 </div>
 </article>
