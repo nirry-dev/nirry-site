@@ -102,13 +102,43 @@ footer a.lab-social,.correspondence p a.lab-social {color:#44e3cf}
 footer a.lab-social:hover,.correspondence p a.lab-social:hover {color:#ebf0f6}
 footer.log-footer {align-items:center}
 .log-footer > span {margin-right:auto}
-@media screen and (max-width:600px) {
+/* Contact and the footers share a native submit button. No external artwork or scripts. */
+.lab-donate {display:flex;margin:0;flex:none}
+.donate-button {
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:44px;
+  padding:10px 16px;
+  border:1px solid #34746f;
+  border-radius:5px;
+  background:#0b2226;
+  color:#44e3cf;
+  font:500 13px/1.4 "IBM Plex Mono",ui-monospace,monospace;
+  -webkit-font-smoothing:auto;
+  letter-spacing:0;
+  text-transform:none;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.donate-button span {color:inherit;font:18px/1 "IBM Plex Sans",system-ui,sans-serif}
+.donate-button:hover {background:#113437;border-color:#44e3cf;color:#e8fffa}
+.donate-button:focus-visible {outline:2px solid #44e3cf;outline-offset:4px}
+.donate-button:active {background:#1a4345}
+@media print {.lab-donate {display:none}}
+@media screen and (min-width:821px) and (max-width:960px) {
+  footer.log-footer {gap:14px;letter-spacing:.04em;font-size:11px}
+}
+@media screen and (max-width:820px) {
   footer.wrap,footer#contact,footer.log-footer {display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:0 12px}
   footer.wrap a,footer#contact a,footer.log-footer a {display:inline-flex;align-items:center;min-height:44px}
   footer a.lab-social {grid-area:1/2;justify-self:end}
   footer a:nth-child(3) {justify-self:end}
   footer.log-footer {font-size:10px;letter-spacing:.04em;grid-template-columns:minmax(0,1fr) auto}
   .log-footer > span {max-width:21ch;line-height:1.6}
+  footer .lab-donate {grid-column:1/-1;justify-self:center;margin-top:16px}
 }
 
 /* The world switch lives beside the viewer's recording status, above its own tabs. */

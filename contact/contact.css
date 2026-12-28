@@ -11,6 +11,10 @@
 .correspondence p a:hover {color:var(--teal)}
 .correspondence .privacy {margin-top:36px;max-width:42ch;padding:2px 0 2px 18px;border-left:2px solid #bcafff;font-size:16px}
 .privacy strong {display:block;color:#cbbfff;margin-bottom:6px}
+#support {margin-top:32px;padding-top:24px;border-top:1px solid var(--rule)}
+#support h2 {margin-bottom:8px}
+#support .donate-button {margin-top:16px}
+@media print {#support {display:none}}
 @media(max-width:800px){
   .correspondence {grid-template-columns:1fr;gap:36px;padding:32px 0}
   .correspondence .privacy {margin-top:24px}
