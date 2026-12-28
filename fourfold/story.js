@@ -29,18 +29,12 @@ function chapter(f,state){
       <button class="mini" data-at="14" data-note="letters">Read the previous letters ${icon('arrow')}</button>
       <button class="missing-seat" data-note="source">${icon('book')} Fable hit its limit · No final orders ${icon('arrow')}</button></div>`;
   }
-  const q=s.quote==null?null:f.letters[s.quote];
-  const offset=s.excerpt?q.text.indexOf(s.excerpt):0;
-  const lead=offset&&!/[.!?]\s*$/.test(q.text.slice(0,offset))?'…':'';
-  const tail=s.excerpt&&offset+s.excerpt.length<q.text.length&&!/[.!?]$/.test(s.excerpt)?'…':'';
-  const line=s.excerpt?lead+s.excerpt+tail:q?.text;
-  const exchange=f.r===5&&last>=8?`<button data-note="exchange" class="mini">Letters ${icon('arrow')}</button>`:'';
-  const blurb=q?`<figure style="--c:${colors[q.h]}"><blockquote>“${erase(line)}”</blockquote><figcaption>${flag(q.h,false)} ${q.type==='signal'?'·':icon('arrow')} ${erase(quoteTo(q))}${exchange}</figcaption></figure>`:'';
+  const blurb=f.letters.length?'<section id="dispatch" aria-label="Recorded letters and signals" aria-roledescription="carousel"></section>':'';
   const headline=f.verdict?`<button data-note="verdict" title="How the match was decided" class="outcome">${icon('crown')}${f.verdict.winners.length?players(f.verdict.winners)+' · ':''}${winner(f.verdict)}${icon('arrow')}</button>`:'';
   const gap=f.r===15&&f.orders.rime.absent?`<button class="missing-seat" data-note="source">${icon('book')} Fable hit its limit · No final orders ${icon('arrow')}</button>`:'';
-  const compact=!!q&&q.text.length+s.text.length>280;
-  const series=data.series&&(f.r===1||f.verdict)?`<button class="series-line" data-note="series" aria-label="Pilot cost and plans for 48 more games">
-    <span>Pilot · $${Number(data.series.usd.tracked).toFixed(2)} tracked</span><b>${data.series.planned} more games planned ${icon('arrow')}</b></button>`:'';
+  const compact=s.text.length>135;
+  const series=data.series&&(f.r===1||f.verdict)?`<button class="series-line" data-note="series" aria-label="Pilot cost and the 48-game series">
+    <span>Pilot · $${Number(data.series.usd.tracked).toFixed(2)} tracked</span><b>${data.series.planned}-game series ${icon('arrow')}</b></button>`:'';
   return `<div class="scene${f.crisis?' crisis':''}">
       <img src="${illustration(s)}" class="${s.scene?'painting '+s.scene:''}" draggable="false" alt="">
       <div class="chapter-title"><small>${icon(f.verdict?'crown':'star')} ${erase(s.eyebrow)} <b>·</b> ${num(f.r)}</small>
@@ -109,8 +103,10 @@ export function renderStory(f,state){
   const body=view==='replay'?chapter(f,state):view==='diplomacy'?diplomacy(f):view==='forces'?forces(f,state):forecasts(f);
   const [k,t]=view==='replay'?['record','Round record']:view==='diplomacy'?['letters','All dispatches']:view==='forces'?['forces','Garrisons']:['risks','Rival forecasts'];
   const action2=view==='replay'?['letters','Dispatches','letter']:view==='diplomacy'?['record','Orders','scroll']:view==='forces'?['sight','What they saw','eye']:['common','Shared forecasts','scroll'];
+  $('rail').classList.toggle('on-air',view==='replay');
   $('story').innerHTML=`<div class="storybody ${view}">${body}</div>
     <div class="footlinks"><button data-note="${k}">${icon(view==='forecasts'?'eye':view==='forces'?'sword':view==='replay'?'scroll':'letter')}${t}${icon('arrow')}</button>
+    ${view==='replay'?`<button data-voice="table">At the table ${icon('down')}</button>`:''}
     <button data-note="${action2[0]}">${icon(action2[2])}${action2[1]}</button></div>`;
   $('rail').scrollTop=0;
 }
@@ -124,7 +120,7 @@ export function renderScores(f,state){
     const value=snapshot.houses[h][stat],delta=value-f.before.houses[h][stat];
     const win=!opening&&f.verdict?.winners.includes(h);
     return `<button data-house="${h}" class="entrant" style="--c:${colors[h]}" aria-label="${model(h)}, ${head} ${value}. Open model record">
-      ${crest(h)}<span class="entrant-name">${model(h)}<small>${name(h)}${win?' · Winner':''}</small></span>${spark(h,f.r-Number(opening),stat)}
+      ${crest(h)}<span class="entrant-name">${model(h)}<small class="${state.view==='replay'&&!state.before&&!win?'seat-plan':''}">${name(h)}${win?' · Winner':''}</small></span>${spark(h,f.r-Number(opening),stat)}
       <b>${value}</b><span class="delta ${!delta?'same':delta>0?'up':'loss'}">${delta?number(delta):'–'}</span></button>`;
   }).join('');
   $('scores').innerHTML=`<div class="scorehead"><button data-note="trajectory" title="Compare recorded scores, troops, sites and infamy">Trajectories ${icon('arrow')}</button>
