@@ -283,7 +283,7 @@ export function seriesNote(){
   if(!data.series)return '';
   const {usd,brackets,perBracket,planned}=data.series;
   const blocks=Array.from({length:brackets},(_,i)=>`
-    <li><span>Bracket ${num(i+1)}</span><strong>${num(i*perBracket+1)}–${num((i+1)*perBracket)}</strong><small>Planned</small></li>`);
+    <li><span>Bracket ${num(i+1)}</span><strong>${num(i*perBracket+1)}–${num((i+1)*perBracket)}</strong><small>${i===0?'Started':'Planned'}</small></li>`);
   return `<p>The replay follows one pilot match. Four models played ${last} rounds. We received ${data.valid} usable decisions in ${data.calls} turns. Fable reached its client limit on the last turn.</p>
     <section class="pilot-cost">
       <small>What the pilot cost · USD</small>
@@ -303,9 +303,9 @@ export function seriesNote(){
     </section>
     <h3>${planned} more games in four brackets</h3>
     <p>Did the models favor alliances because a shared win was worth as much as winning alone? We plan to play every seating twice. A solo win always earns one point. In one game each ally gets a full point for a shared win. In the other each gets half.</p>
-    <ol class="bracket-list" aria-label="Planned game numbers by bracket">${blocks.join('')}</ol>
+    <ol class="bracket-list" aria-label="Game numbers by bracket">${blocks.join('')}</ol>
     <p>Each bracket contains ${perBracket} games in six pairs. We can pause after each bracket while usage allowances reset. Moving each model through every seat will help us distinguish a pattern in its choices from an advantage on the map.</p>
-    <p>All ${planned} games are still ahead. The pilot stays separate from that sample. One match cannot establish a pattern for a whole model family.</p>
+    <p>The first bracket began on 28 December 2026. The replay shows the pilot, which stays separate from the ${planned} new games. One match cannot establish a pattern for a whole model family.</p>
     <div class="case-links">${link('source','Model routes and limits')}${link('findings','Read the pilot findings')}</div>`;
 }
 function source(){

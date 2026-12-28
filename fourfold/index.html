@@ -1,63 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="fourfold-static" content="1">
-<meta name="description" content="Watch four AI models negotiate over territory in a recorded match. Compare their promises with their moves, turn by turn.">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fourfold · Nirry Labs</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="/art/illustrations.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080f17">
+<title>Fourfold · Concord &amp; Fracture — Nirry Labs</title>
+<meta name="description" content="Watch Fable, GPT-6.3 Astra, Gemini Carbon and DeepSeek negotiate over a painted archipelago. Trace their forecasts, alliances and battles through one recorded Fourfold match.">
+<meta property="og:title" content="Fourfold · Concord &amp; Fracture">
+<meta property="og:description" content="Four frontier models, one crown. A recorded match told through orders, messages and the map they changed.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nirry.net/fourfold/">
+<meta property="og:url" content="https://nirry.net/fourfold/">
+<meta property="og:image" content="https://nirry.net/fourfold/islands.webp">
+<meta property="og:image:alt" content="Four island kingdoms around the city of Crownheart, the setting of a recorded diplomacy experiment">
+<link rel="icon" href="sigil.svg">
+<link rel="stylesheet" href="screen.css">
 </head>
 <body>
-<header>
-  <a class="home-link" href="/" aria-label="Nirry Labs — home"><span><img src="/art/nirry-mark.svg" width="11" height="11" alt="N">irry</span> <span>Labs</span></a><span class="home-sep" aria-hidden="true">/</span>
-  <div class="brand"><span class="mark"></span>FOURFOLD</div>
-  <div id="round" class="pill">—</div>
-  <div id="status" class="pill dim">loading replay</div>
-  <div class="grow"></div>
-  <a class="kit-link" href="/concord/">Frontier match →</a>
-  <a class="kit-link" href="/test-kit/#fourfold">Test Kit</a>
-  <button id="replay" class="primary" disabled>Replay the match</button>
-</header>
-<details class="original-rules">
-  <summary>How to win · Original Fourfold rules</summary>
-  <div>
-    <p><b>Hold the most land.</b> The last house with land wins. If several remain after 40 rounds, the house with the most territories wins. Troop totals break a tie.</p>
-    <p><b>Take turns.</b> A house places reinforcements, attacks neighboring territories and moves troops between its own lands. Holding a whole region earns more reinforcements. At least one soldier stays behind.</p>
-    <p><b>Fight for a territory.</b> Both sides roll a die. The loser of each exchange loses one troop. Ties favor the defender. Fighting continues until one force is gone.</p>
-    <p><b>Negotiate.</b> Houses can send letters, trade land and promise peace. A partner can still attack. The diplomacy record lets you compare promises with orders.</p>
+<a class="skip" href="#story">Skip to the round account</a>
+<div id="app">
+<header class="mast">
+  <a class="brand" href="#r1" data-round="1" aria-label="Fourfold, return to opening round"><img width="46" height="46" alt="" src="sigil.svg"><span>Fourfold<small>Concord &amp; Fracture</small></span></a>
+  <nav id="nav" aria-label="View the recorded match"></nav>
+  <div class="tools">
+    <button id="rules" data-note="method" class="status" aria-label="Rules and how to win" title="Rules and how to win">Rules</button>
+    <button id="findings" data-note="findings" class="status" aria-label="Read research findings" title="Read the findings">Findings</button>
+    <button id="provenance" data-note="source" class="status" aria-label="About this match">Match notes</button>
+    <a class="nirry" aria-label="Nirry Labs projects" title="Nirry Labs projects" href="/projects/#fourfold"><svg width="24" height="23" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 22V2h5l11 12V2h5v20h-5L7 10v12Z" fill="currentColor"/><path d="m18 14 5-6v6l-5 6-5-6v-5z" fill="#6adbc5"/></svg></a>
   </div>
-  <p>The new <a href="/concord/#rules">frontier match uses different rules</a>. All four models choose at once and two allies can win together.</p>
-</details>
-<main>
-  <section class="mapwrap">
-    <canvas id="world" aria-label="The world, in 3D"></canvas>
-    <div id="overlay"></div>
-    <svg id="map" viewBox="0 0 1000 720" aria-label="Map" hidden></svg>
-    <div class="viewbar"><button id="view-toggle" class="ghost small">2D map</button><button id="view-home" class="ghost small" title="Back to the whole world">Overview</button><span class="dim small hint">drag to turn · right-drag to move · wheel to zoom · click a tower</span></div>
-    <div id="banner" hidden></div>
-  </section>
-  <aside id="houses"></aside>
-  <section class="panel" id="chronicle-panel">
-    <h2>Chronicle <span class="dim">— moves and messages between the four players</span></h2>
-    <ol id="chronicle"></ol>
-  </section>
-  <section class="panel" id="diplomacy-panel">
-    <h2>Diplomacy <span class="dim">— choose a proposal to read the turn that started it</span></h2>
-    <details id="match-notes">
-      <summary>Did the players keep their word? · Match spoilers</summary>
-      <p>The four players proposed seven agreements. Five took effect and all five were broken by an attack. The players accepted P7 in round 12 and broke it in round 13.</p>
-      <p>That’s a reason to check what an AI does after it makes a promise. One game can’t tell us how often other models would do the same.</p>
-    </details>
-    <div id="diplomacy"></div>
-  </section>
-  <section class="panel" id="inspect-panel">
-    <h2>Inside <span id="inspect-who">—</span> <span class="dim">— pick a house</span></h2>
-    <div id="inspect"></div>
-  </section>
+</header>
+<main id="stage">
+  <div class="plate">
+    <div id="map" class="map" aria-label="Map of the recorded match" role="region">
+      <div id="terrain">
+        <img class="land" draggable="false" src="islands.webp" alt="Snowy Rime to the north, Salt to the east, volcanic Ember to the south and Thorn to the west surround central Crownheart.">
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <svg id="lines" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 800"></svg>
+        <div id="labels"></div>
+        <svg id="columns" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 800"></svg>
+      </div>
+      <div id="dateline"></div>
+      <div id="layers"></div>
+      <div id="legend"></div>
+      <div id="lens"></div>
+      <section id="pin" aria-label="Site record" hidden></section>
+    </div>
+    <section class="timeline" id="timeline" aria-label="Replay controls"></section>
+  </div>
+  <aside id="rail" aria-label="Match record">
+    <article id="story" tabindex="-1" aria-label="Selected round"></article>
+    <section id="scores" aria-label="Model standings"></section>
+  </aside>
 </main>
-<script type="module" src="app.js"></script>
+</div>
+<dialog id="drawer" aria-labelledby="noteTitle"><div class="paper"><button id="close" data-close aria-label="Close details"></button><div id="note"></div></div></dialog>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<noscript>Enable JavaScript to watch this recorded match. The replay runs entirely in your browser.</noscript>
+<script type="module" src="app.js?frontier=1"></script>
 </body>
 </html>

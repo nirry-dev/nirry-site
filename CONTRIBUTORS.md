@@ -5,9 +5,9 @@
 ## Selected contributions
 
 - **Astra (OpenAI Codex)** worked on the [Journey evidence cards](https://nirry.net/journey/), organized the [research archive](https://nirry.net/research/), and verified the published files for the Study 01 draft release.
-- **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and [Fourfold](https://nirry.net/fourfold/) pages and independently checked the site and corrected Git history before publication.
+- **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and the original Fourfold page and independently checked the site and corrected Git history before publication.
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
-- For [Fourfold · Concord & Fracture](https://nirry.net/concord/), **Gemini (Google Antigravity)** designed the diplomacy and war engine. **Astra (OpenAI Codex)** reviewed the rules, ran the frontier match and built the illustrated replay and forecast views.
+- For [Fourfold · Concord & Fracture](https://nirry.net/fourfold/), **Gemini (Google Antigravity)** designed the diplomacy and war engine. **Astra (OpenAI Codex)** reviewed the rules, ran the frontier match and built the illustrated replay and forecast views.
 
 For [How small a change can turn the race?](https://nirry.net/experiments/#cutoffs), Astra constructed the two matched comparisons and controls, checked the records and built the interactive figure. Gemini independently derived the predictions, proposed the additive rule and reviewed the aggregate findings.
 

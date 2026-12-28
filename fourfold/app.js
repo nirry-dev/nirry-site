@@ -1,435 +1,328 @@
-// Replay the saved match, including the map, messages and decisions.
-import { createWorld } from './world3d.js';
-const $ = (s) => document.querySelector(s);
-const NS = 'http://www.w3.org/2000/svg';
-const el = (tag, attrs = {}, parent) => {
-  const n = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  parent?.appendChild(n);
-  return n;
+import {data} from './data.js';
+import {houses,weather} from './art.js';
+import {records,last,storyOf,highlights,adjacent} from './facts.js';
+import {renderMap,renderPin,fitLabels} from './map.js';
+import {renderStory,renderTimeline,renderScores,renderNav} from './story.js';
+import {showReport} from './report.js';
+import {compare} from './sight.js';
+import {selectOrders} from './orders.js';
+import {inspect,changePlot} from './trajectory.js';
+
+const $=id=>document.getElementById(id);
+const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+const fromHash=()=>clamp(Number(/^#r(\d+)$/.exec(location.hash)?.[1]||1),1,last);
+const state={r:fromHash(),view:'replay',cut:false,playing:false,paused:false,cue:0,orders:false,speed:1,detail:false,roads:false,before:false,
+  motion:!media.matches,metric:'sovereignty',zoom:1,x:0,y:0,site:null};
+const now=()=>records[state.r-1];
+const map=$('map'),land=$('terrain'),drawer=$('drawer');
+const animate=weather($('weather'));
+const actions=['view','round','layer','note','before','step','zoom','play','speed','metric','site','config','pair','house','history','unpin','close','reel'];
+let timer,advance,drag,justDragged=0;
+const focusToken=()=>{
+  const e=document.activeElement;
+  if(!e?.matches?.('button,a'))return;
+  const key=actions.find(k=>k in e.dataset);
+  return key?[key,e.dataset[key]]:null;
 };
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-
-let map = null;
-let snap = null;
-let turns = [];
-let picked = null;
-let pickedIndex = -1; // -1 = latest
-const nodes = {};
-let world = null;
-let worldReady = null; // settles once the 3D world is up, or has given way to the flat map
-let flat = false;
-try {
-  flat = localStorage.getItem('fourfold.view') === 'flat';
-} catch {}
-
-function setView(toFlat) {
-  flat = toFlat || !world;
-  $('#world').hidden = flat;
-  $('#overlay').hidden = flat;
-  $('#map').toggleAttribute('hidden', !flat); // an <svg> has no .hidden property: set the attribute itself
-  $('#view-home').hidden = flat;
-  $('#view-toggle').textContent = flat ? '3D world' : '2D map';
-  $('#view-toggle').disabled = !world;
-  try {
-    localStorage.setItem('fourfold.view', toFlat ? 'flat' : '3d');
-  } catch {}
+function restore(token){
+  if(!token||drawer.open||document.activeElement!==document.body)return;
+  const [k,v]=token;
+  const b=document.querySelector(`button[data-${k}="${v}"]:not(:disabled)`);
+  (b||document.querySelector('[data-play]'))?.focus({preventScroll:true});
 }
-async function startWorld() {
-  // A busy graphics card can take the 3D view away at any time: the flat map carries on from the same turn.
-  let lost = false;
-  $('#world').addEventListener('webglcontextlost', () => {
-    lost = true;
-    if (!world) return;
-    world.destroy();
-    world = null;
-    setView(flat);
-  });
-  try {
-    const made = await createWorld($('#world'), $('#overlay'), map, {
-      onPick: (tid, owner) => {
-        if (!owner) return;
-        picked = owner;
-        pickedIndex = -1;
-        renderHouses();
-        renderInspect();
-      },
-    });
-    if (lost) {
-      made.destroy();
-      throw new Error('the graphics context was lost');
-    }
-    world = made;
-    world.sync(snap);
-  } catch (err) {
-    console.warn('3D world unavailable:', err);
-    world = null;
-  }
-  setView(flat);
+function motion(){
+  document.documentElement.classList.toggle('still',!state.motion);
+  animate(state.motion&&!document.hidden);
 }
-
-function houseColor(id) {
-  return id ? map.seats.find((s) => s.id === id).color : 'var(--neutral)';
+media.addEventListener('change',()=>{state.motion=!media.matches;motion();renderMap(now(),state)});
+function camera(){
+  const x=map.clientWidth*(state.zoom-1)/2,y=map.clientHeight*(state.zoom-1)/2;
+  state.x=clamp(state.x,-x,x);state.y=clamp(state.y,-y,y);
+  land.style.transform=`translate3d(${state.x}px,${state.y}px,0) scale(${state.zoom})`;
+  land.style.setProperty('--counter',Math.pow(state.zoom,-.72));
+  map.classList.toggle('magnified',state.zoom>1);
 }
-const hname = (id) => (id ? snap.houses[id].house : 'neutral');
-const tn = (id) => map.territories[id].name;
-
-function drawMap() {
-  const svg = $('#map');
-  svg.innerHTML = '';
-  const T = map.territories;
-  const LABELS = { rime: [500, 24], thorn: [155, 515], salt: [845, 515], ember: [500, 706], hollow: [500, 222], shards: [150, 38] };
-  for (const [rid, [x, y]] of Object.entries(LABELS)) {
-    const label = el('text', { x, y, 'text-anchor': 'middle', class: 'r-name' }, svg);
-    label.textContent = `${map.regions[rid].name} +${map.regions[rid].bonus}${rid === 'shards' ? ' (4 islands)' : ''}`;
-  }
-  for (const [a, b] of map.edges) {
-    const sea = T[a].region === 'shards' || T[b].region === 'shards';
-    el('line', { x1: T[a].x, y1: T[a].y, x2: T[b].x, y2: T[b].y, class: `edge${sea ? ' sea' : ''}` }, svg);
-  }
-  el('g', { id: 'arrows' }, svg);
-  for (const [id, t] of Object.entries(T)) {
-    const g = el('g', {}, svg);
-    const ring = el('circle', { cx: t.x, cy: t.y, r: 25, 'stroke-width': 2 }, g);
-    const troops = el('text', { x: t.x, y: t.y + 5, 'text-anchor': 'middle', class: 't-troops' }, g);
-    const name = el('text', { x: t.x, y: t.y + 42, 'text-anchor': 'middle', class: 't-name' }, g);
-    name.textContent = t.name;
-    el('title', {}, g).textContent = t.name;
-    nodes[id] = { ring, troops };
-  }
+function zoom(step){
+  state.zoom=step===0?1:clamp(Math.round((state.zoom+.35*step)*100)/100,1,2.4);
+  camera();
+  renderMap(now(),state);
 }
-
-function paintMap() {
-  if (!snap) return;
-  for (const [id, n] of Object.entries(nodes)) {
-    const t = snap.territories[id];
-    n.ring.setAttribute('fill', houseColor(t.owner));
-    n.ring.setAttribute('stroke', t.owner ? '#0b0d12' : '#555d70');
-    n.troops.textContent = t.troops;
-    n.troops.classList.toggle('light', !t.owner);
-  }
-}
-
-function arrow(e) {
-  const T = map.territories;
-  const a = T[e.from];
-  const b = T[e.to];
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy);
-  const ux = dx / len;
-  const uy = dy / len;
-  const g = $('#arrows');
-  const c = houseColor(e.house);
-  const x2 = b.x - ux * 30;
-  const y2 = b.y - uy * 30;
-  el('line', { x1: a.x + ux * 28, y1: a.y + uy * 28, x2, y2, stroke: c, class: 'arrow', 'stroke-dasharray': e.won ? '' : '6 4' }, g);
-  el('polygon', { points: `${x2},${y2} ${x2 - ux * 12 - uy * 7},${y2 - uy * 12 + ux * 7} ${x2 - ux * 12 + uy * 7},${y2 - uy * 12 - ux * 7}`, fill: c, class: 'arrow' }, g);
-  setTimeout(() => g.firstChild && g.removeChild(g.firstChild) && g.firstChild && g.removeChild(g.firstChild), 2500);
-  const ring = nodes[e.to].ring;
-  ring.classList.remove('flash');
-  void ring.getBoundingClientRect();
-  ring.classList.add('flash');
-}
-
-function renderHouses() {
-  const box = $('#houses');
-  box.innerHTML = '';
-  for (const seat of map.seats) {
-    const h = snap.houses[seat.id];
-    const st = snap.standings.find((s) => s.id === seat.id);
-    const active = snap.current === seat.id && snap.status === 'running';
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.setAttribute('aria-pressed', String(picked === seat.id));
-    card.className = `house${active ? ' active' : ''}${h.alive ? '' : ' out'}${picked === seat.id ? ' picked' : ''}`;
-    card.style.setProperty('--accent', seat.color);
-    card.innerHTML = `<span class="top"><span class="name">${esc(h.house)}</span><span class="stats">${h.alive ? `${st.territories} lands · ${st.troops} troops` : 'OUT'}${snap.winner === seat.id ? ' · WINNER' : ''}</span></span>
-      <span class="model">${esc(h.label)}</span>`;
-    card.onclick = () => {
-      picked = seat.id;
-      pickedIndex = -1;
-      const keyboard = card.matches(':focus-visible');
-      renderHouses();
-      if (keyboard) box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
-      renderInspect();
-    };
-    box.appendChild(card);
-  }
-}
-
-function line(e) {
-  const r = `<span class="r">R${e.round}</span>`;
-  const H = (id) => `<b style="color:${houseColor(id)}">${hname(id)}</b>`;
-  switch (e.type) {
-    case 'battle':
-      return `${r}${H(e.house)} → ${tn(e.to)} (${e.defender ? H(e.defender) : 'neutral'}) from ${tn(e.from)} with ${e.sent} vs ${e.defended}: ${e.won ? `<b>taken</b>, ${e.survivors} hold it` : `repelled, ${e.survivors} left`}`;
-    case 'say':
-      return `${r}${e.mid ? `<span class="mid">${e.mid}</span>` : ''}${H(e.house)}${toWhom(e)}: <span class="say">“${esc(e.text)}”</span>`;
-    case 'forward': {
-      const o = e.original;
-      return `${r}${H(e.house)} <span class="tag fwd">forwarded ${e.mid}</span>${toWhom(e)} — from ${H(o.house)}${o.to ? ` to ${o.to.map(H).join(', ')}` : ' to all'}: <span class="say">“${esc(o.text)}”</span>`;
-    }
-    case 'propose':
-      return `${r}${H(e.house)} <span class="tag deal">proposes ${e.pact}</span> to ${e.to.map(H).join(', ')}: <span class="say">“${esc(e.terms)}”</span>`;
-    case 'accept':
-      return `${r}${H(e.house)} accepts ${e.pact}${e.active ? ' — <b>in force</b>' : ''}`;
-    case 'reject':
-      return `${r}${H(e.house)} rejects ${e.pact}`;
-    case 'renounce':
-      return `${r}${H(e.house)} <span class="tag">withdraws from ${e.pact}</span>`;
-    case 'betrayal':
-      return `${r}<span class="tag bad">broke ${e.pact}</span> ${H(e.house)} attacked partner ${H(e.victim)} at ${tn(e.at)}`;
-    case 'give':
-      return `${r}${H(e.house)} <span class="tag gift">gave ${e.n} reinforcements</span> to ${H(e.to[0])} <span class="priv">private</span>`;
-    case 'cede':
-      return `${r}${H(e.house)} <span class="tag gift">handed ${tn(e.territory)}</span> (${e.troops} troops) to ${H(e.recipient)}`;
-    case 'swap':
-      return `${r}<span class="tag">seat change</span> ${H(e.house)} is now played by <b>${esc(e.label)}</b> (was ${esc(e.from)})`;
-    case 'eliminated':
-      return `${r}<b>${H(e.house)} is out</b> — destroyed by ${H(e.by)}`;
-    case 'desert':
-      return `${r}${H(e.house)} left ${e.n} reinforcements unplaced; they deserted`;
-    case 'silent':
-      return `${r}${H(e.house)} gave no orders`;
-    case 'over':
-      return `${r}<b>Game over — ${H(e.winner)} wins</b> (${esc(e.why)})`;
-    case 'round':
-      return `<span class="r">—— round ${e.n} ——</span>`;
-    default:
-      return null;
-  }
-}
-
-function toWhom(e) {
-  const to = e.to == null ? null : [].concat(e.to);
-  return to ? ` <span class="priv">→ ${to.map(hname).join(', ')} · private</span>` : ' <span class="dim">to all</span>';
-}
-
-function addEvents(events) {
-  const ol = $('#chronicle');
-  for (const e of events) {
-    const html = line(e);
-    if (!html) continue;
-    const li = document.createElement('li');
-    li.innerHTML = html;
-    // Clicking an entry opens that house's turn: what it wrote, and what it was thinking when it did.
-    if (e.house && e.round) {
-      li.className = 'jump';
-      li.title = 'See what it was thinking that turn';
-      li.onclick = () => openTurn(e.house, e.round);
-    }
-    ol.prepend(li);
-    if (e.type === 'battle' && events.length < 40 && flat) arrow(e);
-  }
-  while (ol.children.length > 600) ol.lastChild.remove();
-  renderDiplomacy();
-}
-
-function openTurn(house, round) {
-  picked = house;
-  const mine = turns.filter((t) => t.house === house);
-  const i = mine.findIndex((t) => t.round === round);
-  pickedIndex = i >= 0 ? i : -1;
-  renderHouses();
-  renderInspect();
-  $('#inspect-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-// ---- diplomacy: agreements and their fate, gifts, cessions, forwards, private talk ----
-let allEvents = [];
-function renderDiplomacy() {
-  const box = $('#diplomacy');
-  if (!box || !snap || !map) return;
-  const ev = allEvents;
-  const H = (id) => `<b style="color:${houseColor(id)}">${hname(id)}</b>`;
-  const pacts = {};
-  for (const e of ev) {
-    if (e.type === 'propose') pacts[e.pact] = { id: e.pact, by: e.house, parties: e.parties, terms: e.terms, round: e.round, status: 'proposed', log: [] };
-    const p = pacts[e.pact];
-    if (!p) continue;
-    if (e.type === 'accept' && e.active) Object.assign(p, { status: 'active', since: e.round });
-    if (e.type === 'reject') Object.assign(p, { status: 'rejected', endedBy: e.house, endedRound: e.round });
-    if (e.type === 'renounce') Object.assign(p, { status: 'renounced', endedBy: e.house, endedRound: e.round });
-    if (e.type === 'betrayal') Object.assign(p, { status: 'broken', endedBy: e.house, endedRound: e.round });
-  }
-  const list = Object.values(pacts).reverse();
-  const count = (t) => ev.filter((e) => e.type === t).length;
-  const says = ev.filter((e) => e.type === 'say');
-  const priv = says.filter((e) => e.to != null).length;
-  const group = says.filter((e) => Array.isArray(e.to) && e.to.length > 1).length;
-  const stat = (k, v) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`;
-  const statuses = list.reduce((a, p) => ((a[p.status] = (a[p.status] || 0) + 1), a), {});
-  box.innerHTML = `<div class="stats">${stat('messages', says.length)}${stat('private', priv)}${stat('group', group)}${stat('forwarded', count('forward'))}${stat('proposals', list.length)}${stat('in force', statuses.active || 0)}${stat('broken by attack', statuses.broken || 0)}${stat('gifts', count('give'))}${stat(count('cede') === 1 ? 'territory handed over' : 'territories handed over', count('cede'))}</div>
-    ${list.length ? '' : '<p class="dim">No proposals yet.</p>'}
-    <ul class="pacts">${list
-      .map(
-        (p) => `<li><button type="button" class="pact ${p.status}" data-house="${p.by}" data-round="${p.round}"><span class="pid">${p.id}</span> <span class="st">${p.status === 'active' ? 'in force' : p.status}</span> ${p.parties.map(H).join(' · ')} <span class="r">R${p.round}${p.endedRound ? `–R${p.endedRound}${p.endedBy ? ` by ${hname(p.endedBy)}` : ''}` : ''}</span><span class="terms">“${esc(p.terms)}”</span></button></li>`,
-      )
-      .join('')}</ul>`;
-  box.querySelectorAll('.pact').forEach((button) => {
-    button.onclick = () => openTurn(button.dataset.house, Number(button.dataset.round));
-  });
-}
-
-function renderInspect() {
-  const box = $('#inspect');
-  const mine = turns.filter((t) => t.house === picked);
-  if (!mine.length) delete box.dataset.turn;
-  if (!picked) return void (box.innerHTML = '<p class="dim">Click a house to read its last turn: the orders it wrote, its private reasoning, what the world did with them, and its notebook.</p>');
-  $('#inspect-who').textContent = `${snap.houses[picked].house} (${snap.houses[picked].label})`;
-  $('#inspect-who').style.color = houseColor(picked);
-  if (!mine.length) return void (box.innerHTML = `<p class="dim">No turns yet.</p><h3>Notebook</h3><pre>${esc(snap.houses[picked].notebook || '(empty)')}</pre>`);
-  const i = pickedIndex < 0 ? mine.length - 1 : Math.min(pickedIndex, mine.length - 1);
-  const t = mine[i];
-  // Left alone while it shows the same turn, so what someone has opened to read stays open as play goes on.
-  const key = `${picked} ${t.round} ${mine.length}`;
-  if (box.dataset.turn === key) return;
-  box.dataset.turn = key;
-  box.innerHTML = `<div class="turnnav"><button id="prev" aria-label="Previous turn">‹</button> round ${t.round} · ${(t.ms / 1000).toFixed(1)}s${t.finish ? ` · ${t.finish}` : ''} <button id="next" aria-label="Next turn">›</button></div>
-    <h3>What the world did</h3><pre>${t.report.map((r) => (/refused/.test(r) ? `<span class="refused">${esc(r)}</span>` : esc(r))).join('\n') || '—'}</pre>
-    <h3>Its reply</h3><pre>${esc(t.text || t.error || '(nothing)')}</pre>
-    ${t.reasoning ? `<details><summary class="dim">Hidden reasoning (${t.reasoning.length} chars)</summary><pre>${esc(t.reasoning)}</pre></details>` : ''}
-    <h3>Notebook after</h3><pre>${esc(t.notebook || '(empty)')}</pre>
-    <details><summary class="dim">The page it was shown</summary><pre>${esc(t.prompt)}</pre></details>`;
-  $('#prev').onclick = () => ((pickedIndex = Math.max(0, i - 1)), renderInspect());
-  $('#next').onclick = () => ((pickedIndex = i + 1 >= mine.length ? -1 : i + 1), renderInspect());
-}
-
-function renderHeader() {
-  const s = $('#status');
-  const x = snap.meta?.experiment ? `experiment · match ${snap.meta.index + 1} · ` : '';
-  const rules = (snap.features || []).filter((f) => f !== 'diplomacy').join(' · ');
-  $('#round').textContent = `${x}round ${Math.min(snap.round, snap.rounds)}/${snap.rounds}${rules ? ` · ${rules}` : ''}`;
-  s.textContent = recordStatus();
-  const b = $('#banner');
-  b.hidden = snap.status !== 'over';
-  if (snap.status === 'over') b.innerHTML = `<span style="color:${houseColor(snap.winner)}">${hname(snap.winner)}</span> wins — ${esc(snap.houses[snap.winner].label)}`;
-}
-
-function renderAll() {
-  if (!snap) return;
-  renderHeader();
-  paintMap();
-  renderHouses();
-  renderInspect();
-}
-
-// Display the saved board or advance it by one recorded turn.
-function handle(msg) {
-  if (msg.snapshot) snap = msg.snapshot;
-  if (msg.type === 'hello') {
-    const first = !map;
-    map = msg.map;
-    turns = msg.turns;
-    drawMap();
-    if (first) worldReady = startWorld();
-    else world?.sync(snap);
-    $('#chronicle').innerHTML = '';
-    allEvents = msg.events.slice();
-    addEvents(msg.events);
-    renderAll();
-  } else if (msg.type === 'turn') {
-    world?.play(msg.events);
-    world?.sync(snap);
-    if (msg.record) turns.push(msg.record);
-    allEvents.push(...msg.events);
-    if (turns.length > 400) turns.shift();
-    addEvents(msg.events);
-    renderAll();
-  }
-}
-
-let record = null;
-let replaying = null; // the replay under way; showing the result, or starting again, takes its place
-async function startStatic() {
-  $('#status').textContent = 'loading the match';
-  try {
-    record = await fetch('data/match.json', { cache: 'no-cache' }).then((r) => {
-      if (!r.ok) throw new Error(`match.json: ${r.status}`);
-      return r.json();
-    });
-  } catch (err) {
-    console.warn('The match did not load:', err);
-    $('#status').textContent = 'not loaded';
-    $('#banner').hidden = false;
-    $('#banner').innerHTML = 'The match didn’t load. <button class="small">Try again</button>';
-    $('#banner button').onclick = () => location.reload();
+const syncTimeline=()=>renderTimeline(now(),state);
+function fitStory(){
+  const rail=$('rail');
+  const scene=rail.querySelector('.scene');
+  rail.classList.remove('snug');
+  if(!scene){
+    if(window.innerWidth>=1001&&rail.scrollHeight>rail.clientHeight+1)rail.classList.add('snug');
     return;
   }
-  const who = record.map.seats.map((x) => record.snapshot.houses[x.id].label).join(', ');
-  const intro = document.createElement('p');
-  intro.className = 'intro';
-  intro.innerHTML = `<b>When does a promise change a move?</b> In this recorded match, ${esc(who)} negotiate over territory. The game rejects illegal moves but lets players break promises. Compare the messages with the moves in <a href="#diplomacy-panel">Diplomacy</a>. This game is separate from Study 01.`;
-  document.querySelector('main').before(intro);
-  $('#replay').disabled = false;
-  replay();
+  scene.style.removeProperty('height');
+  if(window.innerWidth<1001)return;
+  const spill=()=>rail.scrollHeight-rail.clientHeight;
+  if(spill()>38)rail.classList.add('snug');
+  const n=spill();
+  if(n>1)scene.style.height=Math.max(113,scene.offsetHeight-n-2)+'px';
 }
-
-function recordStatus() {
-  const when = new Date(record.publishedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-  const what = replaying ? 'replay' : record.snapshot.status === 'over' ? 'final' : `recorded to round ${record.snapshot.round}`;
-  return `${what} · published ${when}`;
+function redraw(){
+  const f=now();
+  renderNav(state);renderMap(f,state);renderStory(f,state);renderScores(f,state);syncTimeline();fitStory();
+  $('live').textContent=`Round ${f.r} of ${last}. ${storyOf(f).title}`;
 }
-
-/** What one recorded event did to the board. */
-function applyEvent(board, e) {
-  if (e.type === 'place') board[e.to].troops += e.n;
-  else if (e.type === 'battle') {
-    board[e.from].troops -= e.sent;
-    if (e.won) board[e.to] = { owner: e.house, troops: e.survivors };
-    else board[e.to].troops = e.survivors;
-  } else if (e.type === 'move') {
-    board[e.from].troops -= e.n;
-    board[e.to].troops += e.n;
-  } else if (e.type === 'cede') board[e.territory].owner = e.recipient;
+// Milliseconds at 1×, measured within the current round. A pause or a
+// rate change keeps the viewer on the same step of the archived march.
+let anchor=0;
+function remember(){
+  const now=performance.now();
+  if(state.playing)state.cue+=(now-anchor)*state.speed;
+  anchor=now;
 }
-
-// Replay the recorded match one turn at a time.
-async function replay() {
-  const run = (replaying = {});
-  const stopped = () => replaying !== run;
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  $('#replay').textContent = 'Skip to the end';
-  const board = structuredClone(record.initial);
-  const houses = structuredClone(record.snapshot.houses);
-  for (const h of Object.values(houses)) Object.assign(h, { alive: true, notebook: '' });
-  const at = (round, current) => {
-    const territories = structuredClone(board);
-    const standings = Object.keys(houses).map((id) => {
-      const held = Object.values(territories).filter((t) => t.owner === id);
-      return { id, territories: held.length, troops: held.reduce((n, t) => n + t.troops, 0) };
-    });
-    return { ...record.snapshot, status: 'running', winner: null, round, current, territories, standings, houses: structuredClone(houses) };
-  };
-  world?.reset(board);
-  handle({ type: 'hello', snapshot: at(1, null), events: [], turns: [], map: record.map });
-  await worldReady;
-  let events = [];
-  for (const e of record.events) {
-    if (stopped()) return;
-    events.push(e);
-    applyEvent(board, e);
-    if (e.type === 'eliminated') houses[e.house].alive = false;
-    if (e.type !== 'endturn') continue;
-    handle({ type: 'turn', snapshot: at(e.round, e.house), events, record: record.turns.find((t) => t.round === e.round && t.house === e.house) });
-    if (!world) await wait(1000 + 300 * events.length); // no 3D world to keep time
-    while (!stopped() && world?.busy()) await wait(150);
-    await wait(500);
-    events = [];
+function stop(reset=false){
+  clearTimeout(timer);clearTimeout(advance);
+  const update=state.playing||state.paused;
+  if(state.playing){remember();state.paused=true}
+  if(reset){state.cue=0;state.paused=false}
+  state.playing=false;
+  map.classList.toggle('held',state.paused);
+  $('timeline').classList.remove('playing');
+  if(update)syncTimeline();
+}
+function renderPhase(){
+  const f=now();
+  renderMap(f,state);renderScores(f,state);
+  if(state.view==='forces'||(state.view==='replay'&&f.verdict)){
+    renderStory(f,state);fitStory();
   }
-  if (!stopped()) showResult();
 }
-
-function showResult() {
-  replaying = null;
-  $('#replay').textContent = 'Replay the match';
-  world?.reset(record.snapshot.territories);
-  handle({ type: 'hello', snapshot: record.snapshot, events: record.events, turns: record.turns.slice(), map: record.map });
+function schedule(){
+  clearTimeout(timer);clearTimeout(advance);
+  if(!state.playing)return;
+  anchor=performance.now();
+  const closing=state.r===last;
+  const remaining=ms=>Math.max(0,(ms-state.cue)/state.speed);
+  if(state.orders)advance=setTimeout(()=>{
+    const token=focusToken();state.orders=false;renderPhase();
+    if(closing)stop(true);
+    restore(token);
+  },remaining(4050));
+  if(closing){
+    if(!state.orders)stop(true);
+    return;
+  }
+  const words=$('story').textContent.trim().split(/\s+/).length;
+  const duration=state.cut?12000:state.view==='replay'?clamp(words*222,11500,21000):14500;
+  $('timeline').style.setProperty('--duration',duration/state.speed+'ms');
+  $('timeline').style.setProperty('--elapsed',-state.cue/state.speed+'ms');
+  $('timeline').classList.add('playing');
+  timer=setTimeout(()=>{
+    const token=focusToken();move(adjacent(state.r,1,state.cut),true);schedule();restore(token);
+  },remaining(duration));
 }
-
-$('#view-toggle').onclick = () => setView(!flat);
-$('#replay').onclick = () => record && (replaying ? showResult() : replay());
-$('#view-home').onclick = () => world?.overview();
-
-startStatic();
+function showOrdersFirst(){
+  return state.motion&&state.view==='replay'&&now().moves.length>0;
+}
+function move(r,auto=false,write=true){
+  if(!auto)stop(true);
+  state.cue=0;
+  if(state.cut&&!highlights.some(a=>a.r===r))state.cut=false;
+  state.r=clamp(r,1,last);state.site=null;state.before=false;state.orders=auto&&showOrdersFirst();
+  if(drawer.open)drawer.close();
+  if(write&&location.hash!=='#r'+state.r){
+    try{history.replaceState(null,'','#r'+state.r)}catch{}
+  }
+  redraw();
+}
+function play(){
+  if(state.playing){stop();return}
+  if(state.r===last&&!state.paused)move(1);
+  if(last===1)return;
+  if(!state.paused){state.cue=0;state.orders=showOrdersFirst()}
+  map.classList.remove('held');
+  state.playing=true;state.paused=false;state.before=false;state.site=null;
+  renderPhase();syncTimeline();schedule();
+}
+function openReport(kind,key){stop();showReport(kind,now(),key)}
+function pin(id){
+  stop();state.site=state.site===id?null:id;
+  for(const t of document.querySelectorAll('[data-site]')){
+    const selected=t.dataset.site===state.site;
+    t.setAttribute('aria-expanded',String(selected));t.classList.toggle('chosen',selected);
+  }
+  renderPin(now(),state);
+}
+function unpin(){
+  if(!state.site)return;
+  const old=state.site;
+  pin(old);document.querySelector(`[data-site="${old}"]`)?.focus({preventScroll:true});
+}
+function ui(d){
+  if('close' in d){drawer.close();return}
+  if('study' in d){
+    const index=drawer.querySelector('.reading-index');
+    const back=d.study==='index';
+    const target=back?index:$(d.study);
+    index.open=back;
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    target.querySelector(back?'summary':'h3').focus({preventScroll:true});
+    return;
+  }
+  if('scan' in d){inspect(+d.scan);return}
+  if('plot' in d){changePlot(d.plot);return}
+  if('reel' in d){
+    stop(true);state.cut=d.reel==='start';
+    if(state.cut){
+      state.view='replay';state.detail=false;state.roads=false;state.config=false;
+      state.zoom=1;state.x=0;state.y=0;camera();move(1);play();
+    }else move(state.r);
+    $('app').scrollIntoView({block:'start',behavior:'instant'});
+    document.querySelector('[data-play]').focus({preventScroll:true});
+    return;
+  }
+  if(drawer.open&&('round' in d||'at' in d))state.cut=false;
+  if('round' in d){move(+d.round);return}
+  if('at' in d)move(+d.at);
+  if('view' in d){stop(true);state.cut=false;state.view=d.view;state.site=null;state.before=false;state.orders=false;redraw();return}
+  if('play' in d){play();return}
+  if('step' in d){move(adjacent(state.r,Number(d.step),state.cut));return}
+  if('speed' in d){remember();state.speed=state.speed===1?2:state.speed===2?4:state.speed===4?.5:1;if(state.orders)renderMap(now(),state);syncTimeline();schedule();return}
+  if('pair' in d){openReport('pair',d.pair);return}
+  if('note' in d){openReport(d.note,d.perspective);return}
+  if('reader' in d||'look' in d||'turn' in d){compare(d);return}
+  if('beat' in d||'kind' in d||'shift' in d){selectOrders(d);return}
+  if('house' in d&&houses.includes(d.house)){openReport('house',d.house);return}
+  if('history' in d){openReport('history',d.history);return}
+  if('site' in d){pin(d.site);return}
+  if('unpin' in d){unpin();return}
+  if('metric' in d){state.metric=({sovereignty:'land',land:'troops',troops:'sovereignty'})[state.metric];renderScores(now(),state);return}
+  if(state.playing)remember();
+  if('config' in d){state.config=!state.config;renderMap(now(),state);return}
+  if('layer' in d){
+    state.config=false;
+    state[d.layer]=!state[d.layer];if(d.layer==='motion')motion();renderMap(now(),state);return;
+  }
+  if('before' in d){stop(true);state.before=d.before==='1';state.orders=d.before==='2';renderPhase();return}
+  if('zoom' in d){zoom(Number(d.zoom));return}
+}
+function tracePair(pair){
+  const snapshot=state.before?now().before:now().after;
+  const sites=new Set(snapshot.covenants.filter(c=>pair&&c.status==='ACTIVE'&&c.parties.every(h=>pair.split('-').includes(h))).flatMap(c=>Object.values(c.params)));
+  for(const dot of document.querySelectorAll('.dot'))dot.classList.toggle('recognized',sites.has(dot.dataset.site));
+  for(const el of document.querySelectorAll('[data-link],.mapbadge[data-pair],.ties,.standard')){
+    const d=el.dataset;
+    const select=pair&&(d.pair===pair||d.link===pair||pair.split('-').includes(d.house));
+    el.classList.toggle('faded',!!pair&&!select);el.classList.toggle('traced',!!select);
+  }
+}
+function highlight(e){
+  const b=e.target.closest('[data-scan]');
+  if(b&&e.type==='focusin'&&b.getAttribute('aria-pressed')!=='true')inspect(+b.dataset.scan);
+  const key=e.target.closest('[data-pair]')?.dataset.pair;
+  if(key&&!drawer.open)tracePair(key);
+}
+function reset(e){
+  const pair=e.target.closest('[data-pair]');
+  if(pair&&(!e.relatedTarget||!pair.contains(e.relatedTarget)))tracePair(null);
+}
+let scrubbing;
+drawer.addEventListener('pointerdown',e=>{
+  const strip=e.target.closest('.scrub');
+  if(!strip||!e.isPrimary||e.button!==0)return;
+  scrubbing={id:e.pointerId,strip,x:e.clientX};
+});
+drawer.addEventListener('pointermove',e=>{
+  // Opening a dialog beneath a still pointer also fires pointerover.
+  // Only real movement, focus or a click should change the chosen round.
+  if(e.pointerType==='mouse'&&!e.buttons&&!scrubbing){
+    const point=e.target.closest('[data-scan]');
+    if(point&&point.getAttribute('aria-pressed')!=='true')inspect(+point.dataset.scan);
+  }
+  if(!scrubbing||scrubbing.id!==e.pointerId||!drawer.open)return;
+  const {strip,x}=scrubbing;
+  if(!strip.isConnected||!strip.hasPointerCapture(e.pointerId)&&Math.abs(e.clientX-x)<4)return;
+  if(!strip.hasPointerCapture(e.pointerId))strip.setPointerCapture(e.pointerId);
+  const a=strip.getBoundingClientRect();
+  const t=clamp(((e.clientX-a.left)/a.width*452-12)/428,0,1);
+  const next=Math.round(t*(strip.children.length-1));
+  if(strip.children[next]?.getAttribute('aria-pressed')!=='true')inspect(next);
+});
+function endScan(){scrubbing=null}
+window.addEventListener('pointerup',endScan);
+window.addEventListener('pointercancel',endScan);
+drawer.addEventListener('close',endScan);
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')highlight(e)});
+document.addEventListener('pointerout',reset);
+document.addEventListener('focusin',highlight);
+document.addEventListener('focusout',reset);
+document.addEventListener('click',e=>{
+  if(e.target===drawer){drawer.close();return}
+  const t=e.target.closest('button,[data-round]');
+  if(state.config&&!e.target.closest('#layers')){
+    state.config=false;$('layers').querySelector('[data-config]').setAttribute('aria-expanded','false');
+  }
+  if(!t){if(state.site&&!e.target.closest('#pin'))pin(state.site);return}
+  if(t.disabled||performance.now()-justDragged<160&&e.target.closest('#terrain'))return;
+  e.preventDefault();const token=focusToken();
+  ui(t.dataset);
+  if(e.detail===0)restore(token);
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(drawer.open){
+    if(e.target.matches('[data-beat]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      const current=+e.target.dataset.beat;
+      const beat=clamp(({ArrowLeft:current-1,ArrowRight:current+1,Home:1,End:last})[e.key],1,last);
+      e.preventDefault();
+      selectOrders({beat});drawer.querySelector(`[data-beat="${beat}"]`).focus();
+      return;
+    }
+    if(e.target.matches('[data-scan]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      const n=+document.getElementById('trajectory').dataset.through;
+      const v=+e.target.dataset.scan;
+      const i=clamp(({ArrowLeft:v-1,ArrowRight:v+1,Home:0,End:n})[e.key],0,n);
+      e.preventDefault();document.querySelector(`[data-scan="${i}"]`).focus();inspect(i);
+    }
+    return;
+  }
+  const token=focusToken();
+  if(e.key==='Escape'&&state.config){state.config=false;renderMap(now(),state)}
+  else if(e.key==='Escape'&&state.site)unpin();
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight')move(adjacent(state.r,e.key==='ArrowLeft'?-1:1,state.cut));
+  else if(e.key==='Home'||e.key==='End')move(e.key==='Home'?1:last);
+  else if(e.code==='Space'&&!e.target.closest('button,a'))play();
+  else return;
+  e.preventDefault();
+  if(token?.[0]==='round')token[1]=String(state.r);
+  restore(token);
+});
+land.addEventListener('pointerdown',e=>{
+  if(state.zoom===1||e.button!==0||!e.isPrimary)return;
+  drag={x:e.clientX,y:e.clientY,fromX:state.x,fromY:state.y,pointer:e.pointerId};
+});
+land.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pointer)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+  land.setPointerCapture(e.pointerId);drag.moved=true;
+  map.classList.add('dragging');
+  state.x=drag.fromX+dx;state.y=drag.fromY+dy;camera();
+});
+function release(e){
+  if(!drag||e.pointerId!==drag.pointer)return;
+  if(drag.moved)justDragged=performance.now();
+  map.classList.remove('dragging');drag=null;fitLabels();
+}
+window.addEventListener('pointerup',release);
+window.addEventListener('pointercancel',release);
+window.addEventListener('resize',()=>{camera();fitLabels();fitStory()});
+land.addEventListener('transitionend',()=>fitLabels());
+document.fonts?.ready.then(()=>{fitLabels();fitStory()});
+window.addEventListener('hashchange',()=>{
+  if(/^#r\d+$/.test(location.hash))move(fromHash(),false,false);
+  if(location.hash==='#series')openReport('series');
+  if(location.hash==='#rules')openReport('method');
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();motion()});
+for(const node of document.querySelectorAll('a[href^="https://nirry.net/"]'))if(location.protocol==='file:')node.target='_blank';
+redraw();camera();motion();
+if(location.hash==='#series')openReport('series');
+if(location.hash==='#rules')openReport('method');
