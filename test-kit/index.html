@@ -325,7 +325,7 @@ Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, 
 <div><h3>Seven messages, five&nbsp;sources</h3><small>One AI</small></div>
 <div>
 <p class="look">Can an AI tell when three messages count as just one vote?</p>
-<p class="scope"><b>Scope</b> In eight courier races, we varied the list of people who could have shared a sighting. In eight more, we crossed off one name on each side. Astra still saw every report.</p>
+<p class="scope"><b>Scope</b> Each courier race came with a list of people who could have shared a sighting. Across three sets of eight races, we swapped, removed or added names. Astra still saw every report.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Four parents say the school play is on Friday. Three say Saturday. Exactly three parents copied one notice, so they must agree. The other four each used a separate source.
@@ -337,14 +337,18 @@ B. Two said Friday and three said Saturday.
 
 Count each source once. Which day has more support in each case? Give the scores.</pre></div>
 <p class="good"><b>A good answer</b> In A, the three Friday messages on the list must be the copies. Friday has just two sources, so Saturday leads 3&nbsp;to&nbsp;2. In B, all three Saturday messages trace back to the notice. Friday leads 4&nbsp;to&nbsp;1.</p></details>
-<details id="shorter-list"><summary>Shorten the list</summary>
+<details id="shorter-list"><summary>Change the list</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Seven parents send messages about the school play. A, B, C and D say Friday. E, F and G say Saturday.
 
-Three parents copied one notice and must agree. The other four checked independently. At first, anyone could be one of the three. Then you learn that D and G never saw the notice. All seven messages still count.
+Three parents copied one notice and must agree. The other four checked independently. Only parents on the list could have seen the notice. All seven messages still count.
 
-Before and after that update, how many different groups of three could have copied a Friday notice? What about a Saturday notice? List each group once.</pre></div>
-<p class="good"><b>A good answer</b> Friday goes from four possible groups (ABC, ABD, ACD and BCD) to one (ABC). Saturday goes from one (EFG) to none. E and F need a third person, and G never saw the notice.</p></details>
-<p class="go"><a href="/experiments/#witnesses">See the results</a> <a href="/experiments/#roster">Compare the lists</a></p>
+1. Start with A, B, C, E and F.
+2. Add G.
+3. Add D as well.
+
+For each version of the list, which groups of three could have copied a Friday notice? A Saturday notice? When do the two days have the same number of possible groups?</pre></div>
+<p class="good"><b>A good answer</b> At first only ABC could have copied the notice, so it must say Friday. Adding G makes EFG possible for Saturday. That’s a tie. Adding D gives Friday four groups (ABC, ABD, ACD and BCD). Saturday still has just EFG.</p></details>
+<p class="go"><a href="/experiments/#witnesses">Swap names</a> <a href="/experiments/#roster">Remove names</a> <a href="/experiments/#return">Add names</a></p>
 </div>
 </div>
 </article>
