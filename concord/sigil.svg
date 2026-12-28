@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 50 50">
+<path stroke="#c0a372" stroke-width=".9" fill="none" d="M0-22 22 0 0 22-22 0Z M0-16 16 0 0 16-16 0Z"/>
+<g fill="#ebd19b"><path id="a" d="M0-24 5-8 0-3-5-8ZM0-18-3-9 0-6Z" fill-rule="evenodd"/>
+<use href="#a" transform="rotate(90)"/><use href="#a" transform="rotate(180)"/><use href="#a" transform="rotate(270)"/>
+<path d="M-16-16-5-10-10-5ZM16-16 5-10 10-5ZM-16 16-5 10-10 5ZM16 16 5 10 10 5Z"/>
+</g><path d="M0-3 3 0 0 3-3 0Z" fill="#69dec5"/></svg>

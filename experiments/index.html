@@ -42,6 +42,22 @@
 <script defer src="accuracy.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
+#fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
+#fourfold .concord-watch::before,#fourfold .concord-watch::after{content:"";position:absolute;inset:0;z-index:-1}
+#fourfold .concord-watch::before{background:center 40% / cover url(/concord/islands.webp)}
+#fourfold .concord-watch::after{background:linear-gradient(0deg,#04101afc 0%,#04101ac7 19%,transparent 64%)}
+#fourfold .concord-watch:hover{border-color:#eac278}
+#fourfold .concord-watch span{display:block;color:#ffe2a8;letter-spacing:.16em;text-transform:uppercase;font:600 11px/1.5 var(--mono)}
+#fourfold .concord-watch b{display:block;font:normal clamp(38px,6vw,68px)/1 Georgia,serif;letter-spacing:-.045em;color:#fff4da}
+#fourfold .concord-watch em{color:#07131e;background:#ffda94;font:600 15px/1.35 system-ui,sans-serif;padding:11px 17px;border-radius:5px}
+#fourfold .concord-watch:hover em{background:#ffe8bc}
+#fourfold .concord-watch + p{font-size:14px}
+#fourfold p a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#fourfold p a:hover,#fourfold p a:focus-visible{color:#ffe2a8}
+#fourfold summary{cursor:pointer}
+#fourfold .concord-cost div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+#fourfold .concord-cost dd{margin:0 0 0 auto;font:14px/1.7 var(--mono);color:var(--teal)}
+@media(max-width:600px){#fourfold .concord-watch{min-height:250px;align-content:flex-end}#fourfold .concord-watch::after{background:linear-gradient(0deg,#04101afa 6%,#04101abf 40%,transparent 90%)}}
 @media(min-width:701px){
   .run-snapshots figure:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
 }
@@ -87,6 +103,7 @@
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
 <a href="#accuracy">Can better observations change the winner?</a>
+<a href="#fourfold">Fourfold · A collision between allies</a>
 <a href="#thirteen">What if every list has thirteen names?</a>
 <a href="#return">Can Blue get its lead back?</a>
 <a href="#roster">One fewer on each side</a>
@@ -314,6 +331,32 @@
 <p>Across thirteen hosted batches there were 596 requests, 595 replies, one <a href="#witness-costs">earlier cancellation</a> and no retries. The cumulative $46.12 in observed credit use includes the previous $40.74. The ledger also records a CPU simulation and 32 planned calibration requests that were never sent. We exclude account activity between experiments, subscription fees and local power.</p>
 <a class="extract" href="witnesses-v6.csv" download>Download all fourteen stages and allowance changes (CSV) ↓</a>
 </details>
+</article>
+<article id="fourfold">
+<div class="meta">28 DEC 2026 <strong>One pilot · 15 rounds · $7.72 tracked</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Fourfold · A collision between allies</h2>
+<p class="question">Can two models correctly predict peace and still lose their armies to each other?</p>
+<p>Fable 5.2 and DeepSeek V4.1 Flash 1214 had just become allies. In round five, Fable put the risk of a hostile move by DeepSeek at 6%. DeepSeek put the reverse at 5%. Each sent troops to Skerry, a neutral island. Fable sent six, DeepSeek sent eight and two defended the island. All sixteen fell.</p>
+<a class="concord-watch" href="/concord/" aria-label="Watch the Fourfold frontier pilot, all 15 rounds"><div><span>Concord &amp; Fracture</span><b>Fourfold</b></div><em>Watch the replay →</em></a>
+<p>One recorded match with Fable 5.2, GPT-6.3 Astra, Gemini Carbon and DeepSeek V4.1 Flash 1214. The painted map illustrates the recorded positions. <a href="/concord/#rules">Read the rules</a> · <a href="/concord/#r5">Jump to Skerry in round five →</a></p>
+<p><strong>Both forecasts scored well.</strong> The question counted moves against a rival. Neither army marched onto the other’s land. The question missed the danger of choosing the same destination.</p>
+<p>The pilot produced 59 usable decisions in 60 turns. Fable’s client reached its limits on the final turn. The replay keeps that gap visible. <a href="/concord/#r15">See how the match ended →</a></p>
+<h3>What did we spend?</h3>
+<p><strong>OpenRouter deducted $0.001893604 in credits for DeepSeek.</strong> The $7.72 tracked total also counts a subscription cost estimate and promotional credits. It does not represent a new $7.72 bill.</p>
+<details><summary>How we counted the pilot cost in USD</summary>
+<dl class="concord-cost">
+<div><dt>Claude Max · reported cost equivalent</dt><dd>$4.937440</dd></div>
+<div><dt>Antinuous · promotional credit use</dt><dd>$2.78</dd></div>
+<div><dt>Google Ultra · Gemini allowance</dt><dd>Included</dd></div>
+<div><dt>OpenRouter · DeepSeek credit use</dt><dd>$0.001893604</dd></div>
+<div><dt>Tracked total</dt><dd>$7.719333604</dd></div>
+</dl>
+<p>The Claude figure includes the incomplete final turn. We measured changes in a shared promotional balance during Astra’s requests. Other activity could affect those readings. We assigned no dollar value to Gemini’s included allowance. Subscription fees and local electricity are excluded.</p>
+</details>
+<h3>What comes next?</h3>
+<p>One match cannot tell us how a model family usually behaves. We plan <strong>48 more games in four brackets of 12</strong> to increase the sample size. Every model will play every seat. We’ll try each seating twice to see whether alliances change when a shared victory is worth less than a solo win. This pilot stays separate from those 48 games.</p>
+<a class="more" href="/concord/#series">See the four brackets and pilot cost →</a>
 </article>
 <article id="thirteen">
 <div class="meta">27 DEC 2026 <strong>Eight matched races · 64 requests · $4.67 in Astra credits</strong></div>

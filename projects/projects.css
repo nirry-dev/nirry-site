@@ -32,7 +32,10 @@ h1{font-size:clamp(55px,7.2vw,94px);margin:17px 0 25px;letter-spacing:-.06em}
 .cover img{position:absolute;inset:0}
 #nirry .cover img{width:133%;height:154%;top:-19%;object-position:50% 46%}
 #lype .cover img,#orea .cover img{width:120%;height:144%;left:-12%;top:-20%;filter:brightness(1.22)}
-#fourfold .cover img{width:166%;height:190%;left:-6%;top:-64%}
+#fourfold .cover img{object-position:50% 40%}
+#fourfold .series{margin-top:12px;color:var(--ink)}
+#fourfold .links{font-size:11px;letter-spacing:.04em;gap:6px 16px}
+#fourfold .links a:last-child{color:var(--dim)}
 #northbook .cover img{width:132%;height:159%;top:-11%;object-position:top}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,#090d1459);pointer-events:none}
 .copy{display:flex;flex:1;flex-direction:column;padding:var(--pad)}

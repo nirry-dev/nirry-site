@@ -3,7 +3,7 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T11:27:31Z</updated>
+  <updated>2026-12-28T11:29:15Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
@@ -17,6 +17,15 @@
     <updated>2026-12-28T11:27:31Z</updated>
     <category term="exploratory"/>
     <summary>At a 55% start with seven Blue and six Gold supporters eligible to share one observation, raising accuracy from 60% to 80% switched Astra’s choice from Gold to Blue in all eight races. No control pair switched. The calculation and a simpler rule each matched all 64 answers. Observed Astra credit use was $5.38.</summary>
+  </entry>
+  <entry>
+    <id>https://nirry.net/experiments/fourfold/concord-01</id>
+    <title>Fourfold · A collision between allies</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#fourfold"/>
+    <link rel="related" type="text/html" title="Watch the frontier replay" href="https://nirry.net/concord/"/>
+    <updated>2026-12-28T11:24:00Z</updated>
+    <category term="exploratory"/>
+    <summary>Four frontier models negotiated, fought and paid for a common defense over 15 rounds. Follow two allies into the same port, inspect the orders and see what the pilot cost. We plan 48 more matches in four brackets of 12.</summary>
   </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v5</id>

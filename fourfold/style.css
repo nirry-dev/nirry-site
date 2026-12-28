@@ -71,6 +71,11 @@ button.primary { background: #2a4a7a; border-color: #3d66a3; }
 
 .intro { max-width: 1600px; margin: 12px auto 0; padding: 0 16px; color: #b7c4d6; font-size: 13px; line-height:1.55; }
 .intro b { color: var(--text); }
+.original-rules { max-width:1600px; margin:12px auto 0; padding:0 16px; font-size:14px; color:#bbc7d6; line-height:1.55; }
+.original-rules summary,.original-rules a { color:#68e2d2; cursor:pointer; }
+.original-rules>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:12px; margin:12px 0; }
+.original-rules>div p { padding:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:0; }
+.original-rules b { color:var(--text) }
 .intro a, #match-notes summary { color:#68e2d2; text-underline-offset:3px; }
 #match-notes { margin:10px 0 14px; max-width:72ch; }
 #match-notes summary { cursor:pointer; padding:8px 0; }
