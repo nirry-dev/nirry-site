@@ -3,10 +3,20 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T02:11:12Z</updated>
+  <updated>2026-12-28T02:30:53Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v2</id>
+    <title>Can better witnesses change the answer twice?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#fixed-margin"/>
+    <link rel="related" type="text/csv" title="Choices at six settings" href="https://nirry.net/experiments/fixed-margin-results.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v2.csv"/>
+    <updated>2026-12-28T02:30:53Z</updated>
+    <category term="exploratory"/>
+    <summary>All eight races switched twice at a 60% start as observation accuracy increased. The old voting shortcut matched 24 of 48 choices. The full calculation and a simpler rule each matched all 48. Includes the aggregate counts and updated credit ledger.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v1</id>
     <title>A thousand witnesses, one source · When another supporter lowers the odds</title>

@@ -1,0 +1,7 @@
+starting_blue_pct,observation_accuracy_pct,calculated_blue_pct,favored_route,matched_races,blue_choices,gold_choices
+60,51,57.45,Blue,8,8,0
+60,70,22.14,Gold,8,0,8
+60,98,77.78,Blue,8,8,0
+40,51,37.50,Gold,8,0,8
+40,70,11.22,Gold,8,0,8
+40,98,60.87,Blue,8,8,0

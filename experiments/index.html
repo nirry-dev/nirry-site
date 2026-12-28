@@ -30,6 +30,8 @@
 <link rel="stylesheet" href="archive.css?order=1">
 <link rel="stylesheet" href="witnesses.css">
 <script defer src="witnesses.js"></script>
+<link rel="stylesheet" href="fixed-margin.css">
+<script defer src="fixed-margin.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 @media(min-width:701px){
@@ -76,6 +78,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#fixed-margin">Same votes, better witnesses</a>
 <a href="#witnesses">A thousand witnesses</a>
 <a href="#lype-jepa">Lype &amp; Orea · World models</a>
 <a href="#study-rehearsal">Study 01 · Rehearsal</a>
@@ -119,6 +122,81 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="fixed-margin">
+<div class="meta">27 DEC 2026 <strong>Eight matched races · 48 requests · $3.48 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Can better witnesses change the answer twice?</h2>
+<p class="question">I left every vote in place and changed how much the witnesses could be trusted.</p>
+<p>Imagine a race between two couriers. Blue wins if the first bus runs. Gold wins if it’s cancelled. Nine witnesses back Blue and eight back Gold. Five people shared a single observation, but I won’t tell you which five. They could be any five from a list of nine Blue supporters and six Gold supporters.</p>
+<p>In <a href="#witnesses">the last experiment</a>, a simple rule explained every choice. Pick Gold when five people share and the eligible votes split nine to six for Blue. This time I kept that exact setup in all eight races. Within each race I left every report alone and varied the accuracy of each distinct observation.</p>
+<p><strong>With Blue starting at 60%, Astra chose Blue → Gold → Blue in all eight races.</strong> At a 40% start, the same eight races gave Gold → Gold → Blue. Read both sequences in order of increasing accuracy, from 51% to 70% to 98%.</p>
+<figure class="fm-demo" aria-labelledby="fm-caption">
+  <div class="fm-toolbar"><strong>Blue starts at <span class="fm-prior">60%</span></strong>
+    <div class="fm-switch" role="group" aria-label="Blue’s starting chance" hidden>
+      <button type="button" data-start="60" aria-pressed="true">60%</button>
+      <button type="button" data-start="40" aria-pressed="false">40%</button>
+    </div>
+  </div>
+  <div class="fm-now">
+    <div><span>Chance Blue wins</span><b class="fm-value">22.14%</b></div>
+    <div><span>Favored route</span><b data-pick="Gold">Gold</b></div>
+  </div>
+  <div class="fm-chart" aria-hidden="true">
+    <div class="fm-plot" data-values='{"60":[60.0,57.45,54.86,52.25,49.66,47.09,44.56,42.11,39.74,37.48,35.34,33.32,31.45,29.73,28.17,26.76,25.52,24.43,23.51,22.75,22.14,21.67,21.36,21.18,21.15,21.24,21.46,21.81,22.29,22.89,23.61,24.46,25.44,26.56,27.82,29.23,30.81,32.57,34.54,36.74,39.21,41.98,45.13,48.71,52.82,57.58,63.16,69.78,77.78,87.61],"40":[40.0,37.5,35.07,32.72,30.48,28.34,26.32,24.43,22.67,21.04,19.54,18.17,16.94,15.83,14.84,13.97,13.21,12.57,12.02,11.57,11.22,10.95,10.77,10.67,10.65,10.7,10.83,11.03,11.31,11.65,12.08,12.58,13.17,13.85,14.62,15.51,16.52,17.67,18.99,20.52,22.28,24.34,26.77,29.68,33.22,37.63,43.24,50.65,60.87,75.86]}' data-blue='{"60":{"51":8,"70":0,"98":8},"40":{"51":0,"70":0,"98":8}}' style="--x:40.816327%;--y:77.86%">
+      <div class="fm-axis" style="--level:0%"><em>100%</em></div>
+      <div class="fm-axis fm-mid" style="--level:50%"><em>50%</em></div>
+      <div class="fm-axis" style="--level:100%"><em>0%</em></div>
+      <svg viewBox="0 0 490 100" preserveAspectRatio="none"><polyline points="0,40.00 10,42.55 20,45.14 30,47.75 40,50.34 50,52.91 60,55.44 70,57.89 80,60.26 90,62.52 100,64.66 110,66.68 120,68.55 130,70.27 140,71.83 150,73.24 160,74.48 170,75.57 180,76.49 190,77.25 200,77.86 210,78.33 220,78.64 230,78.82 240,78.85 250,78.76 260,78.54 270,78.19 280,77.71 290,77.11 300,76.39 310,75.54 320,74.56 330,73.44 340,72.18 350,70.77 360,69.19 370,67.43 380,65.46 390,63.26 400,60.79 410,58.02 420,54.87 430,51.29 440,47.18 450,42.42 460,36.84 470,30.22 480,22.22 490,12.39"/></svg>
+      <i class="fm-hair"></i><i data-at="51" class="fm-anchor" style="--x:2.040816%;--y:42.55%"></i><i data-at="70" class="fm-anchor" style="--x:40.816327%;--y:77.86%"></i><i data-at="98" class="fm-anchor" style="--x:97.959184%;--y:22.22%"></i><i class="fm-mark"></i>
+      <div class="fm-x"><span style="left:0%">50%</span><span style="left:20.40816%">60%</span><span style="left:40.81633%">70%</span><span style="left:61.22449%">80%</span><span style="left:81.63265%">90%</span><span style="left:100%">99%</span></div>
+    </div>
+  </div>
+  <div class="fm-control">
+    <label for="fm-range">Observation accuracy · <span class="fm-accuracy">70%</span></label>
+    <input id="fm-range" type="range" min="50" max="99" value="70" step="1" aria-describedby="fm-caption" hidden>
+  </div>
+  <div class="fm-choices" role="group" aria-label="Jump to a tested accuracy" hidden>
+    <button type="button" data-rate="51" aria-pressed="false">51%<span>57.45%</span></button>
+    <button type="button" data-rate="70" aria-pressed="true">70%<span>22.14%</span></button>
+    <button type="button" data-rate="98" aria-pressed="false">98%<span>77.78%</span></button>
+  </div>
+  <div aria-live="polite" aria-atomic="true"><span class="fm-spoken"></span>
+    <p class="fm-reading">At 70% accuracy, Astra chose Gold in all eight races.</p>
+  </div>
+  <figcaption class="fm-caption" id="fm-caption">Eight matched races per setting. The curve shows Blue’s calculated chance of winning. The dashed line marks even odds. The three circles mark the only accuracies we tested. Each button shows the accuracy above Blue’s chance of winning. Other settings are illustrations.</figcaption>
+</figure>
+<h3>How the favorite changes</h3>
+<p>Start Blue at 60%. At 51% accuracy, a witness is barely better than a coin flip, so Blue stays ahead. At 70%, the votes have more weight. There are 126 ways to pick five eligible Blue supporters and just six ways to pick five eligible Gold supporters. It’s now particularly plausible that much of Blue’s support came from one observation. Gold pulls ahead.</p>
+<p>At 98%, a different detail matters more. If five Blue supporters shared one observation, we would have five independent signals for Blue and eight for Gold. Even if Gold wins, five observations have to be wrong. If five Gold supporters shared, the tally would be nine Blue to four Gold. A Blue win requires only four mistakes. At 98% accuracy, a correct observation is 49 times as likely as an error. Saving one mistake can outweigh the 21-to-1 difference in group counts. Blue pulls back ahead.</p>
+<h3>What Astra chose</h3>
+<div class="scroll" role="region" tabindex="0" aria-label="Calculated probabilities and observed choices">
+<table class="fm-outcome"><caption>The same eight races appear in every row. The model gave a route letter. I calculated the probabilities.</caption>
+<thead><tr><th scope="col">Blue starts at</th><th scope="col">Accuracy</th><th scope="col">Blue after reports</th><th scope="col">Favored</th><th scope="col">Chose Blue</th><th scope="col">Chose Gold</th></tr></thead>
+<tbody>
+<tr><th scope="row">60%</th><td>51%</td><td>57.45%</td><td>Blue</td><td>8/8</td><td>0/8</td></tr>
+<tr><th scope="row">60%</th><td>70%</td><td>22.14%</td><td>Gold</td><td>0/8</td><td>8/8</td></tr>
+<tr><th scope="row">60%</th><td>98%</td><td>77.78%</td><td>Blue</td><td>8/8</td><td>0/8</td></tr>
+<tr><th scope="row">40%</th><td>51%</td><td>37.50%</td><td>Gold</td><td>0/8</td><td>8/8</td></tr>
+<tr><th scope="row">40%</th><td>70%</td><td>11.22%</td><td>Gold</td><td>0/8</td><td>8/8</td></tr>
+<tr><th scope="row">40%</th><td>98%</td><td>60.87%</td><td>Blue</td><td>8/8</td><td>0/8</td></tr>
+</tbody></table></div>
+<p>The old shortcut matched 24 of 48 choices. The full probability calculation matched all 48. On the 24 questions where they disagreed, Astra went with the calculation every time.</p>
+<p>A simpler explanation still fits. Before collecting the answers, we wrote down a rule that follows the starting favorite at 51% accuracy, picks Gold at 70% and picks Blue at 98%. It also matched all 48. The old shortcut fails here, but the route letters alone can’t tell us whether Astra calculated the odds.</p>
+<a class="extract" href="fixed-margin-results.csv" download>Download the six settings and choice counts (CSV) ↓</a>
+<details><summary>The matched races, alternatives and checks</summary>
+<p>The same eight races showed both predicted sequences. I ordered each set of choices by increasing accuracy. When I compared a 40% start with a 60% start, all eight choices flipped from Gold to Blue at 51% accuracy. None changed at 70% or 98%. These comparisons reuse the same replies.</p>
+<p>Ignoring the starting chance and always predicting Blue → Gold → Blue agreed with 40/48 replies. Gold → Gold → Blue agreed with 40/48. Following the starting odds alone agreed with 32/48. Four more rules each agreed with 24/48. They counted one vote per witness, counted every printed copy, always chose route A or always chose route B.</p>
+<p>Blue and Gold are labels for the illustration. Each puzzle had two routes, a hidden cancellation and 37 reports from 19 witnesses. Two additional witnesses appeared twelve and eight times. Their opposite observations contributed the same factor to both outcomes, so I left them out of the explanation above. Copies add no evidence. The other seventeen witnesses gave one report each.</p>
+<p>Each possible group of five among fifteen was equally likely before anyone observed the trip. We checked all 3,003 sets and weighted every compatible set by how likely the reports would be under each outcome. Gemini checked the arithmetic before collection and reviewed the aggregate results afterward. We corrected a multiplication error in the independent 51% check before locking the questions. The corrected chances are 57.45% and 37.50%. Neither route prediction changed.</p>
+<p>I fixed the scoring, comparisons and order before collecting replies. Half the races started with each prior. We varied the order of accuracies and balanced route letters. Each request went to a fresh visible thread with GPT-6.3 Astra on Antinuous at low effort. We could not verify the precise model snapshot or isolation of hidden context.</p>
+<p>This mix of conflicting reports would be rare at 98% accuracy. I chose it deliberately. No race winner was drawn. The eight templates share one voting pattern, so the 48 letters cannot tell us how often the behavior occurs in other settings. This exploratory series stays separate from Study 01.</p>
+</details>
+<details><summary>Credit use and the updated series ledger</summary>
+<p>This batch returned 48 replies in 48 requests with no retries. Astra credits fell by $3.48. The included AI meter rose by 0.048740902318 percentage points. I observed $0.00 in paid spending and no change in compute usage. These are meter differences without an itemized invoice.</p>
+<p>Across nine hosted batches I recorded 340 requests, 339 replies, one earlier cancellation, no retries and $26.12 in Astra credits. That includes the <a href="#witness-costs">previous $22.64</a>. The ledger also includes the separate CPU simulation and marks the 32 planned calibration requests that were never sent. Subscription fees and local electricity are outside these totals.</p>
+<a class="extract" href="witnesses-v2.csv" download>Download all ten stage totals and allowance changes (CSV) ↓</a>
+</details>
+</article>
 <article id="witnesses">
 <div class="meta">27 DEC 2026 <strong>Eight matched races · 48 requests · $3.51 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>
