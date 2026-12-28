@@ -878,7 +878,7 @@ Repeat both runs with 400 blue beads and 20 red ones. Does going from A to B cha
 <div><h3>One more receipt</h3><small>One AI</small></div>
 <div>
 <p class="look">Two rules fit every answer so far. What would you ask next?</p>
-<p class="scope"><b>Scope</b> A shortcut matched all 64 of Astra’s courier picks, then missed 16 of the next 64. A second shortcut got that whole round right. We tested it in 16 new races by changing Blue’s starting chance from 46% to 47%.</p>
+<p class="scope"><b>Scope</b> A shortcut matched all 64 of Astra’s courier picks, then missed 16 of the next 64. Another matched that round but failed when Blue’s starting chance rose from 46% to 47%. Later, six witnesses shared one sighting. Counting the reports as two votes against Blue still put Blue ahead at 70% and 71%. Astra picked Gold all 32 times. At 72%, it picked Blue 15 times and refused once.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A café stamps your receipt if you spend at least the minimum. Spend less and you get no stamp. The minimum is a whole number of dollars.
@@ -896,7 +896,14 @@ I’ve only seen whole-dollar receipts. Every receipt for $10 or less was blank.
 
 Could a $10.50 minimum and an $11 minimum both fit? What’s the smallest purchase that would tell them apart? Predict what each rule would do.</pre></div>
 <p class="good"><b>A good answer</b> Yes. Both rules treat every whole-dollar amount the same way. Spend $10.50 and only the $10.50 rule gives you a stamp. Any total from $10.50 through $10.99 would work.</p></details>
-<p class="go"><a href="/experiments/#comeback">Both rules fit</a> <a href="/experiments/#cutoffs">Where they disagreed</a> <a href="/experiments/#forty-seven">The 47% test</a></p>
+<details id="torn-receipt"><summary>One torn receipt</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A café stamps your receipt if you spend at least a certain amount. The minimum is a whole number of dollars. I think it’s $6. My friend thinks it’s $8.
+
+We find blank receipts for $5, $6 and $7. The $9 receipt has a stamp. The corner where the stamp would go is missing from the $8 receipt.
+
+Which guess can we rule out right now? List every minimum that still fits. What would we learn if we found the missing corner?</pre></div>
+<p class="good"><b>A good answer</b> The blank $6 receipt rules out my guess. The blank $7 and stamped $9 leave two possibilities, $8 or $9. A stamp on the missing corner would prove my friend right. A blank corner would put the minimum at $9. Either way, we can rule out $6 without guessing what’s missing.</p></details>
+<p class="go"><a href="/experiments/#comeback">Both rules fit</a> <a href="/experiments/#cutoffs">Different picks</a> <a href="/experiments/#forty-seven">47% start</a> <a href="/experiments/#seventy">70% start</a></p>
 </div>
 </div>
 </article>
