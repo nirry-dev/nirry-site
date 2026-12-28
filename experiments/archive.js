@@ -1,9 +1,14 @@
 // Keep the records and their original fragment links usable without JavaScript.
 const controls = document.querySelector('.controls');
 const filters = controls.querySelectorAll('button[data-filter]');
-const entries = [...document.querySelectorAll('.records article')].map(article => ({
+const archive = document.querySelector('.archive');
+const order = archive.querySelector('.record-order');
+const orderButtons = order.querySelectorAll('button[data-order]');
+const links = archive.querySelector('.record-links');
+const records = archive.querySelector('.records');
+const entries = [...records.querySelectorAll(':scope > article')].map(article => ({
   article,
-  link: document.querySelector('aside a[href="#' + article.id + '"]'),
+  link: links.querySelector('a[href="#' + article.id + '"]'),
   kinds: [...article.querySelectorAll('[data-kind]')].map(tag => tag.dataset.kind)
 }));
 
@@ -21,11 +26,36 @@ function showRecords(filter) {
   controls.querySelector('output').textContent = count + ' of ' + entries.length + ' records';
 }
 
+function clearRecordHash() {
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+}
+
 for (const button of filters) {
   button.addEventListener('click', () => {
-    // A filtered view should not retain a link to a now-hidden record.
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    clearRecordHash();
     showRecords(button.dataset.filter);
+    links.scrollTo(0, 0);
+  });
+}
+
+for (const button of orderButtons) {
+  button.addEventListener('click', () => {
+    clearRecordHash();
+    if (button.getAttribute('aria-pressed') !== 'true') {
+      // Move the existing nodes so filters, open details and screenshot handlers survive.
+      const sorted = button.dataset.order === 'latest' ? entries : [...entries].reverse();
+      for (const {article, link} of sorted) {
+        if (link) links.append(link);
+        records.append(article);
+      }
+      for (const option of orderButtons) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    }
+    links.scrollTo(0, 0);
+    // Leave room for the first result below the index on short screens.
+    const start = window.innerHeight < 740 ? archive : controls;
+    start.scrollIntoView({block: 'start'});
   });
 }
 
@@ -38,3 +68,4 @@ function revealRecord() {
 window.addEventListener('hashchange', revealRecord);
 showRecords('all');
 controls.hidden = false;
+order.hidden = false;

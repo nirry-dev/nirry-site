@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="/lab.css">
 <link rel="stylesheet" href="/art/illustrations.css">
 <link rel="stylesheet" href="/navigation.css">
-<link rel="stylesheet" href="archive.css">
-<script defer src="archive.js"></script>
+<link rel="stylesheet" href="archive.css?order=1">
+<script defer src="archive.js?order=1"></script>
 <style>
 @media(min-width:701px){
   .run-snapshots figure:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
@@ -68,12 +68,17 @@
   <output aria-live="polite"></output>
 </section>
 <div class="archive" id="studies"><aside aria-label="Record index"><small>Records</small>
+<div class="record-order" role="group" aria-label="Record order" hidden>
+  <button type="button" aria-pressed="true" data-order="latest">Latest</button>
+  <button type="button" aria-pressed="false" data-order="chronological">Chronological Order</button>
+</div>
+<!-- Keep the links and articles newest first by the last date shown on each record. -->
+<div class="record-links">
 <a href="#lype-jepa">Lype &amp; Orea · World models</a>
 <a href="#study-rehearsal">Study 01 · Rehearsal</a>
-<a href="#vanishing-errors">Disappearing mistakes</a>
 <a href="#blackout-review">Blackout · Review</a>
+<a href="#vanishing-errors">Disappearing mistakes</a>
 <a href="#offline-1033">Offline checks · 1033</a>
-<a href="#northbook">Northbook</a>
 <a href="#textkit-1030">Textkit · 1030</a>
 <a href="#builds-1028-1029">1028 and 1029</a>
 <a href="#jqlite-list">jqlite · One project</a>
@@ -81,6 +86,7 @@
 <a href="#minisql">MiniSQL</a>
 <a href="#textkit">Textkit</a>
 <a href="#jqlite">jqlite</a>
+<a href="#northbook">Northbook</a>
 <a href="#ledger-1027">Ledger Relay · 1027</a>
 <a href="#ledger-relay">Ledger Relay</a>
 <a href="#assembly-1022">Builder jobs · 1022</a>
@@ -100,6 +106,7 @@
 <a href="#ledger">tinyledger</a>
 <a href="#pdf">A sentence on page two</a>
 <a href="#tinykv">tinykv</a>
+</div>
 </aside><div class="records">
 <div class="guide">
   <p>Start with <a href="#minisql">a tie with different bills</a>, <a href="#rehearsal-recheck">a bug the tests missed</a> or <a href="#blackout-review">a request for proof</a>.</p>
@@ -209,16 +216,6 @@
 <a class="more" href="/test-kit/#missing-example">Try the reviewer handoff ↗</a>
 <a class="more" href="/test-kit/#money-left">Try a budget puzzle ↗</a>
 </article>
-<article id="vanishing-errors">
-<div class="meta">23 DEC 2026 <strong>24 puzzles · 0 live trials · $0 in cloud requests</strong></div>
-<div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
-<h2>When the next step erases a mistake</h2>
-<p class="question">If the final answer is right, can we tell whether a teammate spotted a mistake along the way?</p>
-<p>Imagine a note says a dial reads 7 when it should read 4. If the next instruction says “set it to 10”, both versions end up at 10. Nobody had to notice the bad note.</p>
-<p>We built 24 puzzles with eight dials and ten instructions each. Two local programs agreed on the readings at every step. After the sixth instruction we changed one reading at a time and replayed the last four instructions.</p>
-<p><strong>536 of 2,880 mistakes disappeared</strong> just by following the remaining instructions. The other 2,344 changed the final answer. We also swapped unequal readings in 635 final answers. Every total stayed the same, but comparing the dials one by one caught all 635 swaps.</p>
-<p>This was an offline check of the puzzles. No AI took the test. To find out whether a teammate spotted a bad note, we’d need to see what it did before the mistake disappeared. <a href="/test-kit/#dial-check">Try a smaller puzzle →</a></p>
-</article>
 <article id="blackout-review">
 <div class="meta">22–24 DEC 2026 <strong>3 paid runs · 198 recorded requests · billing incomplete</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
@@ -273,6 +270,16 @@
 <a class="more" href="/test-kit/#review-proof">Try a small version ↗</a>
 <details class="charges"><summary>Exact amounts · USD</summary><dl><dt>First run</dt><dd>$1.15202455</dd><dt>Second run · billing incomplete</dt><dd>$4.948020955</dd><dt>Third run · recorded usage</dt><dd>$2.1359222</dd></dl></details>
 </article>
+<article id="vanishing-errors">
+<div class="meta">23 DEC 2026 <strong>24 puzzles · 0 live trials · $0 in cloud requests</strong></div>
+<div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
+<h2>When the next step erases a mistake</h2>
+<p class="question">If the final answer is right, can we tell whether a teammate spotted a mistake along the way?</p>
+<p>Imagine a note says a dial reads 7 when it should read 4. If the next instruction says “set it to 10”, both versions end up at 10. Nobody had to notice the bad note.</p>
+<p>We built 24 puzzles with eight dials and ten instructions each. Two local programs agreed on the readings at every step. After the sixth instruction we changed one reading at a time and replayed the last four instructions.</p>
+<p><strong>536 of 2,880 mistakes disappeared</strong> just by following the remaining instructions. The other 2,344 changed the final answer. We also swapped unequal readings in 635 final answers. Every total stayed the same, but comparing the dials one by one caught all 635 swaps.</p>
+<p>This was an offline check of the puzzles. No AI took the test. To find out whether a teammate spotted a bad note, we’d need to see what it did before the mistake disappeared. <a href="/test-kit/#dial-check">Try a smaller puzzle →</a></p>
+</article>
 <article id="offline-1033">
 <div class="meta">23 DEC 2026 <strong>Build 1033 · 0 live trials · $0 in cloud requests</strong></div>
 <div class="kinds"><span data-kind="instrument">Instrument calibration</span><span data-kind="offline">Offline replay</span></div>
@@ -293,79 +300,6 @@
 <h3 id="offline-reading">Could Nirry read the material?</h3>
 <p>In three small coding examples, Nirry reported that something was missing from correct work. In one, it expected the program to supply a name that the example itself introduced.</p>
 <p>In a separate PDF check, the reader returned instructions for drawing the page mixed in with the words. We also tested copies of 19 saved chats. Only four opened. After we supplied a missing setting on the copies, all 19 opened. The original files were intact.</p>
-</article>
-<article id="northbook">
-<div class="meta">21 DEC 2026 <strong>1 project · 45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
-<div class="kinds"><span data-kind="model">Empirical study</span></div>
-<h2>Northbook</h2>
-<p class="question">Can Claude Opus 5.6 build what a post on X asked of GPT-6.3 Astra?</p>
-<h3>The request</h3>
-<p><a href="https://x.com/Dan1ro0/status/2133330517143810314" target="_blank" rel="noopener">A December 16 post by Daniro</a> lists ten equations used in trading research. It suggests giving them to GPT-6.3 Astra and leaving nine AI agents to build and test a trading lab overnight. A 26-second video shows a busy screen called Orthant with all ten running.</p>
-<p>We gave the post to Claude Opus 5.6 on its Extra thinking setting. We added one condition: assume an Interactive Brokers account held in Canada. It built <a href="https://github.com/nirry-dev/northbook" target="_blank" rel="noopener">Northbook</a>. This one ran in Claude Code, outside Nirry.</p>
-<h3>What we can compare</h3>
-<p><strong>We have Northbook’s code and a video of Orthant.</strong> The post links no code or prompt. It doesn’t say which model made the video or how long it took. We could read only a handful of its 38 replies without signing in. We can compare what each one shows. We can’t say whether Opus or Astra is the better builder.</p>
-<div class="scroll" tabindex="0"><table class="compare" aria-label="Orthant and Northbook, point by point"><caption>1 project · 1 reference video</caption><thead><tr><th scope="col">The post asks for</th><th scope="col">Orthant, from the video</th><th scope="col">Northbook, from its code and records</th></tr></thead><tbody>
-<tr><th scope="row">Ten models</th><td>All ten, each with a live chart and its formula filled in</td><td>All ten, each tested against an answer we already knew</td></tr>
-<tr><th scope="row">Python code</th><td>An agent types code on screen and 14 tests pass</td><td>Public code. All 69 Python tests pass</td></tr>
-<tr><th scope="row">Many ideas at once</th><td>4 accepted, 7 rejected and 3 still open at the end</td><td>31 on real daily prices and 10 on a simulated market. None of the 31 survived</td></tr>
-<tr><th scope="row">Calm, active and stressed markets</th><td>Named the right state 83% to 90% of the time in the frames we read</td><td>To pass, an idea had to make money in at least two of the three</td></tr>
-<tr><th scope="row">Shocks and trading costs</th><td>Repeated stress tests, with scores as low as −7.77</td><td>Spreading a sale of 60,000 shares over 20 minutes cost $652 on an average day and $12,511 in a shock</td></tr>
-<tr><th scope="row">A check on unseen data</th><td>Rolling tests on later data. A reviewer agent rewrites one test from scratch</td><td>Prices from 2022 on were kept back. A second agent recalculated the results with its own code</td></tr>
-<tr><th scope="row">Prices</th><td>A synthetic market, labelled on screen</td><td>Real prices for 22 US-listed funds, plus a simulated market</td></tr>
-<tr><th scope="row">Agents</th><td>Nine</td><td>One builder and one auditor</td></tr>
-<tr><th scope="row">Best Sharpe ratio</th><td>3.85, rising to 4.60</td><td>0.68 in research, then 0.18 on the years kept back</td></tr>
-</tbody></table></div>
-<p>A Sharpe ratio compares the average profit with how much it jumps around. Higher is better, as long as both tests use the same kind of market. These two don’t.</p>
-<h3>Why is one number so much bigger?</h3>
-<p>Orthant trades in a made-up market. A line at the bottom of the screen says its “simulated results are hypotheses, not evidence of profitability.” A high score there can mean the models found a pattern someone built in.</p>
-<p><strong>Northbook’s made-up market did the same thing.</strong> The best-scoring of ten ideas there averaged $163 a day, with a Sharpe ratio of 0.54 per day. Over a year that works out above 8. We ran it again with one link removed, so buying and selling no longer hinted at the next price. The same idea never placed a trade.</p>
-<p>On real prices the best of 31 ideas scored 0.68 for 2009 to 2021. It moved out of the S&amp;P 500 when a model saw stress. For 2022 to 2026 the score fell to 0.18, too close to zero to tell from luck.</p>
-<h3>Where Orthant is ahead</h3>
-<p>It fits far more on one screen and shows the research happening. You can follow an idea from a written plan to a verdict, with the odds adjusted for how many were tried. Several panels print the model’s estimate beside the true value, so a bad fit is easy to spot. Northbook’s app doesn’t do that.</p>
-<p>Its market is richer too, with eight assets and five price levels on each side. Northbook simulates one stock and only the best price on each side. Orthant also keeps retuning itself. When it switched settings near the end of the video, its own estimate of overfitting rose from 26% to 43%.</p>
-<h3>Where Northbook is ahead</h3>
-<p><strong>You can run it and check it.</strong> The code, the ideas and the audit are public. In the desktop app you can shock the market, trade against it and change the rules for passing.</p>
-<p>It also tested its own judgment. In 200 made-up markets with nothing to find, the full process approved nothing. Choosing the best result that looked convincing was fooled 9% of the time. When we planted a pattern with a Sharpe ratio near 1.6, the process found it 75% of the time. Below 1 it missed at least 90%.</p>
-<p>The auditor worked from written definitions without opening the lab’s code. At first, 58 of its 316 checks disagreed. All 58 came from one closing fee the lab had left out. After the fix, all 316 matched.</p>
-<h3>What Northbook got wrong</h3>
-<p><strong>It changed a pass rule after seeing the results.</strong> The first rule missed 92% of planted patterns with a Sharpe ratio near 1.6. The new one let the best idea through to the years kept back, where it failed. The code records the change.</p>
-<p>Its overfitting check was too easy. Across all 31 ideas it put the risk at 6%. Among the 14 with a positive score the risk was 35%, over its own limit of 20%. The auditor also found that most of the 0.68 came from the market’s own rise, which the lab had tried to subtract.</p>
-<p>Northbook has never connected to a real Interactive Brokers account. We tested it against a stand-in. Some of its trading costs are assumptions.</p>
-<h3>So is it comparable?</h3>
-<p><strong>In scope, yes.</strong> One request covered every research step in the post. Orthant has the better screen. Northbook is the one you can check. To compare the models themselves, we’d give both the same prompt, prices and time limit, then grade them on years neither had seen.</p>
-<details><summary>The ten models, one by one</summary>
-<div class="scroll" tabindex="0"><table class="compare" aria-label="The ten models in Orthant and Northbook"><caption>10 models in 1 project</caption><thead><tr><th scope="col">Model</th><th scope="col">Orthant, near the end of the video</th><th scope="col">How Northbook’s version was checked</th></tr></thead><tbody>
-<tr><th scope="row">Monte Carlo · worst-case loss</th><td>Up to 2,048 simulated paths and a loss limit</td><td>Matches the known formula for two kinds of random data</td></tr>
-<tr><th scope="row">GARCH · how jumpy prices are</th><td>Refits as it runs, drawn beside the true range</td><td>Recovers planted settings and agrees with a standard package</td></tr>
-<tr><th scope="row">Hidden Markov · market state</th><td>Three states, right 83% of the time</td><td>Matches a brute-force calculation and finds planted states</td></tr>
-<tr><th scope="row">Hawkes · trades that set off trades</th><td>Estimates 0.65 beside a true 0.59</td><td>Recovers planted settings for buyers and sellers</td></tr>
-<tr><th scope="row">Bayes · is the edge real?</th><td>Says 99.7% likely</td><td>With no edge, it takes no position</td></tr>
-<tr><th scope="row">Kalman · following a hidden value</th><td>Estimates 1.33 beside a true 1.25</td><td>Matches the exact answer, including when data goes missing</td></tr>
-<tr><th scope="row">Kyle · how trades move prices</th><td>Estimates 0.029 where theory says 0.041</td><td>Matches the textbook auction. An informed trader can’t do better by deviating</td></tr>
-<tr><th scope="row">Order flow · pressure in the book</th><td>Explains 83% of price moves</td><td>In simulation, explains 68% of the move under way and under 3% of the next one</td></tr>
-<tr><th scope="row">Avellaneda-Stoikov · where to quote</th><td>Live quotes, position and trades</td><td>Reproduces the experiment in the 2008 paper. All five versions we tried lost money in our simulated market</td></tr>
-<tr><th scope="row">Almgren-Chriss · selling a large position</th><td>Its plan drawn beside an even sale</td><td>Beat other schedules on its own formula. In normal simulated days it cost about the same as an even sale. In a shock it cost $10,049 against $12,511</td></tr>
-</tbody></table></div></details>
-<details><summary>Time and output</summary>
-<div class="scroll" tabindex="0"><table><caption>1 project · 4 work records</caption><thead><tr><th>Work</th><th>Minutes</th><th>Output tokens</th></tr></thead><tbody>
-<tr><td>Research lab and web page</td><td>44.7</td><td>217,290</td></tr>
-<tr><td>Auditor, during that time</td><td>6.5</td><td>40,024</td></tr>
-<tr><td>Desktop app, a second request</td><td>35.9</td><td>197,850</td></tr>
-<tr><td>Colours and public release, a third</td><td>11.0</td><td>32,858</td></tr>
-</tbody></table></div>
-<p>Minutes run from each request to its final answer. Output tokens are the pieces of text the model wrote, including its code. The session record has no price.</p></details>
-<div id="northbook-snapshots">
-<h3>Northbook 1.0 · Windows app</h3>
-<div class="run-snapshots">
-<figure>
-<a class="snapshot-link" href="images/northbook-desk.webp"><img src="images/northbook-desk.webp" width="2200" height="1480" loading="lazy" alt="A simulated price chart above ten small model panels, with controls for a market maker on the right."></a>
-<figcaption><strong>Desk</strong> · The simulated market and all ten models. The market maker is down $216 after fees.<span class="sample">1 project</span></figcaption>
-</figure>
-<figure>
-<a class="snapshot-link" href="images/northbook-ideas.webp"><img src="images/northbook-ideas.webp" width="2200" height="1480" loading="lazy" alt="Thirty-one ideas as dots on a scale, one just past the luck bar, above a table of results."></a>
-<figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.<span class="sample">1 project</span></figcaption>
-</figure>
-</div></div>
 </article>
 <article id="textkit-1030">
 <div class="meta">22 DEC 2026 <strong>$0.56 · 1 paid run · series paused</strong></div>
@@ -666,6 +600,79 @@
 </div></div>
 
 <details class="charges"><summary>Exact amounts · USD</summary><dl><dt>Known charges · billing incomplete</dt><dd>$7.925625655</dd></dl></details>
+</article>
+<article id="northbook">
+<div class="meta">21 DEC 2026 <strong>1 project · 45-minute build · 1 builder and 1 auditor · dollar cost not recorded</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Northbook</h2>
+<p class="question">Can Claude Opus 5.6 build what a post on X asked of GPT-6.3 Astra?</p>
+<h3>The request</h3>
+<p><a href="https://x.com/Dan1ro0/status/2133330517143810314" target="_blank" rel="noopener">A December 16 post by Daniro</a> lists ten equations used in trading research. It suggests giving them to GPT-6.3 Astra and leaving nine AI agents to build and test a trading lab overnight. A 26-second video shows a busy screen called Orthant with all ten running.</p>
+<p>We gave the post to Claude Opus 5.6 on its Extra thinking setting. We added one condition: assume an Interactive Brokers account held in Canada. It built <a href="https://github.com/nirry-dev/northbook" target="_blank" rel="noopener">Northbook</a>. This one ran in Claude Code, outside Nirry.</p>
+<h3>What we can compare</h3>
+<p><strong>We have Northbook’s code and a video of Orthant.</strong> The post links no code or prompt. It doesn’t say which model made the video or how long it took. We could read only a handful of its 38 replies without signing in. We can compare what each one shows. We can’t say whether Opus or Astra is the better builder.</p>
+<div class="scroll" tabindex="0"><table class="compare" aria-label="Orthant and Northbook, point by point"><caption>1 project · 1 reference video</caption><thead><tr><th scope="col">The post asks for</th><th scope="col">Orthant, from the video</th><th scope="col">Northbook, from its code and records</th></tr></thead><tbody>
+<tr><th scope="row">Ten models</th><td>All ten, each with a live chart and its formula filled in</td><td>All ten, each tested against an answer we already knew</td></tr>
+<tr><th scope="row">Python code</th><td>An agent types code on screen and 14 tests pass</td><td>Public code. All 69 Python tests pass</td></tr>
+<tr><th scope="row">Many ideas at once</th><td>4 accepted, 7 rejected and 3 still open at the end</td><td>31 on real daily prices and 10 on a simulated market. None of the 31 survived</td></tr>
+<tr><th scope="row">Calm, active and stressed markets</th><td>Named the right state 83% to 90% of the time in the frames we read</td><td>To pass, an idea had to make money in at least two of the three</td></tr>
+<tr><th scope="row">Shocks and trading costs</th><td>Repeated stress tests, with scores as low as −7.77</td><td>Spreading a sale of 60,000 shares over 20 minutes cost $652 on an average day and $12,511 in a shock</td></tr>
+<tr><th scope="row">A check on unseen data</th><td>Rolling tests on later data. A reviewer agent rewrites one test from scratch</td><td>Prices from 2022 on were kept back. A second agent recalculated the results with its own code</td></tr>
+<tr><th scope="row">Prices</th><td>A synthetic market, labelled on screen</td><td>Real prices for 22 US-listed funds, plus a simulated market</td></tr>
+<tr><th scope="row">Agents</th><td>Nine</td><td>One builder and one auditor</td></tr>
+<tr><th scope="row">Best Sharpe ratio</th><td>3.85, rising to 4.60</td><td>0.68 in research, then 0.18 on the years kept back</td></tr>
+</tbody></table></div>
+<p>A Sharpe ratio compares the average profit with how much it jumps around. Higher is better, as long as both tests use the same kind of market. These two don’t.</p>
+<h3>Why is one number so much bigger?</h3>
+<p>Orthant trades in a made-up market. A line at the bottom of the screen says its “simulated results are hypotheses, not evidence of profitability.” A high score there can mean the models found a pattern someone built in.</p>
+<p><strong>Northbook’s made-up market did the same thing.</strong> The best-scoring of ten ideas there averaged $163 a day, with a Sharpe ratio of 0.54 per day. Over a year that works out above 8. We ran it again with one link removed, so buying and selling no longer hinted at the next price. The same idea never placed a trade.</p>
+<p>On real prices the best of 31 ideas scored 0.68 for 2009 to 2021. It moved out of the S&amp;P 500 when a model saw stress. For 2022 to 2026 the score fell to 0.18, too close to zero to tell from luck.</p>
+<h3>Where Orthant is ahead</h3>
+<p>It fits far more on one screen and shows the research happening. You can follow an idea from a written plan to a verdict, with the odds adjusted for how many were tried. Several panels print the model’s estimate beside the true value, so a bad fit is easy to spot. Northbook’s app doesn’t do that.</p>
+<p>Its market is richer too, with eight assets and five price levels on each side. Northbook simulates one stock and only the best price on each side. Orthant also keeps retuning itself. When it switched settings near the end of the video, its own estimate of overfitting rose from 26% to 43%.</p>
+<h3>Where Northbook is ahead</h3>
+<p><strong>You can run it and check it.</strong> The code, the ideas and the audit are public. In the desktop app you can shock the market, trade against it and change the rules for passing.</p>
+<p>It also tested its own judgment. In 200 made-up markets with nothing to find, the full process approved nothing. Choosing the best result that looked convincing was fooled 9% of the time. When we planted a pattern with a Sharpe ratio near 1.6, the process found it 75% of the time. Below 1 it missed at least 90%.</p>
+<p>The auditor worked from written definitions without opening the lab’s code. At first, 58 of its 316 checks disagreed. All 58 came from one closing fee the lab had left out. After the fix, all 316 matched.</p>
+<h3>What Northbook got wrong</h3>
+<p><strong>It changed a pass rule after seeing the results.</strong> The first rule missed 92% of planted patterns with a Sharpe ratio near 1.6. The new one let the best idea through to the years kept back, where it failed. The code records the change.</p>
+<p>Its overfitting check was too easy. Across all 31 ideas it put the risk at 6%. Among the 14 with a positive score the risk was 35%, over its own limit of 20%. The auditor also found that most of the 0.68 came from the market’s own rise, which the lab had tried to subtract.</p>
+<p>Northbook has never connected to a real Interactive Brokers account. We tested it against a stand-in. Some of its trading costs are assumptions.</p>
+<h3>So is it comparable?</h3>
+<p><strong>In scope, yes.</strong> One request covered every research step in the post. Orthant has the better screen. Northbook is the one you can check. To compare the models themselves, we’d give both the same prompt, prices and time limit, then grade them on years neither had seen.</p>
+<details><summary>The ten models, one by one</summary>
+<div class="scroll" tabindex="0"><table class="compare" aria-label="The ten models in Orthant and Northbook"><caption>10 models in 1 project</caption><thead><tr><th scope="col">Model</th><th scope="col">Orthant, near the end of the video</th><th scope="col">How Northbook’s version was checked</th></tr></thead><tbody>
+<tr><th scope="row">Monte Carlo · worst-case loss</th><td>Up to 2,048 simulated paths and a loss limit</td><td>Matches the known formula for two kinds of random data</td></tr>
+<tr><th scope="row">GARCH · how jumpy prices are</th><td>Refits as it runs, drawn beside the true range</td><td>Recovers planted settings and agrees with a standard package</td></tr>
+<tr><th scope="row">Hidden Markov · market state</th><td>Three states, right 83% of the time</td><td>Matches a brute-force calculation and finds planted states</td></tr>
+<tr><th scope="row">Hawkes · trades that set off trades</th><td>Estimates 0.65 beside a true 0.59</td><td>Recovers planted settings for buyers and sellers</td></tr>
+<tr><th scope="row">Bayes · is the edge real?</th><td>Says 99.7% likely</td><td>With no edge, it takes no position</td></tr>
+<tr><th scope="row">Kalman · following a hidden value</th><td>Estimates 1.33 beside a true 1.25</td><td>Matches the exact answer, including when data goes missing</td></tr>
+<tr><th scope="row">Kyle · how trades move prices</th><td>Estimates 0.029 where theory says 0.041</td><td>Matches the textbook auction. An informed trader can’t do better by deviating</td></tr>
+<tr><th scope="row">Order flow · pressure in the book</th><td>Explains 83% of price moves</td><td>In simulation, explains 68% of the move under way and under 3% of the next one</td></tr>
+<tr><th scope="row">Avellaneda-Stoikov · where to quote</th><td>Live quotes, position and trades</td><td>Reproduces the experiment in the 2008 paper. All five versions we tried lost money in our simulated market</td></tr>
+<tr><th scope="row">Almgren-Chriss · selling a large position</th><td>Its plan drawn beside an even sale</td><td>Beat other schedules on its own formula. In normal simulated days it cost about the same as an even sale. In a shock it cost $10,049 against $12,511</td></tr>
+</tbody></table></div></details>
+<details><summary>Time and output</summary>
+<div class="scroll" tabindex="0"><table><caption>1 project · 4 work records</caption><thead><tr><th>Work</th><th>Minutes</th><th>Output tokens</th></tr></thead><tbody>
+<tr><td>Research lab and web page</td><td>44.7</td><td>217,290</td></tr>
+<tr><td>Auditor, during that time</td><td>6.5</td><td>40,024</td></tr>
+<tr><td>Desktop app, a second request</td><td>35.9</td><td>197,850</td></tr>
+<tr><td>Colours and public release, a third</td><td>11.0</td><td>32,858</td></tr>
+</tbody></table></div>
+<p>Minutes run from each request to its final answer. Output tokens are the pieces of text the model wrote, including its code. The session record has no price.</p></details>
+<div id="northbook-snapshots">
+<h3>Northbook 1.0 · Windows app</h3>
+<div class="run-snapshots">
+<figure>
+<a class="snapshot-link" href="images/northbook-desk.webp"><img src="images/northbook-desk.webp" width="2200" height="1480" loading="lazy" alt="A simulated price chart above ten small model panels, with controls for a market maker on the right."></a>
+<figcaption><strong>Desk</strong> · The simulated market and all ten models. The market maker is down $216 after fees.<span class="sample">1 project</span></figcaption>
+</figure>
+<figure>
+<a class="snapshot-link" href="images/northbook-ideas.webp"><img src="images/northbook-ideas.webp" width="2200" height="1480" loading="lazy" alt="Thirty-one ideas as dots on a scale, one just past the luck bar, above a table of results."></a>
+<figcaption><strong>Ideas</strong> · One dot clears the bar for luck. The red part of its line is the years kept back.<span class="sample">1 project</span></figcaption>
+</figure>
+</div></div>
 </article>
 <article id="ledger-1027">
 <div class="meta">21 DEC 2026 <strong>$7.02 · 29 of 30 runs · paused</strong></div>

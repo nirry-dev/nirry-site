@@ -5,6 +5,26 @@
 .controls button[aria-pressed=true] {background:#103333;border-color:#44e3cf;color:#87f5e7}
 .controls output,.sample,caption {font:500 12px/1.55 var(--mono);color:var(--dim)}
 .archive [hidden] {display:none}
+/* Reserve image space before lazy loading so record links land on the right heading. */
+.run-snapshots .snapshot-link {width:100%}
+.snapshot-link[href="images/forwarding.webp"] {width:362px}
+.snapshot-link[href="images/review-evidence.png"] {width:340px}
+.records .boat {aspect-ratio:1}
+
+.archive aside {display:flex;flex-direction:column;overflow:visible}
+.record-links {overflow:auto}
+.record-links a:focus-visible {outline-offset:-2px}
+.record-order:not([hidden]) {display:flex;flex:none;gap:3px;margin-bottom:14px;padding:3px;border:1px solid rgba(130,150,185,.28);border-radius:6px;background:#0b0d13}
+.record-order button {flex:auto;min-height:36px;padding:6px;border:1px solid transparent;border-radius:4px;background:none;color:#b3bfce;font:500 13px/1.3 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.record-order button:hover {background:#10131b;color:var(--ink)}
+.record-order button[aria-pressed=true] {color:var(--teal);border-color:#28635f;background:#0c2a2c}
+.record-order button:focus-visible {outline-offset:1px}
+@media(max-height:739px) {
+  .archive {scroll-margin-top:-20px}
+}
+@media(forced-colors:active) {
+  .record-order button[aria-pressed=true] {border-color:Highlight;text-decoration:underline}
+}
 .guide {font-size:15px;padding-bottom:22px}
 .guide p {margin:0;max-width:76ch}
 .guide details {border:0;padding:8px 0 0}
@@ -22,7 +42,10 @@ caption {text-align:left;padding:0 0 10px;white-space:normal}
 @media(max-width:900px) {
   .controls output {padding:4px 0}
   .archive {padding-top:14px}
-  aside {max-height:none}
+  .archive aside {display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:10px;max-height:none}
+  .record-order:not([hidden]) {grid-row:1;grid-column:1/-1;margin:0}
+  .record-order button {min-height:44px;font-size:14px}
+  .record-links {display:flex;gap:20px}
 }
 @media(max-width:580px) {
   .controls [role=group] {width:100%;display:grid;grid-template-columns:1fr 1fr}
