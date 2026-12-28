@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T02:53:00Z</updated>
+  <updated>2026-12-28T03:48:00Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v4</id>
+    <title>Can Blue get its lead back?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#return"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/return-results.csv"/>
+    <link rel="related" type="text/csv" title="Paired choices by race pattern" href="https://nirry.net/experiments/return-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v4.csv"/>
+    <updated>2026-12-28T03:48:00Z</updated>
+    <category term="exploratory"/>
+    <summary>At 70% observation accuracy, the same nine-to-eight vote favored Blue, then Gold, then Blue as the list changed. Astra made all three choices in every race at both starting probabilities. A fourth list separated two explanations. A length rule still fits all 64 replies.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v3</id>
     <title>What if both sides lose one supporter?</title>
