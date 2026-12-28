@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T12:01:57Z</updated>
+  <updated>2026-12-28T12:36:04Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v8</id>
+    <title>Can Blue come back from behind?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#comeback"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/comeback-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at two accuracies" href="https://nirry.net/experiments/comeback-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v8.csv"/>
+    <updated>2026-12-28T12:36:04Z</updated>
+    <category term="exploratory"/>
+    <summary>Starting at 45% with seven Blue and six Gold supporters eligible to share one observation, Astra picked Gold at 80% accuracy and Blue at 90% in all eight races. The switch also happened from 30%. The full calculation and a simpler rule each matched 64/64 choices. Observed Astra credit use was $5.38.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v7</id>
     <title>Can the same reports change the favorite twice?</title>
