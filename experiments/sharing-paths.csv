@@ -1,0 +1,4 @@
+control_start_pct,pick_60_four,pick_60_six,pick_control_four,pick_control_six,schedules,blue_route_a,blue_means_cancelled,blue_has_more_copies,primary_four_first,control_four_first,four_first_in_both,primary_4_position_1,primary_4_position_2,primary_4_position_3,primary_4_position_4,primary_6_position_1,primary_6_position_2,primary_6_position_3,primary_6_position_4
+45,Blue,Gold,Gold,Gold,8,4,4,4,4,4,2,2,2,2,2,2,2,2,2
+75,Blue,Blue,Blue,Blue,1,1,0,1,1,0,0,0,1,0,0,0,0,1,0
+75,Blue,Gold,Blue,Blue,7,3,4,3,3,4,2,2,1,2,2,2,2,1,2

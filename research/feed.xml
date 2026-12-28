@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T19:15:51Z</updated>
+  <updated>2026-12-28T20:09:18Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v14</id>
+    <title>How many saw it together?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#sharing"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/sharing-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at three starts" href="https://nirry.net/experiments/sharing-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v14.csv"/>
+    <updated>2026-12-28T20:09:18Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 60% start and 60% observation accuracy, changing the number sharing one observation from four to six switched Astra’s pick from Blue to Gold in 15 of 16 matched races. All 16 control pairs kept the same favorite. The full calculation and a two-vote shortcut each matched 63 of 64 choices. Observed Astra credits totaled $5.38, with no paid movement.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v13</id>
     <title>Can two tenths change the choice?</title>

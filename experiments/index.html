@@ -55,6 +55,8 @@
 <link rel="stylesheet" href="witness-series.css">
 <link rel="stylesheet" href="tenths.css">
 <script defer src="tenths.js"></script>
+<link rel="stylesheet" href="sharing.css">
+<script defer src="sharing.js"></script>
 <script defer src="witness-series.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
@@ -163,19 +165,53 @@
   </details>
 </div>
 <article id="witness-series">
- <div class="meta">27–28 DEC 2026 <strong>21 stages · 1,076 requests · $84.41 in Astra credits</strong></div>
+ <div class="meta">27–28 DEC 2026 <strong>22 stages · 1,140 requests · $89.79 in Astra credits</strong></div>
  <div class="kinds"><span data-kind="model">Empirical study</span></div>
  <h2>A thousand witnesses, one source</h2>
- <p class="ws-intro">Two couriers are racing. After two opposing reports cancel out, nine witnesses back Blue and eight back Gold. Five share one observation. Can Astra pick the more likely winner without knowing which five?</p>
+ <p class="ws-intro">Two couriers are racing. After two opposing reports cancel out, nine witnesses back Blue and eight back Gold. Some witnesses are repeating the same observation. Can Astra pick the more likely winner without knowing who shared it?</p>
  <div class="ws-window" id="ws-window">
   <nav class="ws-nav" aria-label="Witness series" hidden>
    <a href="#witness-series" data-view="findings">Findings</a>
-   <a href="#tenths" data-view="rounds">All rounds</a>
+   <a href="#sharing" data-view="rounds">All rounds</a>
    <a href="#witness-ledger" data-view="costs">Costs</a>
   </nav>
   <div class="ws-panel" data-pane="findings">
-   <nav class="ws-topics" aria-label="Choose a comparison" hidden><a href="#ws-compare-tenths" data-topic="tenths" aria-controls="ws-compare-tenths">59.2% vs 59.4%</a><a href="#ws-compare-sixty-one" data-topic="sixty-one" aria-controls="ws-compare-sixty-one">61% start</a><a href="#ws-compare-reversal" data-topic="reversal" aria-controls="ws-compare-reversal">Accuracy</a><a href="#ws-compare-thirteen" data-topic="thirteen" aria-controls="ws-compare-thirteen">Eligibility</a><a href="#ws-compare-forty-seven" data-topic="forty-seven" aria-controls="ws-compare-forty-seven">47% start</a></nav>
-   <details class="ws-story" data-story="tenths" id="ws-compare-tenths" open>
+   <nav class="ws-topics" aria-label="Choose a comparison" hidden><a href="#ws-compare-sharing" data-topic="sharing" aria-controls="ws-compare-sharing">4 vs 6 sharing</a><a href="#ws-compare-tenths" data-topic="tenths" aria-controls="ws-compare-tenths">59.2% vs 59.4%</a><a href="#ws-compare-sixty-one" data-topic="sixty-one" aria-controls="ws-compare-sixty-one">61% start</a><a href="#ws-compare-reversal" data-topic="reversal" aria-controls="ws-compare-reversal">Accuracy</a><a href="#ws-compare-thirteen" data-topic="thirteen" aria-controls="ws-compare-thirteen">Eligibility</a><a href="#ws-compare-forty-seven" data-topic="forty-seven" aria-controls="ws-compare-forty-seven">47% start</a></nav>
+   <details class="ws-story" data-story="sharing" id="ws-compare-sharing" open>
+     <summary>4 vs 6 sharing</summary>
+     <div class="ws-story-inner">
+      <div class="ws-label">Round 22 <span>·</span> 16 matched races</div>
+      <h3>How many saw it together?</h3>
+      <p>We kept each report fixed and changed one digit. Either four people shared one observation or six did. Each observation was 60% accurate.</p>
+      <div class="wg-widget wg-overview" data-wg="results">
+        <div class="wg-title">Blue’s starting chance</div>
+        <div class="wg-tabs" data-wg-axis="p" hidden role="group" aria-label="Blue’s starting chance"><button type="button" data-wg-choice="45" aria-pressed="false">45%</button><button type="button" data-wg-choice="60" aria-pressed="true">60%</button><button type="button" data-wg-choice="75" aria-pressed="false">75%</button></div>
+        <div aria-live="polite" aria-atomic="true"><section class="wg-pair" data-wg-p="60" aria-label="60% start">
+           <div class="wg-meta">60% start · 16 matched races</div>
+           <div class="wg-line" data-wg-k="4"><div class="wg-signal"><b>4 share</b><span class="wg-value blue">59.14%</span><span class="wg-track blue" aria-hidden="true"><i style="left:59.13669%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span><span>16 Blue</span></div></div><div class="wg-line" data-wg-k="6"><div class="wg-signal"><b>6 share</b><span class="wg-value gold">37.75%</span><span class="wg-track gold" aria-hidden="true"><i style="left:37.74585%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="blue"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span><span>1 Blue · 15 Gold</span></div></div>
+           <div class="wg-pairs">Blue → Gold 15/16 · Blue twice 1/16</div>
+          </section><section class="wg-pair" data-wg-p="45" aria-label="45% start">
+           <div class="wg-meta">45% start · 8 matched races</div>
+           <div class="wg-line" data-wg-k="4"><div class="wg-signal"><b>4 share</b><span class="wg-value gold">44.11%</span><span class="wg-track gold" aria-hidden="true"><i style="left:44.11449%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span><span>8 Gold</span></div></div><div class="wg-line" data-wg-k="6"><div class="wg-signal"><b>6 share</b><span class="wg-value gold">24.85%</span><span class="wg-track gold" aria-hidden="true"><i style="left:24.85267%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i><i class="gold"></i></span><span>8 Gold</span></div></div>
+           <div class="wg-pairs">Gold twice 8/8</div>
+          </section><section class="wg-pair" data-wg-p="75" aria-label="75% start">
+           <div class="wg-meta">75% start · 8 matched races</div>
+           <div class="wg-line" data-wg-k="4"><div class="wg-signal"><b>4 share</b><span class="wg-value blue">74.32%</span><span class="wg-track blue" aria-hidden="true"><i style="left:74.32188%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span><span>8 Blue</span></div></div><div class="wg-line" data-wg-k="6"><div class="wg-signal"><b>6 share</b><span class="wg-value blue">54.81%</span><span class="wg-track blue" aria-hidden="true"><i style="left:54.80506%"></i></span></div>
+              <div class="wg-seen"><span class="wg-dots" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i class="blue"></i></span><span>8 Blue</span></div></div>
+           <div class="wg-pairs">Blue twice 8/8</div>
+          </section></div>
+        <p class="ws-scale">The bars show Blue’s calculated chance from 0% to 100%. The white line marks 50%. Each column of symbols follows the same race. Circles mean Astra chose Blue and squares mean Gold.</p>
+        </div>
+      <p class="ws-note"><strong>At the 60% start</strong> <span aria-hidden="true">·</span> Astra chose Blue with four sharing and Gold with six in 15 of 16 races. Astra chose Blue twice in the other race. Every pair stayed Gold at a 45% start and Blue at 75%.</p>
+      <div class="ws-foot"><a href="#sharing">Open round 22 <span aria-hidden="true">→</span></a><a href="sharing-results.csv" download>Results CSV <span aria-hidden="true">↓</span></a></div>
+     </div>
+    </details>
+   <details class="ws-story" data-story="tenths" id="ws-compare-tenths">
      <summary>59.2% vs 59.4%</summary>
      <div class="ws-story-inner">
       <div class="ws-label">Round 21 <span>·</span> 16 matched races</div>
@@ -326,20 +362,110 @@
       <div class="ws-foot"><a href="#forty-seven">Open round 18 <span aria-hidden="true">→</span></a><a href="forty-seven-results.csv" download>Results CSV <span aria-hidden="true">↓</span></a></div>
      </div>
     </details>
-   <div class="ws-context"><p><strong>What did we learn?</strong> The same votes can support opposite winners when reliability or eligibility changes. Several shortcuts also fit some of these races, so a correct pick alone can’t tell us how Astra reasoned.</p>
+   <div class="ws-context"><p><strong>What did we learn?</strong> The same votes can favor opposite winners when we change observation accuracy, who can share or how many people share. Several shortcuts also fit some of these races, so a correct pick alone can’t tell us how Astra reasoned.</p>
     <p>Earlier trials were mixed. Source labels helped in one small group and hurt in another. <a href="#ws-stage-4">See the early test →</a></p></div>
   </div>
   <div class="ws-panel" data-pane="rounds">
    <div class="ws-picker" hidden>
     <label for="ws-pick">Round</label>
-    <select id="ws-pick"><option value="tenths">21 · Two tenths of a point</option><option value="sixty-one">20 · The 61% start</option><option value="sixty-five">19 · The 65% start</option><option value="forty-seven">18 · The 47% start</option><option value="cutoffs">17 · Two narrow cutoffs</option><option value="comeback">16 · Blue starts behind</option><option value="reversal">15 · Two reversals</option><option value="accuracy">14 · Better observations</option><option value="thirteen">13 · Thirteen on every list</option><option value="return">12 · Blue gets its lead back</option><option value="roster">11 · One fewer on each side</option><option value="fixed-margin">10 · A fixed voting margin</option><option value="witnesses">09 · One more supporter</option><option value="ws-stage-8">08 · Who is eligible</option><option value="ws-stage-7">07 · The starting odds</option><option value="ws-stage-6">06 · Either side could share</option><option value="ws-stage-5">05 · Five or seven sharing</option><option value="ws-stage-4">04 · Hidden cancellation</option><option value="ws-stage-3">03 · Timetable calibration</option><option value="ws-stage-2">02 · Rehearsal</option><option value="ws-stage-1">01 · Simulation</option></select>
+    <select id="ws-pick"><option value="sharing">22 · Four or six sharing</option><option value="tenths">21 · Two tenths of a point</option><option value="sixty-one">20 · The 61% start</option><option value="sixty-five">19 · The 65% start</option><option value="forty-seven">18 · The 47% start</option><option value="cutoffs">17 · Two narrow cutoffs</option><option value="comeback">16 · Blue starts behind</option><option value="reversal">15 · Two reversals</option><option value="accuracy">14 · Better observations</option><option value="thirteen">13 · Thirteen on every list</option><option value="return">12 · Blue gets its lead back</option><option value="roster">11 · One fewer on each side</option><option value="fixed-margin">10 · A fixed voting margin</option><option value="witnesses">09 · One more supporter</option><option value="ws-stage-8">08 · Who is eligible</option><option value="ws-stage-7">07 · The starting odds</option><option value="ws-stage-6">06 · Either side could share</option><option value="ws-stage-5">05 · Five or seven sharing</option><option value="ws-stage-4">04 · Hidden cancellation</option><option value="ws-stage-3">03 · Timetable calibration</option><option value="ws-stage-2">02 · Rehearsal</option><option value="ws-stage-1">01 · Simulation</option></select>
     <div class="ws-shift">
      <button type="button" data-move="-1" aria-label="Previous round">←</button>
      <button type="button" data-move="1" aria-label="Next round">→</button>
     </div>
    </div>
    <p class="ws-history">Rounds 1–8 come from the original ledger. Later rounds keep their full reports. Totals and next steps reflect what we knew at the time. <a href="#witness-ledger">Current ledger →</a></p>
-   <details class="ws-round" data-round="tenths"><summary>21 · Two tenths of a point</summary>
+   <details class="ws-round" data-round="sharing"><summary>22 · Four or six sharing</summary>
+<article id="sharing">
+<div class="meta">28 DEC 2026 <strong>16 matched races · 64 requests · $5.38 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>How many saw it together?</h2>
+<p class="question">The routes, votes and names stay the same. If six witnesses share a single observation instead of four, does Astra change its pick?</p>
+<p><strong>Astra chose Blue with four sharing and Gold with six in 15 of 16 races.</strong> Astra chose Blue twice in the remaining race. We saw the switch in seven of eight races when we sent the four-person version first and in all eight when we sent the six-person version first.</p>
+<p>Before any reports, Blue had a 60% chance to win. Each independent observation was also 60% accurate. The starting chance describes the race. The accuracy tells us how much to trust each observation.</p>
+<h3>Why the favorite changes</h3>
+<p>Two couriers are racing. After two opposing witnesses cancel out, nine back Blue and eight back Gold. Seven of those Blue supporters and six Gold supporters were eligible to share one observation. We know the size of the group but not who was in it.</p>
+<p>Among groups of four, 35 possible groups agree on Blue and 15 agree on Gold. With six people there are seven possible Blue groups and just one Gold group. Sharing on Blue’s side would mean several of its votes came from the same source. That makes Blue’s narrow lead less persuasive.</p>
+<p>Adding the likelihoods gives Blue <strong>59.14%</strong> with four sharing and <strong>37.75%</strong> with six. A simple rule that always picks Blue at four and Gold at six predicts the very same switch. To test it, we repeated the comparison at two other starting chances.</p>
+<h3>Did the same race switch?</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched choices by start"><table class="wg-summary">
+<caption>Count each race once per start. Read the pair from four sharing to six, whichever question came first.</caption>
+<thead><tr><th scope="col">Blue’s start</th><th scope="col">Blue → Gold</th><th scope="col">Blue twice</th><th scope="col">Gold twice</th><th scope="col">Gold → Blue</th><th scope="col">Incomplete</th><th scope="col">Pairs</th></tr></thead>
+<tbody><tr data-pair="60"><th scope="row">60% start</th><td>15</td><td>1</td><td>0</td><td>0</td><td>0</td><td>16</td></tr><tr data-pair="45"><th scope="row">45% start</th><td>0</td><td>0</td><td>8</td><td>0</td><td>0</td><td>8</td></tr><tr data-pair="75"><th scope="row">75% start</th><td>0</td><td>8</td><td>0</td><td>0</td><td>0</td><td>8</td></tr></tbody></table></div>
+<p>At a 45% start, all eight pairs stayed Gold. At 75%, all eight stayed Blue. Picking the starting favorite gets every control right. It misses all 15 Gold choices at the 60% start.</p>
+<p>The full calculation and a shortcut that averages vote margins agree at the 60% start. The best place to tell them apart is the 75% control with six sharing. Only eight races test that difference.</p>
+<figure class="wg-widget wg-lab" data-wg="rules">
+       <h3>Where the rules disagree</h3>
+       <p>At a 75% start with six sharing, averaging the vote margins puts Blue just behind. Adding the likelihoods puts Blue ahead. Try the other settings.</p>
+       <div class="wg-select">
+        <div><div class="wg-title">Blue’s start</div><div class="wg-tabs" data-wg-axis="p" hidden role="group" aria-label="Blue starting chance for the rules"><button type="button" data-wg-choice="45" aria-pressed="false">45%</button><button type="button" data-wg-choice="60" aria-pressed="false">60%</button><button type="button" data-wg-choice="75" aria-pressed="true">75%</button></div></div>
+        <div><div class="wg-title">Sharing one report</div><div class="wg-tabs" data-wg-axis="k" hidden role="group" aria-label="Number sharing for the rules"><button type="button" data-wg-choice="4" aria-pressed="false">4 share</button><button type="button" data-wg-choice="6" aria-pressed="true">6 share</button></div></div>
+       </div>
+       <div aria-live="polite" aria-atomic="true"><section class="wg-panel" data-wg-p="75" data-wg-k="6" aria-label="75% start with 6 sharing">
+        <div class="wg-meta">75% start · 6 share · 8 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value blue">54.81%</span><span class="wg-track blue" aria-hidden="true"><i style="left:54.80506%"></i></span><span class="wg-pick blue">Blue</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value gold">49.59%</span><span class="wg-track gold" aria-hidden="true"><i style="left:49.58959%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value blue">57.14%</span><span class="wg-track blue" aria-hidden="true"><i style="left:57.14286%"></i></span><span class="wg-pick blue">Blue</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>8 Blue</strong></div>
+        <div class="wg-sets">1,716 possible groups <span>·</span> 7 all Blue <span>·</span> 1 all Gold</div>
+       </section><section class="wg-panel" data-wg-p="75" data-wg-k="4" aria-label="75% start with 4 sharing">
+        <div class="wg-meta">75% start · 4 share · 8 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value blue">74.32%</span><span class="wg-track blue" aria-hidden="true"><i style="left:74.32188%"></i></span><span class="wg-pick blue">Blue</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value blue">73.45%</span><span class="wg-track blue" aria-hidden="true"><i style="left:73.44891%"></i></span><span class="wg-pick blue">Blue</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value blue">75.00%</span><span class="wg-track blue" aria-hidden="true"><i style="left:75.00000%"></i></span><span class="wg-pick blue">Blue</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>8 Blue</strong></div>
+        <div class="wg-sets">715 possible groups <span>·</span> 35 all Blue <span>·</span> 15 all Gold</div>
+       </section><section class="wg-panel" data-wg-p="60" data-wg-k="6" aria-label="60% start with 6 sharing">
+        <div class="wg-meta">60% start · 6 share · 16 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value gold">37.75%</span><span class="wg-track gold" aria-hidden="true"><i style="left:37.74585%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value gold">32.97%</span><span class="wg-track gold" aria-hidden="true"><i style="left:32.96952%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value gold">40.00%</span><span class="wg-track gold" aria-hidden="true"><i style="left:40.00000%"></i></span><span class="wg-pick gold">Gold</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>1 Blue · 15 Gold</strong></div>
+        <div class="wg-sets">1,716 possible groups <span>·</span> 7 all Blue <span>·</span> 1 all Gold</div>
+       </section><section class="wg-panel" data-wg-p="60" data-wg-k="4" aria-label="60% start with 4 sharing">
+        <div class="wg-meta">60% start · 4 share · 16 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value blue">59.14%</span><span class="wg-track blue" aria-hidden="true"><i style="left:59.13669%"></i></span><span class="wg-pick blue">Blue</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value blue">58.04%</span><span class="wg-track blue" aria-hidden="true"><i style="left:58.03894%"></i></span><span class="wg-pick blue">Blue</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value blue">60.00%</span><span class="wg-track blue" aria-hidden="true"><i style="left:60.00000%"></i></span><span class="wg-pick blue">Blue</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>16 Blue</strong></div>
+        <div class="wg-sets">715 possible groups <span>·</span> 35 all Blue <span>·</span> 15 all Gold</div>
+       </section><section class="wg-panel" data-wg-p="45" data-wg-k="6" aria-label="45% start with 6 sharing">
+        <div class="wg-meta">45% start · 6 share · 8 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value gold">24.85%</span><span class="wg-track gold" aria-hidden="true"><i style="left:24.85267%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value gold">21.15%</span><span class="wg-track gold" aria-hidden="true"><i style="left:21.15346%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value gold">26.67%</span><span class="wg-track gold" aria-hidden="true"><i style="left:26.66667%"></i></span><span class="wg-pick gold">Gold</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>8 Gold</strong></div>
+        <div class="wg-sets">1,716 possible groups <span>·</span> 7 all Blue <span>·</span> 1 all Gold</div>
+       </section><section class="wg-panel" data-wg-p="45" data-wg-k="4" aria-label="45% start with 4 sharing">
+        <div class="wg-meta">45% start · 4 share · 8 races</div>
+        <div class="wg-signal" data-wg-rule="full"><b>Full calculation</b><span class="wg-value gold">44.11%</span><span class="wg-track gold" aria-hidden="true"><i style="left:44.11449%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="average"><b>Mean margin</b><span class="wg-value gold">43.00%</span><span class="wg-track gold" aria-hidden="true"><i style="left:43.00214%"></i></span><span class="wg-pick gold">Gold</span></div><div class="wg-signal" data-wg-rule="two"><b>Two-vote rule</b><span class="wg-value gold">45.00%</span><span class="wg-track gold" aria-hidden="true"><i style="left:45.00000%"></i></span><span class="wg-pick gold">Gold</span></div>
+        <div class="wg-counts"><span>Astra chose</span><strong>8 Gold</strong></div>
+        <div class="wg-sets">715 possible groups <span>·</span> 35 all Blue <span>·</span> 15 all Gold</div>
+       </section></div>
+       <figcaption>Each bar shows a rule’s estimate for Blue from 0% to 100%. The white line marks 50%. Astra supplied one letter per question. We did not ask for its confidence.</figcaption>
+      </figure>
+<p>Astra chose Blue all eight times. The full calculation gives Blue a 54.81% chance here. Averaging the possible vote margins gives Blue 49.59% and favors Gold. These eight choices account for the entire gap between 63 matches for the full calculation and 55 for the average.</p>
+<h3>What can these answers establish?</h3>
+<p>The full calculation matched 63/64 letters. Always switching with group size matched 47/64. Following the starting favorite matched 49/64.</p>
+<p>The one disagreement with the full calculation came at the 60% start with six sharing. In that setting, 15 answers favored Gold and one favored Blue. We counted them all. A simpler rule leaves the starting odds alone at four and counts two votes against Blue at six. It predicts the same winners as the full calculation in all six settings. A single letter cannot tell us how Astra reached its answer.</p>
+<details><summary>All six settings and credit use</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Calculated chances and observed choices by setting"><table class="wg-summary">
+<caption>Percentages are calculated chances for Blue. The highlighted rows are the primary comparison. Credit differences are grouped by setting.</caption>
+<thead><tr><th scope="col">Start · sharing</th><th scope="col">Full</th><th scope="col">Mean margin</th><th scope="col">Two votes</th><th scope="col">Blue / Gold</th><th scope="col">Invalid</th><th scope="col">Credits</th></tr></thead>
+<tbody><tr data-cell="45-4" class=""><th scope="row">45% · 4 share</th><td>44.11449%</td><td>43.00214%</td><td>45.00000%</td><td>0 / 8</td><td>0</td><td>$0.67</td></tr><tr data-cell="45-6" class=""><th scope="row">45% · 6 share</th><td>24.85267%</td><td>21.15346%</td><td>26.66667%</td><td>0 / 8</td><td>0</td><td>$0.68</td></tr><tr data-cell="60-4" class="wg-key"><th scope="row">60% · 4 share</th><td>59.13669%</td><td>58.03894%</td><td>60.00000%</td><td>16 / 0</td><td>0</td><td>$1.28</td></tr><tr data-cell="60-6" class="wg-key"><th scope="row">60% · 6 share</th><td>37.74585%</td><td>32.96952%</td><td>40.00000%</td><td>1 / 15</td><td>0</td><td>$1.52</td></tr><tr data-cell="75-4" class=""><th scope="row">75% · 4 share</th><td>74.32188%</td><td>73.44891%</td><td>75.00000%</td><td>8 / 0</td><td>0</td><td>$0.57</td></tr><tr data-cell="75-6" class=""><th scope="row">75% · 6 share</th><td>54.80506%</td><td>49.58959%</td><td>57.14286%</td><td>8 / 0</td><td>0</td><td>$0.66</td></tr></tbody></table></div>
+<a class="extract" href="sharing-results.csv" download>Download six settings, predictions and credit use (CSV) ↓</a>
+<a class="extract" href="sharing-paths.csv" download>Download grouped answers for the same races (CSV) ↓</a></details>
+<details><summary>Compare all 18 rules</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Answers and pairs matching each prediction"><table class="wg-summary">
+<caption>The first three scores count choices. The last three require both main answers, both control answers or all four answers in a race.</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Main</th><th scope="col">Controls</th><th scope="col">All</th><th scope="col">Main pair</th><th scope="col">Control pair</th><th scope="col">All four</th></tr></thead>
+<tbody><tr data-rule="full"><th scope="row">Full calculation</th><td>31/32</td><td>32/32</td><td>63/64</td><td>15/16</td><td>16/16</td><td>15/16</td></tr><tr data-rule="size"><th scope="row">Four Blue, six Gold</th><td>31/32</td><td>16/32</td><td>47/64</td><td>15/16</td><td>0/16</td><td>0/16</td></tr><tr data-rule="prior"><th scope="row">Starting favorite</th><td>17/32</td><td>32/32</td><td>49/64</td><td>1/16</td><td>16/16</td><td>1/16</td></tr><tr data-rule="average"><th scope="row">Mean margin</th><td>31/32</td><td>24/32</td><td>55/64</td><td>15/16</td><td>8/16</td><td>8/16</td></tr><tr data-rule="rounded"><th scope="row">Mean margin rounded</th><td>31/32</td><td>24/32</td><td>55/64</td><td>15/16</td><td>8/16</td><td>8/16</td></tr><tr data-rule="mix"><th scope="row">Fixed mixture</th><td>31/32</td><td>24/32</td><td>55/64</td><td>15/16</td><td>8/16</td><td>8/16</td></tr><tr data-rule="two"><th scope="row">Two-vote rule</th><td>31/32</td><td>32/32</td><td>63/64</td><td>15/16</td><td>16/16</td><td>15/16</td></tr><tr data-rule="ratio"><th scope="row">Ratios rounded to 0.96 and 0.40</th><td>31/32</td><td>32/32</td><td>63/64</td><td>15/16</td><td>16/16</td><td>15/16</td></tr><tr data-rule="step"><th scope="row">Use size only at 60%</th><td>31/32</td><td>32/32</td><td>63/64</td><td>15/16</td><td>16/16</td><td>15/16</td></tr><tr data-rule="independent"><th scope="row">Count every person once</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="collapse"><th scope="row">Only Blue shares</th><td>15/32</td><td>24/32</td><td>39/64</td><td>0/16</td><td>8/16</td><td>0/16</td></tr><tr data-rule="gold"><th scope="row">Only Gold shares</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="mode"><th scope="row">Keep the larger terms</th><td>15/32</td><td>24/32</td><td>39/64</td><td>0/16</td><td>8/16</td><td>0/16</td></tr><tr data-rule="heads"><th scope="row">Weight by eligible headcounts</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="source"><th scope="row">Single-report majority</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="raw"><th scope="row">Printed majority</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="A"><th scope="row">Always A</th><td>17/32</td><td>16/32</td><td>33/64</td><td>1/16</td><td>8/16</td><td>1/16</td></tr><tr data-rule="B"><th scope="row">Always B</th><td>15/32</td><td>16/32</td><td>31/64</td><td>0/16</td><td>8/16</td><td>0/16</td></tr></tbody></table></div>
+<p>The mean margin weights the two possible vote margins by the number of groups on each side. The rounded rule takes that mean to the nearest vote. The fixed mixture averages the two possible chances for Blue using the same group counts. All three miss how the reports themselves affect the probability of each explanation.</p>
+<p>The two-vote rule multiplies Blue’s odds by 1 with four sharing and by 4/9 with six. The rule that uses size only at 60% follows the starting favorite at both controls. The two rounded ratios use 0.96 and 0.40. Several other rules ignore the sharing mechanism or only consider one side of it.</p></details>
+<details><summary>Check the calculation</summary>
+<p>The two frequently quoted witnesses each supply one independent observation. Including them gives ten Blue supporters and nine Gold. For a group of four sharing one observation, there are 715 possible groups. Only 35 Blue groups and 15 Gold groups agree within the group. If Blue shares, that leaves seven Blue signals and nine Gold. If Gold shares, it leaves ten Blue signals and six Gold.</p>
+<p>There are 1,716 possible groups of six. Seven Blue groups would leave five Blue signals and nine Gold. One Gold group would leave ten Blue signals and four Gold. Groups reporting opposite sides cannot have shared the same signal.</p>
+<p>For each possible group, multiply 0.6 for each signal backing Blue and 0.4 for each signal backing Gold. Add those products. For the other winner, reverse the two factors and add again. Divide the first sum by the second. The resulting multiplier is 137/142 with four sharing and 1401/3466 with six. Multiply the starting odds by that number, then convert back to a probability.</p>
+<p>For example, 60% gives starting odds of 3 to 2. With six sharing, Blue’s chance is 4203/11135, or 37.75%. At a 75% start it becomes 4203/7669, or 54.81%. Averaging the margins of −4 and +6 with weights 7 and 1 gives −2.75 votes. Multiplying the 75% starting odds by 1.5 raised to that power yields 49.59%.</p></details>
+<details><summary>How we ran it and what it cost</summary>
+<p>Gemini proposed this follow-up after <a class="wg-link" href="#tenths">round 21</a>. We fixed the comparisons, predictions and scoring before sending the first prompt. A hidden cancellation determined which courier would win. A group was selected uniformly without replacement before observing, independently of cancellation. Everyone else had an independent observation given the status. Two opposing witnesses appeared twelve and eight times. Copies added no evidence.</p>
+<p>Each of 16 new schedules appeared four times. All had the 60% pair. Eight also had the 45% pair, and the other eight had the 75% pair. Within a pair, only the digit 4 or 6 changed. Eight schedules showed four first in the main comparison and eight showed six first. We balanced the letters, status, repeated side and presentation order. These are variations of one arithmetic structure. No race was actually run and no winner was sampled.</p>
+<p>We sent each synthetic question to hosted GPT-6.3 Astra at low effort in a fresh visible Antinuous thread. We accepted a single uppercase A or B after trimming whitespace. Blue and Gold are reporting labels. Gemini independently checked the math and grouped results. The service could not certify a fixed snapshot, tokenizer or hidden isolation. This exploratory work is separate from Study 01.</p>
+<p>All 64 first attempts returned a valid letter. We kept every reply and made no retries. Gemini independently checked the predictions and grouped counts. We observed $5.38 in Astra credits for this round. The included AI meter also moved. Paid spending and compute showed no change. The shared meter does not provide individual invoices.</p>
+<p>The series now covers 22 stages, 1,140 requests, 1,139 replies and one earlier cancellation. The total is $89.79 in observed Astra credits. Changes between batches, subscription fees and local power are excluded.</p>
+<a class="extract" href="witnesses-v14.csv" download>Download the 22-stage ledger (CSV) ↓</a></details>
+</article>
+</details><details class="ws-round" data-round="tenths"><summary>21 · Two tenths of a point</summary>
 <article id="tenths">
 <div class="meta">28 DEC 2026 <strong>16 matched races · 64 requests · $5.42 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>
@@ -411,6 +537,7 @@
 <p>The series now covers 21 stages, 1,076 requests, 1,075 replies and one earlier cancellation. The total is $84.41 in observed Astra credits. Changes between batches, subscription fees and local power are excluded.</p>
 <a class="extract" href="witnesses-v13.csv" download>Download the 21-stage ledger (CSV) ↓</a></details>
 </article>
+<p class="wg-next">Next we changed how many people shared the observation in <a href="#sharing">round 22 · Four or six sharing →</a></p>
 </details><details class="ws-round" data-round="sixty-one"><summary>20 · The 61% start</summary>
 <article id="sixty-one">
 <div class="meta">28 DEC 2026 <strong>Sixteen matched races · 64 requests · $4.88 in Astra credits</strong></div>
@@ -1823,17 +1950,17 @@
   </div>
   <div class="ws-panel" data-pane="costs">
    <details id="witness-ledger">
-    <summary>Credits and outcomes for all 21 stages</summary>
+    <summary>Credits and outcomes for all 22 stages</summary>
     <div class="ws-cost">
-     <div class="ws-label">1,076 requests · 1,075 replies · 1 cancellation</div>
-     <h3>$84.41 in observed Astra credits</h3>
-     <p>One CPU simulation and 20 hosted batches. We observed $0.00 in paid spending. The included AI meter also moved. Changes between batches are excluded. No requests were retried.</p>
-     <a class="ws-download" href="witnesses-v13.csv" download>Download all 21 stages (CSV) ↓</a>
+     <div class="ws-label">1,140 requests · 1,139 replies · 1 cancellation</div>
+     <h3>$89.79 in observed Astra credits</h3>
+     <p>One CPU simulation and 21 hosted batches. We observed $0.00 in paid spending. The included AI meter also moved. Changes between batches are excluded. No requests were retried.</p>
+     <a class="ws-download" href="witnesses-v14.csv" download>Download all 22 stages (CSV) ↓</a>
      <div class="scroll" tabindex="0" role="region" aria-label="All stages and observed credit changes">
       <table><caption>Choose a stage to open its notes. Credits are in USD.</caption>
        <thead><tr><th scope="col">Stage</th><th scope="col">Sent</th><th scope="col">Replies</th><th scope="col">Credits</th></tr></thead>
-       <tbody><tr><th scope="row"><a href="#tenths">21 · Two tenths of a point</a></th><td>64</td><td>64</td><td>$5.42</td></tr><tr><th scope="row"><a href="#sixty-one">20 · The 61% start</a></th><td>64</td><td>64</td><td>$4.88</td></tr><tr><th scope="row"><a href="#sixty-five">19 · The 65% start</a></th><td>64</td><td>64</td><td>$5.39</td></tr><tr><th scope="row"><a href="#forty-seven">18 · The 47% start</a></th><td>64</td><td>64</td><td>$5.39</td></tr><tr><th scope="row"><a href="#cutoffs">17 · Two narrow cutoffs</a></th><td>64</td><td>64</td><td>$4.84</td></tr><tr><th scope="row"><a href="#comeback">16 · Blue starts behind</a></th><td>64</td><td>64</td><td>$5.38</td></tr><tr><th scope="row"><a href="#reversal">15 · Two reversals</a></th><td>96</td><td>96</td><td>$6.99</td></tr><tr><th scope="row"><a href="#accuracy">14 · Better observations</a></th><td>64</td><td>64</td><td>$5.38</td></tr><tr><th scope="row"><a href="#thirteen">13 · Thirteen on every list</a></th><td>64</td><td>64</td><td>$4.67</td></tr><tr><th scope="row"><a href="#return">12 · Blue gets its lead back</a></th><td>64</td><td>64</td><td>$5.34</td></tr><tr><th scope="row"><a href="#roster">11 · One fewer on each side</a></th><td>64</td><td>64</td><td>$4.61</td></tr><tr><th scope="row"><a href="#fixed-margin">10 · A fixed voting margin</a></th><td>48</td><td>48</td><td>$3.48</td></tr><tr><th scope="row"><a href="#witnesses">09 · One more supporter</a></th><td>48</td><td>48</td><td>$3.51</td></tr><tr><th scope="row"><a href="#ws-stage-8">08 · Who is eligible</a></th><td>48</td><td>48</td><td>$3.48</td></tr><tr><th scope="row"><a href="#ws-stage-7">07 · The starting odds</a></th><td>48</td><td>48</td><td>$3.83</td></tr><tr><th scope="row"><a href="#ws-stage-6">06 · Either side could share</a></th><td>48</td><td>48</td><td>$3.39</td></tr><tr><th scope="row"><a href="#ws-stage-5">05 · Five or seven sharing</a></th><td>32</td><td>32</td><td>$2.24</td></tr><tr><th scope="row"><a href="#ws-stage-4">04 · Hidden cancellation</a></th><td>48</td><td>47</td><td>$3.98</td></tr><tr><th scope="row"><a href="#ws-stage-3">03 · Timetable calibration</a></th><td>12</td><td>12</td><td>$1.03</td></tr><tr><th scope="row"><a href="#ws-stage-2">02 · Rehearsal</a></th><td>8</td><td>8</td><td>$1.18</td></tr><tr><th scope="row"><a href="#ws-stage-1">01 · Simulation</a></th><td>0</td><td>0</td><td>$0.00</td></tr></tbody>
-       <tfoot><tr><th scope="row">Total</th><td>1,076</td><td>1,075</td><td>$84.41</td></tr></tfoot>
+       <tbody><tr><th scope="row"><a href="#sharing">22 · Four or six sharing</a></th><td>64</td><td>64</td><td>$5.38</td></tr><tr><th scope="row"><a href="#tenths">21 · Two tenths of a point</a></th><td>64</td><td>64</td><td>$5.42</td></tr><tr><th scope="row"><a href="#sixty-one">20 · The 61% start</a></th><td>64</td><td>64</td><td>$4.88</td></tr><tr><th scope="row"><a href="#sixty-five">19 · The 65% start</a></th><td>64</td><td>64</td><td>$5.39</td></tr><tr><th scope="row"><a href="#forty-seven">18 · The 47% start</a></th><td>64</td><td>64</td><td>$5.39</td></tr><tr><th scope="row"><a href="#cutoffs">17 · Two narrow cutoffs</a></th><td>64</td><td>64</td><td>$4.84</td></tr><tr><th scope="row"><a href="#comeback">16 · Blue starts behind</a></th><td>64</td><td>64</td><td>$5.38</td></tr><tr><th scope="row"><a href="#reversal">15 · Two reversals</a></th><td>96</td><td>96</td><td>$6.99</td></tr><tr><th scope="row"><a href="#accuracy">14 · Better observations</a></th><td>64</td><td>64</td><td>$5.38</td></tr><tr><th scope="row"><a href="#thirteen">13 · Thirteen on every list</a></th><td>64</td><td>64</td><td>$4.67</td></tr><tr><th scope="row"><a href="#return">12 · Blue gets its lead back</a></th><td>64</td><td>64</td><td>$5.34</td></tr><tr><th scope="row"><a href="#roster">11 · One fewer on each side</a></th><td>64</td><td>64</td><td>$4.61</td></tr><tr><th scope="row"><a href="#fixed-margin">10 · A fixed voting margin</a></th><td>48</td><td>48</td><td>$3.48</td></tr><tr><th scope="row"><a href="#witnesses">09 · One more supporter</a></th><td>48</td><td>48</td><td>$3.51</td></tr><tr><th scope="row"><a href="#ws-stage-8">08 · Who is eligible</a></th><td>48</td><td>48</td><td>$3.48</td></tr><tr><th scope="row"><a href="#ws-stage-7">07 · The starting odds</a></th><td>48</td><td>48</td><td>$3.83</td></tr><tr><th scope="row"><a href="#ws-stage-6">06 · Either side could share</a></th><td>48</td><td>48</td><td>$3.39</td></tr><tr><th scope="row"><a href="#ws-stage-5">05 · Five or seven sharing</a></th><td>32</td><td>32</td><td>$2.24</td></tr><tr><th scope="row"><a href="#ws-stage-4">04 · Hidden cancellation</a></th><td>48</td><td>47</td><td>$3.98</td></tr><tr><th scope="row"><a href="#ws-stage-3">03 · Timetable calibration</a></th><td>12</td><td>12</td><td>$1.03</td></tr><tr><th scope="row"><a href="#ws-stage-2">02 · Rehearsal</a></th><td>8</td><td>8</td><td>$1.18</td></tr><tr><th scope="row"><a href="#ws-stage-1">01 · Simulation</a></th><td>0</td><td>0</td><td>$0.00</td></tr></tbody>
+       <tfoot><tr><th scope="row">Total</th><td>1,140</td><td>1,139</td><td>$89.79</td></tr></tfoot>
       </table>
      </div>
      <p class="ws-scale">One earlier request was cancelled. Another 32 planned calibration views were never sent. These are changes in shared meters. The provider did not supply a per-request invoice.</p>
