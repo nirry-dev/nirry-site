@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T13:57:25Z</updated>
+  <updated>2026-12-28T16:20:14Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v11</id>
+    <title>Does the smaller term matter?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#sixty-five"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/sixty-five-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at four starts" href="https://nirry.net/experiments/sixty-five-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v11.csv"/>
+    <updated>2026-12-28T16:20:14Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 65% start and 60% observation accuracy, Astra picked Blue in all 16 races. At 55%, it picked Gold in all 16. Adding both contributions matched 64/64 choices. Keeping only the larger terms and trusting the starting favorite each matched 48/64, with different misses. Averaging vote margins also matched all 64. We observed $5.39 in Astra credits used and $0.00 in paid spending.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v10</id>
     <title>What happens at 47%?</title>

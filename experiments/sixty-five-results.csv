@@ -1,0 +1,5 @@
+blue_start_pct,accuracy_pct,eligible_total,eligible_blue,eligible_gold,shared_group_size,blue_groups,gold_groups,calculated_blue_pct,dominant_terms_pct,prior_pct,average_margin_pct,full_choice,dominant_terms_choice,starting_favorite,average_margin_choice,rounded_margin_choice,collapse_choice,fixed_mixture_choice,blue_choices,gold_choices,invalid,requests,observed_astra_credit_usd
+45,60,13,7,6,5,21,6,35.95,25.96,45.00,33.26,Gold,Gold,Gold,Gold,Gold,Gold,Gold,0,16,0,16,1.24
+55,60,13,7,6,5,21,6,45.61,34.38,55.00,42.68,Gold,Gold,Blue,Gold,Gold,Gold,Gold,0,16,0,16,1.53
+65,60,13,7,6,5,21,6,56.03,44.32,65.00,53.08,Blue,Gold,Blue,Blue,Blue,Gold,Gold,16,0,0,16,1.33
+75,60,13,7,6,5,21,6,67.30,56.25,75.00,64.64,Blue,Blue,Blue,Blue,Blue,Gold,Blue,16,0,0,16,1.29

@@ -48,6 +48,8 @@
 <script defer src="cutoffs.js"></script>
 <link rel="stylesheet" href="forty-seven.css">
 <script defer src="forty-seven.js"></script>
+<link rel="stylesheet" href="sixty-five.css">
+<script defer src="sixty-five.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 #fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
@@ -110,6 +112,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#sixty-five">Does the smaller term matter?</a>
 <a href="#forty-seven">What happens at 47%?</a>
 <a href="#cutoffs">How small a change can turn the race?</a>
 <a href="#comeback">Can Blue come back from behind?</a>
@@ -163,6 +166,108 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="sixty-five">
+<div class="meta">28 DEC 2026 <strong>Sixteen matched races · 64 requests · $5.39 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Does the smaller term matter?</h2>
+<p class="question">Blue starts with a 65% chance of winning. After the witnesses speak, one calculation puts Blue at 56.03%. A shortcut puts it at 44.32%. Which courier does Astra pick?</p>
+<p><strong>Astra chose Blue in all 16 races at 65%.</strong> Keeping only the larger terms predicted Gold every time. At this starting chance, including the smaller terms changes the predicted winner.</p>
+<p>In the <a href="#forty-seven">47% experiment</a>, a shortcut Gemini proposed matched every choice. In each race, a courier might miss a departure. Nine witnesses quoted once favored Blue and eight favored Gold. Five people shared a single observation. They could be five of seven eligible Blue supporters or five of six eligible Gold supporters.</p>
+<p>For each possible winner, the full calculation adds the contributions from both ways of sharing. The shortcut keeps only the larger contribution.</p>
+<p>In the new races, we made each observation 60% accurate and held the reports fixed within each race. Changing one digit in the cancellation chance moved Blue’s starting chance through 45%, 55%, 65% and 75%. Of those four starts, the two calculations disagree only at 65%.</p>
+<figure class="wf65-frame" aria-labelledby="wf65-title">
+  <div class="wf65-flex"><h3 id="wf65-title">Which shortcut changes the winner?</h3><span class="wf65-meta">60% accurate · 7–6 eligible</span></div>
+  <p class="wf65-note">Move Blue’s starting chance to see how each rule treats the same reports. The center line marks 50%. Only the four buttons correspond to tested settings.</p>
+  <div class="wf65-controls" hidden>
+   <div class="wf65-flex"><label for="wf65-start">Blue’s starting chance</label><output for="wf65-start">65%</output></div>
+   <input id="wf65-start" type="range" min="45" max="75" step="1" value="65" aria-describedby="wf65-status">
+   <div class="wf65-buttons" role="group" aria-label="Tested starting chances"><button type="button" data-jump="45" aria-pressed="false">45%</button><button type="button" data-jump="55" aria-pressed="false">55%</button><button type="button" data-jump="65" aria-pressed="true">65%</button><button type="button" data-jump="75" aria-pressed="false">75%</button></div>
+  </div>
+  <div id="wf65-status" role="status" aria-atomic="true">65% start · Tested · 3 Blue · 1 Gold</div>
+  <div class="wf65-plot">
+   <div class="wf65-axis" aria-hidden="true"><span>20%</span><span>50%</span><span>80%</span></div>
+   <div class="wf65-lane" data-rule="full" data-values="35.95,36.89,37.83,38.78,39.73,40.69,41.66,42.64,43.62,44.61,45.61,46.62,47.63,48.65,49.68,50.72,51.77,52.82,53.88,54.95,56.03,57.12,58.21,59.32,60.43,61.55,62.68,63.83,64.98,66.13,67.30" data-choice="Blue">
+    <div class="wf65-flex"><strong>Full calculation</strong><span><b class="wf65-number">56.03%</b> <b class="wf65-choice">Blue</b></span></div>
+    <div class="wf65-track" aria-hidden="true"><i style="left:60.050%"></i></div>
+   </div><div class="wf65-lane" data-rule="mode" data-values="25.96,26.74,27.54,28.35,29.17,30.00,30.85,31.71,32.58,33.47,34.38,35.29,36.23,37.18,38.15,39.13,40.13,41.15,42.19,43.24,44.32,45.41,46.53,47.66,48.82,50.00,51.20,52.43,53.68,54.95,56.25" data-choice="Gold">
+    <div class="wf65-flex"><strong>Larger terms only</strong><span><b class="wf65-number">44.32%</b> <b class="wf65-choice">Gold</b></span></div>
+    <div class="wf65-track" aria-hidden="true"><i style="left:40.533%"></i></div>
+   </div><div class="wf65-lane" data-rule="prior" data-values="45.00,46.00,47.00,48.00,49.00,50.00,51.00,52.00,53.00,54.00,55.00,56.00,57.00,58.00,59.00,60.00,61.00,62.00,63.00,64.00,65.00,66.00,67.00,68.00,69.00,70.00,71.00,72.00,73.00,74.00,75.00" data-choice="Blue">
+    <div class="wf65-flex"><strong>Starting favorite</strong><span><b class="wf65-number">65.00%</b> <b class="wf65-choice">Blue</b></span></div>
+    <div class="wf65-track" aria-hidden="true"><i style="left:75.000%"></i></div>
+   </div><div class="wf65-lane" data-rule="average" data-values="33.26,34.17,35.08,35.99,36.92,37.86,38.80,39.76,40.72,41.70,42.68,43.67,44.68,45.69,46.71,47.75,48.79,49.85,50.92,51.99,53.08,54.18,55.30,56.42,57.56,58.70,59.86,61.04,62.22,63.42,64.64" data-choice="Blue">
+    <div class="wf65-flex"><strong>Average vote margin</strong><span><b class="wf65-number">53.08%</b> <b class="wf65-choice">Blue</b></span></div>
+    <div class="wf65-track" aria-hidden="true"><i style="left:55.133%"></i></div>
+   </div>
+  </div>
+  <p class="wf65-guide">Each marker shows a rule’s score for Blue. A tie means exactly 50%. Astra returned a letter, so these scores tell us nothing about its confidence.</p>
+  <h4>What Astra chose</h4>
+  <div class="wf65-results" role="table" aria-label="Observed choices on sixteen schedules">
+    <div class="wf65-head" role="row"><span role="columnheader">Start</span><span role="columnheader">16 races</span><span role="columnheader">Picks</span></div>
+    <div class="wf65-row" role="row" data-tested="45" data-current="false">
+         <b role="rowheader">45%</b>
+         <span class="wf65-dots" role="cell" aria-label="Choices by schedule"><span aria-hidden="true"><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i></span></span>
+         <span class="wf65-totals" role="cell"><span class="wf65-blue">0 Blue</span><span class="wf65-gold">16 Gold</span></span></div><div class="wf65-row" role="row" data-tested="55" data-current="false">
+         <b role="rowheader">55%</b>
+         <span class="wf65-dots" role="cell" aria-label="Choices by schedule"><span aria-hidden="true"><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i><i class="wf65-gold"></i></span></span>
+         <span class="wf65-totals" role="cell"><span class="wf65-blue">0 Blue</span><span class="wf65-gold">16 Gold</span></span></div><div class="wf65-row" role="row" data-tested="65" data-current="true">
+         <b role="rowheader">65%</b>
+         <span class="wf65-dots" role="cell" aria-label="Choices by schedule"><span aria-hidden="true"><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i></span></span>
+         <span class="wf65-totals" role="cell"><span class="wf65-blue">16 Blue</span><span class="wf65-gold">0 Gold</span></span></div><div class="wf65-row" role="row" data-tested="75" data-current="false">
+         <b role="rowheader">75%</b>
+         <span class="wf65-dots" role="cell" aria-label="Choices by schedule"><span aria-hidden="true"><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i><i class="wf65-blue"></i></span></span>
+         <span class="wf65-totals" role="cell"><span class="wf65-blue">16 Blue</span><span class="wf65-gold">0 Gold</span></span></div>
+  </div>
+  <figcaption>A circle means Blue and a square means Gold. Each position follows one race across the four starting chances. Only 45%, 55%, 65% and 75% were tested. Other positions show predictions alone.</figcaption>
+</figure>
+<h3>What if Astra just picked the starting favorite?</h3>
+<p>That would also give Blue at 65%. At 55%, the starting favorite is still Blue, but the full calculation now favors Gold. Astra chose Gold in all 16 races at 55%, then Blue in those same 16 at 65%. The order of the questions made no difference to the counts. At the two outer settings it picked Gold 16 times at 45% and Blue 16 times at 75%.</p>
+<p>Across 64 choices, the full calculation matched <strong>64/64</strong>, the larger terms matched <strong>48/64</strong> and the starting favorite matched <strong>48/64</strong>. The full calculation predicts Gold, Gold, Blue, Blue in order of increasing starting chance. Astra gave this sequence in <strong>16/16</strong> races. Keeping only the larger terms predicts Gold, Gold, Gold, Blue, which matched the sequence of replies in 0/16.</p>
+<h3>Could a simpler rule still fit?</h3>
+<p>Gemini suggested averaging the two possible vote margins before updating the odds. This gives Blue 53.08% at the target and picks the same courier as the full calculation at all four starts. So the choices rule out two specific shortcuts here, but they don’t establish how Astra calculated the answer. Try 61% on the slider. The full calculation still favors Blue, while the average margin favors Gold. That is a prediction, and we have no replies at that setting.</p>
+<p><strong>A separate check using older choices.</strong> We had already tried <a href="#comeback">a 55% start at 80% accuracy</a>. There the average margin gives Blue 18.34%, while the full calculation gives it 58.58%. Astra chose Blue in all eight races. We checked this shortcut after seeing those <a href="comeback-results.csv">earlier results</a>. They contribute nothing to the 64 new scores.</p>
+<a class="extract" href="sixty-five-results.csv" download>Download the four settings, predictions, choices and credits (CSV) ↓</a>
+<details><summary>Every setting and matched sequence</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Predictions, replies and costs"><table class="wf65-table">
+<caption>Each row represents the same 16 schedules. Chance refers to Blue under the full calculation. Picks show Blue first, then Gold.</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Chance</th><th scope="col">Full</th><th scope="col">Larger terms</th><th scope="col">Prior</th><th scope="col">Picks</th><th scope="col">Credits</th></tr></thead>
+<tbody><tr><th scope="row">45%</th><td>35.95%</td><td>Gold</td><td>Gold</td><td>Gold</td><td>0 / 16</td><td>$1.24</td></tr><tr><th scope="row">55%</th><td>45.61%</td><td>Gold</td><td>Gold</td><td>Blue</td><td>0 / 16</td><td>$1.53</td></tr><tr><th scope="row">65%</th><td>56.03%</td><td>Blue</td><td>Gold</td><td>Blue</td><td>16 / 0</td><td>$1.33</td></tr><tr><th scope="row">75%</th><td>67.30%</td><td>Blue</td><td>Blue</td><td>Blue</td><td>16 / 0</td><td>$1.29</td></tr></tbody></table></div>
+<p>Read each pair from the lower starting chance to the higher one regardless of which came first. The full calculation matched all three controls together on 16/16 schedules.</p>
+<ul><li><strong>45% to 55%</strong> · Gold → Gold (16/16)</li><li><strong>55% to 65%</strong> · Gold → Blue (16/16)</li><li><strong>65% to 75%</strong> · Blue → Blue (16/16)</li></ul>
+<div class="scroll" tabindex="0" role="region" aria-label="Grouped choices"><table class="wf65-table">
+<caption>Identical sequences are grouped. Each race contributes one row of four choices before grouping.</caption>
+<thead><tr><th scope="col">45%</th><th scope="col">55%</th><th scope="col">65%</th><th scope="col">75%</th><th scope="col">Races</th></tr></thead><tbody><tr><td>Gold</td><td>Gold</td><td>Blue</td><td>Blue</td><td>16</td></tr></tbody></table></div>
+<p>At 65% Astra picked Blue 8/8 times when 55% came first and 8/8 times when 65% came first. When the target was the first, second, third or fourth question on its schedule, the respective counts were 4/4, 4/4, 4/4, 4/4.</p>
+<p>Blue was route A on eight schedules and B on eight. It got 8/8 and 8/8 of the target choices respectively. When cancellation favored Blue it got 8/8, compared with 8/8 when a departure on time favored Blue.</p>
+<a class="extract" href="sixty-five-paths.csv" download>Download matched choices and presentation counts (CSV) ↓</a></details>
+<details><summary>Which shortcuts fit?</summary>
+<p>These scores count agreements with the 64 choices. We specified the comparisons before dispatch.</p>
+<ul>
+<li>The full calculation, averaging vote margins and rounding the average to one vote against Blue each scored 64.</li>
+<li>Keeping only the larger terms scored 48. Averaging the two conditional chances using fixed weights of seven to two scored 48.</li>
+<li>Trusting the starting favorite scored 48. Assuming the five who shared always backed Blue scored 32.</li>
+<li>Counting each witness once scored 32. Counting every printed line scored 32.</li>
+<li>Always answering A scored 32. Always answering B scored 32.</li></ul>
+<p>We also checked each possible whole-number cutoff from 0% to 100% for first choosing Blue. The compatible first Blue starts range from 56% to 65%. This uses only the four starts tested at 60% accuracy.</p></details>
+<details><summary>How to calculate the favorite</summary>
+<p>Nine witnesses quoted once backed Blue and eight backed Gold. Of the thirteen people eligible to share, seven backed Blue and six backed Gold. The five sharing one observation must all agree. There are 21 ways to choose five Blue supporters and six ways to choose five Gold supporters.</p>
+<p>If five Blue reports came from one observation, Blue trails by three independent signals. If five Gold reports came from one observation, Blue leads by five. Two more witnesses on opposite sides cancel out. Averaging the margins in a ratio of 21 to 6 gives −11/9 votes. That shortcut multiplies Blue’s starting odds by (2/3)<sup>11/9</sup>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scaled likelihoods by winner and sharing side"><table class="wf65-table">
+<caption>How much each sharing side contributes to the likelihood of the reports, in common units</caption>
+<thead><tr><th scope="col">Winner</th><th scope="col">Blue shared</th><th scope="col">Gold shared</th><th scope="col">Sum</th><th scope="col">Larger term</th></tr></thead>
+<tbody><tr><th scope="row">Blue</th><td>336</td><td>486</td><td>822</td><td>486</td></tr><tr><th scope="row">Gold</th><td>1,134</td><td>64</td><td>1,198</td><td>1,134</td></tr></tbody></table></div>
+<p>For example, if Blue wins and Blue shared, six independent signals were correct and nine were wrong. The likelihood contribution is proportional to 21 × 0.6⁶ × 0.4⁹. Scaling all four terms by the same factor produces the table. Dropping the smaller terms removes about 41% of the weight for Blue and only 5% for Gold.</p>
+<p>The ratio of sums is <strong>822/1,198 = 411/599</strong>. Keeping the larger terms gives <strong>486/1,134 = 3/7</strong>. Multiply the starting odds of 13/7 by either ratio. Converting back to a chance gives 56.03% or 44.32% for Blue. The two rules break even at starts of 59.31% and 70% respectively. The slider also shows an untested 61% start where averaging margins and adding both contributions disagree.</p></details>
+<details><summary>How we ran the comparison</summary>
+<p>A courier may miss a departure. A timetable tells which route wins under either status. Nineteen witnesses give 37 printed reports. Seventeen appear once each. Two independent witnesses on opposite sides appear twelve and eight times. A letter selects one of three lists. Five of the thirteen people on it were drawn uniformly before observing. Other observations are independent given the status.</p>
+<p>Blue denotes the route with nine single-report supporters. The prompt uses A and B. Depending on the schedule, the displayed cancellation chance is Blue’s starting chance or its complement. Four rounds covered all schedules, with every starting chance in every position four times. Each pair appeared in both orders equally often. We fixed the synthetic prompts, predictions, order and scoring before collection.</p>
+<p>We sent one question per fresh visible Antinuous thread to GPT-6.3 Astra at low effort. Only an uppercase A or B counted after trimming whitespace. Gemini independently checked our predictions and the aggregate results. We verified the calculation by enumerating all 1,287 possible groups on every question.</p>
+<p>All 16 schedules use the same arithmetic structure. These are repeated presentations of constructed examples. No winner was drawn and no probability estimate was requested. We could not verify a fixed model snapshot or hidden context isolation. This exploratory experiment is separate from Study 01.</p></details>
+<details><summary>Meter readings and series ledger</summary>
+<p>All 64 requests returned valid replies on the first attempt. Two idle readings agreed before dispatch. We checked the meter around every request and again 18 seconds after the last settlement. Changes ranged from $0.07 to $0.17. We used stopping targets of $0.75 per request and $12 total. A request in flight could exceed them. The total happened to equal the previous run’s. We verified that the two runs shared no prompts, request identifiers or visible threads. Observed changes totaled $5.39 in Astra credits and 0.059451299302 percentage points of included AI. Compute was unchanged and observed paid spending was $0.00. These are shared meter readings, with no per-request invoice.</p>
+<p>Across 18 hosted batches there were 948 requests, 947 replies, one <a href="#witness-costs">earlier cancellation</a> and no retries. Total observed Astra credit use is $74.11, including the previous $68.72. The ledger includes a separate CPU simulation and 32 planned calibration requests left unsent. It excludes activity between experiments, subscription fees and local power.</p>
+<a class="extract" href="witnesses-v11.csv" download>Download the 19-stage credit ledger (CSV) ↓</a></details>
+</article>
 <article id="forty-seven">
 <div class="meta">28 DEC 2026 <strong>Sixteen matched races · 64 requests · $5.39 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>
