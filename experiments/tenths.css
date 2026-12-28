@@ -1,0 +1,75 @@
+/* Round 21. Reuse the shared witness archive's type, palette and navigation. */
+#ws-compare-tenths .ws-row[data-wt-kind="pair"] {background:#122433}
+#ws-compare-tenths .ws-row {padding-inline:7px}
+#ws-compare-tenths .ws-viz {grid-template-columns:minmax(0,1fr) 78px}
+#tenths .wt-figure {margin:25px auto;padding:clamp(14px,3vw,26px);background:#0e1a26;border:1px solid #355367;border-radius:12px;color:#d8e6ef}
+#tenths .wt-figure h3 {text-transform:none;margin:0 0 9px;letter-spacing:-.025em;font:600 clamp(20px,2.7vw,25px)/1.15 Archivo,system-ui,sans-serif;color:#edf6ff}
+.wt-figure .wt-copy,.wt-figure figcaption,#tenths .wt-tie {font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#bdcdd8;margin:0 0 18px}
+.wt-figure figcaption {margin:15px 0 0}
+.wt-control {padding:15px;background:#102436;border:1px solid #325069;border-radius:9px}
+.wt-pair,.wt-buttons {display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+.wt-pair {font:500 16px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#edf6ff}
+.wt-pair output {font:500 20px/1.3 var(--mono);color:#89f1df}
+#wt-range {accent-color:#85ecdb;width:100%;height:32px;margin:5px 0;cursor:pointer}
+.wt-buttons {display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wt-buttons button {min-height:43px;appearance:none;font:500 14px/1.3 var(--mono);background:#142839;border:1px solid #426481;border-radius:6px;color:#daeaf6;cursor:pointer;padding:6px 3px}
+.wt-buttons button:hover {border-color:#acd9f6}
+.wt-buttons button[aria-pressed=true] {border-color:#7cebd9;color:#90f6e7;background:#153c3f}
+#wt-range:focus-visible {outline:2px solid #fff;outline-offset:3px}
+#wt-state {margin:17px 0;color:#a4efdf;font:500 14px/1.48 var(--mono)}
+.wt-lane {margin-block:20px}
+.wt-lane b {font:500 15px/1.4 var(--mono);color:var(--wt-shade)}
+[data-wt-side="b"] {--wt-shade:var(--ws-blue)}
+[data-wt-side="g"] {--wt-shade:var(--ws-gold)}
+[data-wt-side="x"] {--wt-shade:#9aa6ad}
+.wt-track {height:8px;position:relative;margin:12px 1px 25px;border-radius:2px;background:linear-gradient(90deg,#594732 0 50%,#2b516e 50%)}
+.wt-track::before,.wt-track i {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.wt-track::before {content:"";width:2px;height:20px;background:#f9fcff}
+.wt-track i {width:13px;height:13px;background:var(--wt-shade);border:2px solid #0e1a26;box-shadow:0 0 0 1px var(--wt-shade)}
+.wt-track i,.wt-dots i {border-radius:3px}
+[data-wt-side="b"] .wt-track i,.wt-dots i[data-wt-side="b"] {border-radius:50%}
+#tenths .wt-figure h4 {margin:22px 0 10px;padding-top:17px;border-top:1px solid #32485b;color:#f3f8fc;font:600 18px/1.3 Archivo,system-ui,sans-serif}
+.wt-counts {display:grid;grid-template-columns:minmax(62px,1fr) minmax(0,4fr) minmax(144px,1.8fr);align-items:center;border:1px solid transparent;padding:10px;border-radius:6px;gap:12px;font:500 14px/1.4 var(--mono)}
+.wt-counts strong {font:500 15px/1.35 "IBM Plex Sans",system-ui,sans-serif;text-align:right}
+.wt-dots {display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;align-items:center}
+.wt-dots i {display:block;background:var(--wt-shade);width:100%;max-width:13px;aspect-ratio:1;justify-self:center}
+.wt-dots i[data-wt-side="x"] {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.wt-counts[data-wt-selected=true] {background:#12313d;border-color:#58cabb}
+#tenths .wt-summary {color:#d7e8f1}
+#tenths .wt-summary th:not(:first-child),#tenths .wt-summary td {text-align:right}
+#tenths .wt-summary th:first-child {text-align:left}
+#tenths .wt-summary caption {text-align:left;white-space:normal;color:#bccfdc;margin-block:12px}
+#tenths .wt-inline {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#tenths .wt-list {margin-top:12px}
+@media(max-width:980px){
+ .wt-counts {grid-template-columns:60px minmax(0,1fr) 130px}
+}
+@media(max-width:740px){
+ .wt-counts {grid-template-columns:65px minmax(0,1fr);gap:6px;padding:10px}
+ .wt-counts strong {grid-column:2;grid-row:1}
+ .wt-dots {grid-row:2;grid-column:1/-1}
+}
+@media(max-width:680px){
+ .ws-topics a[data-topic=tenths] {grid-column:1/-1}
+ #ws-compare-tenths .ws-row {padding-inline:3px}
+ .wt-lane b {font-size:14px}
+}
+@media(max-width:480px){
+ #ws-compare-tenths .ws-viz {grid-template-columns:1fr}
+ #tenths .wt-figure {padding:12px}
+ .wt-buttons {gap:5px}
+ .wt-control {padding:10px}
+ .wt-buttons button {font-size:13px}
+ .wt-pair {font-size:15px}
+ .wt-pair output {font-size:18px}
+ .wt-counts {padding:8px 6px}
+ .wt-counts strong {font-size:14px}
+}
+@media(max-width:374px){
+ .wt-buttons {grid-template-columns:1fr 1fr}
+ .wt-dots {gap:3px}
+ .wt-lane .wt-pair {display:grid;gap:4px}
+ .wt-counts {font-size:13px}
+}
+.wt-next {border-top:1px solid #35495c;padding:16px var(--ws-pad);margin:0;font-size:15px}
+.wt-next a {color:var(--teal);text-decoration:underline;text-underline-offset:3px}

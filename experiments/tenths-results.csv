@@ -1,0 +1,5 @@
+blue_start_pct,role,accuracy_pct,eligible_blue,eligible_gold,shared_group_size,independent_blue_if_blue_shared,independent_blue_if_gold_shared,calculated_blue_pct,ratio_069_blue_pct,whole_start_blue_pct,ratio_0686_blue_pct,full_choice,ratio_069_choice,whole_start_choice,ratio_0686_choice,whole_start_tie,blue_choices,gold_choices,invalid,requests,observed_astra_credit_usd
+59.0,control,60,7,6,5,6,10,49.68243,49.82254,48.96266,49.67720,Gold,Gold,Gold,Gold,0,0,16,0,16,1.42
+59.2,pair,60,7,6,5,6,10,49.88928,50.02939,48.96266,49.88405,Gold,Blue,Gold,Gold,0,0,16,0,16,1.27
+59.4,pair,60,7,6,5,6,10,50.09644,50.23656,48.96266,50.09121,Blue,Blue,Gold,Blue,0,16,0,0,16,1.31
+59.6,control,60,7,6,5,6,10,50.30393,50.44404,50.00000,50.29870,Blue,Blue,Blue,Blue,1,16,0,0,16,1.42

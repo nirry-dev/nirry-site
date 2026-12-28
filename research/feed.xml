@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T17:02:50Z</updated>
+  <updated>2026-12-28T19:15:51Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v13</id>
+    <title>Can two tenths change the choice?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#tenths"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/tenths-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at four starts" href="https://nirry.net/experiments/tenths-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v13.csv"/>
+    <updated>2026-12-28T19:15:51Z</updated>
+    <category term="exploratory"/>
+    <summary>Astra chose Gold at 59.2% and Blue at 59.4% in all 16 matched races at 60% observation accuracy. Both the exact calculation and a ratio rounded to 0.686 matched 64/64. Two other rounding rules matched 48/64 each. The choices leave the method open. We observed $5.42 in Astra credits and no paid spending.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v12</id>
     <title>When does rounding change the winner?</title>
