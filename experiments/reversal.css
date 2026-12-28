@@ -1,0 +1,109 @@
+/* Witness experiment. Scoped so earlier figures stay intact. */
+.rvx-demo{--sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--blue:#9ed3ff;--gold:#ffcb90;--edge:#2b4055;--pale:#c3d3e1;--aqua:#83efdc;--bg:#0b141f;color:#edf4fd;font-variant-numeric:tabular-nums;margin:23px 0;border-radius:12px;border:1px solid #344b62;background:var(--bg);padding:clamp(14px,2.4vw,25px)}
+.rvx-demo *{box-sizing:border-box}
+.rvx-demo [hidden]{display:none!important}
+.rvx-demo .rvx-blue{color:var(--blue)}
+.rvx-demo .rvx-gold{color:var(--gold)}
+.rvx-controls{font:500 14px/1.5 var(--sans);color:var(--pale);padding-bottom:17px;border-bottom:1px solid var(--edge)}
+.rvx-controls>div+div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.rvx-demo button{background:#101e2d;color:#dce9f9;cursor:pointer;font:500 14px/1.35 var(--mono);min-height:44px;padding:9px 2px;border-radius:6px;border:1px solid #40566b}
+.rvx-demo button:hover{border-color:var(--aqua)}
+.rvx-demo button[aria-pressed=true]{background:#103336;color:var(--aqua);border-color:var(--aqua)}
+.rvx-demo :is(button,input):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rvx-demo .rvx-panel{margin:0;padding:0;border:none}
+.rvx-demo .rvx-panel+.rvx-panel:not([hidden]){margin-top:0}
+.rvx-demo .rvx-panel:not([hidden])+.rvx-panel:not([hidden]){margin-top:25px;border-top:1px solid var(--edge)}
+.rvx-demo .rvx-panel h4{margin:18px 0 8px;color:#eef5fb;font:600 clamp(17px,2vw,21px)/1.35 var(--sans);text-transform:none;letter-spacing:-.02em}
+.rvx-demo .rvx-panel .rvx-explain{margin:0;font-size:16px;line-height:1.55;color:var(--pale)}
+.rvx-axes,.rvx-key,.rvx-moves{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.rvx-axes{justify-content:space-between;font-size:14px;color:#c7d8e8;margin:22px 0 14px}
+.rvx-key i,.rvx-mark{display:inline-block;border-radius:50%;background:currentColor;border:2px solid var(--bg);box-shadow:0 0 0 1px currentColor;width:12px;height:12px}
+.rvx-demo .rvx-plot{position:relative;height:clamp(188px,22vw,239px);margin:0 19px 34px 46px;isolation:isolate;background:linear-gradient(to bottom,#18385977 50%,#49342155 50%);border-block:1px solid #304358}
+.rvx-demo .rvx-plot svg{display:block;width:100%;height:100%;max-height:none;overflow:visible}
+.rvx-plot path,.rvx-plot polyline{stroke:#8c9eb5;vector-effect:non-scaling-stroke;stroke-dasharray:5 4;fill:none}
+.rvx-plot .rvx-grid{stroke:#49627a;stroke-dasharray:none}
+.rvx-plot polyline{stroke:var(--aqua);stroke-width:2.5;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+.rvx-y,.rvx-ticks{font:500 13px/1.3 var(--mono);color:#b3c7d9;position:absolute}
+.rvx-y{right:calc(100% + 8px);transform:translateY(-50%)}
+.rvx-half{top:50%;color:#d7e3f1}
+.rvx-hundred{top:0}
+.rvx-zero{top:100%}
+.rvx-mark,.rvx-cursor{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.rvx-cursor{z-index:3;border-radius:50%;width:23px;height:23px;box-shadow:0 0 0 1px #0b141f88;border:2px solid #fff}
+.rvx-ticks{display:flex;top:calc(100% + 10px);left:-17px;right:-17px;justify-content:space-between}
+.rvx-ticks span{display:inline-flex;justify-content:center;white-space:nowrap;width:34px;flex:none}
+.rvx-ticks span{color:#b3c7d9}
+.rvx-axis-name{text-align:center;color:var(--pale);font-size:14px;line-height:1.45}
+.rvx-lab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 10px;padding:12px 14px;margin:16px 0;border:1px solid #294253;background:#0e1e2c;border-radius:8px}
+.rvx-lab label{color:var(--pale);font-size:14px}
+.rvx-demo .rvx-lab output{color:var(--aqua);font:500 14px/1.4 var(--mono);min-width:0}
+.rvx-demo .rvx-lab input{cursor:pointer;margin:0;flex-basis:100%;width:100%;height:34px;accent-color:var(--aqua)}
+.rvx-demo .rvx-lab small{font:400 14px/1.4 var(--sans);text-transform:none;letter-spacing:0;color:#bacedf}
+.rvx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.rvx-cell{border:1px solid var(--edge);background:#0f1a28;border-radius:9px;padding:clamp(10px,2vw,20px);display:flex;align-items:center;flex-direction:column;line-height:1.4;text-align:center}
+.rvx-cell>span{display:block;margin:12px 0 2px;color:#afc1d5;font-size:14px}
+.rvx-cell strong,.rvx-moves strong{font:500 16px/1.35 var(--mono)}
+.rvx-cell .rvx-column{color:#f4f8fe;font-size:17px;padding-bottom:10px;border-bottom:1px solid var(--edge);width:100%}
+.rvx-cell .rvx-value{font:500 clamp(24px,3vw,32px)/1.25 var(--mono);letter-spacing:-.035em;color:#e6f3ff}
+.rvx-dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,142px);gap:6px;margin:6px auto}
+.rvx-dots i{display:block;aspect-ratio:1;background:currentColor;border-radius:50%}
+.rvx-dots i.rvx-gold{border-radius:2px}
+.rvx-tally{font:500 14px/1.5 var(--mono)}
+.rvx-demo .rvx-panel .rvx-moves{margin:0;padding:11px 3px 14px;border-bottom:1px solid var(--edge);font-size:15px;color:var(--pale);justify-content:space-between}
+.rvx-moves strong{color:var(--aqua)}
+.rvx-demo figcaption{font-size:14px;color:var(--pale);line-height:1.55;margin-top:14px}
+#reversal .rvx-table td{white-space:nowrap}
+@media(max-width:1150px){.rvx-controls>div+div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+ .rvx-demo{padding:12px}.rvx-demo button{font-size:13px}
+ .rvx-demo .rvx-plot{margin-left:37px;margin-right:16px}
+ .rvx-y,.rvx-ticks{font-size:12px}
+ .rvx-cards{gap:7px}.rvx-cell{padding:11px 5px}
+ .rvx-cell .rvx-column{font-size:14px}
+ .rvx-axes{font-size:13px}.rvx-lab{padding:10px}
+ .rvx-demo .rvx-lab output{font-size:13px}
+ .rvx-tally{font-size:12px}.rvx-dots{gap:4px;max-width:102px}
+ .rvx-cell>span{font-size:13px}.rvx-cell .rvx-value{font-size:22px}
+}
+@media(max-width:370px){
+ .rvx-demo{padding:10px}.rvx-demo button{font-size:12px}
+ .rvx-cell .rvx-column{font-size:13px}
+ .rvx-demo .rvx-lab output{font-size:12px}
+ .rvx-dots{max-width:92px}
+ .rvx-moves strong{font-size:14px}
+}
+@media(forced-colors:active){
+ .rvx-demo button[aria-pressed=true]{outline:2px solid Highlight;text-decoration:underline}
+ .rvx-demo .rvx-plot polyline,.rvx-demo .rvx-plot path{stroke:CanvasText}
+ .rvx-demo .rvx-dots i{background:CanvasText}
+ .rvx-demo .rvx-cursor{border-color:Highlight}
+}
+
+.rvx-cell .rvx-column span{color:var(--aqua)}
+.rvx-cell .rvx-column small{font:500 14px/1.3 var(--sans);color:var(--pale)}
+.rvx-tally{display:flex;justify-content:center;flex-wrap:wrap;column-gap:10px}
+.rvx-tally span{white-space:nowrap}
+.rvx-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rvx-moves strong{line-height:1.55}
+.rvx-demo{container-type:inline-size}
+@container (max-width:595px){
+ .rvx-cell{padding:12px 4px}
+ .rvx-cell .rvx-column small{display:block}
+ .rvx-cell .rvx-column span{font-size:17px}
+ .rvx-cell .rvx-value{font-size:clamp(16px,5.7cqw,24px)}
+ .rvx-tally{font-size:13px;column-gap:5px}
+ .rvx-dots{max-width:92px;gap:3px}
+}
+@container (max-width:380px){
+ .rvx-cell .rvx-column small{font-size:12px}
+ .rvx-tally{flex-direction:column}
+ .rvx-cards{gap:5px}
+ .rvx-cell>span{font-size:12px}
+ .rvx-cell strong{font-size:15px}
+ .rvx-cell .rvx-value{font-size:clamp(16px,5.7cqw,21px)}
+ .rvx-dots{grid-template-columns:repeat(4,1fr);gap:4px;max-width:56px}
+}
+@container (max-width:292px){
+ .rvx-cell{padding:10px 1px}
+ .rvx-cell>span{font-size:11px}
+}

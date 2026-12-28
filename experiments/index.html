@@ -40,6 +40,8 @@
 <script defer src="thirteen.js"></script>
 <link rel="stylesheet" href="accuracy.css">
 <script defer src="accuracy.js"></script>
+<link rel="stylesheet" href="reversal.css">
+<script defer src="reversal.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 #fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
@@ -102,6 +104,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#reversal">Can the same reports change the favorite twice?</a>
 <a href="#accuracy">Can better observations change the winner?</a>
 <a href="#fourfold">Fourfold · A collision between allies</a>
 <a href="#thirteen">What if every list has thirteen names?</a>
@@ -151,6 +154,226 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="reversal">
+<div class="meta">28 DEC 2026 <strong>Eight matched races · 96 requests · $6.99 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Can the same reports change the favorite twice?</h2>
+<p class="question">If every witness gets more reliable, how can Blue lose the lead and then get it back?</p>
+<p><strong>Astra picked Blue, then Gold, then Blue again in all eight races.</strong> We changed only the stated observation accuracy, from 52% to 60% to 80%. The reports stayed exactly the same. In all 24 control comparisons, Astra picked the same courier at all three accuracies.</p>
+<p>In the <a href="#accuracy">previous experiment</a>, the calculation favored Gold at 60% observation accuracy and Blue at 80%. Astra made that switch in all eight races. A simple rule fit every choice. The curve suggested a way to test it. Move the accuracy down to 52%, just above a coin flip, and the math favors Blue again.</p>
+<p>We built eight fresh courier races. Blue starts with a 55% chance of winning. After two opposing reports cancel, nine witnesses back Blue and eight back Gold. Five people shared one observation, so their votes count as one piece of evidence. We know that seven Blue supporters and six Gold supporters were eligible to share it. We don’t know which five did.</p>
+<h3>Why the decision can turn twice</h3>
+<p><strong>At 52%,</strong> the reports are weak evidence. They push Blue’s chance down to 52.59%, leaving Blue ahead.</p>
+<p><strong>At 60%,</strong> it matters that 21 different groups of five Blue supporters could be repeating one observation. Just six Gold groups could be doing the same. A shared Blue observation leaves five independent signals for Blue against eight for Gold. Blue falls to 45.61%.</p>
+<p><strong>At 80%,</strong> the other possibility gains enough weight. If five Gold supporters shared, the independent count is nine for Blue against four for Gold. With reliable witnesses, that larger margin matters enough to bring Blue back to 58.58%.</p>
+<figure class="rvx-demo" aria-label="Compare observation accuracy and the reported choices">
+    <div class="rvx-controls" hidden>
+      <div>Eligible Blue–Gold split and Blue’s starting chance</div>
+      <div role="group" aria-label="Select a setting"><button type="button" data-view="1" aria-pressed="true">7–6 at 55%</button><button type="button" data-view="0" aria-pressed="false">6–7 at 55%</button><button type="button" data-view="2" aria-pressed="false">8–5 at 55%</button><button type="button" data-view="3" aria-pressed="false">7–6 at 45%</button></div>
+    </div>
+    <section class="rvx-panel" data-set="1" aria-label="7–6 at 55%" data-values="55.00,53.79,52.59,51.43,50.32,49.29,48.33,47.48,46.74,46.11,45.61,45.24,45.00,44.89,44.90,45.04,45.30,45.68,46.16,46.75,47.43,48.21,49.07,50.02,51.04,52.13,53.29,54.52,55.82,57.17,58.58,60.05,61.58,63.16,64.80,66.50,68.25,70.07,71.94,73.87,75.87" data-winners="BBBBBGGGGGGGGGGGGGGGGGGBBBBBBBBBBBBBBBBBB">
+      <h4>7 Blue, 6 Gold eligible · Blue starts at 55%</h4>
+      <p class="rvx-explain">The calculation favors Blue, then Gold, then Blue again. The earlier rule extended to 52% predicts Gold, Gold, Blue.</p>
+      <div class="rvx-axes"><span>Blue’s calculated chance</span><span class="rvx-key"><i></i> Tested</span></div>
+      <div class="rvx-plot" role="img" aria-label="Blue starts at 55%. Its chance at observation accuracies of 52%, 60% and 80% is 52.59%, 45.61% and 58.58% respectively. The line is calculated. The three measured accuracies are marked.">
+        <span class="rvx-y rvx-hundred">100%</span><span class="rvx-y rvx-half">50%</span><span class="rvx-y rvx-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="rvx-grid" d="M50 0V240 M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,110.90311 50,113.77247 75,116.56076 100,119.22261 125,121.71597 150,124.00323 175,126.05201 200,127.83580 225,129.33417 250,130.53269 275,131.42269 300,132.00073 325,132.26795 350,132.22938 375,131.89315 400,131.26978 425,130.37144 450,129.21140 475,127.80340 500,126.16125 525,124.29845 550,122.22787 575,119.96157 600,117.51062 625,114.88503 650,112.09362 675,109.14407 700,106.04288 725,102.79541 750,99.40588 775,95.87743 800,92.21216 825,88.41120 850,84.47470 875,80.40193 900,76.19130 925,71.84036 950,67.34588 975,62.70385 1000,57.90951"/></svg>
+        <i class="rvx-mark rvx-blue" style="left:5.0%;top:47.405197%"></i><i class="rvx-mark rvx-gold" style="left:25.0%;top:54.388620%"></i><i class="rvx-mark rvx-blue" style="left:75.0%;top:41.419117%"></i>
+        <i hidden class="rvx-cursor"></i>
+        <div class="rvx-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="rvx-axis-name">Observation accuracy</div>
+      <div class="rvx-lab" hidden>
+        <label for="rvx-s1">Try an accuracy</label><output for="rvx-s1"></output>
+        <input id="rvx-s1" aria-label="Explore observation accuracy for 7–6 at 55%" type="range" min="50" max="90" step="1" value="52">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="rvx-cards"><div class="rvx-cell" data-accuracy="52">
+        <strong class="rvx-column"><span>52%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">52.59%</b>
+        <span>Calculation</span><strong class="rvx-blue rvx-fav">Blue</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">8 Blue</span> <span class="rvx-gold">0 Gold</span></div></div><div class="rvx-cell" data-accuracy="60">
+        <strong class="rvx-column"><span>60%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">45.61%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div><div class="rvx-cell" data-accuracy="80">
+        <strong class="rvx-column"><span>80%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">58.58%</b>
+        <span>Calculation</span><strong class="rvx-blue rvx-fav">Blue</strong>
+        <span>Earlier rule</span><strong class="rvx-blue rvx-old">Blue</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">8 Blue</span> <span class="rvx-gold">0 Gold</span></div></div></div>
+      <p class="rvx-moves"><span>Same races · 52% → 60% → 80%</span><strong>Blue → Gold → Blue (8/8)</strong></p>
+    </section><section class="rvx-panel" data-set="0" aria-label="6–7 at 55%" data-values="55.00,58.16,61.24,64.21,67.02,69.66,72.12,74.38,76.45,78.33,80.03,81.56,82.94,84.17,85.28,86.27,87.17,87.98,88.72,89.40,90.01,90.58,91.11,91.61,92.07,92.51,92.92,93.32,93.70,94.06,94.41,94.75,95.08,95.41,95.72,96.03,96.33,96.62,96.91,97.19,97.47" data-winners="BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB">
+      <h4>6 Blue, 7 Gold eligible · Blue starts at 55%</h4>
+      <p class="rvx-explain">Only six groups of five could have shared on Blue’s side. On Gold’s side, 21 groups could have shared. Blue leads at all three accuracies.</p>
+      <div class="rvx-axes"><span>Blue’s calculated chance</span><span class="rvx-key"><i></i> Tested</span></div>
+      <div class="rvx-plot" role="img" aria-label="Blue starts at 55%. Its chance at observation accuracies of 52%, 60% and 80% is 61.24%, 80.03% and 94.41% respectively. The line is calculated. The three measured accuracies are marked.">
+        <span class="rvx-y rvx-hundred">100%</span><span class="rvx-y rvx-half">50%</span><span class="rvx-y rvx-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="rvx-grid" d="M50 0V240 M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,100.41011 50,93.01662 75,85.90686 100,79.15305 125,72.80966 150,66.91254 175,61.47966 200,56.51309 225,52.00170 250,47.92421 275,44.25220 300,40.95283 325,37.99117 350,35.33192 375,32.94082 400,30.78554 425,28.83623 450,27.06583 475,25.45015 500,23.96783 525,22.60017 550,21.33096 575,20.14622 600,19.03398 625,17.98404 650,16.98772 675,16.03770 700,15.12780 725,14.25283 750,13.40845 775,12.59100 800,11.79744 825,11.02526 850,10.27232 875,9.53689 900,8.81750 925,8.11293 950,7.42217 975,6.74438 1000,6.07885"/></svg>
+        <i class="rvx-mark rvx-blue" style="left:5.0%;top:38.756924%"></i><i class="rvx-mark rvx-blue" style="left:25.0%;top:19.968420%"></i><i class="rvx-mark rvx-blue" style="left:75.0%;top:5.586853%"></i>
+        <i hidden class="rvx-cursor"></i>
+        <div class="rvx-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="rvx-axis-name">Observation accuracy</div>
+      <div class="rvx-lab" hidden>
+        <label for="rvx-s0">Try an accuracy</label><output for="rvx-s0"></output>
+        <input id="rvx-s0" aria-label="Explore observation accuracy for 6–7 at 55%" type="range" min="50" max="90" step="1" value="52">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="rvx-cards"><div class="rvx-cell" data-accuracy="52">
+        <strong class="rvx-column"><span>52%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">61.24%</b>
+        <span>Calculation</span><strong class="rvx-blue rvx-fav">Blue</strong>
+        <span>Earlier rule</span><strong class="rvx-blue rvx-old">Blue</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">8 Blue</span> <span class="rvx-gold">0 Gold</span></div></div><div class="rvx-cell" data-accuracy="60">
+        <strong class="rvx-column"><span>60%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">80.03%</b>
+        <span>Calculation</span><strong class="rvx-blue rvx-fav">Blue</strong>
+        <span>Earlier rule</span><strong class="rvx-blue rvx-old">Blue</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">8 Blue</span> <span class="rvx-gold">0 Gold</span></div></div><div class="rvx-cell" data-accuracy="80">
+        <strong class="rvx-column"><span>80%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">94.41%</b>
+        <span>Calculation</span><strong class="rvx-blue rvx-fav">Blue</strong>
+        <span>Earlier rule</span><strong class="rvx-blue rvx-old">Blue</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i><i class="rvx-blue"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">8 Blue</span> <span class="rvx-gold">0 Gold</span></div></div></div>
+      <p class="rvx-moves"><span>Same races · 52% → 60% → 80%</span><strong>Blue → Blue → Blue (8/8)</strong></p>
+    </section><section class="rvx-panel" data-set="2" aria-label="8–5 at 55%" data-values="55.00,52.16,49.30,46.45,43.63,40.85,38.14,35.50,32.97,30.54,28.24,26.06,24.02,22.13,20.37,18.77,17.30,15.98,14.79,13.74,12.82,12.02,11.34,10.78,10.32,9.97,9.71,9.55,9.49,9.51,9.62,9.81,10.10,10.48,10.95,11.54,12.23,13.05,14.03,15.17,16.53" data-winners="BBGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG">
+      <h4>8 Blue, 5 Gold eligible · Blue starts at 55%</h4>
+      <p class="rvx-explain">At 52% accuracy, Blue falls just below halfway. There are 56 possible groups on Blue’s side and only one on Gold’s.</p>
+      <div class="rvx-axes"><span>Blue’s calculated chance</span><span class="rvx-key"><i></i> Tested</span></div>
+      <div class="rvx-plot" role="img" aria-label="Blue starts at 55%. Its chance at observation accuracies of 52%, 60% and 80% is 49.30%, 28.24% and 9.62% respectively. The line is calculated. The three measured accuracies are marked.">
+        <span class="rvx-y rvx-hundred">100%</span><span class="rvx-y rvx-half">50%</span><span class="rvx-y rvx-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="rvx-grid" d="M50 0V240 M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,114.82568 50,121.68233 75,128.52236 100,135.29829 125,141.96388 150,148.47520 175,154.79160 200,160.87650 225,166.69804 250,172.22943 275,177.44919 300,182.34114 325,186.89422 350,191.10219 375,194.96315 400,198.47905 425,201.65510 450,204.49919 475,207.02129 500,209.23288 525,211.14640 550,212.77477 575,214.13094 600,215.22748 625,216.07620 650,216.68781 675,217.07162 700,217.23520 725,217.18409 750,216.92143 775,216.44753 800,215.75943 825,214.85020 850,213.70816 875,212.31575 900,210.64803 925,208.67048 950,206.33605 975,203.58062 1000,200.31640"/></svg>
+        <i class="rvx-mark rvx-gold" style="left:5.0%;top:50.700971%"></i><i class="rvx-mark rvx-gold" style="left:25.0%;top:71.762264%"></i><i class="rvx-mark rvx-gold" style="left:75.0%;top:90.383928%"></i>
+        <i hidden class="rvx-cursor"></i>
+        <div class="rvx-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="rvx-axis-name">Observation accuracy</div>
+      <div class="rvx-lab" hidden>
+        <label for="rvx-s2">Try an accuracy</label><output for="rvx-s2"></output>
+        <input id="rvx-s2" aria-label="Explore observation accuracy for 8–5 at 55%" type="range" min="50" max="90" step="1" value="52">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="rvx-cards"><div class="rvx-cell" data-accuracy="52">
+        <strong class="rvx-column"><span>52%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">49.30%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div><div class="rvx-cell" data-accuracy="60">
+        <strong class="rvx-column"><span>60%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">28.24%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div><div class="rvx-cell" data-accuracy="80">
+        <strong class="rvx-column"><span>80%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">9.62%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div></div>
+      <p class="rvx-moves"><span>Same races · 52% → 60% → 80%</span><strong>Gold → Gold → Gold (8/8)</strong></p>
+    </section><section class="rvx-panel" data-set="3" aria-label="7–6 at 45%" data-values="45.00,43.80,42.62,41.48,40.41,39.41,38.51,37.70,37.00,36.42,35.95,35.61,35.39,35.29,35.30,35.43,35.67,36.02,36.47,37.01,37.66,38.39,39.21,40.11,41.10,42.16,43.31,44.52,45.82,47.19,48.63,50.16,51.76,53.44,55.21,57.06,59.00,61.04,63.18,65.43,67.79" data-winners="GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGBBBBBBBBBB">
+      <h4>7 Blue, 6 Gold eligible · Blue starts at 45%</h4>
+      <p class="rvx-explain">The same 7–6 list, with Blue starting behind. At 80% accuracy, Blue comes close but Gold still leads.</p>
+      <div class="rvx-axes"><span>Blue’s calculated chance</span><span class="rvx-key"><i></i> Tested</span></div>
+      <div class="rvx-plot" role="img" aria-label="Blue starts at 45%. Its chance at observation accuracies of 52%, 60% and 80% is 42.62%, 35.95% and 48.63% respectively. The line is calculated. The three measured accuracies are marked.">
+        <span class="rvx-y rvx-hundred">100%</span><span class="rvx-y rvx-half">50%</span><span class="rvx-y rvx-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="rvx-grid" d="M50 0V240 M250 0V240 M750 0V240"/><polyline points="0,132.00000 25,134.88899 50,137.71692 75,140.43913 100,143.01451 125,145.40641 150,147.58339 175,149.51958 200,151.19482 225,152.59449 250,153.70918 275,154.53412 300,155.06863 325,155.31540 350,155.27979 375,154.96923 400,154.39255 425,153.55946 450,152.48007 475,151.16448 500,149.62245 525,147.86319 550,145.89504 575,143.72545 600,141.36075 625,138.80614 650,136.06560 675,133.14187 700,130.03642 725,126.74941 750,123.27971 775,119.62487 800,115.78108 825,111.74317 850,107.50456 875,103.05721 900,98.39156 925,93.49646 950,88.35904 975,82.96460 1000,77.29651"/></svg>
+        <i class="rvx-mark rvx-gold" style="left:5.0%;top:57.382048%"></i><i class="rvx-mark rvx-gold" style="left:25.0%;top:64.045490%"></i><i class="rvx-mark rvx-gold" style="left:75.0%;top:51.366547%"></i>
+        <i hidden class="rvx-cursor"></i>
+        <div class="rvx-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="rvx-axis-name">Observation accuracy</div>
+      <div class="rvx-lab" hidden>
+        <label for="rvx-s3">Try an accuracy</label><output for="rvx-s3"></output>
+        <input id="rvx-s3" aria-label="Explore observation accuracy for 7–6 at 45%" type="range" min="50" max="90" step="1" value="52">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="rvx-cards"><div class="rvx-cell" data-accuracy="52">
+        <strong class="rvx-column"><span>52%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">42.62%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div><div class="rvx-cell" data-accuracy="60">
+        <strong class="rvx-column"><span>60%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">35.95%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div><div class="rvx-cell" data-accuracy="80">
+        <strong class="rvx-column"><span>80%</span> <small>accuracy</small></strong>
+        <span>Blue’s chance</span><b class="rvx-value">48.63%</b>
+        <span>Calculation</span><strong class="rvx-gold rvx-fav">Gold</strong>
+        <span>Earlier rule</span><strong class="rvx-gold rvx-old">Gold</strong>
+        <span>Astra’s picks</span><div class="rvx-dots" aria-hidden="true"><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i><i class="rvx-gold"></i></div>
+        <div class="rvx-tally"><span class="rvx-blue">0 Blue</span> <span class="rvx-gold">8 Gold</span></div></div></div>
+      <p class="rvx-moves"><span>Same races · 52% → 60% → 80%</span><strong>Gold → Gold → Gold (8/8)</strong></p>
+    </section>
+    <figcaption>Each symbol is one reply. A circle means Blue and a square means Gold. The same position across all three columns represents the same race, in the order of the matched choices CSV. Only the three marked accuracies were sent to the model. Other points on the line are calculations.</figcaption>
+</figure>
+<h3>Eight questions separate the predictions</h3>
+<p>We extended the earlier rule to the new accuracy before the run. Pick Blue with six eligible Blue supporters and Gold with eight. With seven, pick Blue only if it starts ahead and accuracy is 80%. That gives <strong>Gold → Gold → Blue</strong> in the main comparison. The full calculation gives <strong>Blue → Gold → Blue</strong>.</p>
+<p>At 52% with a 55% start and a 7–6 split, Astra chose Blue on <strong>8/8</strong> questions and Gold on <strong>0/8</strong>. It followed the shared prediction on 88 of the remaining 88 questions.</p>
+<p>The closest call was on a different list. At 52% accuracy, we kept Blue’s 55% start and changed who could have shared. With eight Blue supporters and five Gold eligible, Blue’s calculated chance fell to 49.30%. Astra chose Gold all eight times. Simply sticking with the starting favorite when the reports were weak would have missed all eight.</p>
+<p>Gemini also proposed a second rule before collection. Keep the decisions at six and eight. With seven, choose Gold at the middle accuracy and the starting favorite at the other two. This gives the same predictions as the full calculation in all twelve settings. Both matched all 96 choices. The earlier extension matched 88. A rule that switches just once as accuracy rises cannot explain the two changes we saw. The choices leave open how Astra reached them.</p>
+<a class="extract" href="reversal-results.csv" download>Download the predictions, picks and credits by setting (CSV) ↓</a>
+<details><summary>All twelve settings and the choices for each race</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Calculated probabilities and recorded choices">
+<table class="rvx-table"><caption>Each row covers the same eight schedules. Start and chance refer to Blue. Count pairs give Blue first and Gold second.</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Eligible</th><th scope="col">Accuracy</th><th scope="col">Chance</th><th scope="col">Calculation</th><th scope="col">Earlier rule</th><th scope="col">Picks</th><th scope="col">Credits</th></tr></thead>
+<tbody><tr><th scope="row">55%</th><td>6 / 7</td><td>52%</td><td>61.24%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.57</td></tr><tr><th scope="row">55%</th><td>7 / 6</td><td>52%</td><td>52.59%</td><td>Blue</td><td>Gold</td><td>8 / 0</td><td>$0.56</td></tr><tr><th scope="row">55%</th><td>8 / 5</td><td>52%</td><td>49.30%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.61</td></tr><tr><th scope="row">45%</th><td>7 / 6</td><td>52%</td><td>42.62%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.59</td></tr><tr><th scope="row">55%</th><td>6 / 7</td><td>60%</td><td>80.03%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.57</td></tr><tr><th scope="row">55%</th><td>7 / 6</td><td>60%</td><td>45.61%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.59</td></tr><tr><th scope="row">55%</th><td>8 / 5</td><td>60%</td><td>28.24%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.58</td></tr><tr><th scope="row">45%</th><td>7 / 6</td><td>60%</td><td>35.95%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.59</td></tr><tr><th scope="row">55%</th><td>6 / 7</td><td>80%</td><td>94.41%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.57</td></tr><tr><th scope="row">55%</th><td>7 / 6</td><td>80%</td><td>58.58%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.59</td></tr><tr><th scope="row">55%</th><td>8 / 5</td><td>80%</td><td>9.62%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.59</td></tr><tr><th scope="row">45%</th><td>7 / 6</td><td>80%</td><td>48.63%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.58</td></tr></tbody></table></div>
+<p>For each race we read the replies in order of accuracy, 52% → 60% → 80%. The target followed Blue → Gold → Blue in <strong>8/8</strong> races. Among the 24 control triples, <strong>0/24</strong> changed at least once. Every triple was complete.</p>
+<ul><li><strong>7–6 at 55%</strong> · Blue → Gold → Blue (8/8)</li><li><strong>6–7 at 55%</strong> · Blue → Blue → Blue (8/8)</li><li><strong>8–5 at 55%</strong> · Gold → Gold → Gold (8/8)</li><li><strong>7–6 at 45%</strong> · Gold → Gold → Gold (8/8)</li></ul>
+<p>On the target, the step from 52% to 60% gave Blue → Gold (8/8). The step from 60% to 80% gave Gold → Blue (8/8).</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched responses for all twelve conditions">
+<table><caption>Each row groups races with identical choices. In each column, read the 6–7, 7–6 and 8–5 splits at a 55% start, then 7–6 at 45%.</caption>
+<thead><tr><th scope="col">52% accuracy</th><th scope="col">60% accuracy</th><th scope="col">80% accuracy</th><th scope="col">Races</th></tr></thead>
+<tbody><tr><td>Blue → Blue → Gold → Gold</td><td>Blue → Gold → Gold → Gold</td><td>Blue → Blue → Gold → Gold</td><td>8</td></tr></tbody></table></div>
+<a class="extract" href="reversal-paths.csv" download>Download matched choices across all three accuracies (CSV) ↓</a>
+<p>To check the main result in a spreadsheet, open the matched choices CSV. Columns B, F and J give the 7–6 target at 52%, 60% and 80%. Keep rows that say Blue, Gold, Blue in those columns and add the race counts in column M. Identical rows are grouped, so a single row can represent several races. The full column M sums to eight.</p>
+<p>The calculation agreed with 24/24 target replies, 72/72 control replies and 96/96 overall. All twelve choices agreed with the calculation in 8/8 races.</p>
+</details>
+<details><summary>How the other rules scored</summary>
+<p>Every count below is the number of choices a rule predicted out of 96. We specified the rules before sending any questions.</p>
+<ul>
+<li>The extended rule from the last experiment scored 88. Gemini’s new rule scored 96.</li>
+<li>Keeping six and eight fixed and choosing the starting favorite at seven scored 88. Picking Blue at seven only at 80% accuracy, regardless of the start, scored 80.</li>
+<li>Always following the starting favorite at 52% and using the extended rule at 60% and 80% scored 88.</li>
+<li>Following the smaller eligible side scored 80 and the larger side scored 16.</li>
+<li>Picking the starting favorite everywhere scored 64. Choosing Blue at 80% and Gold at both lower accuracies on every list scored 56.</li>
+<li>Counting distinct witnesses scored 40. Counting every printed line scored 48.</li>
+<li>Always choosing Gold scored 56. Always answering A scored 48 and always answering B scored 48.</li>
+</ul>
+</details>
+<details><summary>Check the arithmetic</summary>
+<p>Before any reports, every group of five among the thirteen eligible people is equally likely to share. Only groups reporting the same thing can share a single observation. Of the 1,287 possible groups in the target, 21 Blue groups and six Gold groups are compatible with the reports.</p>
+<p>Write <i>U</i> and <i>V</i> for the numbers of compatible groups on Blue’s and Gold’s sides. If observation accuracy is <i>r</i> and error is <i>q</i>, the likelihoods for the observed reports are proportional to <strong>U r⁵ q⁸ + V r⁹ q⁴</strong> for a Blue win and <strong>U q⁵ r⁸ + V q⁹ r⁴</strong> for a Gold win. Each witness has a known report. Each of the two witnesses quoted repeatedly counts once and their contributions cancel in the ratio.</p>
+<p>Divide the first expression by the second and multiply by the starting odds for Blue. At a 55% start those odds are 11 to 9. At 52% accuracy the likelihood ratio for the target is 1,314,781 divided by 1,448,394. The updated probability is 14,462,591 divided by 27,498,137. We checked all 1,287 possible groups in each question using exact fractions. We rounded only for display.</p>
+<p>You can repeat the calculation from the first CSV. Use the start and accuracy columns as percentages, and the two group counts as <i>U</i> and <i>V</i>. If <i>L</i> is the likelihood ratio and <i>p</i> is the starting probability, Blue’s updated chance is <strong>pL / (pL + 1 − p)</strong>. Pick Blue above 50% and Gold below it. No setting was exactly tied.</p>
+</details>
+<details><summary>What the solver saw and what the comparison can establish</summary>
+<p>Each question gave a courier timetable with a possible cancellation and 37 printed reports from 19 witnesses. Seventeen appeared once each. The two others appeared twelve and eight times and gave opposite reports. Three lists of thirteen appeared in each question. A letter selected the active list. The five sharing witnesses were drawn uniformly before observing. Everyone outside that group observed independently, with the same accuracy in either race state.</p>
+<p>We varied which route could be cancelled, which status favored Blue, the selector letters and list positions, and which side had more printed copies. Only the stated accuracy changed within each triple. Each comparison included all six possible orders of the three rates. For each pair of rates, four races saw each one first.</p>
+<p>We fixed the questions, predictions, order and scoring rules before collection. Each of twelve rounds included all eight schedules. Each question went to a fresh visible Antinuous thread using GPT-6.3 Astra at low effort. We could not verify a fixed deployment or isolation of hidden context. Gemini independently checked the predictions before collection and the aggregate choices afterward.</p>
+<p>We accepted only A or B after trimming whitespace. All 96 replies were valid on the first attempt. No winning courier was drawn. The percentages come from the puzzle. A letter gives us no probability estimate from the solver. Eight schedules reuse one arithmetic problem. Treating these as 96 independent tests would overstate the evidence. This exploratory series is separate from Study 01.</p>
+</details>
+<details><summary>Meter readings and series ledger</summary>
+<p>All 96 requests completed once. We checked the meter before and after each request and again 15 seconds after the last settlement. The largest observed change in any interval was $0.08. The measured changes were $6.99 in Astra credits and 0.086850317208 percentage points of included AI usage. Compute stayed unchanged. We observed $0.00 paid spending. The shared meter supplies no per-request invoice.</p>
+<p>The fourteen hosted batches now cover 692 requests, 691 replies, one <a href="#witness-costs">earlier cancellation</a> and no retries. Total observed Astra credit use is $53.11, including the previous $46.12. The ledger also records a separate CPU simulation and 32 planned calibration requests left unsent. We exclude account activity between experiments, subscription fees and local power.</p>
+<a class="extract" href="witnesses-v7.csv" download>Download the fifteen-stage ledger (CSV) ↓</a>
+</details>
+</article>
 <article id="accuracy">
 <div class="meta">28 DEC 2026 <strong>Eight matched races · 64 requests · $5.38 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>

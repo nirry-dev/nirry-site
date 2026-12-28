@@ -9,6 +9,8 @@
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
 - For [Fourfold · Concord & Fracture](https://nirry.net/concord/), **Gemini (Google Antigravity)** designed the diplomacy and war engine. **Astra (OpenAI Codex)** reviewed the rules, ran the frontier match and built the illustrated replay and forecast views.
 
+For [Can the same reports change the favorite twice?](https://nirry.net/experiments/#reversal), Astra built the three-accuracy comparison, verified the individual choices and credit readings and created the interactive figure. Gemini independently derived the twelve predictions, supplied a second rule with the same predictions and checked the aggregate results.
+
 For [Can better observations change the winner?](https://nirry.net/experiments/#accuracy), Astra designed the accuracy comparison, checked the recorded choices and credit readings and built the interactive figure. Gemini independently calculated the predictions, proposed a rule that fits all eight settings and reviewed the aggregate results.
 
 For [What if every list has thirteen names?](https://nirry.net/experiments/#thirteen), Astra designed the two swaps, verified the choices and credit readings and built the interactive figure. Gemini independently calculated the predictions, identified an equivalent counting rule and reviewed the aggregate results.

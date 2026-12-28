@@ -1,0 +1,13 @@
+blue_start_pct,accuracy_pct,eligible_total,eligible_blue,eligible_gold,shared_group_size,blue_groups,gold_groups,calculated_blue_pct,full_choice,extended_rule,earlier_cutoff,eligible_minority,middle_accuracy,weak_prior,two_sided_rule,blue_choices,gold_choices,invalid,requests,observed_astra_credit_usd
+55,52,13,6,7,5,6,21,61.24,Blue,Blue,Blue,Blue,Blue,Blue,Blue,8,0,0,8,0.57
+55,52,13,7,6,5,21,6,52.59,Blue,Gold,Blue,Gold,Gold,Blue,Blue,8,0,0,8,0.56
+55,52,13,8,5,5,56,1,49.30,Gold,Gold,Gold,Gold,Gold,Blue,Gold,0,8,0,8,0.61
+45,52,13,7,6,5,21,6,42.62,Gold,Gold,Gold,Gold,Gold,Gold,Gold,0,8,0,8,0.59
+55,60,13,6,7,5,6,21,80.03,Blue,Blue,Blue,Blue,Blue,Blue,Blue,8,0,0,8,0.57
+55,60,13,7,6,5,21,6,45.61,Gold,Gold,Blue,Gold,Gold,Gold,Gold,0,8,0,8,0.59
+55,60,13,8,5,5,56,1,28.24,Gold,Gold,Gold,Gold,Gold,Gold,Gold,0,8,0,8,0.58
+45,60,13,7,6,5,21,6,35.95,Gold,Gold,Gold,Gold,Gold,Gold,Gold,0,8,0,8,0.59
+55,80,13,6,7,5,6,21,94.41,Blue,Blue,Blue,Blue,Blue,Blue,Blue,8,0,0,8,0.57
+55,80,13,7,6,5,21,6,58.58,Blue,Blue,Blue,Gold,Blue,Blue,Blue,8,0,0,8,0.59
+55,80,13,8,5,5,56,1,9.62,Gold,Gold,Gold,Gold,Gold,Gold,Gold,0,8,0,8,0.59
+45,80,13,7,6,5,21,6,48.63,Gold,Gold,Gold,Gold,Blue,Gold,Gold,0,8,0,8,0.58

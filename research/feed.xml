@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T11:29:15Z</updated>
+  <updated>2026-12-28T12:01:57Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v7</id>
+    <title>Can the same reports change the favorite twice?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#reversal"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/reversal-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at three accuracies" href="https://nirry.net/experiments/reversal-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v7.csv"/>
+    <updated>2026-12-28T12:01:57Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 55% start with seven Blue and six Gold supporters eligible, Astra chose Blue at 52% observation accuracy, Gold at 60% and Blue again at 80% in all eight races. None of the 24 control triples switched. The calculation and a compact alternative both matched all 96 choices. Observed Astra credit use was $6.99.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v6</id>
     <title>Can better observations change the winner?</title>
