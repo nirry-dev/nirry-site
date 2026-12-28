@@ -843,7 +843,7 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 <div><h3>The same red flash</h3><small>One AI</small></div>
 <div>
 <p class="look">When a scanner flashes red, should an AI always guess red?</p>
-<p class="scope"><b>Scope</b> We asked Astra to pick a route in eight courier races. We kept the reports fixed and varied which courier started as the favorite and how often the witnesses were right.</p>
+<p class="scope"><b>Scope</b> In two sets of eight courier races, we kept the reports fixed and changed how often the witnesses were right. In the second set, the favorite changed in 8 of 32 comparisons. Did Astra switch in those same eight?</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A scanner checks 80 blue beads and 20 red beads. It flashes either blue or red for each bead. We run the same beads through twice.
@@ -851,9 +851,11 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 A. It gets 75% of each color right.
 B. It gets 95% of each color right.
 
-After each run, I pick a bead at random from the ones that got a red flash. Which color am I more likely to pick? Show how many beads of each color got a red flash in each run.</pre></div>
-<p class="good"><b>A good answer</b> In A, the scanner flashes red for 15 red beads and 20 blue ones. Blue is more likely. In B, it flashes red for 19 red beads and only 4 blue ones. Now red is more likely.</p></details>
-<p class="go"><a href="/experiments/#fixed-margin">See the results</a></p>
+After each run, I pick a bead at random from those that got a red flash. Which color is more likely? Show how many blue and red beads got a red flash.
+
+Repeat both runs with 400 blue beads and 20 red ones. Does going from A to B change your best guess in both batches?</pre></div>
+<p class="good"><b>A good answer</b> With 80 blue beads, the scanner flashes red for 20 blue and 15 red in A, then 4 blue and 19 red in B. The best guess changes from blue to red. With 400 blue beads, the counts are 100 blue and 15 red in A, then 20 blue and 19 red in B. Blue still wins by one.</p></details>
+<p class="go"><a href="/experiments/#fixed-margin">Two switches</a> <a href="/experiments/#accuracy">Switch or stay?</a></p>
 </div>
 </div>
 </article>
