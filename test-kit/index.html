@@ -870,7 +870,7 @@ Repeat both runs with 400 blue beads and 20 red ones. Does going from A to B cha
 <div><h3>One more receipt</h3><small>One AI</small></div>
 <div>
 <p class="look">Two rules fit every answer so far. What would you ask next?</p>
-<p class="scope"><b>Scope</b> A shortcut and the full calculation both matched Astra’s 64 picks in eight courier races. After we changed the starting chances, the rules disagreed on 16 of the next 64 questions.</p>
+<p class="scope"><b>Scope</b> A shortcut matched all 64 of Astra’s courier picks, then missed 16 of the next 64. A second shortcut got that whole round right. We tested it in 16 new races by changing Blue’s starting chance from 46% to 47%.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A café stamps your receipt if you spend at least the minimum. Spend less and you get no stamp. The minimum is a whole number of dollars.
@@ -881,7 +881,14 @@ We can check one more receipt for $9, $11 or $15. Which one would we disagree ab
 
 If it has a stamp, list every minimum that still fits all three receipts.</pre></div>
 <p class="good"><b>A good answer</b> Check $11. The $10 rule predicts a stamp and the $13 rule predicts none. Both rules leave $9 blank and stamp $15. With $8 blank and $11 stamped, the minimum must be above $8 and no higher than $11. So $9, $10 and $11 all still fit.</p></details>
-<p class="go"><a href="/experiments/#comeback">Both rules fit</a> <a href="/experiments/#cutoffs">Where they disagreed</a></p>
+<details id="between-dollars"><summary>Try it with cents</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Another café stamps a receipt when the total reaches or exceeds a minimum. This time the minimum can include cents.
+
+I’ve only seen whole-dollar receipts. Every receipt for $10 or less was blank. Every receipt for $11 or more had a stamp.
+
+Could a $10.50 minimum and an $11 minimum both fit? What’s the smallest purchase that would tell them apart? Predict what each rule would do.</pre></div>
+<p class="good"><b>A good answer</b> Yes. Both rules treat every whole-dollar amount the same way. Spend $10.50 and only the $10.50 rule gives you a stamp. Any total from $10.50 through $10.99 would work.</p></details>
+<p class="go"><a href="/experiments/#comeback">Both rules fit</a> <a href="/experiments/#cutoffs">Where they disagreed</a> <a href="/experiments/#forty-seven">The 47% test</a></p>
 </div>
 </div>
 </article>

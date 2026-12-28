@@ -310,6 +310,7 @@
 <p>The earlier rule picks Gold on both sides of both close calls. On the 16 questions where it disagreed with the calculation, Astra followed the calculation <strong>16/16</strong> times and the rule <strong>0/16</strong> times. On the other 48, it followed their shared prediction 48/48 times.</p>
 <p>Before the run, Gemini proposed a different shortcut. Add two percentage points to Blue’s starting chance at 80% accuracy or 22 points at 90%. Pick Blue if the sum reaches 50%. This gives the same choices as the calculation at all eight settings. The answers rule out the earlier cutoff rule as a complete explanation of these choices. They cannot tell us whether Astra calculated the probabilities.</p>
 <p>We also checked every rule with a separate whole-number starting cutoff for each accuracy, from 0% through 100%. The previous answers allowed 50 pairs of cutoffs. The new answers alone allow 8 pairs. Combining both rounds leaves 8. The first whole-number start at which the rule chooses Blue could be 46% to 49% at 80% accuracy and 28% to 29% at 90%.</p>
+<p>We skipped the 47% start in this round. At 80% accuracy, the calculation puts Blue ahead at 50.65%. Adding two points leaves Blue behind at 49%. In <a class="extract-inline" href="#forty-seven">16 later races at 47%</a>, Astra picked Blue every time.</p>
 <a class="extract" href="cutoffs-results.csv" download>Download predictions, choices and credits for all eight settings (CSV) ↓</a>
 <details><summary>All eight settings and the paired choices</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="Predictions and replies">
@@ -332,7 +333,7 @@
 <li>Counting each witness once scored 32. Counting every printed line scored 32.</li>
 <li>Always answering A scored 32. Always answering B scored 32.</li>
 </ul>
-<p>The calculation first picks Blue at whole-number starts of 47% and 28%. The additive rule first picks Blue at 48% and 28%. A 47% start at 80% accuracy separates them. The calculation gives Blue 50.65% while the shortcut gives 49%. This point is a forecast. We did not send it to the model.</p></details>
+<p>At 80% accuracy, the first whole-number start where the calculation picks Blue is 47%. The shortcut waits until 48%. At 90% accuracy, both switch at 28%.</p></details>
 <details><summary>Why nine witnesses can lose to eight</summary>
 <p>Nine witnesses back Blue and eight back Gold. Five of the thirteen eligible people shared one observation. There are 21 ways to pick five from the seven eligible Blue supporters and six ways to pick five from the six eligible Gold supporters. A mixed group cannot repeat the same observation.</p>
 <p>If a Blue group shared, we have five independent signals for Blue against eight for Gold. If a Gold group shared, we have nine for Blue against four for Gold. The first case can arise from more groups. The second gives a wider margin. The reliability of the observations changes how strongly those two possibilities support each side.</p>
