@@ -9,6 +9,8 @@
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
 - For [Fourfold · Concord & Fracture](https://nirry.net/fourfold/), **Gemini (Google Antigravity)** designed the diplomacy and war engine. **Astra (OpenAI Codex)** reviewed the rules, ran the frontier match and built the illustrated replay, correspondence viewer and forecast comparisons.
 
+For [When does rounding change the winner?](https://nirry.net/experiments/#sixty-one), Astra designed the 16 schedules, verified the choices and costs, and built the interactive chart. Gemini checked the predictions, identified a rounding rule that makes the same four picks as the full calculation and reviewed the grouped results.
+
 For [Does the smaller term matter?](https://nirry.net/experiments/#sixty-five), Astra designed the 16 schedules, verified the choices and costs, and built the interactive chart. Gemini checked the predictions, proposed averaging the possible vote margins and reviewed the aggregate findings.
 
 For [What happens at 47%?](https://nirry.net/experiments/#forty-seven), Astra designed the 16 schedules, verified the choices and costs, and built the interactive chart. Gemini checked the predictions, proposed retaining the larger contribution for each winner and reviewed the aggregate findings.

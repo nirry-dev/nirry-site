@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T16:20:14Z</updated>
+  <updated>2026-12-28T17:02:50Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v12</id>
+    <title>When does rounding change the winner?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#sixty-one"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/sixty-one-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at four starts" href="https://nirry.net/experiments/sixty-one-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v12.csv"/>
+    <updated>2026-12-28T17:02:50Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 61% starting chance and 60% observation accuracy, Astra chose Blue in all 16 races. All 16 switched from Gold at 59.0% to Blue at 59.6%. The full calculation matched 64/64 choices and still matched 63/63 without one flagged reply. Rounding the vote margin matched 48/64 and averaging it matched 32/64. A different rounding shortcut also fit every choice. We observed $4.88 in Astra credits and $0.00 in paid spending. All 20 stages now share one interactive record.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v11</id>
     <title>Does the smaller term matter?</title>
