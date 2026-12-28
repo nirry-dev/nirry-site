@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T20:09:18Z</updated>
+  <updated>2026-12-28T21:11:15Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v15</id>
+    <title>When does Blue pull ahead?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#seventy"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/seventy-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at four starts" href="https://nirry.net/experiments/seventy-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v15.csv"/>
+    <updated>2026-12-28T21:11:15Z</updated>
+    <category term="exploratory"/>
+    <summary>Six witnesses shared one observation. At a 70% start, all 16 choices favored Gold over Blue, as the full calculation predicted. All 15 complete pairs switched to Blue at 72%. We retained one refusal. A rounded odds multiplier still fits every valid choice.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v14</id>
     <title>How many saw it together?</title>
