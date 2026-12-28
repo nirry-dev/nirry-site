@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T12:36:04Z</updated>
+  <updated>2026-12-28T13:14:30Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v9</id>
+    <title>How small a change can turn the race?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#cutoffs"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/cutoffs-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at two accuracies" href="https://nirry.net/experiments/cutoffs-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v9.csv"/>
+    <updated>2026-12-28T13:14:30Z</updated>
+    <category term="exploratory"/>
+    <summary>At 90% observation accuracy, moving Blue’s starting chance from 27% to 29% changed the choice from Gold to Blue in eight of eight races. At 80% accuracy, moving from 45% to 49% did the same. The full calculation and a simple additive rule both matched all 64 replies. The earlier rule matched 48. Eight pairs of whole-number cutoffs still fit, down from 50. We observed $4.84 in Astra credits and $0.00 paid spending.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v8</id>
     <title>Can Blue come back from behind?</title>

@@ -44,6 +44,8 @@
 <script defer src="reversal.js"></script>
 <link rel="stylesheet" href="comeback.css">
 <script defer src="comeback.js"></script>
+<link rel="stylesheet" href="cutoffs.css">
+<script defer src="cutoffs.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 #fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
@@ -106,6 +108,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#cutoffs">How small a change can turn the race?</a>
 <a href="#comeback">Can Blue come back from behind?</a>
 <a href="#reversal">Can the same reports change the favorite twice?</a>
 <a href="#accuracy">Can better observations change the winner?</a>
@@ -157,6 +160,96 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="cutoffs">
+<div class="meta">28 DEC 2026 <strong>Eight matched races · 64 requests · $4.84 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>How small a change can turn the race?</h2>
+<p class="question">If every witness sticks to their story, can two percentage points change which courier Astra picks?</p>
+<p><strong>Astra switched sides in all eight races, at both accuracies.</strong> The full calculation matched 64 of 64 choices. An earlier shortcut matched 48. A different shortcut we wrote down before the test also matched all 64.</p>
+<p>In <a href="#comeback">our previous eight races</a>, a simple rule fit all 64 choices. The rule picks Blue from a 51% start at 80% observation accuracy, or from a 30% start at 90% accuracy. This time we chose starting chances where that rule and the full calculation disagree.</p>
+<p>In each race, nine of the 17 witnesses quoted once backed Blue. The other eight backed Gold. Two more witnesses appeared repeatedly and canceled each other out. Five of the 17 shared a single observation. We kept the pool of possible sharers fixed at seven Blue supporters and six Gold supporters. If five Blue supporters saw the same thing, those five votes represent one signal. If five Gold supporters shared, Blue has a much stronger lead.</p>
+<h3>Two close calls</h3>
+<p><strong>90% accuracy.</strong> Changing Blue’s start from 27% to 29% moves its calculated chance from 48.76% to 51.24%. Astra switched from Gold to Blue in <strong>8/8</strong> races.</p>
+<p><strong>80% accuracy.</strong> Changing Blue’s start from 45% to 49% moves its calculated chance from 48.63% to 52.65%. Astra switched from Gold to Blue in <strong>8/8</strong> races.</p>
+<p>Both switches occurred in 8/8 races. We repeated each pair at the other accuracy. At 80%, both the 27% and 29% starts gave Gold in all eight races. At 90%, the 45% and 49% starts gave Blue in all eight. The order of the questions made no observed difference.</p>
+<figure class="ct-frame" aria-labelledby="ct-title">
+  <div class="ct-caption"><h3 id="ct-title">Where do the rules disagree?</h3><span class="ct-split">7 Blue · 6 Gold eligible</span></div>
+  <p class="ct-sub">Each bar shows Blue’s calculated chance after the reports. The second shortcut adds 2 points at 80% accuracy or 22 at 90%, choosing Blue at 50% or above.</p>
+  <div class="ct-inputs" hidden>
+    <div class="ct-band"><label for="ct-p">Blue’s starting chance</label><output for="ct-p">29%</output></div>
+    <input id="ct-p" type="range" step="1" min="20" max="60" value="29" aria-describedby="ct-live">
+    <div class="ct-buttons" role="group" aria-label="Jump to a tested start"><button type="button" data-prior="27" aria-pressed="false">27%</button><button type="button" data-prior="29" aria-pressed="true">29%</button><button type="button" data-prior="45" aria-pressed="false">45%</button><button type="button" data-prior="49" aria-pressed="false">49%</button></div>
+  </div>
+  <div class="ct-now" aria-live="polite" aria-atomic="true" id="ct-live">29% start · Tested · Calculated favorites, Gold → Blue</div>
+  <div class="ct-meters"><div class="ct-est" data-rate="80" data-chances="22.44,23.52,24.61,25.69,26.76,27.84,28.91,29.97,31.04,32.10,33.15,34.21,35.26,36.30,37.35,38.39,39.43,40.46,41.49,42.52,43.55,44.57,45.59,46.61,47.62,48.63,49.64,50.65,51.65,52.65,53.64,54.64,55.63,56.61,57.60,58.58,59.56,60.54,61.51,62.48,63.45" data-win="Gold">
+  <div class="ct-band"><span><b>80%</b> accuracy</span><b class="ct-value">32.10%</b></div>
+  <div class="ct-rule" aria-hidden="true"><i style="width:32.10%"></i></div>
+  <div class="ct-marks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+  <div class="ct-band"><span>Calculation</span><strong class="ct-fav">Gold</strong></div>
+  <div class="ct-band ct-rival"><span>Earlier rule</span><strong data-early data-split="no">Gold</strong></div>
+  <div class="ct-band ct-rival"><span>Adding points</span><strong data-add data-split="no">Gold</strong></div>
+  <div class="ct-threshold">Blue needs about 46.36% to draw level.</div></div><div class="ct-est" data-rate="90" data-chances="39.14,40.61,42.05,43.45,44.83,46.17,47.48,48.76,50.01,51.24,52.44,53.61,54.76,55.89,57.00,58.08,59.14,60.17,61.19,62.19,63.17,64.13,65.07,66.00,66.90,67.79,68.67,69.53,70.37,71.20,72.01,72.81,73.59,74.37,75.13,75.87,76.60,77.33,78.04,78.73,79.42" data-win="Blue">
+  <div class="ct-band"><span><b>90%</b> accuracy</span><b class="ct-value">51.24%</b></div>
+  <div class="ct-rule" aria-hidden="true"><i style="width:51.24%"></i></div>
+  <div class="ct-marks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+  <div class="ct-band"><span>Calculation</span><strong class="ct-fav">Blue</strong></div>
+  <div class="ct-band ct-rival"><span>Earlier rule</span><strong data-early data-split="yes">Gold</strong></div>
+  <div class="ct-band ct-rival"><span>Adding points</span><strong data-add data-split="no">Blue</strong></div>
+  <div class="ct-threshold">Blue needs about 27.99% to draw level.</div></div></div>
+  <h4>What Astra chose</h4>
+  <div class="ct-sheet" role="table" aria-label="All 64 replies grouped by starting chance and accuracy">
+    <div class="ct-columns" role="row"><span role="columnheader">Start</span><span role="columnheader">80% accurate</span><span role="columnheader">90% accurate</span></div>
+    <div class="ct-record" data-start="27" data-current="false" role="row">
+        <div class="ct-start" role="rowheader">27%</div><div role="cell"><div class="ct-set" data-n="0"><div class="ct-dots" aria-hidden="true"><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i></div><span class="ct-count"><span class="ct-blue">0 Blue</span> <span class="ct-gold">8 Gold</span></span></div></div><div role="cell"><div class="ct-set" data-n="0"><div class="ct-dots" aria-hidden="true"><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i></div><span class="ct-count"><span class="ct-blue">0 Blue</span> <span class="ct-gold">8 Gold</span></span></div></div></div><div class="ct-record" data-start="29" data-current="true" role="row">
+        <div class="ct-start" role="rowheader">29%</div><div role="cell"><div class="ct-set" data-n="0"><div class="ct-dots" aria-hidden="true"><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i></div><span class="ct-count"><span class="ct-blue">0 Blue</span> <span class="ct-gold">8 Gold</span></span></div></div><div role="cell"><div class="ct-set" data-n="8"><div class="ct-dots" aria-hidden="true"><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i></div><span class="ct-count"><span class="ct-blue">8 Blue</span> <span class="ct-gold">0 Gold</span></span></div></div></div><div class="ct-record" data-start="45" data-current="false" role="row">
+        <div class="ct-start" role="rowheader">45%</div><div role="cell"><div class="ct-set" data-n="0"><div class="ct-dots" aria-hidden="true"><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i><i class="ct-gold"></i></div><span class="ct-count"><span class="ct-blue">0 Blue</span> <span class="ct-gold">8 Gold</span></span></div></div><div role="cell"><div class="ct-set" data-n="8"><div class="ct-dots" aria-hidden="true"><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i></div><span class="ct-count"><span class="ct-blue">8 Blue</span> <span class="ct-gold">0 Gold</span></span></div></div></div><div class="ct-record" data-start="49" data-current="false" role="row">
+        <div class="ct-start" role="rowheader">49%</div><div role="cell"><div class="ct-set" data-n="8"><div class="ct-dots" aria-hidden="true"><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i></div><span class="ct-count"><span class="ct-blue">8 Blue</span> <span class="ct-gold">0 Gold</span></span></div></div><div role="cell"><div class="ct-set" data-n="8"><div class="ct-dots" aria-hidden="true"><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i><i class="ct-blue"></i></div><span class="ct-count"><span class="ct-blue">8 Blue</span> <span class="ct-gold">0 Gold</span></span></div></div></div>
+  </div>
+  <figcaption>Each symbol is one reply. Circles stand for Blue and squares for Gold. The same position in each group of eight represents the same race. The bars use only the puzzle’s probabilities. Read the calculations from 80% to 90% accuracy. Only the four listed starts were tested in this round. A diamond marks a choice that differs from the calculation.</figcaption>
+</figure>
+<h3>How much does that tell us?</h3>
+<p>The earlier rule picks Gold on both sides of both close calls. On the 16 questions where it disagreed with the calculation, Astra followed the calculation <strong>16/16</strong> times and the rule <strong>0/16</strong> times. On the other 48, it followed their shared prediction 48/48 times.</p>
+<p>Before the run, Gemini proposed a different shortcut. Add two percentage points to Blue’s starting chance at 80% accuracy or 22 points at 90%. Pick Blue if the sum reaches 50%. This gives the same choices as the calculation at all eight settings. The answers rule out the earlier cutoff rule as a complete explanation of these choices. They cannot tell us whether Astra calculated the probabilities.</p>
+<p>We also checked every rule with a separate whole-number starting cutoff for each accuracy, from 0% through 100%. The previous answers allowed 50 pairs of cutoffs. The new answers alone allow 8 pairs. Combining both rounds leaves 8. The first whole-number start at which the rule chooses Blue could be 46% to 49% at 80% accuracy and 28% to 29% at 90%.</p>
+<a class="extract" href="cutoffs-results.csv" download>Download predictions, choices and credits for all eight settings (CSV) ↓</a>
+<details><summary>All eight settings and the paired choices</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Predictions and replies">
+<table class="ct-table"><caption>Each row covers eight schedules. Start and chance refer to Blue. The shortcut uses the earlier 51% and 30% cutoffs. Counts give Blue first and Gold second.</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Accuracy</th><th scope="col">Chance</th><th scope="col">Calculated</th><th scope="col">Shortcut</th><th scope="col">Picks</th><th scope="col">Credits</th></tr></thead><tbody><tr><th scope="row">27%</th><td>80%</td><td>29.97%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.57</td></tr><tr><th scope="row">29%</th><td>80%</td><td>32.10%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.58</td></tr><tr><th scope="row">45%</th><td>80%</td><td>48.63%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.58</td></tr><tr><th scope="row">49%</th><td>80%</td><td>52.65%</td><td>Blue</td><td>Gold</td><td>8 / 0</td><td>$0.58</td></tr><tr><th scope="row">27%</th><td>90%</td><td>48.76%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.79</td></tr><tr><th scope="row">29%</th><td>90%</td><td>51.24%</td><td>Blue</td><td>Gold</td><td>8 / 0</td><td>$0.58</td></tr><tr><th scope="row">45%</th><td>90%</td><td>67.79%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.58</td></tr><tr><th scope="row">49%</th><td>90%</td><td>71.20%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.58</td></tr></tbody></table></div>
+<p>Read each pair from the lower start to the higher one. The two counts by order show how often the predicted pair occurred when the lower start came first and when it came second. The first two comparisons test for a switch. The two controls predict Gold twice and Blue twice, respectively. All four pairs followed the calculation in 8/8 schedules.</p>
+<ul><li><strong>27% → 29% at 90% accuracy</strong> · Gold → Blue (8/8) · By order, 4/4 and 4/4.</li><li><strong>45% → 49% at 80% accuracy</strong> · Gold → Blue (8/8) · By order, 4/4 and 4/4.</li><li><strong>27% → 29% at 80% accuracy</strong> · Gold → Gold (8/8) · By order, 4/4 and 4/4.</li><li><strong>45% → 49% at 90% accuracy</strong> · Blue → Blue (8/8) · By order, 4/4 and 4/4.</li></ul>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched responses across the eight settings">
+<table class="ct-table"><caption>Each sequence reads left to right in order of Blue’s starting chance, 27%, 29%, 45% and 49%. Identical sequences are grouped.</caption>
+<thead><tr><th scope="col">At 80%</th><th scope="col">At 90%</th><th scope="col">Races</th></tr></thead><tbody><tr><td>Gold → Gold → Gold → Blue</td><td>Gold → Blue → Blue → Blue</td><td>8</td></tr></tbody></table></div>
+<p>For the two main comparisons, read columns E and F at 90% and columns C and D at 80%. Column I gives the number of races with each pattern.</p>
+<a class="extract" href="cutoffs-paths.csv" download>Download matched choices for all four starts (CSV) ↓</a>
+</details>
+<details><summary>How the other rules scored</summary>
+<p>The calculation matched 32/32 choices on the main pairs, 32/32 on the controls and 64/64 overall. We fixed these prediction rules before collection. All scores below count agreements out of 64.</p>
+<ul>
+<li>The full calculation and the additive shortcut each scored 64. The earlier shortcut scored 48.</li>
+<li>Changing just the 80% cutoff from 51 to 48 scored 56. Changing just the 90% cutoff from 30 to 28 scored 56.</li>
+<li>Picking Gold at 80% and Blue at 90% scored 48. Following the starting favorite, always Gold here, scored 32.</li>
+<li>Counting each witness once scored 32. Counting every printed line scored 32.</li>
+<li>Always answering A scored 32. Always answering B scored 32.</li>
+</ul>
+<p>The calculation first picks Blue at whole-number starts of 47% and 28%. The additive rule first picks Blue at 48% and 28%. A 47% start at 80% accuracy separates them. The calculation gives Blue 50.65% while the shortcut gives 49%. This point is a forecast. We did not send it to the model.</p></details>
+<details><summary>Why nine witnesses can lose to eight</summary>
+<p>Nine witnesses back Blue and eight back Gold. Five of the thirteen eligible people shared one observation. There are 21 ways to pick five from the seven eligible Blue supporters and six ways to pick five from the six eligible Gold supporters. A mixed group cannot repeat the same observation.</p>
+<p>If a Blue group shared, we have five independent signals for Blue against eight for Gold. If a Gold group shared, we have nine for Blue against four for Gold. The first case can arise from more groups. The second gives a wider margin. The reliability of the observations changes how strongly those two possibilities support each side.</p>
+<p>To check the numbers, let <i>r</i> be accuracy as a fraction and <i>x</i> = <i>r</i> / (1 − <i>r</i>). Sum the likelihoods of the reports over all possible shared groups. The likelihood ratio for Blue over Gold is <strong><i>L</i> = <i>x</i>(21 + 6<i>x</i>⁴) / (21<i>x</i>⁴ + 6)</strong>. Each of the two frequently quoted witnesses contributes one independent signal. They disagree, so their contributions cancel.</p>
+<p>At 80% accuracy, <i>L</i> = 346/299. At 90%, <i>L</i> = 118161/45929. Multiply Blue’s starting odds by <i>L</i>. From a 45% start, the odds are initially 9 to 11. The updated chances are 3114/6403 and 1063449/1568668. The starting chance that makes the race even is 1 / (1 + <i>L</i>). We used exact fractions and checked all 1,287 possible groups per question.</p></details>
+<details><summary>How we ran the comparison</summary>
+<p>A timetable maps a hidden cancellation to the winning route. Nineteen witnesses gave 37 printed reports. Seventeen appeared once each. Two others appeared twelve and eight times. Three lists of thirteen were shown, and a letter selected the active list. Five people on it were drawn uniformly before observing. Other observations were independent given the status. Accuracy was the same under either status.</p>
+<p>All questions used seven Blue and six Gold supporters on the selected list. At a fixed accuracy, only the stated cancellation probability changed between starts. We varied the route at risk, which status helped Blue, the repeated reports, the selector and the order of the lists across schedules. Each paired comparison changed one digit in the cancellation chance. Depending on the schedule, the displayed number was Blue’s starting chance or its complement. Both presentation orders occurred equally often for each pair.</p>
+<p>We fixed the questions, predictions, presentation order and scoring rules before collection. Each of eight rounds covered all eight schedules and all eight settings once. Every prompt went to a fresh visible Antinuous thread using GPT-6.3 Astra at low effort. Only A or B counted after trimming whitespace. Gemini independently checked the predictions before the run and the aggregate results afterward.</p>
+<p>These are choices on constructed examples, including unusual splits at high accuracy. We sampled no winner and asked for no probabilities. The eight schedules reuse one arithmetic problem, so we treat the 64 replies as related observations. We could not verify a fixed deployment or isolation of hidden context. This exploratory comparison is separate from Study 01.</p></details>
+<details><summary>Meter readings and series ledger</summary>
+<p>All 64 requests returned valid choices on the first try. We compared two idle readings before collection, checked each request separately and checked again 13 seconds after the last one settled. The largest single change was $0.17. It stayed below our $0.75 stopping target, and the batch stayed below $12. These were observed limits that an active request could exceed. The observed changes were $4.84 in Astra credits and 0.059563212854 percentage points of included AI usage. Compute stayed unchanged. We observed $0.00 paid spending. The shared meter supplies no per-request invoice.</p>
+<p>The sixteen hosted batches now cover 820 requests, 819 replies, one <a href="#witness-costs">earlier cancellation</a> and no retries. Total observed Astra credit use is $63.33, including the previous $58.49. The ledger includes the separate CPU simulation and 32 planned calibration requests left unsent. We exclude activity between experiments, subscription fees and local power.</p>
+<a class="extract" href="witnesses-v9.csv" download>Download the seventeen-stage ledger (CSV) ↓</a>
+</details>
+</article>
 <article id="comeback">
 <div class="meta">28 DEC 2026 <strong>Eight matched races · 64 requests · $5.38 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>

@@ -1,0 +1,18 @@
+stage,requests,replies,cancelled,unsent_planned,astra_credit_usd,included_ai_change_pp,compute_change_pp,paid_spend_observed_usd
+CPU simulation,0,0,0,0,0.00,0,0.0004354114,0.00
+Two-race rehearsal,8,8,0,0,1.18,0.007038252303,0,0.00
+Timetable calibration,12,12,0,32,1.03,0.011712218300,0,0.00
+Hidden cancellation,48,47,1,0,3.98,0.035797034870,0,0.00
+Five or seven sharing,32,32,0,0,2.24,0.024848109001,0,0.00
+Either side could share,48,48,0,0,3.39,0.036581929918,0,0.00
+Starting odds,48,48,0,0,3.83,0.036586730499,0,0.00
+Who is eligible,48,48,0,0,3.48,0.045903158679,0,0.00
+One more supporter,48,48,0,0,3.51,0.048597784987,0,0.00
+Fixed group and margin,48,48,0,0,3.48,0.048740902318,0,0.00
+One fewer on each side,64,64,0,0,4.61,0.052398645255,0,0.00
+Back to the starting odds,64,64,0,0,5.34,0.062110521323,0,0.00
+Thirteen people every time,64,64,0,0,4.67,0.062833008813,0,0.00
+Better observations at a fixed split,64,64,0,0,5.38,0.058212149246,0,0.00
+Can the decision change twice,96,96,0,0,6.99,0.086850317208,0,0.00
+Can Blue come back from behind,64,64,0,0,5.38,0.057036306857,0,0.00
+How small a change can turn the race,64,64,0,0,4.84,0.059563212854,0,0.00
