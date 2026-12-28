@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T03:48:00Z</updated>
+  <updated>2026-12-28T04:17:03Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v5</id>
+    <title>What if every list has thirteen names?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#thirteen"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/thirteen-results.csv"/>
+    <link rel="related" type="text/csv" title="Paired choices by race pattern" href="https://nirry.net/experiments/thirteen-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v5.csv"/>
+    <updated>2026-12-28T04:17:03Z</updated>
+    <category term="exploratory"/>
+    <summary>I kept all four lists at thirteen names. On the 16 questions where the list-length rule and the calculation disagreed, Astra followed the calculation every time. A simpler count cutoff also matched all 64 choices. The run used $4.67 in observed Astra credits.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v4</id>
     <title>Can Blue get its lead back?</title>
