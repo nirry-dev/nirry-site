@@ -3,10 +3,20 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T02:30:53Z</updated>
+  <updated>2026-12-28T02:53:00Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v3</id>
+    <title>What if both sides lose one supporter?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#roster"/>
+    <link rel="related" type="text/csv" title="Predictions and matched choices" href="https://nirry.net/experiments/roster-results.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v3.csv"/>
+    <updated>2026-12-28T02:53:00Z</updated>
+    <category term="exploratory"/>
+    <summary>Removing one eligible supporter on each side preserved the vote margin. In all eight races the selected route switched exactly where the probability calculation and the old shortcut disagreed. A narrower rule also fits. Includes three controls, measured credit use and the collection pause.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v2</id>
     <title>Can better witnesses change the answer twice?</title>

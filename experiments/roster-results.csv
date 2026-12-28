@@ -1,0 +1,5 @@
+blue_start_pct,accuracy_pct,calculated_blue_15_pct,calculated_blue_13_pct,full_15,full_13,shortcut_15,shortcut_13,paired_races,blue_then_blue,blue_then_gold,gold_then_blue,gold_then_gold,incomplete,requests,within_request_astra_credit_usd
+40,98,60.87,36.84,Blue,Gold,Blue,Blue,8,0,8,0,0,0,16,1.15
+60,98,77.78,56.76,Blue,Blue,Blue,Blue,8,8,0,0,0,0,16,1.15
+40,70,11.22,7.43,Gold,Gold,Gold,Gold,8,0,0,0,8,0,16,1.17
+60,70,22.14,15.29,Gold,Gold,Gold,Gold,8,0,0,0,8,0,16,1.14

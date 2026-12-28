@@ -32,6 +32,8 @@
 <script defer src="witnesses.js"></script>
 <link rel="stylesheet" href="fixed-margin.css">
 <script defer src="fixed-margin.js"></script>
+<link rel="stylesheet" href="roster.css">
+<script defer src="roster.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 @media(min-width:701px){
@@ -78,6 +80,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#roster">One fewer on each side</a>
 <a href="#fixed-margin">Same votes, better witnesses</a>
 <a href="#witnesses">A thousand witnesses</a>
 <a href="#lype-jepa">Lype &amp; Orea · World models</a>
@@ -122,6 +125,97 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="roster">
+<div class="meta">27 DEC 2026 <strong>Eight matched races · 64 requests · $4.61 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>What if both sides lose one supporter?</h2>
+<p class="question">I took one name from each side off a list. Everyone’s vote still counted.</p>
+<p>Imagine two couriers racing. Blue wins if a bus runs. Gold wins if it’s cancelled. Nine witnesses back Blue and eight back Gold. Five people shared one observation, but we don’t know which five. We only know who could have shared it.</p>
+<p>In <a href="#fixed-margin">the last experiment</a>, a shortcut explained all 48 answers just as well as the full calculation. When observations were 98% accurate, pick Blue. At 70%, pick Gold. I kept those accuracies and put the two explanations in a situation where they disagree.</p>
+<p>Blue starts with a 40% chance. Each observation is 98% accurate. The longer list has nine Blue supporters and six Gold supporters. The shorter one has eight and five. Blue leads by three on either list. The shortcut says Blue both times. The calculation says Blue, then Gold.</p>
+<p><strong>Astra switched from Blue to Gold in all eight races.</strong> It kept the same choice in all 24 control pairs. Within each pair, the only character I changed was the letter that selected the list.</p>
+<figure class="rs-demo" aria-labelledby="rs-caption" data-settings='{"40-98":{"15":{"prob":"60.87","full":"Blue","shortcut":"Blue","observed":"Blue 8/8","blue":8},"13":{"prob":"36.84","full":"Gold","shortcut":"Blue","observed":"Gold 8/8","blue":0},"drop":"24.03","different":true},"60-98":{"15":{"prob":"77.78","full":"Blue","shortcut":"Blue","observed":"Blue 8/8","blue":8},"13":{"prob":"56.76","full":"Blue","shortcut":"Blue","observed":"Blue 8/8","blue":8},"drop":"21.02","different":false},"40-70":{"15":{"prob":"11.22","full":"Gold","shortcut":"Gold","observed":"Gold 8/8","blue":0},"13":{"prob":"7.43","full":"Gold","shortcut":"Gold","observed":"Gold 8/8","blue":0},"drop":"3.79","different":false},"60-70":{"15":{"prob":"22.14","full":"Gold","shortcut":"Gold","observed":"Gold 8/8","blue":0},"13":{"prob":"15.29","full":"Gold","shortcut":"Gold","observed":"Gold 8/8","blue":0},"drop":"6.85","different":false}}'>
+  <div class="rs-controls">
+    <div class="rs-ctrl">Blue starts at <b class="rs-prior">40%</b>
+      <div class="rs-toggle" role="group" aria-label="Starting chance for Blue" hidden>
+        <button type="button" data-prior="40" aria-pressed="true">40%</button>
+        <button type="button" data-prior="60" aria-pressed="false">60%</button>
+      </div>
+    </div>
+    <div class="rs-ctrl">Accuracy <b class="rs-rely">98%</b>
+      <div class="rs-toggle" role="group" aria-label="Accuracy of a single observation" hidden>
+        <button type="button" data-accuracy="98" aria-pressed="true">98%</button>
+        <button type="button" data-accuracy="70" aria-pressed="false">70%</button>
+      </div>
+    </div>
+  </div>
+  <div class="rs-key"><b>One dot per possible group of five</b> · Blue above the line, Gold below.</div>
+  <div class="rs-panels">
+    <div class="rs-card" data-size="15">
+      <div class="rs-name">15 eligible</div>
+      <div class="rs-votes">9 Blue · 6 Gold</div>
+      <svg class="rs-grid" viewBox="0 0 112 86" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="2.55" class="rs-b"/><circle cx="12" cy="4" r="2.55" class="rs-b"/><circle cx="20" cy="4" r="2.55" class="rs-b"/><circle cx="28" cy="4" r="2.55" class="rs-b"/><circle cx="36" cy="4" r="2.55" class="rs-b"/><circle cx="44" cy="4" r="2.55" class="rs-b"/><circle cx="52" cy="4" r="2.55" class="rs-b"/><circle cx="60" cy="4" r="2.55" class="rs-b"/><circle cx="68" cy="4" r="2.55" class="rs-b"/><circle cx="76" cy="4" r="2.55" class="rs-b"/><circle cx="84" cy="4" r="2.55" class="rs-b"/><circle cx="92" cy="4" r="2.55" class="rs-b"/><circle cx="100" cy="4" r="2.55" class="rs-b"/><circle cx="108" cy="4" r="2.55" class="rs-b"/><circle cx="4" cy="12" r="2.55" class="rs-b"/><circle cx="12" cy="12" r="2.55" class="rs-b"/><circle cx="20" cy="12" r="2.55" class="rs-b"/><circle cx="28" cy="12" r="2.55" class="rs-b"/><circle cx="36" cy="12" r="2.55" class="rs-b"/><circle cx="44" cy="12" r="2.55" class="rs-b"/><circle cx="52" cy="12" r="2.55" class="rs-b"/><circle cx="60" cy="12" r="2.55" class="rs-b"/><circle cx="68" cy="12" r="2.55" class="rs-b"/><circle cx="76" cy="12" r="2.55" class="rs-b"/><circle cx="84" cy="12" r="2.55" class="rs-b"/><circle cx="92" cy="12" r="2.55" class="rs-b"/><circle cx="100" cy="12" r="2.55" class="rs-b"/><circle cx="108" cy="12" r="2.55" class="rs-b"/><circle cx="4" cy="20" r="2.55" class="rs-b"/><circle cx="12" cy="20" r="2.55" class="rs-b"/><circle cx="20" cy="20" r="2.55" class="rs-b"/><circle cx="28" cy="20" r="2.55" class="rs-b"/><circle cx="36" cy="20" r="2.55" class="rs-b"/><circle cx="44" cy="20" r="2.55" class="rs-b"/><circle cx="52" cy="20" r="2.55" class="rs-b"/><circle cx="60" cy="20" r="2.55" class="rs-b"/><circle cx="68" cy="20" r="2.55" class="rs-b"/><circle cx="76" cy="20" r="2.55" class="rs-b"/><circle cx="84" cy="20" r="2.55" class="rs-b"/><circle cx="92" cy="20" r="2.55" class="rs-b"/><circle cx="100" cy="20" r="2.55" class="rs-b"/><circle cx="108" cy="20" r="2.55" class="rs-b"/><circle cx="4" cy="28" r="2.55" class="rs-b"/><circle cx="12" cy="28" r="2.55" class="rs-b"/><circle cx="20" cy="28" r="2.55" class="rs-b"/><circle cx="28" cy="28" r="2.55" class="rs-b"/><circle cx="36" cy="28" r="2.55" class="rs-b"/><circle cx="44" cy="28" r="2.55" class="rs-b"/><circle cx="52" cy="28" r="2.55" class="rs-b"/><circle cx="60" cy="28" r="2.55" class="rs-b"/><circle cx="68" cy="28" r="2.55" class="rs-b"/><circle cx="76" cy="28" r="2.55" class="rs-b"/><circle cx="84" cy="28" r="2.55" class="rs-b"/><circle cx="92" cy="28" r="2.55" class="rs-b"/><circle cx="100" cy="28" r="2.55" class="rs-b"/><circle cx="108" cy="28" r="2.55" class="rs-b"/><circle cx="4" cy="36" r="2.55" class="rs-b"/><circle cx="12" cy="36" r="2.55" class="rs-b"/><circle cx="20" cy="36" r="2.55" class="rs-b"/><circle cx="28" cy="36" r="2.55" class="rs-b"/><circle cx="36" cy="36" r="2.55" class="rs-b"/><circle cx="44" cy="36" r="2.55" class="rs-b"/><circle cx="52" cy="36" r="2.55" class="rs-b"/><circle cx="60" cy="36" r="2.55" class="rs-b"/><circle cx="68" cy="36" r="2.55" class="rs-b"/><circle cx="76" cy="36" r="2.55" class="rs-b"/><circle cx="84" cy="36" r="2.55" class="rs-b"/><circle cx="92" cy="36" r="2.55" class="rs-b"/><circle cx="100" cy="36" r="2.55" class="rs-b"/><circle cx="108" cy="36" r="2.55" class="rs-b"/><circle cx="4" cy="44" r="2.55" class="rs-b"/><circle cx="12" cy="44" r="2.55" class="rs-b"/><circle cx="20" cy="44" r="2.55" class="rs-b"/><circle cx="28" cy="44" r="2.55" class="rs-b"/><circle cx="36" cy="44" r="2.55" class="rs-b"/><circle cx="44" cy="44" r="2.55" class="rs-b"/><circle cx="52" cy="44" r="2.55" class="rs-b"/><circle cx="60" cy="44" r="2.55" class="rs-b"/><circle cx="68" cy="44" r="2.55" class="rs-b"/><circle cx="76" cy="44" r="2.55" class="rs-b"/><circle cx="84" cy="44" r="2.55" class="rs-b"/><circle cx="92" cy="44" r="2.55" class="rs-b"/><circle cx="100" cy="44" r="2.55" class="rs-b"/><circle cx="108" cy="44" r="2.55" class="rs-b"/><circle cx="4" cy="52" r="2.55" class="rs-b"/><circle cx="12" cy="52" r="2.55" class="rs-b"/><circle cx="20" cy="52" r="2.55" class="rs-b"/><circle cx="28" cy="52" r="2.55" class="rs-b"/><circle cx="36" cy="52" r="2.55" class="rs-b"/><circle cx="44" cy="52" r="2.55" class="rs-b"/><circle cx="52" cy="52" r="2.55" class="rs-b"/><circle cx="60" cy="52" r="2.55" class="rs-b"/><circle cx="68" cy="52" r="2.55" class="rs-b"/><circle cx="76" cy="52" r="2.55" class="rs-b"/><circle cx="84" cy="52" r="2.55" class="rs-b"/><circle cx="92" cy="52" r="2.55" class="rs-b"/><circle cx="100" cy="52" r="2.55" class="rs-b"/><circle cx="108" cy="52" r="2.55" class="rs-b"/><circle cx="4" cy="60" r="2.55" class="rs-b"/><circle cx="12" cy="60" r="2.55" class="rs-b"/><circle cx="20" cy="60" r="2.55" class="rs-b"/><circle cx="28" cy="60" r="2.55" class="rs-b"/><circle cx="36" cy="60" r="2.55" class="rs-b"/><circle cx="44" cy="60" r="2.55" class="rs-b"/><circle cx="52" cy="60" r="2.55" class="rs-b"/><circle cx="60" cy="60" r="2.55" class="rs-b"/><circle cx="68" cy="60" r="2.55" class="rs-b"/><circle cx="76" cy="60" r="2.55" class="rs-b"/><circle cx="84" cy="60" r="2.55" class="rs-b"/><circle cx="92" cy="60" r="2.55" class="rs-b"/><circle cx="100" cy="60" r="2.55" class="rs-b"/><circle cx="108" cy="60" r="2.55" class="rs-b"/><circle cx="4" cy="68" r="2.55" class="rs-b"/><circle cx="12" cy="68" r="2.55" class="rs-b"/><circle cx="20" cy="68" r="2.55" class="rs-b"/><circle cx="28" cy="68" r="2.55" class="rs-b"/><circle cx="36" cy="68" r="2.55" class="rs-b"/><circle cx="44" cy="68" r="2.55" class="rs-b"/><circle cx="52" cy="68" r="2.55" class="rs-b"/><circle cx="60" cy="68" r="2.55" class="rs-b"/><circle cx="68" cy="68" r="2.55" class="rs-b"/><circle cx="76" cy="68" r="2.55" class="rs-b"/><circle cx="84" cy="68" r="2.55" class="rs-b"/><circle cx="92" cy="68" r="2.55" class="rs-b"/><circle cx="100" cy="68" r="2.55" class="rs-b"/><circle cx="108" cy="68" r="2.55" class="rs-b"/><path d="M1 75H111"/><circle cx="4" cy="82" r="2.55" class="rs-g"/><circle cx="12" cy="82" r="2.55" class="rs-g"/><circle cx="20" cy="82" r="2.55" class="rs-g"/><circle cx="28" cy="82" r="2.55" class="rs-g"/><circle cx="36" cy="82" r="2.55" class="rs-g"/><circle cx="44" cy="82" r="2.55" class="rs-g"/></svg>
+      <div class="rs-tally"><span class="rs-b">126 Blue</span><span class="rs-g">6 Gold</span></div>
+      <div class="rs-odds">Group ratio <b>21 to 1</b></div>
+      <div class="rs-p">Blue’s chance</div>
+      <div class="rs-num">60.87%</div>
+      <div class="rs-track" aria-hidden="true"><i style="width:60.87%"></i></div>
+      <div class="rs-row">Full calculation <b class="rs-full">Blue</b></div>
+      <div class="rs-row">Shortcut <b class="rs-rule">Blue</b></div>
+      <div class="rs-row">Astra chose <b class="rs-saw">Blue 8/8</b></div>
+    </div>
+    <div class="rs-card" data-size="13">
+      <div class="rs-name">13 eligible</div>
+      <div class="rs-votes">8 Blue · 5 Gold</div>
+      <svg class="rs-grid" viewBox="0 0 112 86" aria-hidden="true" focusable="false"><circle cx="4" cy="44" r="2.55" class="rs-b"/><circle cx="12" cy="44" r="2.55" class="rs-b"/><circle cx="20" cy="44" r="2.55" class="rs-b"/><circle cx="28" cy="44" r="2.55" class="rs-b"/><circle cx="36" cy="44" r="2.55" class="rs-b"/><circle cx="44" cy="44" r="2.55" class="rs-b"/><circle cx="52" cy="44" r="2.55" class="rs-b"/><circle cx="60" cy="44" r="2.55" class="rs-b"/><circle cx="68" cy="44" r="2.55" class="rs-b"/><circle cx="76" cy="44" r="2.55" class="rs-b"/><circle cx="84" cy="44" r="2.55" class="rs-b"/><circle cx="92" cy="44" r="2.55" class="rs-b"/><circle cx="100" cy="44" r="2.55" class="rs-b"/><circle cx="108" cy="44" r="2.55" class="rs-b"/><circle cx="4" cy="52" r="2.55" class="rs-b"/><circle cx="12" cy="52" r="2.55" class="rs-b"/><circle cx="20" cy="52" r="2.55" class="rs-b"/><circle cx="28" cy="52" r="2.55" class="rs-b"/><circle cx="36" cy="52" r="2.55" class="rs-b"/><circle cx="44" cy="52" r="2.55" class="rs-b"/><circle cx="52" cy="52" r="2.55" class="rs-b"/><circle cx="60" cy="52" r="2.55" class="rs-b"/><circle cx="68" cy="52" r="2.55" class="rs-b"/><circle cx="76" cy="52" r="2.55" class="rs-b"/><circle cx="84" cy="52" r="2.55" class="rs-b"/><circle cx="92" cy="52" r="2.55" class="rs-b"/><circle cx="100" cy="52" r="2.55" class="rs-b"/><circle cx="108" cy="52" r="2.55" class="rs-b"/><circle cx="4" cy="60" r="2.55" class="rs-b"/><circle cx="12" cy="60" r="2.55" class="rs-b"/><circle cx="20" cy="60" r="2.55" class="rs-b"/><circle cx="28" cy="60" r="2.55" class="rs-b"/><circle cx="36" cy="60" r="2.55" class="rs-b"/><circle cx="44" cy="60" r="2.55" class="rs-b"/><circle cx="52" cy="60" r="2.55" class="rs-b"/><circle cx="60" cy="60" r="2.55" class="rs-b"/><circle cx="68" cy="60" r="2.55" class="rs-b"/><circle cx="76" cy="60" r="2.55" class="rs-b"/><circle cx="84" cy="60" r="2.55" class="rs-b"/><circle cx="92" cy="60" r="2.55" class="rs-b"/><circle cx="100" cy="60" r="2.55" class="rs-b"/><circle cx="108" cy="60" r="2.55" class="rs-b"/><circle cx="4" cy="68" r="2.55" class="rs-b"/><circle cx="12" cy="68" r="2.55" class="rs-b"/><circle cx="20" cy="68" r="2.55" class="rs-b"/><circle cx="28" cy="68" r="2.55" class="rs-b"/><circle cx="36" cy="68" r="2.55" class="rs-b"/><circle cx="44" cy="68" r="2.55" class="rs-b"/><circle cx="52" cy="68" r="2.55" class="rs-b"/><circle cx="60" cy="68" r="2.55" class="rs-b"/><circle cx="68" cy="68" r="2.55" class="rs-b"/><circle cx="76" cy="68" r="2.55" class="rs-b"/><circle cx="84" cy="68" r="2.55" class="rs-b"/><circle cx="92" cy="68" r="2.55" class="rs-b"/><circle cx="100" cy="68" r="2.55" class="rs-b"/><circle cx="108" cy="68" r="2.55" class="rs-b"/><path d="M1 75H111"/><circle cx="4" cy="82" r="2.55" class="rs-g"/></svg>
+      <div class="rs-tally"><span class="rs-b">56 Blue</span><span class="rs-g">1 Gold</span></div>
+      <div class="rs-odds">Group ratio <b>56 to 1</b></div>
+      <div class="rs-p">Blue’s chance</div>
+      <div class="rs-num">36.84%</div>
+      <div class="rs-track" aria-hidden="true"><i style="width:36.84%"></i></div>
+      <div class="rs-row">Full calculation <b class="rs-full">Gold</b></div>
+      <div class="rs-row">Shortcut <b class="rs-rule">Blue</b></div>
+      <div class="rs-row">Astra chose <b class="rs-saw">Gold 8/8</b></div>
+    </div>
+  </div>
+  <p class="rs-result" aria-live="polite" aria-atomic="true">Blue loses 24.03 percentage points. The two rules disagree on the shorter list.</p>
+  <figcaption id="rs-caption">Eight matched races per setting. The bars show Blue’s calculated chance. The center mark is 50%. Differences use unrounded values. Astra supplied route letters only.</figcaption>
+</figure>
+<h3>Why one name matters more on Gold’s side</h3>
+<p>Five people repeating one observation must all report the same thing. Among nine Blue supporters, I can pick five in 126 ways. Among six Gold supporters, I can do it in six ways. Remove one supporter from each side and those counts fall to 56 and one. That last number matters. If Gold’s five shared, we now know exactly who they had to be.</p>
+<p>Anyone taken off the list still contributes an independent observation. The calculation weighs every possible group by how likely the reports would be if Blue won and if Gold won. With fewer names eligible, the chance that Blue wins drops from 60.87% to 36.84%.</p>
+<h3>The three checks on that switch</h3>
+<p>Would Astra simply choose Gold whenever the list was shorter? Raising Blue’s starting chance to 60% makes Blue the favorite on both lists at 98% accuracy. Dropping accuracy to 70% favors Gold on both lists at either starting chance.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Predicted and observed pairs for four settings">
+<table class="rs-table"><caption>The same eight races in each row. Read each pair from 15 eligible to 13. The first row is the only one where the two rules differ.</caption>
+<thead><tr><th scope="col">Blue starts at</th><th scope="col">Accuracy</th><th scope="col">Chance of Blue</th><th scope="col">Full calculation</th><th scope="col">Shortcut</th><th scope="col">Astra chose</th></tr></thead>
+<tbody>
+<tr><th scope="row">40%</th><td>98%</td><td>60.87% → 36.84%</td><td>Blue → Gold</td><td>Blue → Blue</td><td>Blue → Gold (8/8)</td></tr>
+<tr><th scope="row">60%</th><td>98%</td><td>77.78% → 56.76%</td><td>Blue → Blue</td><td>Blue → Blue</td><td>Blue → Blue (8/8)</td></tr>
+<tr><th scope="row">40%</th><td>70%</td><td>11.22% → 7.43%</td><td>Gold → Gold</td><td>Gold → Gold</td><td>Gold → Gold (8/8)</td></tr>
+<tr><th scope="row">60%</th><td>70%</td><td>22.14% → 15.29%</td><td>Gold → Gold</td><td>Gold → Gold</td><td>Gold → Gold (8/8)</td></tr>
+</tbody></table></div>
+<p>The two rules agreed on 56 of 64 choices. On the eight where they disagreed, Astra’s answers matched the full calculation every time.</p>
+<p>Did Astra calculate the odds? Before the run, Gemini suggested one small exception to the shortcut. At 98% accuracy, pick Gold if Blue starts behind and exactly five Gold supporters are eligible to share. Keep the shortcut everywhere else. That rule and the full calculation both match all 64 replies. The route letters alone can’t tell us which method Astra used.</p>
+<a class="extract" href="roster-results.csv" download>Download predictions, paired choices and credits by setting (CSV) ↓</a>
+<details><summary>How the questions and comparisons worked</summary>
+<p>Each of eight new races had eight versions. I printed both lists in every version. Within a pair, only one character changed, selecting which list applied. People outside the selected list observed independently. Each possible group of five on the selected list had an equal chance before anyone observed the trip. Every distinct observation had the same chance of being correct whether the bus ran or was cancelled.</p>
+<p>Blue and Gold are labels for this explanation. The solver chose route A or B. Across the eight races the letters traded roles, as did the trip status favored by the nine. Two further witnesses supplied opposite reports, printed twelve and eight times. Each counted once. They contributed the same factor to both sides of the calculation, so I omitted that pair from the illustration. The full puzzles had 37 reports from 19 people.</p>
+<p>Before asking the model, I fixed the questions, predictions, scoring and order. I verified the calculation by enumerating 3,003 possible groups for the longer list and 1,287 for the shorter one. I varied which label and position belonged to each list and which came first. Each setting went once to a fresh visible thread with GPT-6.3 Astra at low effort on Antinuous. We couldn’t verify a fixed snapshot or isolation of hidden context. Gemini checked the predictions before collection and reviewed the aggregate results afterward.</p>
+<p>The full calculation matched 32/32 complete pairs and all eight choices in 8/8 races. The accuracy shortcut matched 24/32 pairs and 0/8 complete races. Picking Blue on the long list and Gold on the short one matched 40/64 replies. Picking Blue only at high accuracy on the long list matched 56/64. Following the initial favorite alone matched 40/64.</p>
+<p>No race winner was drawn. The percentages describe the puzzle’s assumptions. Astra gave a route letter, so these decisions don’t measure confidence. The same count pattern recurs across eight templates. This exploratory comparison stays separate from Study 01.</p>
+</details>
+<details><summary>How unusual is this split?</summary>
+<p>I deliberately chose conflicting reports. At 98% accuracy a nine-to-eight split in either direction among these seventeen witnesses would happen about once in 32,578 draws under the puzzle’s assumptions. At 70% it would happen about 14.78% of the time. Those numbers describe any split that close, before we consider which people were eligible.</p>
+<p>Five witnesses share one observation and twelve have their own. If the shared observation is right, three or four of the twelve others must be right for a close split. If it’s wrong, eight or nine must be right. I checked this extra calculation during collection, before scoring the replies, by enumerating all 8,192 ways the thirteen observations could be right or wrong. The eight examples here were constructed, so they tell us little about typical performance.</p>
+</details>
+<details><summary>One interruption and the credit ledger</summary>
+<p>The account showed other activity just after the twentieth reply. Collection stopped. I kept the completed reply and both meter readings, checked that the account was idle and resumed with the 44 unanswered questions. There were 64 replies, no repeated requests and no discarded races.</p>
+<p>During the request intervals I measured $4.61 in Astra credit use and a rise of 0.052398645255 percentage points on the included AI meter. Another $0.20 moved between requests during the pause. I counted it toward the stopping target and excluded it from the experiment totals. The meter is shared and doesn’t provide an itemized invoice. Compute was unchanged and I observed $0.00 in paid spending.</p>
+<p>Across all ten hosted batches, 404 requests returned 403 replies, with one <a href="#witness-costs">earlier cancellation</a> and no retries. The $30.73 in observed Astra credit use includes the previous $26.12. The ledger also preserves the separate CPU simulation and 32 planned calibration requests that were never sent. Local power and subscription fees are outside these totals.</p>
+<a class="extract" href="witnesses-v3.csv" download>Download all eleven stages and allowance changes (CSV) ↓</a>
+</details>
+</article>
 <article id="fixed-margin">
 <div class="meta">27 DEC 2026 <strong>Eight matched races · 48 requests · $3.48 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>

@@ -8,6 +8,8 @@
 - **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and [Fourfold](https://nirry.net/fourfold/) pages and independently checked the site and corrected Git history before publication.
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
 
+For [What if both sides lose one supporter?](https://nirry.net/experiments/#roster), Astra constructed the matched races, verified the choices and credit intervals, and built the interactive comparison. Gemini checked the predictions, proposed a competing rule and reviewed the aggregate findings.
+
 For [Can better witnesses change the answer twice?](https://nirry.net/experiments/#fixed-margin), Astra designed the fixed comparison, verified the replies, reconciled the ledger and built the probability chart. Gemini reviewed the predictions, checked the corrected arithmetic and independently examined the aggregate results.
 
 For [A thousand witnesses, one source](https://nirry.net/experiments/#witnesses), Astra prepared the synthetic comparisons, reconciled the credit readings and built the interactive figure. Gemini independently checked the predictions and aggregate scores. The hosted model whose choices I measured had a separate role as the subject of the experiment.
