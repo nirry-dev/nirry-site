@@ -1,0 +1,80 @@
+/* Witness experiment. Scoped so earlier figures stay intact. */
+.acw-demo{--sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--blue:#9ed3ff;--gold:#ffcb90;--edge:#2b4055;--pale:#c3d3e1;--aqua:#83efdc;--bg:#0b141f;color:#edf4fd;font-variant-numeric:tabular-nums;margin:23px 0;border-radius:12px;border:1px solid #344b62;background:var(--bg);padding:clamp(14px,2.4vw,25px)}
+.acw-demo *{box-sizing:border-box}
+.acw-demo [hidden]{display:none!important}
+.acw-demo .acw-blue{color:var(--blue)}
+.acw-demo .acw-gold{color:var(--gold)}
+.acw-controls{font:500 14px/1.5 var(--sans);color:var(--pale);padding-bottom:17px;border-bottom:1px solid var(--edge)}
+.acw-controls>div+div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.acw-demo button{background:#101e2d;color:#dce9f9;cursor:pointer;font:500 14px/1.35 var(--mono);min-height:44px;padding:9px 2px;border-radius:6px;border:1px solid #40566b}
+.acw-demo button:hover{border-color:var(--aqua)}
+.acw-demo button[aria-pressed=true]{background:#103336;color:var(--aqua);border-color:var(--aqua)}
+.acw-demo :is(button,input):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.acw-demo .acw-panel{margin:0;padding:0;border:none}
+.acw-demo .acw-panel+.acw-panel:not([hidden]){margin-top:0}
+.acw-demo .acw-panel:not([hidden])+.acw-panel:not([hidden]){margin-top:25px;border-top:1px solid var(--edge)}
+.acw-demo .acw-panel h4{margin:18px 0 8px;color:#eef5fb;font:600 clamp(17px,2vw,21px)/1.35 var(--sans);text-transform:none;letter-spacing:-.02em}
+.acw-demo .acw-panel .acw-explain{margin:0;font-size:16px;line-height:1.55;color:var(--pale)}
+.acw-axes,.acw-key,.acw-moves{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.acw-axes{justify-content:space-between;font-size:14px;color:#c7d8e8;margin:22px 0 14px}
+.acw-key i,.acw-mark{display:inline-block;border-radius:50%;background:currentColor;border:2px solid var(--bg);box-shadow:0 0 0 1px currentColor;width:12px;height:12px}
+.acw-demo .acw-plot{position:relative;height:clamp(188px,22vw,239px);margin:0 19px 34px 46px;isolation:isolate;background:linear-gradient(to bottom,#18385977 50%,#49342155 50%);border-block:1px solid #304358}
+.acw-demo .acw-plot svg{display:block;width:100%;height:100%;max-height:none;overflow:visible}
+.acw-plot path,.acw-plot polyline{stroke:#8c9eb5;vector-effect:non-scaling-stroke;stroke-dasharray:5 4;fill:none}
+.acw-plot .acw-grid{stroke:#49627a;stroke-dasharray:none}
+.acw-plot polyline{stroke:var(--aqua);stroke-width:2.5;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+.acw-y,.acw-ticks{font:500 13px/1.3 var(--mono);color:#b3c7d9;position:absolute}
+.acw-y{right:calc(100% + 8px);transform:translateY(-50%)}
+.acw-half{top:50%;color:#d7e3f1}
+.acw-hundred{top:0}
+.acw-zero{top:100%}
+.acw-mark,.acw-cursor{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.acw-cursor{z-index:3;border-radius:50%;width:23px;height:23px;box-shadow:0 0 0 1px #0b141f88;border:2px solid #fff}
+.acw-ticks{display:flex;top:calc(100% + 10px);left:-17px;right:-17px;justify-content:space-between}
+.acw-ticks span{display:inline-flex;justify-content:center;white-space:nowrap;width:34px;flex:none}
+.acw-ticks span:is(:nth-child(2),:nth-child(4)){color:#fff}
+.acw-axis-name{text-align:center;color:var(--pale);font-size:14px;line-height:1.45}
+.acw-lab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 10px;padding:12px 14px;margin:16px 0;border:1px solid #294253;background:#0e1e2c;border-radius:8px}
+.acw-lab label{color:var(--pale);font-size:14px}
+.acw-demo .acw-lab output{color:var(--aqua);font:500 14px/1.4 var(--mono);min-width:0}
+.acw-demo .acw-lab input{cursor:pointer;margin:0;flex-basis:100%;width:100%;height:34px;accent-color:var(--aqua)}
+.acw-demo .acw-lab small{font:400 14px/1.4 var(--sans);text-transform:none;letter-spacing:0;color:#bacedf}
+.acw-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.acw-cell{border:1px solid var(--edge);background:#0f1a28;border-radius:9px;padding:clamp(10px,2vw,20px);display:flex;align-items:center;flex-direction:column;line-height:1.4;text-align:center}
+.acw-cell>span{display:block;margin:12px 0 2px;color:#afc1d5;font-size:14px}
+.acw-cell strong,.acw-moves strong{font:500 16px/1.35 var(--mono)}
+.acw-cell .acw-column{color:#f4f8fe;font-size:17px;padding-bottom:10px;border-bottom:1px solid var(--edge);width:100%}
+.acw-cell .acw-value{font:500 clamp(24px,3vw,32px)/1.25 var(--mono);letter-spacing:-.035em;color:#e6f3ff}
+.acw-dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,142px);gap:6px;margin:6px auto}
+.acw-dots i{display:block;aspect-ratio:1;background:currentColor;border-radius:50%}
+.acw-dots i.acw-gold{border-radius:2px}
+.acw-tally{font:500 14px/1.5 var(--mono)}
+.acw-demo .acw-panel .acw-moves{margin:0;padding:11px 3px 14px;border-bottom:1px solid var(--edge);font-size:15px;color:var(--pale);justify-content:space-between}
+.acw-moves strong{color:var(--aqua)}
+.acw-demo figcaption{font-size:14px;color:var(--pale);line-height:1.55;margin-top:14px}
+#accuracy .acw-table td{white-space:nowrap}
+@media(max-width:1150px){.acw-controls>div+div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+ .acw-demo{padding:12px}.acw-demo button{font-size:13px}
+ .acw-demo .acw-plot{margin-left:37px;margin-right:16px}
+ .acw-y,.acw-ticks{font-size:12px}
+ .acw-cards{gap:7px}.acw-cell{padding:11px 5px}
+ .acw-cell .acw-column{font-size:14px}
+ .acw-axes{font-size:13px}.acw-lab{padding:10px}
+ .acw-demo .acw-lab output{font-size:13px}
+ .acw-tally{font-size:12px}.acw-dots{gap:4px;max-width:102px}
+ .acw-cell>span{font-size:13px}.acw-cell .acw-value{font-size:22px}
+}
+@media(max-width:370px){
+ .acw-demo{padding:10px}.acw-demo button{font-size:12px}
+ .acw-cell .acw-column{font-size:13px}
+ .acw-demo .acw-lab output{font-size:12px}
+ .acw-dots{max-width:92px}
+ .acw-moves strong{font-size:14px}
+}
+@media(forced-colors:active){
+ .acw-demo button[aria-pressed=true]{outline:2px solid Highlight;text-decoration:underline}
+ .acw-demo .acw-plot polyline,.acw-demo .acw-plot path{stroke:CanvasText}
+ .acw-demo .acw-dots i{background:CanvasText}
+ .acw-demo .acw-cursor{border-color:Highlight}
+}

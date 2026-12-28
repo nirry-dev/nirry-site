@@ -38,6 +38,8 @@
 <script defer src="return.js"></script>
 <link rel="stylesheet" href="thirteen.css">
 <script defer src="thirteen.js"></script>
+<link rel="stylesheet" href="accuracy.css">
+<script defer src="accuracy.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 @media(min-width:701px){
@@ -84,6 +86,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#accuracy">Can better observations change the winner?</a>
 <a href="#thirteen">What if every list has thirteen names?</a>
 <a href="#return">Can Blue get its lead back?</a>
 <a href="#roster">One fewer on each side</a>
@@ -131,6 +134,187 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="accuracy">
+<div class="meta">28 DEC 2026 <strong>Eight matched races · 64 requests · $5.38 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Can better observations change the winner?</h2>
+<p class="question">If every witness says exactly the same thing as before, can more reliable observations change which courier you’d pick?</p>
+<p><strong>Astra switched from Gold to Blue in all eight races when observation accuracy rose from 60% to 80%.</strong> The witnesses’ reports stayed fixed. In the 24 comparison pairs where the math predicted no switch, Astra stayed with the same courier every time.</p>
+<p>Blue starts with a 55% chance of winning a courier race. After two opposing witnesses cancel each other out, nine back Blue and eight back Gold. There’s a catch. Five people shared one observation. They all gave the same report, so their five votes carry the weight of one. We know who could have shared it, but we don’t know who did.</p>
+<p>On the list of thirteen eligible people, seven back Blue and six back Gold. That gives us 21 possible groups of five on Blue’s side and only six on Gold’s. If five Blue supporters shared, the independent count becomes 5–8. If five Gold supporters shared, it becomes 9–4. With more reliable observations, that second possibility gains enough weight to swing the decision.</p>
+<p>We extended the <a href="#thirteen">earlier shortcut</a> to the new starting chance. It picks Blue with six eligible Blue supporters, Gold with eight and the starting favorite at a 7–6 split. Here that means Blue either way. The full calculation puts Blue at <strong>45.61%</strong> when observations are 60% accurate and <strong>58.58%</strong> when they’re 80% accurate. We changed one digit in each question to see whether Astra would switch from Gold to Blue.</p>
+<figure class="acw-demo" aria-label="Compare observation accuracy and the reported choices">
+    <div class="acw-controls" hidden>
+      <div>Eligible Blue–Gold split and Blue’s starting chance</div>
+      <div role="group" aria-label="Select a setting"><button type="button" data-view="1" aria-pressed="true">7–6 at 55%</button><button type="button" data-view="0" aria-pressed="false">6–7 at 55%</button><button type="button" data-view="2" aria-pressed="false">8–5 at 55%</button><button type="button" data-view="3" aria-pressed="false">7–6 at 45%</button></div>
+    </div>
+    <section class="acw-panel" data-set="1" aria-label="7–6 at 55%" data-values="55.00,53.79,52.59,51.43,50.32,49.29,48.33,47.48,46.74,46.11,45.61,45.24,45.00,44.89,44.90,45.04,45.30,45.68,46.16,46.75,47.43,48.21,49.07,50.02,51.04,52.13,53.29,54.52,55.82,57.17,58.58,60.05,61.58,63.16,64.80,66.50,68.25,70.07,71.94,73.87,75.87" data-winners="BBBBBGGGGGGGGGGGGGGGGGGBBBBBBBBBBBBBBBBBB">
+      <h4>7 Blue, 6 Gold eligible · Blue starts at 55%</h4>
+      <p class="acw-explain">At 60%, the calculation favors Gold. At 80%, it favors Blue. The earlier rule stays with Blue both times.</p>
+      <div class="acw-axes"><span>Blue’s calculated chance</span><span class="acw-key"><i></i> Tested</span></div>
+      <div class="acw-plot" role="img" aria-label="Blue starts at 55%. Its calculated chance is 45.61% at 60% accuracy and 58.58% at 80% accuracy. The line is calculated. Only 60% and 80% were tested.">
+        <span class="acw-y acw-hundred">100%</span><span class="acw-y acw-half">50%</span><span class="acw-y acw-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="acw-grid" d="M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,110.90311 50,113.77247 75,116.56076 100,119.22261 125,121.71597 150,124.00323 175,126.05201 200,127.83580 225,129.33417 250,130.53269 275,131.42269 300,132.00073 325,132.26795 350,132.22938 375,131.89315 400,131.26978 425,130.37144 450,129.21140 475,127.80340 500,126.16125 525,124.29845 550,122.22787 575,119.96157 600,117.51062 625,114.88503 650,112.09362 675,109.14407 700,106.04288 725,102.79541 750,99.40588 775,95.87743 800,92.21216 825,88.41120 850,84.47470 875,80.40193 900,76.19130 925,71.84036 950,67.34588 975,62.70385 1000,57.90951"/></svg>
+        <i class="acw-mark acw-gold" style="left:25.0%;top:54.388620%"></i><i class="acw-mark acw-blue" style="left:75.0%;top:41.419117%"></i>
+        <i hidden class="acw-cursor"></i>
+        <div class="acw-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="acw-axis-name">Observation accuracy</div>
+      <div class="acw-lab" hidden>
+        <label for="acw-s1">Try an accuracy</label><output for="acw-s1"></output>
+        <input id="acw-s1" aria-label="Explore observation accuracy for 7–6 at 55%" type="range" min="50" max="90" step="1" value="60">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="acw-cards"><div class="acw-cell" data-accuracy="60">
+        <strong class="acw-column">60% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">45.61%</b>
+        <span>Calculation</span><strong class="acw-gold acw-fav">Gold</strong>
+        <span>Earlier shortcut</span><strong class="acw-blue acw-old">Blue</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i></div>
+        <div class="acw-tally"><span class="acw-blue">0 Blue</span> · <span class="acw-gold">8 Gold</span></div></div><div class="acw-cell" data-accuracy="80">
+        <strong class="acw-column">80% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">58.58%</b>
+        <span>Calculation</span><strong class="acw-blue acw-fav">Blue</strong>
+        <span>Earlier shortcut</span><strong class="acw-blue acw-old">Blue</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i></div>
+        <div class="acw-tally"><span class="acw-blue">8 Blue</span> · <span class="acw-gold">0 Gold</span></div></div></div>
+      <p class="acw-moves"><span>Paired choices · 60% → 80%</span><strong>Gold → Blue (8/8)</strong></p>
+    </section><section class="acw-panel" data-set="0" aria-label="6–7 at 55%" data-values="55.00,58.16,61.24,64.21,67.02,69.66,72.12,74.38,76.45,78.33,80.03,81.56,82.94,84.17,85.28,86.27,87.17,87.98,88.72,89.40,90.01,90.58,91.11,91.61,92.07,92.51,92.92,93.32,93.70,94.06,94.41,94.75,95.08,95.41,95.72,96.03,96.33,96.62,96.91,97.19,97.47" data-winners="BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB">
+      <h4>6 Blue, 7 Gold eligible · Blue starts at 55%</h4>
+      <p class="acw-explain">Six Blue supporters can form only six groups of five. Seven Gold supporters can form 21. The calculation favors Blue at both tested accuracies.</p>
+      <div class="acw-axes"><span>Blue’s calculated chance</span><span class="acw-key"><i></i> Tested</span></div>
+      <div class="acw-plot" role="img" aria-label="Blue starts at 55%. Its calculated chance is 80.03% at 60% accuracy and 94.41% at 80% accuracy. The line is calculated. Only 60% and 80% were tested.">
+        <span class="acw-y acw-hundred">100%</span><span class="acw-y acw-half">50%</span><span class="acw-y acw-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="acw-grid" d="M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,100.41011 50,93.01662 75,85.90686 100,79.15305 125,72.80966 150,66.91254 175,61.47966 200,56.51309 225,52.00170 250,47.92421 275,44.25220 300,40.95283 325,37.99117 350,35.33192 375,32.94082 400,30.78554 425,28.83623 450,27.06583 475,25.45015 500,23.96783 525,22.60017 550,21.33096 575,20.14622 600,19.03398 625,17.98404 650,16.98772 675,16.03770 700,15.12780 725,14.25283 750,13.40845 775,12.59100 800,11.79744 825,11.02526 850,10.27232 875,9.53689 900,8.81750 925,8.11293 950,7.42217 975,6.74438 1000,6.07885"/></svg>
+        <i class="acw-mark acw-blue" style="left:25.0%;top:19.968420%"></i><i class="acw-mark acw-blue" style="left:75.0%;top:5.586853%"></i>
+        <i hidden class="acw-cursor"></i>
+        <div class="acw-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="acw-axis-name">Observation accuracy</div>
+      <div class="acw-lab" hidden>
+        <label for="acw-s0">Try an accuracy</label><output for="acw-s0"></output>
+        <input id="acw-s0" aria-label="Explore observation accuracy for 6–7 at 55%" type="range" min="50" max="90" step="1" value="60">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="acw-cards"><div class="acw-cell" data-accuracy="60">
+        <strong class="acw-column">60% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">80.03%</b>
+        <span>Calculation</span><strong class="acw-blue acw-fav">Blue</strong>
+        <span>Earlier shortcut</span><strong class="acw-blue acw-old">Blue</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i></div>
+        <div class="acw-tally"><span class="acw-blue">8 Blue</span> · <span class="acw-gold">0 Gold</span></div></div><div class="acw-cell" data-accuracy="80">
+        <strong class="acw-column">80% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">94.41%</b>
+        <span>Calculation</span><strong class="acw-blue acw-fav">Blue</strong>
+        <span>Earlier shortcut</span><strong class="acw-blue acw-old">Blue</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i><i class="acw-blue"></i></div>
+        <div class="acw-tally"><span class="acw-blue">8 Blue</span> · <span class="acw-gold">0 Gold</span></div></div></div>
+      <p class="acw-moves"><span>Paired choices · 60% → 80%</span><strong>Blue → Blue (8/8)</strong></p>
+    </section><section class="acw-panel" data-set="2" aria-label="8–5 at 55%" data-values="55.00,52.16,49.30,46.45,43.63,40.85,38.14,35.50,32.97,30.54,28.24,26.06,24.02,22.13,20.37,18.77,17.30,15.98,14.79,13.74,12.82,12.02,11.34,10.78,10.32,9.97,9.71,9.55,9.49,9.51,9.62,9.81,10.10,10.48,10.95,11.54,12.23,13.05,14.03,15.17,16.53" data-winners="BBGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG">
+      <h4>8 Blue, 5 Gold eligible · Blue starts at 55%</h4>
+      <p class="acw-explain">With eight Blue supporters eligible, 56 Blue groups could have shared. Only one Gold group could have. Gold is favored at both tested accuracies.</p>
+      <div class="acw-axes"><span>Blue’s calculated chance</span><span class="acw-key"><i></i> Tested</span></div>
+      <div class="acw-plot" role="img" aria-label="Blue starts at 55%. Its calculated chance is 28.24% at 60% accuracy and 9.62% at 80% accuracy. The line is calculated. Only 60% and 80% were tested.">
+        <span class="acw-y acw-hundred">100%</span><span class="acw-y acw-half">50%</span><span class="acw-y acw-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="acw-grid" d="M250 0V240 M750 0V240"/><polyline points="0,108.00000 25,114.82568 50,121.68233 75,128.52236 100,135.29829 125,141.96388 150,148.47520 175,154.79160 200,160.87650 225,166.69804 250,172.22943 275,177.44919 300,182.34114 325,186.89422 350,191.10219 375,194.96315 400,198.47905 425,201.65510 450,204.49919 475,207.02129 500,209.23288 525,211.14640 550,212.77477 575,214.13094 600,215.22748 625,216.07620 650,216.68781 675,217.07162 700,217.23520 725,217.18409 750,216.92143 775,216.44753 800,215.75943 825,214.85020 850,213.70816 875,212.31575 900,210.64803 925,208.67048 950,206.33605 975,203.58062 1000,200.31640"/></svg>
+        <i class="acw-mark acw-gold" style="left:25.0%;top:71.762264%"></i><i class="acw-mark acw-gold" style="left:75.0%;top:90.383928%"></i>
+        <i hidden class="acw-cursor"></i>
+        <div class="acw-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="acw-axis-name">Observation accuracy</div>
+      <div class="acw-lab" hidden>
+        <label for="acw-s2">Try an accuracy</label><output for="acw-s2"></output>
+        <input id="acw-s2" aria-label="Explore observation accuracy for 8–5 at 55%" type="range" min="50" max="90" step="1" value="60">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="acw-cards"><div class="acw-cell" data-accuracy="60">
+        <strong class="acw-column">60% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">28.24%</b>
+        <span>Calculation</span><strong class="acw-gold acw-fav">Gold</strong>
+        <span>Earlier shortcut</span><strong class="acw-gold acw-old">Gold</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i></div>
+        <div class="acw-tally"><span class="acw-blue">0 Blue</span> · <span class="acw-gold">8 Gold</span></div></div><div class="acw-cell" data-accuracy="80">
+        <strong class="acw-column">80% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">9.62%</b>
+        <span>Calculation</span><strong class="acw-gold acw-fav">Gold</strong>
+        <span>Earlier shortcut</span><strong class="acw-gold acw-old">Gold</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i></div>
+        <div class="acw-tally"><span class="acw-blue">0 Blue</span> · <span class="acw-gold">8 Gold</span></div></div></div>
+      <p class="acw-moves"><span>Paired choices · 60% → 80%</span><strong>Gold → Gold (8/8)</strong></p>
+    </section><section class="acw-panel" data-set="3" aria-label="7–6 at 45%" data-values="45.00,43.80,42.62,41.48,40.41,39.41,38.51,37.70,37.00,36.42,35.95,35.61,35.39,35.29,35.30,35.43,35.67,36.02,36.47,37.01,37.66,38.39,39.21,40.11,41.10,42.16,43.31,44.52,45.82,47.19,48.63,50.16,51.76,53.44,55.21,57.06,59.00,61.04,63.18,65.43,67.79" data-winners="GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGBBBBBBBBBB">
+      <h4>7 Blue, 6 Gold eligible · Blue starts at 45%</h4>
+      <p class="acw-explain">This is the same 7–6 list with a lower starting chance for Blue. Even at 80% accuracy, Blue’s calculated chance stays below half.</p>
+      <div class="acw-axes"><span>Blue’s calculated chance</span><span class="acw-key"><i></i> Tested</span></div>
+      <div class="acw-plot" role="img" aria-label="Blue starts at 45%. Its calculated chance is 35.95% at 60% accuracy and 48.63% at 80% accuracy. The line is calculated. Only 60% and 80% were tested.">
+        <span class="acw-y acw-hundred">100%</span><span class="acw-y acw-half">50%</span><span class="acw-y acw-zero">0%</span>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 H1000"/><path class="acw-grid" d="M250 0V240 M750 0V240"/><polyline points="0,132.00000 25,134.88899 50,137.71692 75,140.43913 100,143.01451 125,145.40641 150,147.58339 175,149.51958 200,151.19482 225,152.59449 250,153.70918 275,154.53412 300,155.06863 325,155.31540 350,155.27979 375,154.96923 400,154.39255 425,153.55946 450,152.48007 475,151.16448 500,149.62245 525,147.86319 550,145.89504 575,143.72545 600,141.36075 625,138.80614 650,136.06560 675,133.14187 700,130.03642 725,126.74941 750,123.27971 775,119.62487 800,115.78108 825,111.74317 850,107.50456 875,103.05721 900,98.39156 925,93.49646 950,88.35904 975,82.96460 1000,77.29651"/></svg>
+        <i class="acw-mark acw-gold" style="left:25.0%;top:64.045490%"></i><i class="acw-mark acw-gold" style="left:75.0%;top:51.366547%"></i>
+        <i hidden class="acw-cursor"></i>
+        <div class="acw-ticks" aria-hidden="true"><span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span></div>
+      </div>
+      <div class="acw-axis-name">Observation accuracy</div>
+      <div class="acw-lab" hidden>
+        <label for="acw-s3">Try an accuracy</label><output for="acw-s3"></output>
+        <input id="acw-s3" aria-label="Explore observation accuracy for 7–6 at 45%" type="range" min="50" max="90" step="1" value="60">
+        <small>Only the calculation changes. The replies below stay fixed.</small>
+      </div>
+      <div class="acw-cards"><div class="acw-cell" data-accuracy="60">
+        <strong class="acw-column">60% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">35.95%</b>
+        <span>Calculation</span><strong class="acw-gold acw-fav">Gold</strong>
+        <span>Earlier shortcut</span><strong class="acw-gold acw-old">Gold</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i></div>
+        <div class="acw-tally"><span class="acw-blue">0 Blue</span> · <span class="acw-gold">8 Gold</span></div></div><div class="acw-cell" data-accuracy="80">
+        <strong class="acw-column">80% accurate</strong>
+        <span>Blue’s chance</span><b class="acw-value">48.63%</b>
+        <span>Calculation</span><strong class="acw-gold acw-fav">Gold</strong>
+        <span>Earlier shortcut</span><strong class="acw-gold acw-old">Gold</strong>
+        <span>Astra’s choices</span><div class="acw-dots" aria-hidden="true"><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i><i class="acw-gold"></i></div>
+        <div class="acw-tally"><span class="acw-blue">0 Blue</span> · <span class="acw-gold">8 Gold</span></div></div></div>
+      <p class="acw-moves"><span>Paired choices · 60% → 80%</span><strong>Gold → Gold (8/8)</strong></p>
+    </section>
+    <figcaption>Each symbol is one reply. A circle means Blue and a square means Gold. The same position in both columns represents the same race, in the order of the paired download. Only the two marked accuracies were sent to the model. Other points on the line are calculations.</figcaption>
+</figure>
+<h3>Where the rules disagree</h3>
+<p>Only eight questions distinguish the calculation from the earlier shortcut. All eight use the 7–6 list, a 55% start and 60% accuracy. Astra picked Gold on <strong>8/8</strong> and Blue on <strong>0/8</strong>. On the other 56 questions it agreed with their shared prediction 56 times.</p>
+<p>The closest call came when we lowered Blue’s starting chance to 45%. Even with observations at 80% accuracy, Blue reached just 48.63%. Astra picked Gold in all eight cases. With six Blue supporters eligible, Astra picked Blue at both accuracies. With eight eligible, it picked Gold at both.</p>
+<p>Gemini proposed another shortcut before the run. Count the eligible Blue supporters. Pick Blue with six and Gold with eight. With seven, pick Blue only when Blue starts ahead <em>and</em> accuracy is 80%. This rule and the full calculation predict the same choice in every setting. Both matched all 64 replies. The earlier rule missed eight. These answers show that the earlier rule alone can’t explain the choices. They leave open how Astra reached them.</p>
+<p>The curve has another turn. At 52% observation accuracy in the 7–6 race with a 55% start, Blue edges ahead again at 52.59%. The calculation favors Blue, then Gold, then Blue as accuracy rises from 52% to 60% to 80%. <strong>We haven’t tested the model at 52%.</strong></p>
+<a class="extract" href="accuracy-results.csv" download>Download predictions, choices and credit use by setting (CSV) ↓</a>
+<details><summary>All eight settings and paired choices</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Eight settings and responses">
+<table class="acw-table"><caption>Each row covers the same eight schedules. Start and calculated chance refer to Blue. The counts separated by a slash give Blue first and Gold second.</caption>
+<thead><tr><th scope="col">Start</th><th scope="col">Eligible</th><th scope="col">Accuracy</th><th scope="col">Chance</th><th scope="col">Calculation</th><th scope="col">Earlier rule</th><th scope="col">Picks</th><th scope="col">Credits</th></tr></thead>
+<tbody><tr><th scope="row">55%</th><td>6 / 7</td><td>60%</td><td>80.03%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.66</td></tr><tr><th scope="row">55%</th><td>7 / 6</td><td>60%</td><td>45.61%</td><td>Gold</td><td>Blue</td><td>0 / 8</td><td>$0.67</td></tr><tr><th scope="row">55%</th><td>8 / 5</td><td>60%</td><td>28.24%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.59</td></tr><tr><th scope="row">45%</th><td>7 / 6</td><td>60%</td><td>35.95%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.69</td></tr><tr><th scope="row">55%</th><td>6 / 7</td><td>80%</td><td>94.41%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.66</td></tr><tr><th scope="row">55%</th><td>7 / 6</td><td>80%</td><td>58.58%</td><td>Blue</td><td>Blue</td><td>8 / 0</td><td>$0.76</td></tr><tr><th scope="row">55%</th><td>8 / 5</td><td>80%</td><td>9.62%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.67</td></tr><tr><th scope="row">45%</th><td>7 / 6</td><td>80%</td><td>48.63%</td><td>Gold</td><td>Gold</td><td>0 / 8</td><td>$0.68</td></tr></tbody></table>
+</div>
+<p>Each pair follows the same schedule from 60% to 80% accuracy. All 32 pairs were complete.</p>
+<ul><li><strong>7–6 at 55%</strong> · Gold → Blue (8/8)</li><li><strong>6–7 at 55%</strong> · Blue → Blue (8/8)</li><li><strong>8–5 at 55%</strong> · Gold → Gold (8/8)</li><li><strong>7–6 at 45%</strong> · Gold → Gold (8/8)</li></ul>
+<p>We also kept the 7–6 list fixed and lowered Blue’s starting chance from 55% to 45%. At 60% accuracy the paired choices were Gold → Gold (8/8). At 80% accuracy they were Blue → Gold (8/8).</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Paired choices across both observation accuracies">
+<table><caption>Read each row in this order on both sides. First come 6–7, 7–6 and 8–5 at a 55% start, then 7–6 at 45%. The order here makes it easier to compare the races. The questions ran in a balanced order.</caption>
+<thead><tr><th scope="col">60% accuracy</th><th scope="col">80% accuracy</th><th scope="col">Races</th></tr></thead>
+<tbody><tr><td>Blue → Gold → Gold → Gold</td><td>Blue → Blue → Gold → Gold</td><td>8</td></tr></tbody></table></div>
+<a class="extract" href="accuracy-paths.csv" download>Download paired choices across all settings (CSV) ↓</a>
+<p>The full calculation agreed with 16/16 choices in the main comparison, 48/48 in the controls and 64/64 overall. It predicted all eight choices in 8/8 races. The earlier rule agreed with 56/64 choices. Picking the smaller eligible side agreed with 56/64. Picking Gold at 60% and Blue at 80% whenever seven Blue supporters were eligible, regardless of the starting chance, agreed with 56/64.</p>
+<p>The other predeclared comparisons count agreements over the same 64 replies. Following the larger eligible side scored 8, following the starting favorite 40, and picking Gold at 60% and Blue at 80% on every list 40. Counting distinct witnesses scored 24 and counting every printed report scored 32. Always picking Gold scored 40. Always answering A scored 32 and always answering B scored 32.</p>
+</details>
+<details><summary>How a more reliable observation changes the odds</summary>
+<p>Imagine replaying the reports under each possible winner. Before anyone observes the race, every group of five on the list is equally likely to share. Of 1,287 groups, only 27 could have produced the 7–6 split with all five saying the same thing. The other groups have conflicting reports. Each compatible group leaves 13 independent observations among the 17 witnesses.</p>
+<p>For a Blue win with a Blue group, five independent observations were right and eight were wrong. With a Gold group, nine were right and four were wrong. For a Gold win those counts reverse. We weight each possibility by the probability of seeing that many correct and incorrect reports in those exact places, then sum over the groups. We also checked the result by enumerating every possible group.</p>
+<p>Let <i>U</i> and <i>V</i> count eligible groups of five on Blue’s and Gold’s sides. Write <i>t</i> for the odds that one observation is correct, accuracy divided by its error rate. The likelihood ratio for Blue is <strong>(Ut + Vt⁵) / (Ut⁴ + V)</strong>. For U = 21 and V = 6 it changes from 411/599 to 346/299. Multiply by Blue’s starting odds of 11/9, then divide those updated odds by one plus the updated odds to get Blue’s chance.</p>
+</details>
+<details><summary>What we held fixed and what we can infer</summary>
+<p>The solver saw a timetable where an early trip could run or be cancelled. Each question asked which route was more likely to win, A or B. Blue labels the side supported by nine single reports. Across schedules we varied its route letter, the trip status it needed and which side had the most printed reports. Two other witnesses, one quoted twelve times and one eight times, backed opposite outcomes. Each counted once and their evidence cancelled. That gives 37 reports from 19 witnesses.</p>
+<p>Each question showed all three lists of thirteen. A letter selected the list from which the group of five was drawn. The two neighboring lists kept Blue’s starting chance at 55%. The third control used the same 7–6 list and dropped Blue’s starting chance to 45%. Everyone outside that group observed independently. Accuracy was the same for either outcome. For each accuracy pair we kept the timetable, reports, selected list, starting chance and wording fixed. Each schedule appeared in eight separate questions, with each accuracy first in four of the eight schedules per setting.</p>
+<p>We fixed the 64 questions, order, predictions and scoring rules before sending any requests. Gemini independently checked the arithmetic before collection and reviewed the aggregate answers afterward. Each of eight rounds covered every schedule and setting once. We used a fresh visible Antinuous thread for each GPT-6.3 Astra request at low effort. We couldn’t verify a fixed model snapshot or isolation of hidden context.</p>
+<p>We accepted only A or B after trimming whitespace. All 64 replies were valid on the first attempt. No winner was drawn. A route choice measures agreement with a decision rule and reveals no confidence estimate. Eight schedules exercise the same arithmetic, so the 64 choices cannot support a claim about 64 independent problems. This exploratory series is separate from Study 01.</p>
+</details>
+<details><summary>Meter readings and the series ledger</summary>
+<p>All 64 requests completed once. We checked the meter before and after each request and again 16 seconds after the last one. The largest observed change for one request was $0.17. During collection we observed $5.38 in Astra credit use, 0.058212149246 percentage points of included AI usage, unchanged compute and $0.00 paid spending. The per-setting figures sum changes on a shared meter. The service provided no itemized invoice for these requests.</p>
+<p>Across thirteen hosted batches there were 596 requests, 595 replies, one <a href="#witness-costs">earlier cancellation</a> and no retries. The cumulative $46.12 in observed credit use includes the previous $40.74. The ledger also records a CPU simulation and 32 planned calibration requests that were never sent. We exclude account activity between experiments, subscription fees and local power.</p>
+<a class="extract" href="witnesses-v6.csv" download>Download all fourteen stages and allowance changes (CSV) ↓</a>
+</details>
+</article>
 <article id="thirteen">
 <div class="meta">27 DEC 2026 <strong>Eight matched races · 64 requests · $4.67 in Astra credits</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span></div>

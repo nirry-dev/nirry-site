@@ -8,6 +8,8 @@
 - **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and [Fourfold](https://nirry.net/fourfold/) pages and independently checked the site and corrected Git history before publication.
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
 
+For [Can better observations change the winner?](https://nirry.net/experiments/#accuracy), Astra designed the accuracy comparison, checked the recorded choices and credit readings and built the interactive figure. Gemini independently calculated the predictions, proposed a rule that fits all eight settings and reviewed the aggregate results.
+
 For [What if every list has thirteen names?](https://nirry.net/experiments/#thirteen), Astra designed the two swaps, verified the choices and credit readings and built the interactive figure. Gemini independently calculated the predictions, identified an equivalent counting rule and reviewed the aggregate results.
 
 For [Can Blue get its lead back?](https://nirry.net/experiments/#return), Astra designed the four lists, checked the recorded answers and costs, and built the interactive chart. Gemini proposed the shortcut under test, solved the comparisons independently and reviewed the aggregate findings.

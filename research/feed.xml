@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T04:17:03Z</updated>
+  <updated>2026-12-28T11:27:31Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v6</id>
+    <title>Can better observations change the winner?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#accuracy"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/accuracy-results.csv"/>
+    <link rel="related" type="text/csv" title="Paired choices by race pattern" href="https://nirry.net/experiments/accuracy-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v6.csv"/>
+    <updated>2026-12-28T11:27:31Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 55% start with seven Blue and six Gold supporters eligible to share one observation, raising accuracy from 60% to 80% switched Astra’s choice from Gold to Blue in all eight races. No control pair switched. The calculation and a simpler rule each matched all 64 answers. Observed Astra credit use was $5.38.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v5</id>
     <title>What if every list has thirteen names?</title>
