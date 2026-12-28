@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T13:14:30Z</updated>
+  <updated>2026-12-28T13:57:25Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v10</id>
+    <title>What happens at 47%?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#forty-seven"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/forty-seven-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices at four starts" href="https://nirry.net/experiments/forty-seven-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v10.csv"/>
+    <updated>2026-12-28T13:57:25Z</updated>
+    <category term="exploratory"/>
+    <summary>At 80% observation accuracy, Astra chose Blue in all 16 races starting at 47% and none starting at 46%. Adding two points missed all 16 choices at 47%. Both the full calculation and a simpler approximation matched all 64 choices. The run used $5.39 in observed Astra credits with $0.00 paid spending observed.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v9</id>
     <title>How small a change can turn the race?</title>
