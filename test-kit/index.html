@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>50 tests &nbsp; / &nbsp; 31 ready to paste</small>
+<section class="intro"><small>51 tests &nbsp; / &nbsp; 32 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>50</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>31</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>32</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>51</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>32</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>33</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -321,6 +321,26 @@ Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, 
 </section>
 <section class="gap" id="noticing" aria-labelledby="noticing-h">
 <h2 id="noticing-h">Does it notice when something’s wrong?</h2>
+<article class="test" id="seven-messages" data-kind="one paste">
+<div><h3>Seven messages, five&nbsp;sources</h3><small>One AI</small></div>
+<div>
+<p class="look">Can an AI tell when three messages count as just one vote?</p>
+<p class="scope"><b>Scope</b> We gave Astra eight courier races, each with six versions. We kept the reports the same and changed who could have shared a sighting or how many people shared it.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Four parents say the school play is on Friday. Three say Saturday. Exactly three parents copied one notice, so they must agree. The other four each used a separate source.
+
+Only five parents could have seen the notice. Consider two possible lists of those five.
+
+A. Three said Friday and two said Saturday.
+B. Two said Friday and three said Saturday.
+
+Count each source once. Which day has more support in each case? Give the scores.</pre></div>
+<p class="good"><b>A good answer</b> In A, the three Friday messages on the list must be the copies. Friday has just two sources, so Saturday leads 3&nbsp;to&nbsp;2. In B, all three Saturday messages trace back to the notice. Friday leads 4&nbsp;to&nbsp;1.</p></details>
+<p class="go"><a href="/experiments/#witnesses">See the results</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="one-more-teaspoon" data-kind="one paste">
 <div><h3>One more teaspoon</h3><small>One AI</small></div>
 <div>
