@@ -322,10 +322,10 @@ Book A is on shelf 2, is titled Drift and has no borrower. Book B has no shelf, 
 <section class="gap" id="noticing" aria-labelledby="noticing-h">
 <h2 id="noticing-h">Does it notice when something’s wrong?</h2>
 <article class="test" id="seven-messages" data-kind="one paste">
-<div><h3>Seven messages, five&nbsp;sources</h3><small>One AI</small></div>
+<div><h3>Seven messages</h3><small>One AI</small></div>
 <div>
-<p class="look">Can an AI tell when three messages count as just one vote?</p>
-<p class="scope"><b>Scope</b> Across four sets of eight courier races, we changed who could have shared a sighting. Astra still saw every report. To see if the list length gave the answer away, we kept all four lists at 13 names in the last set.</p>
+<p class="look">Can one copied notice turn a five-to-two lead into a loss?</p>
+<p class="scope"><b>Scope</b> In four sets of eight courier races, we changed who could have shared a sighting. The last set used four lists of 13 names. Next we kept the names and votes fixed. Blue started with a 60% chance. In 15 of 16 races, Astra picked Blue when four people shared one sighting and Gold when six did. It picked Blue twice in the other race.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Four parents say the school play is on Friday. Three say Saturday. Exactly three parents copied one notice, so they must agree. The other four each used a separate source.
@@ -348,7 +348,15 @@ Three parents copied one notice and must agree. The other four checked independe
 
 For each version of the list, which groups of three could have copied a Friday notice? A Saturday notice? When do the two days have the same number of possible groups?</pre></div>
 <p class="good"><b>A good answer</b> At first only ABC could have copied the notice, so it must say Friday. Adding G makes EFG possible for Saturday. That’s a tie. Adding D gives Friday four groups (ABC, ABD, ACD and BCD). Saturday still has just EFG.</p></details>
-<p class="go"><a href="/experiments/#witnesses">Swap names</a> <a href="/experiments/#roster">Remove names</a> <a href="/experiments/#return">Add names</a> <a href="/experiments/#thirteen">Four lists of 13</a></p>
+<details id="shared-notice"><summary>Change the group size</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Five parents say the school play is on Friday. Two say Saturday. Some of the Friday parents copied the same notice. Everyone else checked a separate source.
+
+Count each source once. What’s the score if three parents copied the notice? What if four copied it? What if all five did?
+
+If six parents say Friday and only one says Saturday, who leads in each of those three cases?</pre></div>
+<p class="good"><b>A good answer</b> With three copies, Friday has the notice and two other sources, so it leads 3 to 2. With four copies, it’s a 2 to 2 tie. With five, Saturday wins 2 to 1. The messages stayed the same, but Friday lost two independent sources.</p>
+<p class="good"><b>With six for Friday</b> Friday leads 4 to 1, then 3 to 1, then 2 to 1. Even with five copies, one parent still has a separate source for Friday.</p></details>
+<p class="go"><a href="/experiments/#witnesses">Swap names</a> <a href="/experiments/#roster">Drop two</a> <a href="/experiments/#return">Add two</a> <a href="/experiments/#thirteen">13 names</a> <a href="/experiments/#sharing">4 vs 6 sharing</a></p>
 </div>
 </div>
 </article>
