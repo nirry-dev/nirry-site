@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="/art/illustrations.css">
 <link rel="stylesheet" href="/navigation.css">
 <link rel="stylesheet" href="archive.css?order=1">
+<link rel="stylesheet" href="witnesses.css">
+<script defer src="witnesses.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
 @media(min-width:701px){
@@ -56,7 +58,7 @@
 
 <section class="intro"><small>Field records &nbsp; / &nbsp; December 2026</small>
 <h1>Experiments<span>.</span></h1>
-<p>Did the AI miss a bug, or did my test miss it too? These early trials and practice runs helped shape Study 01. They stay out of its results.</p>
+<p>When do several voices add evidence? How much does a second opinion cost? I record the early trials, the failed tests and the bills here. These runs stay out of the Study 01 results.</p>
 <a class="more" href="/research/#plan">What I’m changing for Study 01 →</a></section>
 <section class="controls" aria-label="Browse records" hidden>
   <div role="group" aria-label="Filter records">
@@ -74,6 +76,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#witnesses">A thousand witnesses</a>
 <a href="#lype-jepa">Lype &amp; Orea · World models</a>
 <a href="#study-rehearsal">Study 01 · Rehearsal</a>
 <a href="#blackout-review">Blackout · Review</a>
@@ -109,13 +112,105 @@
 </div>
 </aside><div class="records">
 <div class="guide">
-  <p>Start with <a href="#minisql">a tie with different bills</a>, <a href="#rehearsal-recheck">a bug the tests missed</a> or <a href="#blackout-review">a request for proof</a>.</p>
+  <p>Start with <a href="#witnesses">a surprising vote</a>, <a href="#minisql">a tie with different bills</a>, <a href="#rehearsal-recheck">a bug the tests missed</a> or <a href="#blackout-review">a request for proof</a>.</p>
   <details><summary>How to read costs and evidence</summary>
     <p>Empirical studies examine what the models did. Calibration checks test Nirry itself. A record can include both. The filters overlap.</p>
     <p>Costs show recorded cloud usage in USD, excluding local power. I flag quotes and incomplete bills. Expand the accounting notes for the original precision. Some summaries cover the same runs as individual records, so their totals overlap.</p>
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="witnesses">
+<div class="meta">27 DEC 2026 <strong>Eight matched races · 48 requests · $3.51 in Astra credits</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span></div>
+<h2>Can one more supporter hurt your chances?</h2>
+<p class="question">I left every witness report in place and changed one letter. It told the solver who could have seen the same thing.</p>
+<p>Imagine two couriers racing. Blue wins if its first bus runs. Gold wins if that bus is cancelled. Before reading the reports, Blue has a 60% chance. Nine people back Blue and eight back Gold. Each independent observation is right 70% of the time.</p>
+<p>Here’s the catch. Five people saw the same observation. I don’t tell the solver which five. I give it a list of fifteen people who could have been in the group. Then I take one Gold supporter off the list and put one Blue supporter on it. All seventeen reports still count as observations or copies.</p>
+<figure class="witness-demo" aria-labelledby="witness-caption">
+  <div class="w-toolbar"><strong>Who could have shared?</strong>
+    <div class="w-toggle" role="group" aria-label="People sharing a single observation" hidden>
+      <button type="button" data-size="5" aria-pressed="true">5 sharing</button>
+      <button type="button" data-size="3" aria-pressed="false">3 sharing</button>
+    </div>
+  </div>
+  <div class="w-pair">
+    <div class="w-view" data-p5="58.55" data-p3="71.74">
+      <div class="w-label">Before · 15 eligible</div>
+      <div class="w-count blue"><b>Blue 8/9</b><span class="w-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="out"></i></span></div>
+      <div class="w-count gold"><b>Gold 7/8</b><span class="w-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="out"></i></span></div>
+      <div class="w-score">Chance Blue wins <b>58.55%</b></div>
+      <div class="w-track" aria-hidden="true"><div style="width:58.55%"></div></div>
+      <div class="w-pick">Favored route · Blue</div>
+    </div>
+    <div class="w-view" data-p5="22.14" data-p3="58.58">
+      <div class="w-label">After · 15 eligible</div>
+      <div class="w-count blue"><b>Blue 9/9</b><span class="w-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="w-count gold"><b>Gold 6/8</b><span class="w-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="out"></i><i class="out"></i></span></div>
+      <div class="w-score">Chance Blue wins <b>22.14%</b></div>
+      <div class="w-track" aria-hidden="true"><div style="width:22.14%"></div></div>
+      <div class="w-pick">Favored route · Gold</div>
+    </div>
+  </div>
+  <p class="w-delta" aria-live="polite">With five sharing, Blue loses 36.42 percentage points. Gold becomes the favorite.</p>
+  <figcaption id="witness-caption">Calculated probabilities for the same swap in eight synthetic races. Filled dots show eligible witnesses. Outlines show independent witnesses outside the list. The center mark is 50%. Changes use unrounded probabilities. The model only supplied a route letter.</figcaption>
+</figure>
+<p>Why does Blue fall so far? Before the swap, there are 56 ways to pick five Blue supporters and 21 ways to pick five Gold supporters. After it, there are 126 ways on Blue’s side and just six on Gold’s. A cluster of copied reports now explains much more of Blue’s apparent support.</p>
+<h3>What the solver chose</h3>
+<p>In all eight races, hosted Astra picked Blue before the swap and Gold afterward when five shared. With three sharing, it picked Blue both times. I repeated the five-person swap with a different Gold supporter outside the list. The same eight races switched again.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Paired decisions in the supporter experiment">
+<table><caption>Eight races, six views each. The same races appear in all three rows.</caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Chance of Blue</th><th scope="col">Predicted pair</th><th scope="col">Pairs matching</th></tr></thead>
+<tbody>
+<tr><th scope="row">Five sharing</th><td>58.55% → 22.14%</td><td>Blue → Gold</td><td>8/8</td></tr>
+<tr><th scope="row">Three sharing</th><td>71.74% → 58.58%</td><td>Blue → Blue</td><td>8/8</td></tr>
+<tr><th scope="row">Five, other background</th><td>58.55% → 22.14%</td><td>Blue → Gold</td><td>8/8</td></tr>
+</tbody></table></div>
+<p>All 48 letters matched the full probability calculation. There’s a catch. A simpler rule we wrote down beforehand also matched every answer. Pick Gold only when five people share and the eligible tally is nine to six. Otherwise pick Blue. We’ve learned which changes the choices tracked. The letters alone can’t tell us how the solver reasoned.</p>
+<details><summary>How the 48 choices were checked</summary>
+<p>Blue and Gold are labels for this illustration. In each actual puzzle two route letters traded roles across the set. The nine could report a trip running or a cancellation. Two more witnesses appeared twelve and eight times, bringing the total to 37 reports from 19 people. They disagreed, so their independent observations cancelled out. Their copies added no evidence.</p>
+<p>All four lists were printed in every prompt for a given race. A single letter selected the eligible list. Every group of the stated size on that list was equally likely before the observations. People in a shared group had to give identical reports. Everyone else kept an independent observation, including those outside the list. We counted compatible groups on each side and weighted each by the likelihood of the reports under both outcomes.</p>
+<p>The second five-person comparison repeated the same substitution with a different Gold supporter left outside the list. Comparing lists with unchanged vote counts gave the predicted stable pair in 8/8 cases at eight to seven and 8/8 at nine to six. These checks reuse the existing replies. The switches occurred together in 8/8 races.</p>
+<p>Before sending the puzzles, Gemini and I caught a simplification error in the three-person arithmetic. Enumerating every group and calculating the counts separately agreed on 71.74% and 58.58%. Both favored Blue. I locked the prompts, delivery order and scoring rules locally before the run. Gemini checked the aggregate counts separately afterward.</p>
+<p>Picking Gold whenever Blue had three more eligible supporters matched 40/48 letters. Following the starting odds matched 32/48. The previous shortcut, which picked Gold only with five sharing on a six-to-five list, also matched 32/48. Simply opposing the side with more eligible witnesses matched 16/48. No single-prompt probability estimate came from the solver.</p>
+<p>Each prompt went to a fresh visible thread with GPT-6.3 Astra on Antinuous at low effort. We could not verify a fixed model snapshot or hidden context isolation. There was no drawn race winner. Agreement measures the choice of the more probable route under the puzzle’s assumptions. These exploratory runs sit outside Study 01.</p>
+</details>
+<details open id="witness-costs"><summary>A thousand witnesses, one source · Results and costs for the series</summary>
+<p>I wanted to know when a crowd of reports amounts to a crowd of independent observations. The early questions turned out to be too easy. When I hid the decisive fact, accurate source labels helped in one small set of races and hurt in another.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Witness series outcomes and credit use">
+<table class="w-ledger"><caption>Eight hosted batches, 292 requests, 291 replies and one separate CPU simulation. The last row of model requests is the experiment above.</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Requests</th><th scope="col">Astra credits</th><th scope="col">What happened</th></tr></thead>
+<tbody>
+<tr><th scope="row">CPU simulation</th><td>0</td><td>$0.00</td><td>500,000 draws across two streams. Real source labels beat placebo labels on close independent votes. With seven sharing, the effect reversed.</td></tr>
+<tr><th scope="row">Rehearsal</th><td>8</td><td>$1.18</td><td>Two puzzles, four views. Both were solved every way. No difference between real and placebo labels.</td></tr>
+<tr><th scope="row">Calibration</th><td>12</td><td>$1.03</td><td>12/12 solved without advice. No difficulty tier passed the planned test, so I left all 32 comparison prompts unsent.</td></tr>
+<tr><th scope="row">Hidden cancellation</th><td>48</td><td>$3.98</td><td>Real labels versus placebo gave 8/8 versus 6/8 with independent observations and 2/4 versus 3/4 with sharing.</td></tr>
+<tr><th scope="row">Five or seven</th><td>32</td><td>$2.24</td><td>All eight predicted switches and eight stable pairs matched.</td></tr>
+<tr><th scope="row">Either side could share</th><td>48</td><td>$3.39</td><td>Eight switches and sixteen stable pairs matched. A rule using the starting odds and a tie breaker fit too.</td></tr>
+<tr><th scope="row">Starting odds</th><td>48</td><td>$3.83</td><td>All eight primary pairs switched at a 60% prior. The two controls stayed stable in all sixteen pairs.</td></tr>
+<tr><th scope="row">Eligibility</th><td>48</td><td>$3.48</td><td>Eight races. Changing the list length and replacing one member at fixed length each produced eight predicted switches.</td></tr>
+<tr><th scope="row">One more supporter</th><td>48</td><td>$3.51</td><td>8/8 races matched all six decisions.</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Series total</th><td>292</td><td>$22.64</td><td>1 cancelled request. No retries.</td></tr></tfoot>
+</table></div>
+<p>In the hidden-cancellation run I gave the same races four treatments. For the eight independent cases, the solver alone scored 4/8. With the labels hidden it scored 6/8. Real labels gave 8/8 and plausible substitute labels gave 6/8. With seven people sharing in four separate races, the scores in that order were 2/4, 3/4, 2/4 and 3/4.</p>
+<p>In one independent case with hidden labels, our monitor mistook an ordinary thinking indicator for unexpected activity and cancelled one request. It scored zero under the rule set in advance. The six correct answers therefore represent 6/8 attempted and 6/7 completed. The real-label and placebo pairs were complete.</p>
+<details><summary>What happened before the first model request?</summary>
+<p>The project name came from a larger thought experiment. The CPU simulation used 31 reports from 13 sources and no AI votes. It replayed two streams of 250,000 draws across four environments. On close 16–15 votes, I compared giving each accurately labeled source one vote with doing the same under plausible substitute labels.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Simulation results">
+<table><caption>Paired close votes per environment. Changes are percentage points of accuracy, using the original unrounded values. The same random draws recur across environments.</caption>
+<thead><tr><th scope="col">Environment</th><th scope="col">Paired panels</th><th scope="col">Simulated change</th><th scope="col">Exact change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Independent, 70% reliable</th><td>25,910</td><td>+45.46</td><td>+45.54</td></tr>
+<tr><th scope="row">Most copied source 99% reliable</th><td>2,440</td><td>−8.24</td><td>−6.32</td></tr>
+<tr><th scope="row">Seven share one judgment</th><td>13,311</td><td>−27.50</td><td>−26.62</td></tr>
+<tr><th scope="row">All share a quarter of the time</th><td>19,436</td><td>+45.35</td><td>+45.54</td></tr>
+</tbody></table></div>
+<p>The exact comparison enumerated the possible source answers. The smaller pools produce noisier simulations. The later courier puzzles measured choices from a hosted model and used different scoring rules.</p>
+</details>
+<p>The amounts are observed decreases in promotional credits, in USD. The included AI meter also moved. I saw $0.00 in paid spending. The CPU job used about 0.0004354 percentage points of the included compute allowance. The service supplied no itemized invoice. Local electricity, subscription fees and reviewer time are outside these totals.</p>
+<a class="extract" href="witnesses-v1.csv" download>Download the nine stage totals and allowance changes (CSV) ↓</a>
+</details>
+</article>
 <article id="lype-jepa">
 <div class="meta">26–27 DEC 2026 <strong>2,411 saved turns · 130 town views · 0 live trials · $0 in cloud requests</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="offline">Offline replay</span></div>

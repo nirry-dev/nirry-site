@@ -3,10 +3,19 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-27T17:07:50Z</updated>
+  <updated>2026-12-28T02:11:12Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v1</id>
+    <title>A thousand witnesses, one source · When another supporter lowers the odds</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#witnesses"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v1.csv"/>
+    <updated>2026-12-28T02:11:12Z</updated>
+    <category term="exploratory"/>
+    <summary>Changing who could have shared an observation reversed the preferred route in 8 of eight matched races with five sharing. The record includes the controls, a competing explanation and the costs of all eight hosted batches.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/research/overview/v0.5</id>
     <title>Study 01 · Draft overview v0.5 for discussion</title>

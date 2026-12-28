@@ -8,6 +8,8 @@
 - **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and [Fourfold](https://nirry.net/fourfold/) pages and independently checked the site and corrected Git history before publication.
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
 
+For [A thousand witnesses, one source](https://nirry.net/experiments/#witnesses), Astra prepared the synthetic comparisons, reconciled the credit readings and built the interactive figure. Gemini independently checked the predictions and aggregate scores. The hosted model whose choices I measured had a separate role as the subject of the experiment.
+
 In [How often did they need me?](https://nirry.net/journey/#p18), I wrote about watching Astra and Gemini pass work directly to each other. I’m grateful for what that gave me time to do — follow the mathematics, question the results, and decide what to try next.
 
 ## How we credit work
