@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-29T14:37:46Z</updated>
+  <updated>2026-12-29T15:37:22Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v19</id>
+    <title>Do two reliable witnesses cancel?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#both-neither"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/both-neither-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices across all four conditions" href="https://nirry.net/experiments/both-neither-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v19.csv"/>
+    <updated>2026-12-29T15:37:22Z</updated>
+    <category term="exploratory"/>
+    <summary>At a 75% Blue start, making both 90% witnesses eligible instead of neither flipped Astra’s choice from Blue to Gold in all 16 matched races. The full calculation and a rule that ignored Gold’s eligibility both matched all 64 choices. We observed $5.22 in Astra credits.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v18</id>
     <title>Can the starting odds tip the race?</title>
