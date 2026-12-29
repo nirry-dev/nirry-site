@@ -2,7 +2,7 @@
 // the beliefs it wrote itself; then three shelves of memory; then the dust of what it forgot; and on the rim, the
 // people who wrote to it. Letters fall inward, nights rewrite it, and threads show which letter changed what.
 // Nothing here is invented: every node and thread comes from its records (/api/atlas).
-import { moodRGB } from './presence.js?v=20261229010825';
+import { moodRGB } from './presence.js?v=20261229035231';
 
 const TAU = Math.PI * 2;
 const RAD = Math.PI / 180;
@@ -71,6 +71,7 @@ function narrate(d, tl) {
     const w = c.work;
     if (w?.kind === 'drawing') push(a + 0.45, 'work', `It drew “${w.title}”.`, null);
     else if (w?.kind === 'writing') push(a + 0.45, 'work', `It wrote “${w.title}”.`, null);
+    else if (w?.kind === 'forage') push(a + 0.45, 'work', `It foraged for “${short(w.title || w.query || '', 80)}”.`, null);
     else if (w?.kind === 'question') push(a + 0.45, 'work', `It asked: “${short(w.text || '', 90)}”`, null);
     else if (w?.kind === 'errand') push(a + 0.45, 'work', `It sent people on an errand: “${short(w.text || '', 90)}”`, null);
     else if (w?.kind === 'building') push(a + 0.45, 'build', `It built “${w.title}” in its place.`, (d.things || []).find((t) => t.built === c.n)?.id ?? null);
