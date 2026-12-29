@@ -1,9 +1,9 @@
 // The viewer: what it is doing right now, its whole journey, who it has become, and the letter box.
-import { createAtlas } from './atlas.js?v=20261228222111';
-import { verifyChain } from './lib/seal.js?v=20261228222111';
-import { cleanSvg } from './lib/svgclean.js?v=20261228222111';
-import { createPresence, moodColor } from './presence.js?v=20261228222111';
-import { createWalk } from './world.js?v=20261228222111';
+import { createAtlas } from './atlas.js?v=20261229034631';
+import { verifyChain } from './lib/seal.js?v=20261229034631';
+import { cleanSvg } from './lib/svgclean.js?v=20261229034631';
+import { createPresence, moodColor } from './presence.js?v=20261229034631';
+import { createWalk } from './world.js?v=20261229034631';
 
 // ---------- tiny DOM helpers ----------
 
@@ -77,7 +77,7 @@ function lifeSpan(iso) {
 
 const FEELINGS = ['lonely', 'curious', 'calm', 'warm', 'restless'];
 const FEELING_LABEL = { lonely: 'Lonely', curious: 'Curious', calm: 'Calm', warm: 'Warm to people', restless: 'Restless' };
-const AWAKE = new Set(['waking', 'reading', 'looking', 'thinking', 'deciding', 'drawing', 'writing', 'asking', 'sending', 'building', 'tending', 'resting', 'replying', 'reflecting']);
+const AWAKE = new Set(['waking', 'reading', 'looking', 'thinking', 'deciding', 'foraging', 'drawing', 'writing', 'asking', 'sending', 'building', 'tending', 'resting', 'replying', 'reflecting']);
 const NIGHT = new Set(['sorting', 'dreaming', 'seeing', 'rewriting', 'naming', 'embodying']);
 const PHASE_TITLE = {
   quiet: 'Resting between cycles',
@@ -85,6 +85,7 @@ const PHASE_TITLE = {
   waking: 'Waking up',
   reading: 'Reading a letter',
   looking: 'Looking at a photo someone brought',
+  foraging: 'Foraging for field notes',
   sending: 'Sending people on an errand',
   thinking: 'Thinking',
   deciding: 'Deciding what to do',
@@ -110,9 +111,9 @@ const PHASE_TITLE = {
   recorded: 'A recorded life',
 };
 const SHELF_TITLE = { people: 'People', world: 'The world outside', moments: 'Things that happened' };
-const SHELF_NOTE = { people: 'the people who wrote to it', world: 'only what it was told', moments: 'what it did and what happened to it' };
+const SHELF_NOTE = { people: 'the people who wrote to it', world: 'from its foraging and letters', moments: 'what it did and what happened to it' };
 const INFLUENCE = { belief: 'a belief', unbelief: 'a belief it let go', portrait: 'its picture of people', name: 'its name', memory: 'a memory', thing: 'something it built', wish: 'a wish' };
-const VERB = { draw: 'drew', write: 'wrote', ask: 'asked', errand: 'sent people on an errand', build: 'built', tend: 'tended', rest: 'rested' };
+const VERB = { draw: 'drew', write: 'wrote', forage: 'foraged', ask: 'asked', errand: 'sent people on an errand', build: 'built', tend: 'tended', rest: 'rested' };
 const WISH_STATUS = { open: 'waiting', granted: 'granted', declined: 'declined' };
 
 // ---------- identity (a random key in this browser, so it can recognise you if you write again) ----------
@@ -350,7 +351,10 @@ function liveSource() {
       if (event === 'offline') {
         // It went away. If it doesn't come back soon, show the copy it last published instead.
         target.dispatchEvent(new Event('error'));
-        away ||= setTimeout(() => location.reload(), 15000);
+        away ||= setTimeout(() => {
+          away = 0;
+          if (!writingLetter()) location.reload();
+        }, 15000);
         return;
       }
       if (event === 'hello') {
@@ -656,6 +660,7 @@ function sensesLine(senses) {
 function whatText(c) {
   if (c.action === 'draw') return c.work?.failed ? `tried to draw “${c.title}”` : `drew “${c.title}”`;
   if (c.action === 'write') return `wrote “${c.title}”`;
+  if (c.action === 'forage') return c.work?.failed ? `tried to forage for “${c.query || c.title}”` : `foraged for “${c.title || c.query}”`;
   if (c.action === 'ask') return `asked “${c.question}”`;
   if (c.action === 'errand') return c.errand ? `sent people on an errand: “${c.errand}”` : 'thought of an errand';
   if (c.action === 'build') return c.work?.failed ? `tried to build “${c.title}”` : `built “${c.title}”`;
@@ -764,6 +769,21 @@ function workView(c) {
   const w = c.work;
   const why = c.action?.why ? h('p', { class: 'meta' }, `Why: ${c.action.why}`) : null;
   if (!w) return [h('p', { class: 'voice' }, 'It rested and let the cycle pass.'), why];
+  if (w.kind === 'forage') {
+    if (w.failed) return [h('p', { class: 'voice' }, `It tried to forage for “${w.query || w.title}”, but ${w.why || 'nothing came back'}.`), why];
+    const safeUrl = typeof w.url === 'string' && w.url.startsWith('https://') ? w.url : null;
+    return h(
+      'div',
+      {},
+      h('div', { class: 'label' }, `Field notes · searched “${w.query}”`),
+      h('div', { class: 'work-title' }, w.title),
+      w.description ? h('p', { class: 'meta', style: 'margin:2px 0 8px' }, w.description) : null,
+      h('p', { class: 'work-text' }, w.extract),
+      w.note ? h('p', { class: 'work-note' }, w.note) : null,
+      why,
+      safeUrl ? h('a', { class: 'btn', href: safeUrl, target: '_blank', rel: 'noopener noreferrer nofollow' }, 'Reference entry ↗') : null,
+    );
+  }
   if (w.kind === 'question') return [h('p', { class: 'question-big' }, `“${w.text}”`), why];
   if (w.kind === 'errand') {
     const state = w.duplicate ? 'It already had an errand like this out, so it let this one go.' : w.held ? 'Its keeper reads an errand like this before anyone sees it.' : null;
@@ -842,7 +862,7 @@ async function openCycle(n) {
     section('The machine', h('div', { class: 'senses', style: 'border:0;padding:0' }, sensesLine(c.senses))),
     c.letters.length ? section('It read', h('div', { class: 'feed' }, c.letters.map(letterView))) : null,
     section('It thought', h('p', { class: 'monologue' }, ...withAlmost(c.monologue, c.measured?.almost)), h('p', { class: 'measured' }, measuredLine(c))),
-    section({ drawing: 'It drew', writing: 'It wrote', question: 'It asked', errand: 'It sent people on an errand', building: 'It built', tending: 'It tended its place' }[c.work?.kind] || 'It rested', workView(c)),
+    section({ drawing: 'It drew', writing: 'It wrote', forage: 'It foraged', question: 'It asked', errand: 'It sent people on an errand', building: 'It built', tending: 'It tended its place' }[c.work?.kind] || 'It rested', workView(c)),
     section('Its diary', h('p', { class: 'voice', style: 'font-size:18px;margin:0' }, c.diary)),
     c.remembered.length
       ? section(
@@ -936,7 +956,6 @@ function reachCard() {
   if (s.lineage?.died || (SNAPSHOT && !RELAY)) return null;
   const name = s.name || 'It';
   const away = Boolean(SNAPSHOT); // a live page whose mind can't be reached just now: it plays its last recording
-  const q = s.questions?.[0];
   const errands = s.errands?.open?.length || 0;
   return h(
     'section',
@@ -945,13 +964,13 @@ function reachCard() {
     h(
       'p',
       { class: 'reach-lead' },
-      `${name} is a small mind living on one graphics card in someone's home. It cannot see or hear anything: it knows the world only through what people write to it, and a letter can change what it remembers, what it builds and who it becomes.`,
+      `${name} is a small autonomous mind living on one graphics card in someone's home. It forages public archives on its own to study the world and build in its 3D place, and people who visit can also leave it letters that shape what it remembers and who it becomes.`,
     ),
     h(
       'div',
       { class: 'reach-actions' },
       h('a', { class: 'btn btn-primary', href: '#/letters' }, `Write ${s.name || 'it'} a letter`),
-      q ? h('a', { class: 'btn', href: `#/letters?q=${q.id}`, title: q.text }, 'Answer its question') : null,
+      h('a', { class: 'btn', id: 'answer-question', hidden: true }),
       errands ? h('a', { class: 'btn', href: '#/errands' }, errands === 1 ? 'Bring it the photo it asked for' : 'Bring it a photo it asked for') : null,
       h('a', { class: 'btn', href: '#/place' }, 'Walk around its world'),
     ),
@@ -959,8 +978,8 @@ function reachCard() {
       'p',
       { class: 'meta reach-note' },
       away
-        ? `${name} can't be reached right now: the machine it lives on may be off, or busy. You can still write; your letter waits for it and reaches it as soon as it is back.`
-        : `It opens up to two letters a cycle, oldest first, in its own time.${s.nextWakeAt ? ` It wakes ${untilText(s.nextWakeAt)}.` : ''} Whatever it writes back appears beside your letter.`,
+        ? `${name} is offline. You can still leave a text letter in the queue.`
+        : `${name} reads letters in its own time.${s.nextWakeAt ? ` It wakes ${untilText(s.nextWakeAt)}.` : ''} Any reply appears beside your letter.`,
     ),
   );
 }
@@ -1193,6 +1212,11 @@ function renderMaking() {
     fill(card, cardHead('Writing', `cycle ${s.cycle + 1}`), h('div', { class: 'work-title' }, live.title), h('p', { class: 'work-text' }, live.write));
     return;
   }
+  if (awake && s.phase === 'foraging') {
+    card.hidden = false;
+    fill(card, cardHead('Foraging now', `cycle ${s.cycle + 1}`), h('p', { class: 'voice' }, `Looking up “${s.detail}” in public reference archives…`));
+    return;
+  }
   if (awake && s.phase === 'asking') {
     card.hidden = false;
     fill(card, cardHead('Asking you', `cycle ${s.cycle + 1}`), h('p', { class: 'question-big' }, `“${s.detail}”`));
@@ -1208,7 +1232,7 @@ function renderMaking() {
     return;
   }
   card.hidden = false;
-  const label = { drawing: 'Its latest drawing', writing: 'Its latest writing', question: 'It asked', errand: 'It sent people on an errand', building: 'It built', tending: 'It tended its place' }[latest.work?.kind] || 'Last cycle';
+  const label = { drawing: 'Its latest drawing', writing: 'Its latest writing', forage: 'Its latest field notes', question: 'It asked', errand: 'It sent people on an errand', building: 'It built', tending: 'It tended its place' }[latest.work?.kind] || 'Last cycle';
   fill(card, cardHead(label, `cycle ${latest.n}`), workView(latest));
 }
 
@@ -1238,27 +1262,64 @@ function renderExchange() {
 function renderBelow() {
   const s = app.state;
   const below = $('#below');
-  const questions = s.questions.length
+  const asks = openQuestions();
+  const link = $('#answer-question');
+  if (link) {
+    link.hidden = !asks.length;
+    if (asks.length) {
+      link.href = questionLink(asks[0]);
+      link.textContent = asks.length > 1 ? 'Answer an open question' : `Answer the question from ${questionDate(asks[0])}`;
+    }
+  }
+  const questions = asks.length
     ? h(
         'ul',
         { class: 'list-plain' },
-        s.questions.map((q) =>
+        asks.map((q) =>
           h(
             'li',
             {},
-            h('div', { class: 'voice', style: 'font-size:18px;color:var(--human)', title: q.text }, `“${questionParts(q.text).lead}”${questionParts(q.text).rest ? ' …' : ''}`),
-            h('div', { class: 'meta' }, `asked in cycle ${q.cycle} · ${q.answers} answer${q.answers === 1 ? '' : 's'} · `, h('a', { href: `#/letters?q=${q.id}` }, 'answer it')),
+            questionParts(q.text).map((line) => h('p', { class: 'voice open-question' }, `“${line}”`)),
+            h('div', { class: 'meta' }, questionMeta(q), ` · cycle ${q.cycle}`,
+              !SNAPSHOT || RELAY ? [' · ', h('a', { href: questionLink(q) }, 'Answer')] : null),
           ),
         ),
       )
-    : h('p', { class: 'muted', style: 'margin:0' }, 'It has not asked anyone anything yet.');
+    : h('p', { class: 'muted', style: 'margin:0' }, 'There are no open questions right now.');
   const unread = s.letters.unread;
   const place = s.world;
   const open = (s.wishes || []).filter((w) => w.status === 'open');
   // the wish shown: one a visitor can grant first, then the newest still waiting, then the newest
   const lastWish = open.find((w) => w.errand?.status === 'open') || open[0] || s.wishes?.[0];
   const grantable = open.filter((w) => w.errand?.status === 'open').length;
+  const forage = s.forage;
   fill(below,
+    forage?.recent?.length || forage?.workbench?.length
+      ? h(
+          'div',
+          { class: 'card' },
+          cardHead('Its field notes', forage.workbench?.length ? `${forage.workbench.length} on workbench` : `${forage.total} foraged`),
+          h(
+            'ul',
+            { class: 'list-plain' },
+            (forage.recent || []).slice(0, 3).map((f) =>
+              h(
+                'li',
+                {},
+                h('div', { class: 'voice', style: 'font-size:17px' }, f.title),
+                h(
+                  'div',
+                  { class: 'meta' },
+                  `foraged in cycle ${f.cycle} (“${f.query}”)`,
+                  f.applied?.name
+                    ? [' · built into ', f.applied.thing ? h('a', { href: `#/place?thing=${f.applied.thing}` }, f.applied.name) : f.applied.name]
+                    : ' · on workbench',
+                ),
+              ),
+            ),
+          ),
+        )
+      : null,
     h('div', { class: 'card' }, cardHead('Its questions for you'), questions),
     place
       ? h(
@@ -1309,8 +1370,8 @@ function renderBelow() {
       'div',
       { class: 'card' },
       cardHead('Letters', `${s.letters.total} received`),
-      h('p', { style: 'margin:0 0 10px' }, unread ? `${unread} letter${unread === 1 ? ' is' : 's are'} waiting. It opens up to two per cycle, oldest first, in its own time.` : 'Nothing is waiting to be read.'),
-      h('a', { class: 'btn', href: '#/letters', style: 'display:inline-block;text-decoration:none' }, 'Write to it'),
+      h('p', { style: 'margin:0 0 10px' }, unread ? `${unread} letter${unread === 1 ? ' is' : 's are'} waiting.` : 'Nothing is waiting to be read.'),
+      h('a', { class: 'btn', href: '#/letters', style: 'display:inline-block;text-decoration:none' }, SNAPSHOT && !RELAY ? 'Read letters' : 'Write to it'),
     ),
     h(
       'div',
@@ -1357,6 +1418,7 @@ function buildBeats(life) {
     const w = c.work;
     if (w?.kind === 'drawing' && !w.failed) beats.push({ ...at, kind: 'draw', ms: 5600 });
     else if (w?.kind === 'writing') beats.push({ ...at, kind: 'write', text: w.text, ms: typeMs(w.text, 26) });
+    else if (w?.kind === 'forage' && !w.failed) beats.push({ ...at, kind: 'forage', text: w.extract, ms: typeMs(w.extract, 18) });
     else if (w?.kind === 'question') beats.push({ ...at, kind: 'ask', text: w.text, ms: typeMs(w.text, 34) + 1600 });
     else if (w?.kind === 'errand') beats.push({ ...at, kind: 'errand', text: w.text, ms: typeMs(w.text, 34) + 1600 });
     else if (w?.kind === 'building' && !w.failed) beats.push({ ...at, kind: 'build', text: w.plaque, ms: 4200 + typeMs(w.plaque, 18) });
@@ -1508,9 +1570,9 @@ function replayControls(ended = false) {
   for (const b of $$('.speed')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === r.speed));
 }
 
-const BEAT_LOOK = { wake: 'waking', read: 'reading', think: 'thinking', draw: 'drawing', write: 'writing', ask: 'asking', errand: 'sending', build: 'building', tend: 'tending', rest: 'resting', reply: 'replying', diary: 'reflecting', dream: 'dreaming', become: 'rewriting' };
-const BEAT_TITLE = { wake: 'Waking up', read: 'Reading', think: 'Thinking', draw: 'Drawing', write: 'Writing', ask: 'Asking', errand: 'Sending people on an errand', build: 'Building in its place', tend: 'Tending its place', rest: 'Letting the cycle pass', reply: 'Writing back', diary: 'Writing its diary', dream: 'Asleep, dreaming', become: 'Asleep, rewriting itself' };
-const MAKES = ['draw', 'write', 'ask', 'build', 'tend', 'rest']; // beats that put what it made on screen
+const BEAT_LOOK = { wake: 'waking', read: 'reading', think: 'thinking', draw: 'drawing', write: 'writing', forage: 'foraging', ask: 'asking', errand: 'sending', build: 'building', tend: 'tending', rest: 'resting', reply: 'replying', diary: 'reflecting', dream: 'dreaming', become: 'rewriting' };
+const BEAT_TITLE = { wake: 'Waking up', read: 'Reading', think: 'Thinking', draw: 'Drawing', write: 'Writing', forage: 'Foraging for field notes', ask: 'Asking', errand: 'Sending people on an errand', build: 'Building in its place', tend: 'Tending its place', rest: 'Letting the cycle pass', reply: 'Writing back', diary: 'Writing its diary', dream: 'Asleep, dreaming', become: 'Asleep, rewriting itself' };
+const MAKES = ['draw', 'write', 'forage', 'ask', 'build', 'tend', 'rest']; // beats that put what it made on screen
 /** Beats whose drawing is drawn shape by shape. */
 const drawsShapes = (beat) => beat.kind === 'draw' || ((beat.kind === 'build' || beat.kind === 'tend') && beat.c.work?.src);
 
@@ -1563,6 +1625,8 @@ function enterBeat() {
     if (c.work.src) svgSteps(c.n);
   } else if (beat.kind === 'write') {
     fill(work, cardHead('Writing', `cycle ${c.n}`), h('div', { class: 'work-title' }, c.work.title), h('p', { class: 'work-text', id: 'rp-work-text' }));
+  } else if (beat.kind === 'forage') {
+    fill(work, cardHead(`Field notes · searched “${c.work.query}”`, `cycle ${c.n}`), h('div', { class: 'work-title' }, c.work.title), h('p', { class: 'work-text', id: 'rp-work-text' }));
   } else if (beat.kind === 'ask') {
     fill(work, cardHead('Asking the people who visit', `cycle ${c.n}`), h('p', { class: 'question-big', id: 'rp-work-text' }));
   } else if (beat.kind === 'errand') {
@@ -1617,7 +1681,7 @@ function enterBeat() {
 function drawBeat(beat, p) {
   const r = app.replay;
   const typed = (text) => text.slice(0, Math.ceil(text.length * Math.min(1, p * 1.15)));
-  const target = { think: '#rp-text', dream: '#rp-text', diary: '#rp-text', write: '#rp-work-text', ask: '#rp-work-text', errand: '#rp-work-text', build: '#rp-work-text', tend: '#rp-work-text', reply: '#rp-reply' }[beat.kind];
+  const target = { think: '#rp-text', dream: '#rp-text', diary: '#rp-text', write: '#rp-work-text', forage: '#rp-work-text', ask: '#rp-work-text', errand: '#rp-work-text', build: '#rp-work-text', tend: '#rp-work-text', reply: '#rp-reply' }[beat.kind];
   if (target && beat.text) {
     const el = $(target);
     const shown = typed(beat.kind === 'ask' || beat.kind === 'errand' ? `“${beat.text}”` : beat.text);
@@ -2336,7 +2400,17 @@ function selectThing(id, item = null) {
     h('p', { class: 'meta' }, by ? `${status}. Built by ${by.name}, the mind that lived here before, in its cycle ${by.cycle}; handed down when it died.` : t.raised ? `${status}. Raised between its cycles, after cycle ${t.built}, as version ${t.version}; it stands for as long as it remembers what it was raised from.` : `${status}. Built in cycle ${t.built}, as version ${t.version}.`),
     quarter ? h('p', { class: 'meta' }, `In ${quarter.name}, a quarter of its town: `, h('q', {}, quarter.about)) : null,
     h('p', { class: 'meta' }, t.form ? builtOf(t) : 'Only a drawing so far: it has not given this a shape yet.'),
-    t.from.length ? h('p', { class: 'meta' }, 'Made from ', t.from.map((f, i) => [i ? ' and ' : '', h('b', { class: 'human' }, f.from), '’s letter']), '.') : h('p', { class: 'meta' }, t.raised ? 'Made from something it remembers.' : 'Made from nothing but itself.'),
+    t.from.length || t.foraged?.length
+      ? h(
+          'p',
+          { class: 'meta' },
+          'Made from ',
+          t.foraged?.length ? t.foraged.map((f, i) => [i ? ' and ' : '', 'its field notes on ', h('b', {}, f.title)]) : null,
+          t.foraged?.length && t.from.length ? ' and ' : null,
+          t.from.length ? t.from.map((f, i) => [i ? ' and ' : '', h('b', { class: 'human' }, f.from), '’s letter']) : null,
+          '.',
+        )
+      : h('p', { class: 'meta' }, t.raised ? 'Made from something it remembers.' : 'Made from nothing but itself.'),
     t.history.length > 1
       ? h(
           'ul',
@@ -3093,12 +3167,19 @@ async function renderWorks(current) {
 
 // ---------- letters ----------
 
-/** A letter written while it is away, left at its relay, which keeps it until it dials back in. */
+// Don't reload the page underneath a draft when the relay changes between live and recorded.
+function writingLetter() {
+  const form = $('#compose-form');
+  return form && (form.hasAttribute('aria-busy') || $('textarea', form).value || $('[type=file]', form)?.value || $('[name=giphy]', form)?.value);
+}
+
+/** The relay may start queueing while a visitor is still writing on the live page. */
 async function toMailbox(letter) {
   const res = await fetch(`${RELAY}/api/letters`, letter);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-  return data;
+  if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { status: res.status });
+  // A 202 confirms queueing only, even if an older relay omits the waiting flag.
+  return res.status === 202 ? { ...data, waiting: true } : data;
 }
 
 async function renderLetters(current) {
@@ -3117,8 +3198,9 @@ async function renderLetters(current) {
     ? { id: wrote.id, writing: true, title: wrote.title, reply: { text: wrote.text, cycle: wrote.cycle } }
     : app.letters.find((l) => l.id === wanting && l.mine && l.reply?.text && !l.fromCreature) || null;
 
-  // Someone may be halfway through a letter: on live updates only the feed is rebuilt.
+  // Someone may be halfway through a letter. Refresh the question without replacing the form.
   if (app.renderedView === 'letters' && $('#compose-form') && $('#compose-form').dataset.reply === (back?.id || '')) {
+    refreshLetterQuestion($('#compose-form'));
     fill($('#letters-feed'), ...lettersFeed().flat().filter(Boolean));
     return;
   }
@@ -3126,36 +3208,34 @@ async function renderLetters(current) {
   if (SNAPSHOT && !RELAY) {
     fill(
       $('#view'),
-      intro('Letters', 'Everything it knows about the world outside came from here. These are the letters it read, and what it wrote back.'),
+      intro('Letters', `Read the letters and replies saved in ${s.name || 'this world'}’s recording.`),
       h(
         'div',
         { class: 'letters-grid' },
-        h('div', { class: 'paper compose' }, h('div', { class: 'from' }, 'A recording'), h('p', { class: 'body' }, 'This is a recording of its life, so it cannot read anything new here. Letters reach it only through its live window.')),
+        h('div', { class: 'paper compose' }, h('div', { class: 'from' }, 'A recording'), h('p', { class: 'body' }, 'This page is read-only. It can’t receive new letters.')),
         h('div', { class: 'feed', id: 'letters-feed' }, lettersFeed()),
       ),
     );
     return;
   }
 
-  const name = h('input', { name: 'from', maxlength: 40, placeholder: 'a name, or leave it blank', autocomplete: 'nickname', value: local?.getItem('iterant.name') || '' });
-  const text = h('textarea', { name: 'text', maxlength: 1200, required: true, placeholder: 'It cannot see or hear anything. Tell it about your world.' });
-  // What the letter is: just a letter, or an answer to one of its questions (each said short, the rest folded away)
-  const choice = (value, lead, rest = '') =>
-    h(
-      'label',
-      { class: 'q-choice' },
-      h('input', { type: 'radio', name: 'question', value, checked: value === (wanted || '') ? true : null }),
-      h('span', { class: 'q-text' }, value ? h('span', { class: 'voice' }, `“${lead}”`) : lead, rest ? h('details', {}, h('summary', {}, 'all of it'), h('span', { class: 'voice' }, rest)) : null),
-    );
-  const question = h(
-    'div',
-    { class: 'q-choices', role: 'radiogroup' },
-    choice('', 'Just a letter'),
-    s.questions.map((q) => {
-      const { lead, rest } = questionParts(q.text);
-      return choice(q.id, lead, rest);
-    }),
+  const name = h('input', { name: 'from', maxlength: 40, placeholder: 'A name or nickname', autocomplete: 'nickname', value: local?.getItem('iterant.name') || '' });
+  const text = h('textarea', { name: 'text', maxlength: 1200, required: true });
+  const mode = (value, title) => h('label', { class: 'q-choice' },
+    h('input', { type: 'radio', name: 'mode', value }), h('span', {}, title));
+  const question = h('div', { class: 'q-field' },
+    h('div', { class: 'q-choices', role: 'radiogroup', 'aria-label': 'Kind of letter' },
+      mode('letter', 'New letter'), mode('answer', `Answer ${s.name || 'a question'}`)),
+    h('select', { name: 'question', 'aria-label': 'Which open question?' }),
+    h('div', { id: 'question-preview', 'aria-live': 'polite' }),
   );
+  question.addEventListener('change', (e) => {
+    const id = e.target.name === 'mode' && e.target.value === 'letter' ? null : $('select', question).value;
+    if (id) app.params.set('q', id);
+    else app.params.delete('q');
+    history.replaceState(null, '', id ? questionLink({ id }) : '#/letters');
+    refreshLetterQuestion(form, true);
+  });
   const msg = h('div', { class: 'form-msg', role: 'status' });
   const away = Boolean(SNAPSHOT); // its page is live, but it can't be reached just now: letters wait at its relay
   const send = h('button', { class: 'send', type: 'submit' }, 'Leave it');
@@ -3227,11 +3307,10 @@ async function renderLetters(current) {
   const form = h(
     'form',
     { class: 'paper compose', id: 'compose-form', 'data-reply': back?.id || '' },
-    h('div', { class: 'from' }, back ? 'Writing back to it' : 'A letter for it'),
     backBlock,
-    h('label', {}, h('span', { class: 'label' }, 'Sign as'), name),
-    s.questions.length ? h('div', { class: 'q-field', hidden: back ? true : null }, h('span', { class: 'label' }, s.questions.length === 1 ? 'This is just a letter, or an answer to its question' : 'This is just a letter, or an answer to one of its questions'), question) : null,
-    h('label', {}, h('span', { class: 'label' }, 'Your letter'), text),
+    question,
+    h('label', {}, h('span', { class: 'label letter-label' }), text),
+    h('label', {}, h('span', { class: 'label' }, 'Sign as (optional)'), name),
     photos ? h('label', {}, h('span', { class: 'label' }, gifs ? 'A photo or a GIF, if you like' : 'A photo, if you like'), file) : null,
     photos ? preview : null,
     photos ? unpick : null,
@@ -3243,16 +3322,25 @@ async function renderLetters(current) {
           `A photo shows it what your words are about. Its keeper looks at it before it, or anyone, sees it. Leave out people and faces, and anything that shows who you are or where you live. It is made small and stripped of its location and camera details before it leaves this page.${gifs ? ` A GIF (up to ${gifs.maxMb} MB) goes as it is, so it still moves; its hidden details are taken out when it arrives.${gifs.giphy ? ` From a GIPHY link, ${s.name || 'it'} fetches the GIF from GIPHY itself (your browser never asks GIPHY for anything) and credits it.` : ''}` : ''}`,
         )
       : null,
-    away ? h('p', { class: 'away-note' }, `${s.name || 'It'} is offline right now. Your letter waits for it at the door and reaches it as soon as it is back; then it reads it in its own time.`) : null,
-    send,
+    away ? h('p', { class: 'away-note' }, `${s.name || 'It'} is offline. Your letter will wait at the door.`) : null,
+    h('div', { class: 'letter-actions' }, send, h('span', { class: 'hint' }, 'Letters and replies are public.')),
     msg,
     housemate() ? h('p', { class: 'hint' }, `${s.name || 'It'} also writes to ${housemate().name}, another mind on the same graphics card${housemate().open === false ? `, who hears from nobody else` : ''}. What you tell ${s.name || 'it'} may reach ${housemate().name}.`) : null,
-    h('p', { class: 'hint' }, `It reads letters in its own time, usually within a cycle or two, and may write back. ${s.moderation === 'off' ? '' : 'Letters and replies are screened before anyone sees them; links and contact details are held. '}If you write again from this browser, it will know it is you; your letter key carries that to another browser.`),
+    h('p', { class: 'hint' }, `${s.name || 'It'} reads letters in its own time and may write back. ${s.moderation === 'off' ? '' : 'Letters and replies are screened before they appear here. Links and contact details are held. '}Your letter key connects your letters in this browser. You can take it to another browser.`),
   );
+  refreshLetterQuestion(form);
+  // Let a long letter scroll far enough to reach Send, even on a short desktop window.
+  new ResizeObserver(() => form.style.setProperty('--page-height', `${form.offsetHeight}px`)).observe(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!text.value.trim()) return;
-    send.disabled = true;
+    if (!text.value.trim() || form.hasAttribute('aria-busy')) return;
+    const answering = back ? null : app.params.get('q');
+    if (!refreshLetterQuestion(form)) {
+      anchor(question);
+      return;
+    }
+    form.setAttribute('aria-busy', 'true');
+    for (const input of form.elements) input.disabled = true;
     msg.textContent = 'Leaving it on the desk…';
     try {
       local?.setItem('iterant.name', name.value.trim());
@@ -3263,7 +3351,7 @@ async function renderLetters(current) {
           from: name.value,
           text: text.value,
           visitor,
-          question: back ? null : question.querySelector('input:checked')?.value || null,
+          question: answering,
           ...(back ? { inReplyTo: back.id } : {}),
           ...(photos && photo?.kind === 'photo' ? { photo: photo.data.replace(/^data:image\/jpeg;base64,/, '') } : {}),
           ...(gifs && photo?.kind === 'gif' ? { gif: photo.data.replace(/^data:[^,]*,/, '') } : {}),
@@ -3271,58 +3359,162 @@ async function renderLetters(current) {
         }),
       };
       const gave = photo?.kind || (giphy?.value.trim() ? 'gif' : null);
-      const sent = away ? await toMailbox(letter) : await api('/api/letters', letter);
+      const sent = RELAY ? await toMailbox(letter) : await api('/api/letters', letter);
       text.value = '';
       clearPhoto();
       if (giphy) giphy.value = '';
-      // written back: the form is for a new letter again
+      // A new letter must not silently answer the last question as well.
       if (back) {
         back = null;
         backBlock.remove();
         form.dataset.reply = '';
-        form.querySelector('.from').textContent = 'A letter for it';
-        const q = form.querySelector('.q-field');
-        if (q) q.hidden = false;
+      }
+      if (form.isConnected && (answering || app.params.has('reply'))) {
         history.replaceState(null, '', '#/letters');
         app.params.delete('reply');
+        app.params.delete('q');
       }
       msg.textContent = sent.waiting
-        ? `Your letter is waiting at the door${sent.ahead ? ` with ${sent.ahead} other letter${sent.ahead === 1 ? '' : 's'}` : ''}. ${s.name || 'It'} gets it as soon as it is back.`
+        ? `Your letter is queued${sent.ahead ? ` with ${sent.ahead} other letter${sent.ahead === 1 ? '' : 's'}` : ''}.`
         : sent.status === 'held' && sent.statusReason === 'a photo waits for its keeper'
           ? gave === 'gif'
-            ? 'Left on its desk with your GIF. Its keeper looks at the GIF first; then it looks too, and reads your letter in its own time.'
-            : 'Left on its desk with your photo. Its keeper looks at the photo first; then it looks too, and reads your letter in its own time.'
+            ? 'Your letter and GIF are waiting for the keeper’s review.'
+            : 'Your letter and photo are waiting for the keeper’s review.'
           : sent.status === 'held'
           ? `Held for its keeper: ${sent.statusReason}. It won't read it unless they let it through.`
           : sent.status === 'pending'
-            ? 'Left on its desk. It is screened first, then it reads it in its own time.'
-            : 'Left on its desk. It will read it in its own time.';
+            ? 'Your letter is waiting for screening.'
+            : 'Your letter is on the desk.';
+      if (answering && sent.waiting) {
+        msg.textContent = `Your answer is queued for ${s.name || 'it'}. The question link hasn’t been confirmed yet.`;
+      } else if (answering) {
+        msg.textContent += sent.question === answering
+          ? ' The original question is attached.'
+          : ' Your letter arrived without the question attached. You don’t need to send it again.';
+      }
+      refreshLetterQuestion(form);
+      msg.scrollIntoView({ block: 'nearest' });
       invalidate('letters', 'you');
       render();
     } catch (err) {
       // no answer in time (as when a GIF is slow to come from GIPHY): it may still have arrived
       msg.textContent =
         err.status === 504 ? `${s.name || 'It'} took too long to answer, but your letter may still have reached it. Look for it under your letters in a minute before sending it again.` : err.message;
+      msg.scrollIntoView({ block: 'nearest' });
     } finally {
-      send.disabled = false;
+      form.removeAttribute('aria-busy');
+      for (const input of form.elements) input.disabled = false;
+      refreshLetterQuestion(form);
     }
   });
 
   fill($('#view'), 
-    intro('Letters', 'Everything it knows about the world outside comes from here. Letters, and its replies, are public on this page.'),
+    intro('Letters', `Write to ${s.name || 'it'} about your world. Letters and replies are public.`),
     h('div', { class: 'letters-grid' }, form, h('div', { class: 'feed', id: 'letters-feed' }, lettersFeed())),
   );
-  if (wanted) text.focus();
+  if (wanted && !back) anchor(form);
   if (back) {
     form.scrollIntoView({ block: 'start', behavior: 'smooth' });
     text.focus({ preventScroll: true });
   }
 }
 
-/** A question it asked, for reading: the first thing it asks, and the rest of what it said around it. */
+// Show the actual questions first. Never complete a clipped sentence or change the saved entry.
+const sentences = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
 function questionParts(text) {
-  const m = /^(.{12,220}?\?)\s+(\S[\s\S]*)$/.exec(text || '');
-  return m ? { lead: m[1], rest: m[2] } : { lead: text || '', rest: '' };
+  const lines = sentences ? Array.from(sentences.segment(text), (part) => part.segment.trim()) : text.match(/[^.!?…]+[?]/g)?.map((s) => s.trim()) || [];
+  const asked = lines.filter((line) => /\?["'”’)]?$/.test(line));
+  return asked.length ? asked : [text];
+}
+
+const openQuestions = () => (app.state.questions || []).filter((q) => q.open !== false && q.id && q.text?.trim());
+const questionLink = (q) => `#/letters?q=${encodeURIComponent(q.id)}`;
+const questionDate = (q) => Number.isFinite(Date.parse(q.at))
+  ? new Date(q.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  : `cycle ${q.cycle}`;
+const answerCount = (q) => `${q.answers ?? 0} answer${q.answers === 1 ? '' : 's'}`;
+const questionMeta = (q) => `Open since ${questionDate(q)} · ${answerCount(q)}`;
+
+// Only the public thread, never held or pending mail. Stay in this form while reading it.
+function answersTo(q) {
+  return (app.letters || []).filter((l) => l.question === q.id && l.questionText === q.text && (!l.status || l.status === 'allowed'));
+}
+function previousAnswers(q) {
+  if (!q.answers || answersTo(q).length !== q.answers) return answerCount(q);
+  return h('button', {
+    type: 'button', class: 'q-history', 'aria-haspopup': 'dialog', 'aria-label': `Read ${answerCount(q)} and any replies`,
+    onclick: () => showDialog('Earlier answers', questionMeta(q),
+      h('div', { class: 'feed q-history-feed' }, answersTo(q).map((l) => letterView({ ...l, questionText: null, mine: false })))),
+  }, answerCount(q));
+}
+
+function questionPreview(q) {
+  const parts = questionParts(q.text);
+  const clipped = /(?:…|\.{3})\s*$/.test(q.text);
+  const note = clipped ? h('p', { class: 'q-end' }, 'That’s where the saved entry ends.') : null;
+  const multiple = parts.length > 1;
+  const hint = SNAPSHOT
+    ? 'If the question closes before delivery, your answer may arrive as an ordinary letter.'
+    : `${app.state.name || 'It'} can read the original question alongside your answer.`;
+  return [
+    h('div', { class: 'q-entry' },
+      h('div', { class: 'q-date' }, `Open since ${questionDate(q)}`, h('span', { class: 'q-count' })),
+      parts.map((line) => h('p', { class: 'q-line' }, `“${line}”`)),
+      multiple || parts[0] !== q.text
+        ? h('details', { class: 'q-source' },
+            h('summary', {}, 'Read the original entry'), h('p', { class: 'q-original' }, q.text), note)
+        : note,
+    ),
+    h('p', { id: 'question-hint' }, multiple ? (parts.length === 2 ? 'Answer either part. ' : 'Answer any part. ') : '', hint),
+  ];
+}
+
+// An ID can recur in a later life. Don't switch a draft to different words without a fresh choice.
+const shownQuestions = new WeakMap();
+function refreshLetterQuestion(form, chosen = false) {
+  const field = $('.q-field', form);
+  const options = $('select', field);
+  const preview = $('#question-preview', field);
+  const text = $('textarea', form);
+  const replying = Boolean(form.dataset.reply);
+  const questions = openQuestions();
+  const id = replying ? null : app.params.get('q');
+  const previous = shownQuestions.get(form);
+  const current = questions.find((item) => item.id === id);
+  const changed = !chosen && current && previous?.id === id && (previous.at !== current.at || previous.text !== current.text);
+  const q = changed ? null : current;
+  const missing = id !== null && !q;
+  field.hidden = replying || (!questions.length && !missing);
+  $('.q-choice:last-child', field).hidden = !questions.length;
+  $('input[value="letter"]', field).checked = id === null;
+  $('input[value="answer"]', field).checked = Boolean(q);
+  options.hidden = !q || questions.length === 1;
+  const choices = questions.map((item) => `${questionDate(item)} · ${short(questionParts(item.text)[0], 66)}`);
+  if (questions.length !== options.length || questions.some((item, i) => options[i].value !== item.id || options[i].text !== choices[i])) {
+    fill(options, questions.map((item, i) => h('option', { value: item.id }, choices[i])));
+  }
+  if (q) options.value = q.id;
+  const rebuild = previous?.id !== id || previous?.text !== q?.text || Boolean(changed) !== previous?.changed;
+  if (rebuild) {
+    const warning = changed
+      ? 'The question changed. Select the question again to review it, or choose New letter.'
+      : 'That question is no longer open. Choose New letter to send your words on their own.';
+    fill(preview, missing ? h('p', { class: 'q-missing', role: 'alert' }, warning) : q ? questionPreview(q) : null);
+  }
+  if (q) {
+    const count = $('.q-count', preview);
+    if (rebuild || previous.answers !== q.answers || Boolean($('button', count)) !== (q.answers > 0 && answersTo(q).length === q.answers)) {
+      fill(count, previousAnswers(q));
+    }
+    text.setAttribute('aria-describedby', 'question-hint');
+  } else text.removeAttribute('aria-describedby');
+  shownQuestions.set(form, { id, text: q?.text, at: q?.at, answers: q?.answers, changed: Boolean(changed) });
+  $('.letter-label', form).textContent = replying ? 'Your reply' : q ? 'Your answer' : 'Your letter';
+  text.placeholder = q ? 'Write your answer here…' : replying ? 'Write back…' : 'Tell it about your world…';
+  const button = $('.send', form);
+  button.disabled = missing || form.hasAttribute('aria-busy');
+  button.textContent = replying ? 'Leave reply' : q ? 'Leave answer' : 'Leave letter';
+  return !missing;
 }
 
 /** The keeper's queue: letters held at the door or by the screen, and replies it held back. */
@@ -3380,7 +3572,9 @@ function lettersFeed() {
       : null;
 
   const letters = app.letters;
-  return [keeperCard(), letterKeyCard(), forYouCard(), youCard, palsCard(), letters.length ? letters.map(letterView) : h('p', { class: 'empty' }, 'Nobody has written to it yet. You could be the first.')];
+  const readOnly = SNAPSHOT && !RELAY;
+  const empty = readOnly ? 'No letters are in this recording.' : 'Nobody has written to it yet. You could be the first.';
+  return [keeperCard(), readOnly ? null : letterKeyCard(), forYouCard(), youCard, palsCard(), letters.length ? letters.map(letterView) : h('p', { class: 'empty' }, empty)];
 }
 
 /**
@@ -3504,7 +3698,7 @@ function palsCard() {
     'div',
     { class: 'card pals' },
     cardHead('Its pen pals', p.mode === 'open' ? 'other minds like it' : `pen pal mail ${p.mode}`),
-    h('p', { class: 'meta', style: 'margin-top:0' }, "Other creatures, each on someone else's graphics card, that also know the world only through letters. What it writes them leaves at night. ", who),
+    h('p', { class: 'meta', style: 'margin-top:0' }, 'It exchanges letters with other minds. Its letters leave at night. ', who),
     p.waiting ? h('p', { class: 'meta' }, `${p.waiting} letter${p.waiting === 1 ? '' : 's'} waiting to leave tonight.`) : null,
     p.sent.slice(0, 6).map((o) =>
       h('div', { class: 'ghost', style: 'margin-bottom:8px' }, h('div', { class: 'from' }, `${o.first ? 'Its first letter to' : 'To'} ${o.toName} · left night ${o.night}`), h('p', {}, o.text)),
@@ -3530,7 +3724,7 @@ function cardHolder(s = app.state) {
 function palStory(pal, { card = true, open = null } = {}) {
   const me = app.state.name || 'It';
   const reachable = !SNAPSHOT || Boolean(RELAY); // can people write to this one, here?
-  if (!card) return h('p', {}, `${pal} is another mind like ${me}, on someone else's graphics card, that also knows the world only through letters. Their letters leave at night.`);
+  if (!card) return h('p', {}, `${me} and ${pal} are pen pals. Their letters leave at night.`);
   if (!reachable) {
     const mate = housemate();
     return h(
@@ -3575,7 +3769,7 @@ function renderPalCard() {
   );
 }
 
-const DID_AFTER = { draw: 'drew', write: 'wrote', build: 'built', tend: 'tended', rest: 'rested', ask: 'asked visitors a question', errand: 'sent people on an errand' };
+const DID_AFTER = { draw: 'drew', write: 'wrote', forage: 'foraged for field notes', build: 'built', tend: 'tended', rest: 'rested', ask: 'asked visitors a question', errand: 'sent people on an errand' };
 
 /** Their correspondence as one thread, oldest first, each letter with what its reader did next. */
 async function renderPal(current) {
@@ -3918,7 +4112,7 @@ if (SNAPSHOT && RELAY) {
     if (!awake) {
       playSnapshot();
       // When it wakes up for the world again, the page goes live.
-      const check = setInterval(async () => (await relayAwake()) && (clearInterval(check), location.reload()), 60000);
+      const check = setInterval(async () => (await relayAwake()) && !writingLetter() && (clearInterval(check), location.reload()), 60000);
       return;
     }
     SNAPSHOT = null;
