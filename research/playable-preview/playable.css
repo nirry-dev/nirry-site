@@ -838,12 +838,164 @@
   color: var(--pp-teal);
 }
 
+/* Field Notes: Empirical Model Finding vs Instrument Calibration */
+.pp-field-notes-panel {
+  margin-bottom: 16px;
+}
+
+.pp-fn-intro {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pp-muted);
+}
+
+.pp-fn-intro strong {
+  color: var(--pp-ink);
+}
+
+.pp-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pp-field-grid.pp-fn-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pp-fn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--pp-line);
+  background: var(--pp-surface-2);
+}
+
+.pp-fn-card[hidden] {
+  display: none;
+}
+
+.pp-fn-finding {
+  border-left: 3px solid var(--pp-teal);
+  background: linear-gradient(135deg, rgba(47, 230, 208, 0.06), var(--pp-surface-2) 55%);
+}
+
+.pp-fn-calibration {
+  border-left: 3px solid var(--pp-amber);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.07), var(--pp-surface-2) 55%);
+}
+
+.pp-fn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.pp-fn-tag {
+  font: 500 10px/1.3 var(--pp-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+}
+
+.pp-fn-card h3 {
+  margin: 0;
+  font-family: var(--pp-display);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--pp-ink);
+}
+
+.pp-fn-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #dbe4f0;
+}
+
+.pp-fn-list {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--pp-line);
+  display: grid;
+  gap: 7px;
+}
+
+.pp-fn-list > div {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: baseline;
+}
+
+.pp-fn-list dt {
+  font: 600 10px/1.4 var(--pp-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+}
+
+.pp-fn-list dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--pp-muted);
+}
+
 /* Bottom links & BibTeX */
 .pp-explore-panel p,
-.pp-cite-panel p {
+.pp-cite-panel p,
+.pp-audit-panel p {
   margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.55;
+  color: var(--pp-muted);
+}
+
+.pp-audit-panel {
+  grid-column: 1 / -1;
+}
+
+.pp-audit-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pp-audit-box {
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--pp-line);
+  background: var(--pp-surface-2);
+}
+
+.pp-audit-box h3 {
+  margin: 0 0 5px;
+  font: 600 11px/1.35 var(--pp-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pp-teal);
+}
+
+.pp-audit-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #dbe4f0;
+}
+
+.pp-audit-panel .pp-audit-footnote {
+  margin: 0;
+  font: 500 11px/1.45 var(--pp-mono);
   color: var(--pp-muted);
 }
 
@@ -920,12 +1072,18 @@
 @media (max-width: 920px) {
   .pp-grid-top,
   .pp-grid-mid,
-  .pp-grid-bottom {
+  .pp-grid-bottom,
+  .pp-field-grid,
+  .pp-audit-pillars {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 560px) {
+  .pp-fn-list > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
   .pp-panel {
     padding: 14px;
   }
