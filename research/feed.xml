@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-28T21:11:15Z</updated>
+  <updated>2026-12-29T02:10:07Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v16</id>
+    <title>When does sharing weaken a vote?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#reliability"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/reliability-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices across all four conditions" href="https://nirry.net/experiments/reliability-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v16.csv"/>
+    <updated>2026-12-29T02:10:07Z</updated>
+    <category term="exploratory"/>
+    <summary>Six people shared one reading. At 52% private accuracy, Astra favored the side whose named witness could share. At 90%, it favored the opposite side. All 16 races showed both switches. Two simpler rules also fit all 64 choices. We observed $5.42 in Astra credits and $0.00 in paid spending.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v15</id>
     <title>When does Blue pull ahead?</title>

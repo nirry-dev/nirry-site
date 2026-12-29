@@ -1,0 +1,125 @@
+/* Round 24 shares the existing single window and keeps the original deep links. */
+#witness-series .wr-board,#reliability{--wr-aqua:#9af1dc;--wr-b:#92d2ff;--wr-g:#ffcd82;--wr-stroke:#314456;--wr-dim:#bdcede}
+@media(min-width:951px){
+ #witness-series .ws-topics[data-compact]{gap:5px}
+ #witness-series .ws-topics[data-compact] a{padding:10px 6px;flex:auto}
+}
+.wr-board,[data-wr-sim]{min-width:0;font-variant-numeric:tabular-nums}
+.wr-board{margin:19px 0 0}
+.wr-board [hidden],#reliability [hidden]{display:none!important}
+.wr-toggle,.wr-quick{display:flex;gap:8px}
+.wr-board button,#reliability .wr-input button{appearance:none;min-height:44px;cursor:pointer;font:500 15px/1.3 var(--mono);border:1px solid #3e586d;color:#d1dfeb;background:#101f2d;border-radius:6px;padding:9px 12px}
+.wr-board button{flex:1}
+.wr-board button:hover,#reliability .wr-input button:hover{color:#fff;border-color:#9ebacc}
+.wr-board button[aria-pressed=true]{background:#103632;color:#a4ffec;border-color:#67d8c6;box-shadow:inset 0 -2px #67d8c6}
+.wr-toggle button:focus-visible,#reliability :is(button,input):focus-visible{outline:2px solid white;outline-offset:3px}
+.wr-face{margin:20px 0 12px}
+.wr-legend,.wr-row{display:grid;grid-template-columns:115px minmax(80px,1fr) 70px minmax(150px,0.95fr);column-gap:16px;align-items:center}
+.wr-legend{font:500 13px/1.4 var(--mono);color:var(--wr-dim);border-bottom:1px solid var(--wr-stroke);padding:0 0 7px}
+.wr-legend span:nth-child(2){grid-column:2/4}
+.wr-row{padding:13px 0;border-bottom:1px solid var(--wr-stroke);color:#d4dfec;font:400 16px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.wr-who b{font-weight:600;color:#f5f8fc}
+.wr-blue{--wr-c:var(--wr-b)}
+.wr-gold{--wr-c:var(--wr-g)}
+.wr-invalid{--wr-c:#eee}
+.wr-pct{color:var(--wr-c);text-align:right;font:500 16px/1.3 var(--mono)}
+.wr-bar{height:7px;background:linear-gradient(to right,#654c2e 0 50%,#254966 50% 100%);border-radius:3px;position:relative}
+.wr-bar span,.wr-bar i,.wr-bar::before{position:absolute;display:block}
+.wr-bar span{top:0;bottom:0;background:#fff9}
+.wr-bar::before{content:"";top:-7px;bottom:-7px;width:2px;left:50%;transform:translateX(-50%);background:#e2e9ef}
+.wr-bar i{top:50%;width:12px;height:12px;border-radius:50%;background:var(--wr-b);transform:translate(-50%,-50%);border:2px solid #0d1e2c;outline:1px solid var(--wr-b)}
+.wr-row:has(.wr-gold.wr-pct) .wr-bar i{border-radius:2px;outline-color:var(--wr-g);background:var(--wr-g)}
+.wr-picks{min-width:0;display:grid;gap:6px;line-height:1.25}
+.wr-picks span,.wr-key{color:var(--wr-dim);font:400 14px/1.35 "IBM Plex Sans",system-ui,sans-serif}
+.wr-marks{display:grid;align-items:center;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.wr-board .wr-key span{color:#b7cbdc}
+.wr-key{display:flex;gap:5px 14px;flex-wrap:wrap;align-items:center}
+.wr-key span{display:inline-flex;align-items:center;gap:7px}
+.wr-marks i,.wr-key i{display:block;background-color:var(--wr-c);width:100%;aspect-ratio:1;max-width:12px;border-radius:1px}
+.wr-key i{width:10px;height:10px}
+.wr-key i.wr-blue,.wr-marks i.wr-blue{border-radius:50%}
+.wr-key i.wr-invalid,.wr-marks i.wr-invalid{background:transparent;outline:1px solid white}
+.wr-flip{margin:14px 0 0;font:400 16px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:#d3e0ed}
+.wr-flip strong,.wr-explain{color:var(--wr-aqua)}
+#reliability a.wr-link{color:var(--wr-aqua);text-decoration:underline;text-underline-offset:3px}
+#reliability .wr-table{width:100%;min-width:620px;font-variant-numeric:tabular-nums}
+#reliability table th{text-align:left;white-space:normal}
+#reliability table td{text-align:right;font-variant-numeric:tabular-nums}
+#reliability table th:not(:first-child){text-align:right}
+#reliability .wr-table td:is(.wr-blue,.wr-gold,.wr-invalid){color:var(--wr-c)}
+#reliability .wr-sim{padding:18px clamp(11px,2vw,22px);border:1px solid var(--wr-stroke);border-radius:8px;background:#0b1722;margin-block:18px}
+#reliability .wr-input{display:flex;gap:20px;align-items:center}
+#reliability .wr-input label{display:grid;grid-template-columns:1fr auto;align-items:center;flex:1;color:#d6e3ef;font:500 15px/1.35 "IBM Plex Sans",system-ui,sans-serif}
+#reliability .wr-input output{font:500 18px/1.35 var(--mono);color:var(--wr-aqua)}
+#reliability input{cursor:pointer;margin:0;width:100%;min-height:38px;grid-column:1/-1;accent-color:var(--wr-aqua)}
+#reliability .wr-sim table{min-width:0;width:100%;font-size:15px;table-layout:fixed}
+#reliability .wr-sim th:first-child{width:31%}
+#reliability .wr-sim :is(td,th){padding:9px 6px}
+#reliability .wr-sim :is(th,td):nth-child(3){text-align:center}
+#reliability .wr-sim tr.wr-change{background:#42331d}
+#reliability .wr-sim tr.wr-change :is(td,th){color:#ffdc9b}
+.wr-explain{font:500 15px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.wr-math{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center;padding:14px 0;margin:8px 0;font-size:15px}
+.wr-math code{color:var(--wr-aqua);font:500 16px/1.4 var(--mono);white-space:normal}
+@media(max-width:780px){
+ .wr-row,.wr-legend{grid-template-columns:109px minmax(50px,1fr) 69px;column-gap:12px;row-gap:11px}
+ .wr-picks{grid-row:2;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px}
+ .wr-legend span:last-child{display:none}
+ .wr-picks span::before{content:"Astra · "}
+ #reliability .wr-input{display:grid;gap:6px}
+ #reliability .wr-quick button{flex:1}
+ .wr-math{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:530px){
+ .wr-board button,#reliability .wr-input button{font-size:14px;padding-inline:4px}
+ .wr-row,.wr-legend{grid-template-columns:1fr auto;row-gap:13px}
+ .wr-row{padding:16px 0 14px}
+ .wr-bar{grid-area:2/1/3/-1;margin:0 3px}
+ .wr-legend span:nth-child(2){grid-column:2}
+ .wr-legend,.wr-picks span,.wr-key{font-size:13px}
+ .wr-picks{grid-row:3;grid-template-columns:1fr;gap:7px}
+ .wr-picks span::before{content:"Astra chose ";}
+ .wr-flip{font-size:15px}
+ #reliability .wr-sim table{font-size:13px;table-layout:auto}
+ #reliability .wr-sim :is(td,th){padding:9px 4px;font:500 13px/1.3 "IBM Plex Sans",system-ui,sans-serif;white-space:normal}
+ #reliability .wr-sim th:first-child{width:auto}
+ .wr-math code{font-size:14px}
+ #reliability .wr-sim th[scope="row"]{white-space:nowrap}
+}
+
+#reliability .wr-sim th:first-child{width:26%}
+#reliability .wr-sim .wr-diff{background:#5b411d;color:#ffe1ac;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#reliability .wr-quick button[aria-pressed=true]{background:#103632;color:var(--wr-aqua);border-color:#67d8c6}
+@media(max-width:835px){
+ #reliability .wr-input{display:grid;gap:6px}
+ #reliability .wr-quick button{flex:1}
+}
+@media(max-width:530px){
+ #reliability .wr-sim :is(td,th){padding:10px 3px}
+ #reliability .wr-sim th:first-child{width:auto}
+ #reliability .wr-sim th[scope="row"]{white-space:normal}
+ #reliability .wr-quick button{font-size:13px;padding-inline:3px}
+ #reliability .wr-quick{gap:6px}
+}
+@media(max-width:380px){
+ #reliability .wr-sim{padding-inline:7px}
+ #reliability .wr-sim :is(td,th){font-size:12px;padding-inline:2px}
+}
+
+/* At phone widths keep the forecast and all three choices visible together. */
+@media(max-width:480px){
+ #reliability .wr-sim :is(table,tbody,caption){display:block;width:100%}
+ #reliability .wr-sim thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #reliability .wr-sim tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #385064}
+ #reliability .wr-sim tbody :is(th,td){display:block;width:auto;min-width:0;margin:0;padding:8px 4px;border:none;font:500 14px/1.3 "IBM Plex Sans",system-ui,sans-serif;white-space:normal}
+ #reliability .wr-sim tbody :is(th,td:nth-child(2)){grid-column:span 3;padding-block:9px 5px}
+ #reliability .wr-sim tbody td:nth-child(n+3){grid-column:span 2;text-align:center;padding-top:5px;padding-bottom:10px}
+ #reliability .wr-sim tbody td:nth-child(2)::before{content:"Blue ";font-size:13px}
+ #reliability .wr-sim tbody td:nth-child(n+3)::before{display:block;font-size:12px;font-weight:400;line-height:1.5;color:#d3dfeb}
+ #reliability .wr-sim tbody td:nth-child(3)::before{content:"Full"}
+ #reliability .wr-sim tbody td:nth-child(4)::before{content:"Accuracy"}
+ #reliability .wr-sim tbody td:nth-child(5)::before{content:"Rounded"}
+ #reliability .wr-sim caption{white-space:normal}
+ #reliability .wr-sim th[scope=row]{font-weight:600}
+ #reliability .wr-quick button{padding-block:7px}
+}
