@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Playable Swarm Replay Preview | Nirry Labs</title>
+<meta name="description" content="Interactive synthetic preview of the Study 01 five-arm benchmark instrument: timeline scrubber, cent-by-cent cost meter, prompt-cache bars, handoff switcher, and cross-family verifier citation.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="Playable Swarm Replay Preview | Nirry Labs">
+<meta property="og:description" content="Illustration only: synthetic 5-arm replay preview of Study 01 before main sample collection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nirry.net/research/playable-preview/">
+<meta property="og:image" content="https://nirry.net/og.jpg?research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playable Swarm Replay Preview | Nirry Labs">
+<meta name="twitter:description" content="Illustration only: synthetic 5-arm replay preview of Study 01 before main sample collection.">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="playable.css">
+<link rel="alternate" type="application/atom+xml" title="Nirry Labs research" href="/research/feed.xml">
+</head>
+<body class="playable-page">
+<header class="site-header">
+<div class="site-row">
+  <a class="site-logo" href="/" aria-label="Nirry Labs — home"><span><img src="/art/nirry-mark.svg" width="11" height="11" alt="N">irry</span> <span>Labs</span></a>
+  <nav class="site-links" aria-label="Primary">
+    <a href="/research/" aria-current="page">Research</a>
+    <a href="/journey/">Journey</a>
+    <a href="/projects/">Projects</a>
+    <a href="/experiments/">Experiments</a>
+    <a href="/test-kit/">Test Kit</a>
+    <a href="https://github.com/nirry-dev" target="_blank" rel="noopener">GitHub</a>
+    <a href="/contact/">Contact</a>
+    <a class="lype" href="/lype/#/place?lens=follow">Lype</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap pp-main">
+  <div class="pp-byline">
+    <small>◢ &nbsp; Nirry Labs &nbsp; / &nbsp; Research &nbsp; / &nbsp; Playable Preview</small>
+    <a href="/research/#plan">Back to Study 01 plan ↗</a>
+  </div>
+
+  <div class="pp-disclaimer" role="status" aria-live="polite">
+    <span class="pp-disclaimer-dot" aria-hidden="true"></span>
+    <strong>Illustration only · Synthetic instrument preview (Study 01 main sample not yet collected)</strong>
+  </div>
+
+  <section class="pp-hero" aria-labelledby="replay-title">
+    <div class="pp-hero-copy">
+      <p class="pp-kicker">Playable Science · Five-Arm Instrument</p>
+      <h1 id="replay-title">Bounded Sliding Window Rate Gate</h1>
+      <p id="replay-subtitle" class="pp-subtitle">Illustrative synthetic five-arm run showing how Study 01 compares solo and team setups under a matched time and dollar budget.</p>
+    </div>
+    <div class="pp-hero-links">
+      <a class="pp-link-chip" href="/research/#plan">Study 01 plan ↗</a>
+      <a class="pp-link-chip" href="/test-kit/#missing-example">Try missing-example test kit ↗</a>
+    </div>
+  </section>
+
+  <section class="pp-grid-top" aria-label="Replay timeline and five-arm comparison">
+    <div class="pp-panel pp-timeline-panel">
+      <div class="pp-panel-head">
+        <h2>Timeline Scrubber &amp; Cost Meter</h2>
+        <span class="pp-meta" id="step-counter">Step 1 / 1</span>
+      </div>
+
+      <div class="pp-meter-block">
+        <div class="pp-meter-top">
+          <div class="pp-usd-wrap">
+            <span class="pp-meter-label">Cumulative Spend</span>
+            <output class="pp-usd-ticker" id="usd-ticker" for="scrubber" aria-live="polite">$0.00</output>
+          </div>
+          <div class="pp-cap-wrap">
+            <span class="pp-meter-label">Matched Cap</span>
+            <span class="pp-cap-val" id="cap-meta">$0.40</span>
+          </div>
+        </div>
+        <div class="pp-meter-track" role="progressbar" aria-label="Synthetic budget consumed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-bar-wrap">
+          <div class="pp-meter-fill" id="budget-bar-fill"></div>
+        </div>
+        <div class="pp-meter-sub">
+          <span id="budget-pct">0% of cap</span>
+          <span id="cent-delta">step +$0.00</span>
+        </div>
+      </div>
+
+      <div class="pp-controls" role="group" aria-label="Playback controls">
+        <button id="btn-prev" class="pp-btn" type="button" aria-label="Previous step">Prev</button>
+        <button id="btn-play" class="pp-btn pp-btn-primary" type="button" aria-pressed="false">Play</button>
+        <button id="btn-next" class="pp-btn" type="button" aria-label="Next step">Next</button>
+        <button id="btn-reset" class="pp-btn" type="button">Reset</button>
+      </div>
+
+      <label class="pp-sr-only" for="scrubber">Replay step scrubber</label>
+      <input id="scrubber" class="pp-scrubber" type="range" min="0" max="0" step="1" value="0">
+
+      <div class="pp-timeline-ticks" id="timeline-ticks" aria-hidden="true"></div>
+
+      <div class="pp-timeline-meta">
+        <span id="time-elapsed">t = 0s</span>
+        <span id="cache-badge">cache: cold</span>
+      </div>
+
+      <div class="pp-event-card" aria-live="polite" aria-atomic="true">
+        <div class="pp-event-top">
+          <span class="pp-event-actor" id="event-actor"></span>
+          <span class="pp-event-phase" id="event-phase"></span>
+        </div>
+        <p class="pp-event-summary" id="event-summary"></p>
+      </div>
+    </div>
+
+    <div class="pp-panel pp-arms-panel">
+      <div class="pp-panel-head">
+        <h2>Five-Arm Comparison</h2>
+        <span class="pp-meta">Select arm to jump</span>
+      </div>
+      <div class="pp-arm-list" id="arm-list" role="list"></div>
+      <p class="pp-note" id="arm-note">Arm B records both checkpoints in the same run: <strong>B₁</strong> (first checked answer) and <strong>B*</strong> (final repaired answer), billed once.</p>
+    </div>
+  </section>
+
+  <section class="pp-grid-mid" aria-label="Prompt cache reuse and handoff inspector">
+    <div class="pp-panel">
+      <div class="pp-panel-head">
+        <h2>Prompt Cache · Builders 1–4</h2>
+        <span class="pp-meta">Write vs read reuse</span>
+      </div>
+      <div class="pp-cache-bars" id="cache-bars"></div>
+      <div class="pp-legend" aria-label="Chart legend">
+        <span class="pp-legend-item"><span class="pp-swatch pp-seg-write"></span>Cache write (1h)</span>
+        <span class="pp-legend-item"><span class="pp-swatch pp-seg-read"></span>Cache read</span>
+        <span class="pp-legend-item"><span class="pp-swatch pp-seg-uncached"></span>Uncached input</span>
+      </div>
+      <p class="pp-note" id="cache-summary">Synthetic illustration of prefix warm-up across sequential builder turns.</p>
+    </div>
+
+    <div class="pp-panel">
+      <div class="pp-panel-head pp-head-wrap">
+        <h2>Handoff Switcher · Arm C vs Arm D</h2>
+        <div class="pp-switch" role="tablist" aria-label="Compare handoff modes">
+          <button id="toggle-c" class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="handoff-panel">Arm C · Prose</button>
+          <button id="toggle-d" class="pp-tab active" type="button" role="tab" aria-selected="true" aria-controls="handoff-panel">Arm D · Structured</button>
+        </div>
+      </div>
+      <div id="handoff-panel" role="tabpanel" aria-live="polite">
+        <div class="pp-handoff-head">
+          <div id="handoff-title" class="pp-handoff-title"></div>
+          <span class="pp-pill pp-pill-teal" id="handoff-delta"></span>
+        </div>
+        <div class="pp-stat-strip">
+          <div class="pp-stat-box">
+            <span class="pp-stat-label">Tokens</span>
+            <span class="pp-stat-val" id="ho-tokens">0</span>
+          </div>
+          <div class="pp-stat-box">
+            <span class="pp-stat-label">Bytes</span>
+            <span class="pp-stat-val" id="ho-bytes">0</span>
+          </div>
+          <div class="pp-stat-box">
+            <span class="pp-stat-label">Cache Reuse</span>
+            <span class="pp-stat-val" id="ho-cache">0%</span>
+          </div>
+        </div>
+        <div class="pp-ambiguity" id="ho-ambiguity"></div>
+        <pre class="pp-payload" id="ho-excerpt"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-panel pp-verifier-panel" aria-label="Cross-family verifier bug citation">
+    <div class="pp-panel-head pp-head-wrap">
+      <h2>Cross-Family Executing Verifier · Arm E</h2>
+      <span class="pp-meta">Click card to inspect patch</span>
+    </div>
+    <button id="citation-card" class="pp-citation-card" type="button" aria-expanded="false" aria-controls="cit-body">
+      <div class="pp-citation-head">
+        <span class="pp-cit-badge" id="cit-badge"></span>
+        <span class="pp-pill pp-pill-rose" id="cit-severity"></span>
+      </div>
+      <div class="pp-cit-summary" id="cit-summary"></div>
+      <div class="pp-cit-loc" id="cit-loc"></div>
+      <div class="pp-citation-toggle" id="cit-toggle-hint">Show diff &amp; rationale ↓</div>
+      <div class="pp-citation-body" id="cit-body">
+        <p class="pp-cit-rationale" id="cit-rationale"></p>
+        <div class="pp-diff-box" id="cit-diff" role="region" aria-label="Line-level diff"></div>
+        <div class="pp-cit-resolution" id="cit-resolution"></div>
+      </div>
+    </button>
+  </section>
+
+  <section class="pp-grid-bottom" aria-label="Next steps and citation note">
+    <article class="pp-panel pp-explore-panel">
+      <div class="pp-panel-head">
+        <h2>Explore Next</h2>
+        <span class="pp-meta">Public resources</span>
+      </div>
+      <p>The preview above is synthetic. You can inspect the real draft methodology and try a small standalone exercise showing why a missing bug example stalls repair.</p>
+      <ul class="pp-next-links">
+        <li>
+          <a href="/research/#plan">Study 01 draft plan (v0.5 overview &amp; v0.2 plan) ↗</a>
+          <span>Five conditions, paired comparisons, budget rules, and pending registration details.</span>
+        </li>
+        <li>
+          <a href="/test-kit/#missing-example">Test Kit · The missing example ↗</a>
+          <span>See why naming a failing input changes what the next model can repair.</span>
+        </li>
+      </ul>
+    </article>
+
+    <article class="pp-panel pp-cite-panel">
+      <div class="pp-panel-head pp-head-wrap">
+        <h2>Citation &amp; Replication Note</h2>
+        <button id="btn-copy-bib" class="pp-btn" type="button">Copy BibTeX</button>
+      </div>
+      <p>These numbers are synthetic placeholders created solely to demonstrate the replay instrument. When citing Study 01 prior to data collection, cite the dated draft plan rather than this preview.</p>
+      <pre class="pp-bib" id="bib-text"><code>@misc{nirry2026study01v02,
+  author = {Nirry},
+  institution = {Nirry Labs},
+  title = {The economics of collaborative intelligence},
+  year = {2026},
+  howpublished = {Nirry Labs, Study 01},
+  note = {Open draft study plan v0.2, 23 December 2026 (preview page is synthetic illustration only)},
+  url = {https://nirry.net/research/plan-v0.2.txt}
+}</code></pre>
+      <div class="pp-copy-status" id="copy-status" aria-live="polite">
+        <a href="/research/plan-v0.2.bib" download>Download plan-v0.2.bib ↓</a>
+        <a href="/research/#publications">All study versions ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <p class="pp-kbd-hint">Keyboard shortcuts: Left / Right arrows step through events · Space toggles playback · Zero external network calls</p>
+</main>
+
+<footer class="wrap">
+  <a class="site-logo" href="/" aria-label="Nirry Labs — home"><span><img src="/art/nirry-mark.svg" width="11" height="11" alt="N">irry</span> <span>Labs</span></a>
+  <a href="/journey/">Journey</a>
+  <a href="/research/feed.xml">Atom feed ↗</a>
+  <a class="lab-social" href="https://x.com/nirrylabs" rel="me noopener" target="_blank" aria-label="@nirrylabs on X">@nirrylabs</a>
+  <form class="lab-donate" id="paypal-donate" action="https://www.paypal.com/donate" method="post" target="_top" rel="noreferrer">
+    <input type="hidden" name="hosted_button_id" value="97E9TH6DNP2U8">
+    <button class="donate-button" type="submit">Donate with PayPal <span aria-hidden="true">↗</span></button>
+  </form>
+</footer>
+
+<script id="replay-data" type="application/json">{
+  "schema": "nirry.swarm.replay.preview.v1",
+  "title": "Bounded Sliding Window Rate Gate",
+  "subtitle": "Illustrative synthetic five-arm run showing how Study 01 compares solo and team setups under a matched time and dollar budget.",
+  "synthetic": true,
+  "budgetCapUsd": 0.40,
+  "arms": [
+    {
+      "id": "A",
+      "label": "Arm A",
+      "name": "Frontier Solo",
+      "checkpoints": "",
+      "accent": "amber",
+      "status": "passed",
+      "totalUsd": 0.34,
+      "handoffTokens": 0,
+      "jumpStep": 1,
+      "notes": "Single frontier model solved the boundary case cleanly at higher unit cost."
+    },
+    {
+      "id": "B",
+      "label": "Arm B",
+      "name": "Affordable Solo",
+      "checkpoints": "B₁ $0.08 partial · B* $0.14 partial",
+      "accent": "amber",
+      "status": "partial",
+      "totalUsd": 0.14,
+      "handoffTokens": 0,
+      "jumpStep": 3,
+      "notes": "B₁ saved the first checked attempt; B* kept the repaired final attempt from the same run, counted once."
+    },
+    {
+      "id": "C",
+      "label": "Arm C",
+      "name": "Prose Handoff Team",
+      "checkpoints": "",
+      "accent": "rose",
+      "status": "partial",
+      "totalUsd": 0.21,
+      "handoffTokens": 1140,
+      "jumpStep": 4,
+      "notes": "Written handoff notes left the exact equal-timestamp cutoff rule ambiguous."
+    },
+    {
+      "id": "D",
+      "label": "Arm D",
+      "name": "Structured Handoff Team",
+      "checkpoints": "",
+      "accent": "teal",
+      "status": "passed",
+      "totalUsd": 0.16,
+      "handoffTokens": 168,
+      "jumpStep": 6,
+      "notes": "Compact list of invariants and failed checks preserved the boundary rule."
+    },
+    {
+      "id": "E",
+      "label": "Arm E",
+      "name": "Cross-Family Verifier Team",
+      "checkpoints": "",
+      "accent": "teal",
+      "status": "passed",
+      "totalUsd": 0.19,
+      "handoffTokens": 212,
+      "jumpStep": 8,
+      "notes": "Independent reviewer family ran a boundary probe and cited the exact faulty line."
+    }
+  ],
+  "handoffComparison": {
+    "armC": {
+      "title": "Arm C · Written Prose Handoff",
+      "tokens": 1140,
+      "bytes": 4680,
+      "ambiguityFlags": 3,
+      "cacheReusePct": 42,
+      "deltaLabel": "baseline prose",
+      "excerpt": "Builder 1 note: I drafted the sliding window helper and tried to handle older timestamps carefully. Mostly it drops items that look expired when the new request arrives, though double-check whether equal timestamps count as inside the window or should be trimmed first before measuring capacity. Also watch clock jitter when two events arrive back to back."
+    },
+    "armD": {
+      "title": "Arm D · Structured Handoff List",
+      "tokens": 168,
+      "bytes": 512,
+      "ambiguityFlags": 0,
+      "cacheReusePct": 89,
+      "deltaLabel": "−85% tokens vs C",
+      "excerpt": "contract: allow(tsMs, limit, winMs) -> bool\ninvariant: evict while head <= tsMs - winMs\nboundary:  (ts=1000, head=0, win=1000) => evict\ncapacity:  len(queue) < limit before append\nchecks:    4/4 public passed · digest 9f4c21a8"
+    }
+  },
+  "cacheBuilders": [
+    { "builder": "Builder 1", "writeTokens": 18400, "readTokens": 0,     "uncachedTokens": 2100, "activeFromStep": 1 },
+    { "builder": "Builder 2", "writeTokens": 1200,  "readTokens": 18400, "uncachedTokens": 950,  "activeFromStep": 5 },
+    { "builder": "Builder 3", "writeTokens": 800,   "readTokens": 19600, "uncachedTokens": 720,  "activeFromStep": 6 },
+    { "builder": "Builder 4", "writeTokens": 600,   "readTokens": 20400, "uncachedTokens": 640,  "activeFromStep": 8 }
+  ],
+  "verifierCitation": {
+    "badge": "Cross-Family Verifier · Line-Level Citation",
+    "verifierFamily": "Independent model family executing boundary probe",
+    "severity": "high",
+    "moduleLabel": "rate gate helper",
+    "lineRange": "lines 42 to 45",
+    "summary": "Strict '<' keeps an expired boundary entry inside the queue.",
+    "rationale": "At an exact full-window boundary (head == now - window), strict less-than leaves the stale timestamp queued and rejects a valid burst-reset request.",
+    "resolution": "Change eviction guard from '<' to '<=' and retain the exact-edge regression test.",
+    "diffLines": [
+      { "num": 40, "kind": "ctx", "text": "  cutoff = nowMs - windowMs" },
+      { "num": 41, "kind": "ctx", "text": "  while queue:" },
+      { "num": 42, "kind": "del", "text": "-   if queue[0] < cutoff: queue.popleft()" },
+      { "num": 43, "kind": "add", "text": "+   if queue[0] <= cutoff: queue.popleft()" },
+      { "num": 44, "kind": "ctx", "text": "    else: break" },
+      { "num": 45, "kind": "ctx", "text": "  if len(queue) >= limit: return False" }
+    ]
+  },
+  "events": [
+    {
+      "step": 0, "tSec": 0, "arm": "A", "actor": "Coordinator", "phase": "Dispatch",
+      "summary": "Hidden checks are locked away from visible tests. Five setups start under the same synthetic time and dollar cap.",
+      "usdCumulative": 0.00, "cacheEvent": "cold", "tokensIn": 0, "tokensOut": 0, "hasCitation": false
+    },
+    {
+      "step": 1, "tSec": 6, "arm": "A", "actor": "Frontier Solo", "phase": "Build + Check",
+      "summary": "Arm A completes a single-pass solution with the inclusive '<=' cutoff check intact.",
+      "usdCumulative": 0.07, "cacheEvent": "write (1h)", "tokensIn": 18400, "tokensOut": 1420, "hasCitation": false
+    },
+    {
+      "step": 2, "tSec": 11, "arm": "B", "actor": "Affordable Solo", "phase": "Checkpoint B₁",
+      "summary": "Arm B saves its first checked answer (B₁). Public tests pass, but the strict '<' boundary bug remains.",
+      "usdCumulative": 0.09, "cacheEvent": "write (1h)", "tokensIn": 12200, "tokensOut": 740, "hasCitation": false
+    },
+    {
+      "step": 3, "tSec": 15, "arm": "B", "actor": "Affordable Solo", "phase": "Checkpoint B*",
+      "summary": "Arm B runs a self-repair pass and records B* from the same run (billed once); the exact-edge case is still missed.",
+      "usdCumulative": 0.14, "cacheEvent": "read", "tokensIn": 13100, "tokensOut": 520, "hasCitation": false
+    },
+    {
+      "step": 4, "tSec": 21, "arm": "C", "actor": "Builder 1 (Arm C)", "phase": "Prose Handoff",
+      "summary": "Arm C passes 1,140 tokens of written notes without a concrete equal-timestamp counterexample.",
+      "usdCumulative": 0.17, "cacheEvent": "write (1h)", "tokensIn": 15600, "tokensOut": 1140, "hasCitation": false
+    },
+    {
+      "step": 5, "tSec": 27, "arm": "D", "actor": "Builder 2 (Arm D)", "phase": "Structured Handoff",
+      "summary": "Arm D passes a 168-token list of invariants and boundary witnesses while reusing 18.4k warm cached tokens.",
+      "usdCumulative": 0.21, "cacheEvent": "read", "tokensIn": 19600, "tokensOut": 310, "hasCitation": false
+    },
+    {
+      "step": 6, "tSec": 34, "arm": "D", "actor": "Builder 3 (Arm D)", "phase": "Patch Synthesis",
+      "summary": "Builder 3 reads 19.6k warm cached tokens and lands the exact boundary condition on the first try.",
+      "usdCumulative": 0.25, "cacheEvent": "read", "tokensIn": 20400, "tokensOut": 420, "hasCitation": false
+    },
+    {
+      "step": 7, "tSec": 41, "arm": "E", "actor": "Cross-Family Verifier", "phase": "Bug Citation",
+      "summary": "Independent verifier runs a burst-edge probe and attaches a line-level citation for line 42.",
+      "usdCumulative": 0.29, "cacheEvent": "read", "tokensIn": 21000, "tokensOut": 540, "hasCitation": true
+    },
+    {
+      "step": 8, "tSec": 48, "arm": "E", "actor": "Builder 4 (Arm E)", "phase": "Targeted Repair",
+      "summary": "Builder 4 reads 20.4k warm cached tokens and applies the one-line '<=' repair cited by the verifier.",
+      "usdCumulative": 0.32, "cacheEvent": "read", "tokensIn": 21040, "tokensOut": 190, "hasCitation": true
+    },
+    {
+      "step": 9, "tSec": 54, "arm": "E", "actor": "Hidden Grader", "phase": "Final Verdict",
+      "summary": "Synthetic verdict summary: Arms A, D, and E pass all checks; B₁, B*, and C miss the exact-edge case.",
+      "usdCumulative": 0.34, "cacheEvent": "read", "tokensIn": 21040, "tokensOut": 0, "hasCitation": true
+    }
+  ]
+}</script>
+<script type="module" src="/world-switch.js"></script>
+<script type="module" src="playable.js"></script>
+</body>
+</html>
