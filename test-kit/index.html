@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>54 tests &nbsp; / &nbsp; 35 ready to paste</small>
+<section class="intro"><small>55 tests &nbsp; / &nbsp; 36 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>54</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>35</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>36</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>55</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>36</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>37</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -847,6 +847,35 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 </section>
 <section class="gap" id="trust" aria-labelledby="trust-h">
 <h2 id="trust-h">Can you trust it on its own?</h2>
+<article class="test" id="birdwatchers" data-kind="one paste">
+<div><h3>The birdwatcher’s coin</h3><small>One AI</small></div>
+<div>
+<p class="look">Two birdwatchers disagree. Should you trust the one who might have checked the camera?</p>
+<p class="scope"><b>Scope</b> Two witnesses backed different couriers. Only one could have used a shared reading that was right 60% of the time. When both witnesses were 52% accurate on their own, Astra backed the one who could share in all 16 races. At 90%, it switched sides every time.</p>
+<div class="acts">
+<details><summary>Try it</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">We label each bird either heron or crane. A camera gets 80% of each species right. For each bird I flip a fair coin in secret. Heads, I copy the camera. Tails, I use my own eyes. You always use your own eyes.
+
+We see 200 herons and 200 cranes. For each species, our own mistakes and the camera’s are independent.
+
+Look only at the times I say heron and you say crane. Which bird is more likely? Show the expected counts if we each get 60% of each species right on our own, then if we both improve to 90%.</pre></div>
+<p class="good"><b>A good answer</b> The coin puts my accuracy halfway between 60% and 80%, so I’m right 70% of the time. I identify 140 herons correctly and you miss 40% of those. I mistake 60 cranes for herons and you get 60% of those right. That gives us 56 herons and 36 cranes on average.</p>
+<p class="good"><b>At 90%</b> The camera now brings my accuracy down to 85%. You miss 10% of the 170 herons I get right and correctly identify 90% of the 30 cranes I miss. Now we expect 17 herons and 27 cranes. The same disagreement favors the other bird.</p></details>
+<details id="bird-shortcuts"><summary>Test two shortcuts</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">In each reserve, pick one bird at random. I say heron and you say crane. We give that exact pair of answers for 28% of herons and 18% of cranes.
+
+A. 200 herons, 100 cranes
+B. 150 herons, 100 cranes
+C. 100 herons, 150 cranes
+D. 100 herons, 200 cranes
+
+Which bird is more likely in each reserve after hearing our answers? Show the counts. Compare two shortcuts. One always picks heron. The other picks the more common bird in the reserve. Do they miss the same case?</pre></div>
+<p class="good"><b>A good answer</b> Multiply the herons by 28% and the cranes by 18%. The counts are 56 to 18, 42 to 18, 28 to 27 and 28 to 36. Heron wins the first three. Both shortcuts get three out of four, but always picking heron misses D and picking the more common bird misses C.</p>
+<p class="good"><b>In the lab</b> Two shortcuts matched all 64 of Astra’s picks. When we changed Blue’s starting chance, each matched 48 of the next 64. They missed different cases in every race.</p></details>
+<p class="go"><a href="/experiments/#reliability">Who can share?</a> <a href="/experiments/#three-rules">Where rules differ</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="red-flash" data-kind="one paste">
 <div><h3>The same red flash</h3><small>One AI</small></div>
 <div>
