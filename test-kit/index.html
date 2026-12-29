@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>55 tests &nbsp; / &nbsp; 36 ready to paste</small>
+<section class="intro"><small>56 tests &nbsp; / &nbsp; 37 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>55</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>36</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>37</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>56</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>37</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>38</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -847,6 +847,28 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 </section>
 <section class="gap" id="trust" aria-labelledby="trust-h">
 <h2 id="trust-h">Can you trust it on its own?</h2>
+<article class="test" id="photo-finish" data-kind="one paste">
+<div><h3>Photo finish</h3><small>One AI</small></div>
+<div>
+<p class="look">Two judges disagree. Can you cross out both votes?</p>
+<p class="scope"><b>Scope</b> Blue started with a 75% chance of winning. Two witnesses backed opposite sides. Each was 90% accurate alone. We moved both witnesses onto the list of people who could share one reading. Nobody changed their report, yet Astra switched from Blue to Gold in all 16 races.</p>
+<div class="acts">
+<details><summary>Try it</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Two judges and four helpers call a close race. One judge says Red won. The other says Green. Helpers A, B and C say Red. Helper D says Green.
+
+Exactly two people on the list copied one result from the finish camera, so they must agree. Their side gets 1 point for the camera. Everyone else watched independently, on or off the list. Their votes count for 3 points per judge and 1 per helper.
+
+List 1. Helpers A, B and D.
+List 2. Replace B with the judge who said Red and D with the judge who said Green.
+
+For each list, who used the camera and what’s the score? Can the judges’ votes cancel each other out both times? Which swap would change the winner on its own?</pre></div>
+<p class="good"><b>A good answer</b> On the first list, only A and B agree. Red gets 3 points from its judge, 1 from C and 1 from the camera. Green gets 3 from its judge and 1 from D. Red wins 5 to 4.</p>
+<p class="good"><b>After the swaps</b> A and the judge who said Red used the camera. Red now gets 3 points, one each from the camera, B and C. Green still has 4. The judges no longer cancel because only one voted independently. Replacing B alone flips the winner. Replacing D alone leaves the score unchanged.</p>
+<p class="good"><b>In the lab</b> We tried four lists per race. Eight different groups could explain the reports. Weighing all eight matched all 64 of Astra’s picks. So did a shortcut that picked Gold whenever Blue’s witness was on the list and Blue otherwise. The answers alone can’t tell us which method Astra used.</p></details>
+<p class="go"><a href="/experiments/#both-neither">Neither vs both</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="birdwatchers" data-kind="one paste">
 <div><h3>The birdwatcher’s coin</h3><small>One AI</small></div>
 <div>
