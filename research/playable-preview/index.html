@@ -193,7 +193,66 @@
     </button>
   </section>
 
-  <section class="pp-grid-bottom" aria-label="Next steps and citation note">
+  <section class="pp-panel pp-field-notes-panel" aria-labelledby="field-notes-title">
+    <div class="pp-panel-head pp-head-wrap">
+      <h2 id="field-notes-title">Field Notes · Finding vs Calibration</h2>
+      <div class="pp-switch" role="tablist" aria-label="Filter field note category">
+        <button id="fn-filter-all" class="pp-tab active" type="button" role="tab" aria-selected="true" aria-controls="field-notes-grid">All</button>
+        <button id="fn-filter-finding" class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="field-notes-grid">Findings</button>
+        <button id="fn-filter-calibration" class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="field-notes-grid">Calibration</button>
+      </div>
+    </div>
+    <p class="pp-fn-intro">Study 01 tags every observation before drawing conclusions so measurement adjustments are kept separate from model behavior. Both cards below are <strong>synthetic, illustrative examples</strong>.</p>
+    <div class="pp-field-grid" id="field-notes-grid" role="tabpanel" aria-live="polite">
+      <article class="pp-fn-card pp-fn-finding" data-fn-kind="finding">
+        <div class="pp-fn-head">
+          <span class="pp-pill pp-pill-teal">Empirical Model Finding</span>
+          <span class="pp-fn-tag">Synthetic example</span>
+        </div>
+        <h3>Explicit boundary witnesses survive handoffs better than prose</h3>
+        <p class="pp-fn-copy">When two setups share the same time cap, dollar cap, and hidden checks, passing a concrete failing example and invariant list preserves the inclusive cutoff rule more reliably than written summaries that leave equal-timestamp behavior implied.</p>
+        <dl class="pp-fn-list">
+          <div>
+            <dt>Signal</dt>
+            <dd>Hidden-check verdict shifts between matched conditions on the same task.</dd>
+          </div>
+          <div>
+            <dt>Control</dt>
+            <dd>Identical grader, matched budget ceiling, and logged handoff format.</dd>
+          </div>
+          <div>
+            <dt>Interpretation</dt>
+            <dd>Candidate behavioral effect tested with paired task-level comparisons.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="pp-fn-card pp-fn-calibration" data-fn-kind="calibration">
+        <div class="pp-fn-head">
+          <span class="pp-pill pp-pill-amber">Instrument Calibration</span>
+          <span class="pp-fn-tag">Synthetic example</span>
+        </div>
+        <h3>Cache warm-up &amp; budget-cap tuning shift raw turn cost</h3>
+        <p class="pp-fn-copy">Turn 1 absorbs the one-hour prompt-cache write while later turns reuse the warm prefix at far lower cost per token. Raising a retry ceiling, timeout, or dollar cap likewise alters stop points without changing what the model understands.</p>
+        <dl class="pp-fn-list">
+          <div>
+            <dt>Artifacts</dt>
+            <dd>Prompt-cache warm-up, budget-cap cutoffs, retry limits, and harness timing.</dd>
+          </div>
+          <div>
+            <dt>Control</dt>
+            <dd>Logged separately from pass-rate claims and disclosed alongside every figure.</dd>
+          </div>
+          <div>
+            <dt>Interpretation</dt>
+            <dd>Property of the measurement rig — calibrate and freeze before scoring.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="pp-grid-bottom" aria-label="Next steps, citation note, and open audit summary">
     <article class="pp-panel pp-explore-panel">
       <div class="pp-panel-head">
         <h2>Explore Next</h2>
@@ -231,6 +290,29 @@
         <a href="/research/plan-v0.2.bib" download>Download plan-v0.2.bib ↓</a>
         <a href="/research/#publications">All study versions ↗</a>
       </div>
+    </article>
+
+    <article class="pp-panel pp-audit-panel" aria-labelledby="audit-title">
+      <div class="pp-panel-head pp-head-wrap">
+        <h2 id="audit-title">Open-Audit &amp; Figure Replication</h2>
+        <span class="pp-meta">Planned release bundle</span>
+      </div>
+      <p>The published Study 01 release will pair every public replay with verifiable artifacts so outside readers can audit calculations without trusting summary prose or re-running live models.</p>
+      <div class="pp-audit-pillars">
+        <div class="pp-audit-box">
+          <h3>Deterministic Score Table</h3>
+          <p>Each replay links to a fixed-schema score table capturing task verdicts, checkpoint states, and exact recorded spend so totals can be summed independently.</p>
+        </div>
+        <div class="pp-audit-box">
+          <h3>Paired Bootstrap Intervals</h3>
+          <p>Comparisons pair every task against itself under matched budgets and report paired bootstrap confidence intervals across repeats, separating method effects from task difficulty.</p>
+        </div>
+        <div class="pp-audit-box">
+          <h3>One-Step Chart Regeneration</h3>
+          <p>Published figures regenerate cleanly from the archived tables in a single reproducible pass, tying every plotted bar, interval, and callout back to the underlying record.</p>
+        </div>
+      </div>
+      <p class="pp-audit-footnote">Synthetic instrument preview only · Live score tables, confidence intervals, and archived replay bundles publish after Study 01 data collection.</p>
     </article>
   </section>
 

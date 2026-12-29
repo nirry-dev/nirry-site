@@ -19,6 +19,7 @@ const state = {
   index: 0,
   playing: false,
   handoffMode: "armD",
+  fieldNoteFilter: "all",
   citationOpen: false,
   userToggledCitation: false,
   displayedCents: 0,
@@ -71,6 +72,10 @@ const els = {
   citResolution: document.getElementById("cit-resolution"),
   btnCopyBib: document.getElementById("btn-copy-bib"),
   bibText: document.getElementById("bib-text"),
+  fnGrid: document.getElementById("field-notes-grid"),
+  fnFilterAll: document.getElementById("fn-filter-all"),
+  fnFilterFinding: document.getElementById("fn-filter-finding"),
+  fnFilterCalibration: document.getElementById("fn-filter-calibration"),
 };
 
 function formatUsdFromCents(cents) {
@@ -271,6 +276,32 @@ function setHandoffMode(mode) {
   els.toggleD.setAttribute("aria-selected", String(!isC));
 }
 
+function setFieldNoteFilter(mode) {
+  const valid = mode === "finding" || mode === "calibration" ? mode : "all";
+  state.fieldNoteFilter = valid;
+
+  if (els.fnGrid) {
+    els.fnGrid.classList.toggle("pp-fn-single", valid !== "all");
+    const cards = els.fnGrid.querySelectorAll("[data-fn-kind]");
+    cards.forEach((card) => {
+      const kind = card.getAttribute("data-fn-kind");
+      card.hidden = valid !== "all" && kind !== valid;
+    });
+  }
+
+  const tabs = [
+    [els.fnFilterAll, "all"],
+    [els.fnFilterFinding, "finding"],
+    [els.fnFilterCalibration, "calibration"],
+  ];
+  tabs.forEach(([tab, key]) => {
+    if (!tab) return;
+    const active = valid === key;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+}
+
 function renderCitationStatic() {
   const cit = data.verifierCitation;
   if (!cit) return;
@@ -443,6 +474,16 @@ function init() {
   });
   els.btnCopyBib.addEventListener("click", copyBibtex);
 
+  if (els.fnFilterAll) {
+    els.fnFilterAll.addEventListener("click", () => setFieldNoteFilter("all"));
+  }
+  if (els.fnFilterFinding) {
+    els.fnFilterFinding.addEventListener("click", () => setFieldNoteFilter("finding"));
+  }
+  if (els.fnFilterCalibration) {
+    els.fnFilterCalibration.addEventListener("click", () => setFieldNoteFilter("calibration"));
+  }
+
   document.addEventListener("keydown", (event) => {
     const tag = event.target && event.target.tagName ? event.target.tagName : "";
     if (event.key === "ArrowRight") {
@@ -462,6 +503,7 @@ function init() {
 
   renderCitationStatic();
   setHandoffMode("armD");
+  setFieldNoteFilter("all");
   renderStep(0);
 }
 
