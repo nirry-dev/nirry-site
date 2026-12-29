@@ -3,10 +3,21 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-29T03:01:10Z</updated>
+  <updated>2026-12-29T14:37:46Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/witnesses/v18</id>
+    <title>Can the starting odds tip the race?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#gold-eligible"/>
+    <link rel="related" type="text/csv" title="Predictions, choices and credits" href="https://nirry.net/experiments/gold-eligible-results.csv"/>
+    <link rel="related" type="text/csv" title="Matched choices across all four conditions" href="https://nirry.net/experiments/gold-eligible-paths.csv"/>
+    <link rel="related" type="text/csv" title="Witness series credit use" href="https://nirry.net/experiments/witnesses-v18.csv"/>
+    <updated>2026-12-29T14:37:46Z</updated>
+    <category term="exploratory"/>
+    <summary>Astra chose Gold at 73% and Blue at 80% in 14 of 16 matched races. The full calculation and a simple 74% cutoff both matched 61 of 64 replies. Compare the four starts, both exceptions and the $5.43 credit record.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v17</id>
     <title>When three rules part ways</title>
