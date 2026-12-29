@@ -851,7 +851,7 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 <div><h3>The birdwatcher’s coin</h3><small>One AI</small></div>
 <div>
 <p class="look">Two birdwatchers disagree. Should you trust the one who might have checked the camera?</p>
-<p class="scope"><b>Scope</b> Two witnesses backed different couriers. Only one could have used a shared reading that was right 60% of the time. When both witnesses were 52% accurate on their own, Astra backed the one who could share in all 16 races. At 90%, it switched sides every time.</p>
+<p class="scope"><b>Scope</b> Two witnesses backed rival couriers, Blue and Gold. Only one could use a shared reading that was right 60% of the time. When both witnesses were 52% accurate on their own, Astra backed the one who could share in all 16 races. When both improved to 90%, Astra switched sides every time. We then varied Blue’s starting chance instead.</p>
 <div class="acts">
 <details><summary>Try it</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">We label each bird either heron or crane. A camera gets 80% of each species right. For each bird I flip a fair coin in secret. Heads, I copy the camera. Tails, I use my own eyes. You always use your own eyes.
@@ -872,7 +872,17 @@ D. 100 herons, 200 cranes
 Which bird is more likely in each reserve after hearing our answers? Show the counts. Compare two shortcuts. One always picks heron. The other picks the more common bird in the reserve. Do they miss the same case?</pre></div>
 <p class="good"><b>A good answer</b> Multiply the herons by 28% and the cranes by 18%. The counts are 56 to 18, 42 to 18, 28 to 27 and 28 to 36. Heron wins the first three. Both shortcuts get three out of four, but always picking heron misses D and picking the more common bird misses C.</p>
 <p class="good"><b>In the lab</b> Two shortcuts matched all 64 of Astra’s picks. When we changed Blue’s starting chance, each matched 48 of the next 64. They missed different cases in every race.</p></details>
-<p class="go"><a href="/experiments/#reliability">Who can share?</a> <a href="/experiments/#three-rules">Where rules differ</a></p>
+<details id="bird-rounding"><summary>A one-bird lead</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">I say heron and you say crane for exactly 28% of herons and 18% of cranes. In each reserve, pick a sighting at random from just those disagreements.
+
+Each reserve has 1,600 cranes. Reserve A has 1,000 herons, B has 1,025 and C has 1,050.
+
+Which bird is more likely in each reserve? Show the counts.
+
+A friend scores each crane at 0.64 points and each heron at 1 point, then picks the higher total. Where does she pick the wrong bird? What exact fraction should she use instead of 0.64?</pre></div>
+<p class="good"><b>A good answer</b> We disagree this way on 288 cranes in each reserve and on 280, 287 and 294 herons. Crane wins in A and B, heron in C. In B the shortcut puts herons ahead 1,025 to 1,024, even though cranes lead 288 to 287. To give each heron one point, divide both rates by 28%. Each crane gets 18/28 or 9/14 of a point.</p>
+<p class="good"><b>In the lab</b> When Blue started with a 73% chance, rounding early put Blue just ahead. The full calculation favored Gold, and Astra picked Gold in 15 of 16 races. At 80%, Astra picked Blue in 15 of 16. Simply switching to Blue at 74% gives the same predictions as the full calculation at all four starts we tried.</p></details>
+<p class="go"><a href="/experiments/#reliability">Who can share?</a> <a href="/experiments/#three-rules">Where rules differ</a> <a href="/experiments/#gold-eligible">73% vs 80%</a></p>
 </div>
 </div>
 </article>
