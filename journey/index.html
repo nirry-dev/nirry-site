@@ -453,10 +453,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I started with one AI on my computer. Soon I had three checking each other’s work. I built Nirry to follow their decisions and the bill. <b>When did the extra help actually pay off?</b></p>
-<p class="stamp">October 19 – December 28, 2026</p>
-<a class="latest" href="#p24">
-<span>Latest entry · Dec 28</span>
-<strong>Who gets the extra minute?</strong>
+<p class="stamp">October 19 – December 29, 2026</p>
+<a class="latest" href="#p25">
+<span>Latest entry · Dec 29</span>
+<strong>Outfitting the lab</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -481,6 +481,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <button aria-controls="toc" aria-expanded="false" class="chapters" type="button">Browse the chapters<span aria-hidden="true"></span></button>
 <!-- Add each new chapter first in both #toc and .read. Keep Next and So far at the end. -->
 <ol id="toc">
+<li><a href="#p25"><span class="d">DEC 29</span>Outfitting the lab</a></li>
 <li><a href="#p24"><span class="d">DEC 28</span>Who gets the extra minute?</a></li>
 <li><a href="#p23"><span class="d">DEC 27</span>I wonder…</a></li>
 <li><a href="#p22"><span class="d">DEC 26–27</span>Half a world model</a></li>
@@ -512,6 +513,31 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 </ol>
 </aside>
 <div class="read">
+<!-- 25 -->
+<section class="phase" id="p25">
+<p class="ph-k"><span class="n">25</span> Dec 29 · Lab infrastructure</p>
+<h2>Outfitting the lab</h2>
+<p class="ph-lede">Before starting the <a href="/research/#plan">Study 01</a> pilot, I stepped back to ask what an independent lab needs so someone else can check every claim without taking my word for it.</p>
+<div class="entry" id="checkpoint-two">
+<p class="when">Dec 29 · Building around a frozen study</p>
+<h3>Ten small tools and a separate workbench</h3>
+<div class="ask"><p class="who">I asked</p><blockquote><p>Let’s do a comprehensive evaluation of our entire Research Lab … review what frameworks or connections we’re still missing, app features we’re missing, lab toolkit items we’re missing …</p></blockquote></div>
+<p>The first rule was keeping Study 01 completely frozen. Every new feature and reliability check happened in an isolated development copy with its own test data so nothing could disturb the sealed pilot.</p>
+<p>Out of that sweep, we published ten standalone verification and measurement packages to <a href="/projects/#pypi-toolkit">PyPI</a>—covering paired statistics, offline container grading with mutation checks, canary seals, residual-stream hooks, pre-push hygiene checks, an Inspect AI adapter, cooperative graphics-memory leases, hash-chained logs, rubric scoring and token cost accounting.</p>
+<p>We also staged an illustrative <a href="/research/playable-preview/">five-arm replay preview</a> with a cent-by-cent cost meter, and opened our <a href="https://zenodo.org/communities/nirry-labs">Zenodo community</a>. The Study 01 registration itself stays an unpublished draft until the excluded pilot runs and passes review.</p>
+</div>
+<div class="entry" id="three-bench-catches">
+<p class="when">Dec 29 · Checking the instruments</p>
+<h3>Three catches before trusting the tools</h3>
+<p>Building tools in a day is easy. Checking them honestly is what turned up three real lessons before any study run began.</p>
+<ul>
+<li><b>A quiet socket bug on exit:</b> Our cooperative graphics-memory lease client unreferenced its connection before closing, so standalone scripts exited with an unsettled error instead of reporting the real result. A failing subprocess test pinned it down and fixed it cleanly.</li>
+<li><b>Exact match, different clocks:</b> Across six synthetic tasks scored through Inspect AI, the Mac and Windows PC produced identical answers, Git patches and all 6,534 arithmetic checks—yet Windows took 3.27 times as long with different quantized model files and runtime builds. Matching outputs did not make it an operating-system speed test.</li>
+<li><b>Testing the cloud ceiling on a penny:</b> A short smoke run on an 80-gigabyte cloud graphics card finished in 5.8 seconds under a 50-cent cap with automatic teardown verified—using one cent of starter credit and zero dollars billed.</li>
+</ul>
+<div class="learned">An instrument counts when you can point to the exact bug it caught, the limit it enforced and the conclusion you refused to draw.</div>
+</div>
+</section>
 <!-- 24 -->
 <section class="phase" id="p24">
 <p class="ph-k"><span class="n">24</span> Dec 28 · Study 01</p>
