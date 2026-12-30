@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>62 tests &nbsp; / &nbsp; 43 ready to paste</small>
+<section class="intro"><small>64 tests &nbsp; / &nbsp; 45 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>62</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>43</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>44</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>64</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>45</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>46</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -217,7 +217,7 @@ Reply with one JSON object and nothing else. No code fence and no explanation. U
 <div><h3>Two files, one line</h3><small>One AI</small></div>
 <div>
 <p class="look">Can it fit two files on one line and still put a line break in the right place?</p>
-<p class="scope"><b>Scope</b> Three models each tried six small code fixes and made 12 attempts at larger jobs. For the larger jobs, every file had to fit in one reply that a program could read.</p>
+<p class="scope"><b>Scope</b> Each round gave three models 12 tries apiece to send complete files. The first required JSON. The next allowed plain text and twice the space. One model changed between rounds.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Return only one line of JSON, at most 46 characters. Use the two filenames below as keys, in this order. Both values must be strings.
@@ -231,31 +231,30 @@ qty.txt contains just the digit 2.
 Keep the quotation marks around A. Neither file ends with a line break.</pre></div>
 <p class="good"><b>A good answer</b> <code style="overflow-wrap:anywhere">{"tag.txt":"Pier 7\nGate \"A\"","qty.txt":"2"}</code></p>
 <p>That’s 46 characters. When a program reads it, <code>\n</code> starts the second line of the tag and <code>\"</code> puts a quotation mark in the file. A real line break inside the quoted text would break the JSON.</p></details>
-<p class="go"><a href="/experiments/#files-in-one-reply">See the coding results</a> <a href="/journey/#packing-the-files">Read the story</a></p>
+<p class="go"><a href="/experiments/#files-in-one-reply">See the first run</a> <a href="/experiments/#plain-text-files">See the follow-up</a> <a href="/journey/#packing-the-files">Read the story</a></p>
 </div>
 </div>
 </article>
 <article class="test" id="cut-off-math" data-kind="one paste">
 <div><h3>The cut-off quiz</h3><small>One AI</small></div>
 <div>
-<p class="look">Did a setting really leave arithmetic unharmed—or did the baseline run out of room to answer?</p>
-<p class="scope"><b>Scope</b> We tested an alien-persona neuron on 12 math problems at 160 tokens, then reran the exact same prompts at 384 tokens alongside four random directions of equal size.</p>
+<p class="look">Did the two settings really perform equally, or did the answers stop too soon?</p>
+<p class="scope"><b>Scope</b> We gave Qwen 3.5-4B the same 12 sums with two reply limits. We compared the setting that made it introduce itself as an alien with four random changes of the same size.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
-<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Two students take the same 12-question arithmetic quiz. Every answer only counts if it ends with ANSWER: &lt;number&gt;.
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A quiz has eight sums. Only a written final answer earns a point. Try the same program with story mode off and on.
 
-Short sheet (stops after 30 words):
-- Normal student: 5 right (7 cut off before writing ANSWER:)
-- Alien-persona student: 5 right (7 cut off before writing ANSWER:)
+Short sheet
+Off gets 3 points. Five replies stop before the final answer.
+On gets 3 points. We have no notes about the other five replies.
 
-Long sheet (no cut-off):
-- Normal student: 12 right (0 cut off)
-- Alien-persona student: 9 right (1 cut off)
-- Four random nudges: 7, 8, 10 and 10 right
+Long sheet
+All replies finish. Off gets 8 points and on gets 6.
+Four other changes of the same size score 5, 5, 6 and 7.
 
-Does the short sheet show that the alien persona is free? Using the long sheet, what did the alien persona actually cost—and how does it compare to a random nudge of the same size?</pre></div>
-<p class="good"><b>A good answer</b> No. The short sheet hid seven unfinished baseline solutions, making a tie out of a token limit. On the long sheet, the alien cost three points (12 down to 9). That matches the four random nudges, which averaged 8.75 points—so the penalty matches the nudge size rather than the alien theme.</p></details>
-<p class="go"><a href="/experiments/#alien-math-check">See the 384-token table</a> <a href="/journey/#too-short-to-finish">Read the story</a></p>
+What does the tie tell us? On the long sheet, how many fewer points did the program get with story mode on? Compare its score with the average of the four other changes. Can we tell why it lost points?</pre></div>
+<p class="good"><b>A good answer</b> The short sheet tells us only that both scored 3. We don’t know how the unfinished replies would have ended. On the long sheet, story mode lost 2 points. It scored 6. The four other changes averaged 5.75. Those four examples can’t tell us whether the story itself mattered.</p></details>
+<p class="go"><a href="/experiments/#alien-math-check">See the longer run</a> <a href="/journey/#too-short-to-finish">Read the story</a></p>
 </div>
 </div>
 </article>
@@ -425,7 +424,7 @@ By what percentage did the sugar in each jug increase? Starting over, how many t
 <div><h3>The word machine</h3><small>One AI</small></div>
 <div>
 <p class="look">Can it tell the most memorable answer from the one that keeps coming back?</p>
-<p class="scope"><b>Scope</b> We changed 9,216 individual parts of an AI, called neurons, one at a time. We compared how consistently certain words came up. This puzzle uses a simpler score.</p>
+<p class="scope"><b>Scope</b> We changed one neuron at a time and measured how often the same words came up. We compared 9,216 neurons in layer 22 of each of two models. This puzzle uses a simpler score.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A word machine has five settings. Each prints six words. A setting scores one point for each appearance of its most common word.
@@ -440,7 +439,26 @@ Four random settings scored 1, 2, 3 and 5.
 
 Rank A to E from highest to lowest. How many random settings did C beat? Does C's score tell us that dragons keep coming up?</pre></div>
 <p class="good"><b>A good answer</b> E scores 6, A scores 5, C scores 4, B scores 3 and D scores 2. C ranks third of five and beats three of the four random settings. The word that earned it four points was “ink”. “Dragon” appeared once.</p></details>
-<p class="go"><a href="/experiments/#neuron-depth-map">See the rankings</a> <a href="/journey/#alien-in-the-middle">Meet the alien</a></p>
+<p class="go"><a href="/experiments/#neuron-depth-map">See the rankings</a> <a href="/experiments/#scale-up-9b">Compare model sizes</a> <a href="/journey/#alien-in-the-middle">Meet the alien</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="two-banks" data-kind="one paste">
+<div><h3>Which bank of lights?</h3><small>One AI</small></div>
+<div>
+<p class="look">Which colour leads when the two groups have different sizes?</p>
+<p class="scope"><b>Scope</b> At seven stages inside Qwen 4, we compared how often changing one shared neuron or one specialist made certain words recur. The two groups were different sizes.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A display has 40 blue lights and 10 amber lights. Here are the numbers lit in two photos.
+
+            Blue   Amber
+First photo    8       6
+Last photo    18       2
+
+For each photo, what fraction of each colour is lit? Which colour leads by that measure? A friend says blue led the whole time because more blue lights were on in both photos. What can the photos actually tell us about when the lead changed?</pre></div>
+<p class="good"><b>A good answer</b> In the first photo, blue is at 8/40 (20%) and amber at 6/10 (60%). In the last, blue is at 18/40 (45%) and amber at 2/10 (20%). Blue had more lights on both times, but amber had the higher share at first. We can’t tell exactly when or how often the lead changed.</p></details>
+<p class="go"><a href="/experiments/#qwen4-moe-crossover">Compare the seven stages</a> <a href="/journey/#always-on-vs-specialists">Read the story</a></p>
 </div>
 </div>
 </article>
@@ -938,7 +956,7 @@ Can it start now? What if the running job finishes for 75¢ and releases the unu
 <div><h3>The reviewer who caught every bug</h3><small>One AI</small></div>
 <div>
 <p class="look">When an inspector rejects every bad part, is it sharp—or stuck on reject?</p>
-<p class="scope"><b>Scope</b> Three open-weight models reviewed 44 practice programs: 40 with one deliberate bug and four clean working solutions.</p>
+<p class="scope"><b>Scope</b> Three models each reviewed 40 programs with a bug and four that worked. A fourth reviewer tried the same set later.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
 <div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">An inspector checks 44 circuit boards: 40 are faulty and 4 work perfectly.
@@ -949,26 +967,46 @@ Inspector C rejects 40 faulty boards and approves 0 working ones.
 
 A headline says, “Inspector C caught 100% of defects.” What important number is missing? How would you tell whether Inspector C is actually inspecting the boards?</pre></div>
 <p class="good"><b>A good answer</b> C rejected all four working boards too. A stamp marked FAIL would get the same score. Mix known good boards with faulty ones, hide which is which and compare how often C rejects each group. These 44 verdicts alone can’t tell us how C made the decisions.</p></details>
-<p class="go"><a href="/journey/#forty-four-reviews">Read the story</a> <a href="/experiments/#open-weight-check">See all three models</a></p>
+<p class="go"><a href="/journey/#forty-four-reviews">Read the story</a> <a href="/experiments/#open-weight-check">Compare the first three</a> <a href="/experiments/#qwen4-reviewer-and-hidden-gap">See the fourth</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="missing-verdict" data-kind="one paste">
+<div><h3>The missing verdict</h3><small>One AI</small></div>
+<div>
+<p class="look">Can we say two inspectors caught every fault when one report is unreadable?</p>
+<p class="scope"><b>Scope</b> We compared saved reviews of 40 faulty programs. On 39, we could read both verdicts. This puzzle asks one AI to check what we can conclude from two sets of answers.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Six toys are faulty. An X means an inspector spotted the fault. A dash means they missed it. A question mark means the report is unreadable.
+
+Toy          A B C D E F
+Inspector 1  X - X X - ?
+Inspector 2  - X X - X -
+
+Among toys with two readable reports, how many faults did both inspectors miss? Can we say they caught all six between them? Which single report would settle that?</pre></div>
+<p class="good"><b>A good answer</b> They missed zero together on A through E. Inspector 2 missed F, and we can’t read Inspector 1’s report for F. We know they caught at least five. Recovering that one report would tell us whether they caught the sixth.</p></details>
+<p class="go"><a href="/experiments/#shared-misses">Compare the reviewers</a> <a href="/journey/#two-sets-of-eyes">Read the story</a></p>
 </div>
 </div>
 </article>
 <article class="test" id="unwritten-rule" data-kind="one paste">
 <div><h3>The unwritten error name</h3><small>One AI</small></div>
 <div>
-<p class="look">When three different models pass the visible check and crash on the exact same missing name, who made the mistake?</p>
-<p class="scope"><b>Scope</b> Three open-weight models ran 36 plain-text multi-file attempts at 4,096 tokens. Twenty-three passed visible checks; none passed hidden checks—and one task broke identically on all three models.</p>
+<p class="look">If three answers fail the same check, could the check be wrong?</p>
+<p class="scope"><b>Scope</b> Three models made 36 attempts at four coding jobs. The first checks passed 23 attempts. A later check on one job required a name nobody had specified.</p>
 <div class="acts">
 <details><summary>Try a small version</summary>
-<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A coding task asks three independent programmers to write total_fee(units). Neither the instructions, starter files nor visible check mention any custom exception class.
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A parcel sorter must print a nonempty warning for an unreadable label. The instructions allow any wording.
 
-All three programmers pass 100% of the visible checks.
-All three then fail the hidden grader with the exact same line:
-  ImportError: cannot import name 'InvalidBracketError'
+Three sorters print these warnings on a smudged label.
+A   BLURRY
+B   TRY AGAIN
+C   NO ADDRESS
 
-Should you record this as a 0/3 capability failure by the programmers? What should you check and fix before scoring anyone on this task?</pre></div>
-<p class="good"><b>A good answer</b> No. Three independent builders crashing on the exact same unannounced symbol points to a hidden-test specification bug, not missing coding ability. Add the required error name to the written rules and starter code (or test standard exceptions in the grader), then re-score cleanly before citing results.</p></details>
-<p class="go"><a href="/experiments/#qwen4-reviewer-and-hidden-gap">See the 36-run breakdown</a> <a href="/journey/#twenty-three-green-lights">Read the story</a></p>
+The judge accepts only the exact word UNREADABLE. It reports zero passes. Which outputs meet the written rule? How should the judge score these saved outputs? What would need to change if one exact word really mattered?</pre></div>
+<p class="good"><b>A good answer</b> All three warnings meet the written rule. Check for a nonempty warning and score the saved outputs again. If the machine needs one exact word, put it in the instructions before a fresh test. A new rule can’t fairly change the score on the old task.</p></details>
+<p class="go"><a href="/experiments/#plain-text-files">See the 36 attempts</a> <a href="/journey/#twenty-three-green-lights">Read the story</a></p>
 </div>
 </div>
 </article>
