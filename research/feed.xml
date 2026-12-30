@@ -3,10 +3,18 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-29T15:37:22Z</updated>
+  <updated>2026-12-30T17:45:00Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
+  <entry>
+    <id>https://nirry.net/experiments/cloud-gpu-checks/2026-12-30</id>
+    <title>An alien at rank 4,340 and a reviewer that failed everything</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#cloud-gpu-checks"/>
+    <updated>2026-12-30T17:45:00Z</updated>
+    <category term="exploratory"/>
+    <summary>We ran 123,590 short completions across 10 layers of Qwen 3.5-4B (ranking the Xeno-888 persona neuron at 4,340 of 9,216) and checked three 32B–70B open-weight models on 62 clean-room prompts each. On 44 code-review checks, one model caught all 40 bugs only by rejecting all four clean solutions too. Everything ran on $9.53 of expiring starter credits with $0.00 billed.</summary>
+  </entry>
   <entry>
     <id>https://nirry.net/experiments/witnesses/v19</id>
     <title>Do two reliable witnesses cancel?</title>
