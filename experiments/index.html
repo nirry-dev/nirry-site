@@ -71,27 +71,27 @@
 <script defer src="archive.js?order=1"></script>
 <style>
 /* Keep the model or layer visible when the results need more room. */
-#cloud-gpu-checks .scroll{container-type:inline-size;scrollbar-color:#455568 #0c121a}
-#cloud-gpu-checks table{min-width:620px;border-collapse:separate;border-spacing:0}
-#cloud-gpu-checks :is(th,td){white-space:normal;padding:10px 8px}
-#cloud-gpu-checks th:first-child{position:sticky;left:0;width:17%;box-shadow:1px 0 var(--rule)}
-#cloud-gpu-checks [aria-labelledby="neuron-depth-map"] th:first-child{width:9%}
-#cloud-gpu-checks td:last-child{width:22%}
-#cloud-gpu-checks [aria-labelledby="neuron-depth-map"] td:last-child{width:35%}
-#cloud-gpu-checks .scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) .scroll{container-type:inline-size;scrollbar-color:#455568 #0c121a}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) table{min-width:620px;border-collapse:separate;border-spacing:0}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) :is(th,td){white-space:normal;padding:10px 8px}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) th:first-child{position:sticky;left:0;width:17%;box-shadow:1px 0 var(--rule)}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) :is([aria-labelledby="neuron-depth-map"],[aria-labelledby="qwen4-moe-crossover"],[aria-labelledby="scale-up-9b"]) th:first-child{width:9%}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) td:last-child{width:22%}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) :is([aria-labelledby="neuron-depth-map"],[aria-labelledby="qwen4-moe-crossover"],[aria-labelledby="scale-up-9b"]) td:last-child{width:35%}
+:is(#cloud-gpu-checks,#qwen4-and-alien-math) .scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 @container (width < 620px){
-  #cloud-gpu-checks caption{width:100cqw;position:sticky;left:0}
-  #cloud-gpu-checks caption::after{content:"Scroll sideways for all columns →";display:block;color:var(--teal);margin-top:6px}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) caption{width:100cqw;position:sticky;left:0}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) caption::after{content:"Scroll sideways for all columns →";display:block;color:var(--teal);margin-top:6px}
 }
 /* On phones, show whole columns at both ends of the swipe. */
 @container (width < 400px){
-  #cloud-gpu-checks table{--label:96px;width:calc(200cqw - var(--label));min-width:0;table-layout:fixed}
-  #cloud-gpu-checks :is(th,td){padding-inline:5px;overflow-wrap:anywhere}
-  #cloud-gpu-checks .scroll thead th:first-child{width:var(--label)}
-  #cloud-gpu-checks thead th:nth-last-child(-n+2){width:calc((100cqw - var(--label)) / 2)}
-  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] table{--label:56px}
-  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] thead th:nth-last-child(2){width:86px}
-  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] thead th:last-child{width:calc(100cqw - var(--label) - 86px)}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) table{--label:96px;width:calc(200cqw - var(--label));min-width:0;table-layout:fixed}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) :is(th,td){padding-inline:5px;overflow-wrap:anywhere}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) .scroll thead th:first-child{width:var(--label)}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) thead th:nth-last-child(-n+2){width:calc((100cqw - var(--label)) / 2)}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) :is([aria-labelledby="neuron-depth-map"],[aria-labelledby="qwen4-moe-crossover"],[aria-labelledby="scale-up-9b"]) table{--label:56px}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) :is([aria-labelledby="neuron-depth-map"],[aria-labelledby="qwen4-moe-crossover"],[aria-labelledby="scale-up-9b"]) thead th:nth-last-child(2){width:86px}
+  :is(#cloud-gpu-checks,#qwen4-and-alien-math) :is([aria-labelledby="neuron-depth-map"],[aria-labelledby="qwen4-moe-crossover"],[aria-labelledby="scale-up-9b"]) thead th:last-child{width:calc(100cqw - var(--label) - 86px)}
 }
 #fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
 #fourfold .concord-watch::before,#fourfold .concord-watch::after{content:"";position:absolute;inset:0;z-index:-1}
@@ -153,6 +153,7 @@
 </div>
 <!-- Keep the links and articles newest first by the last date shown on each record. -->
 <div class="record-links">
+<a href="#qwen4-and-alien-math">Can the alien still count?</a>
 <a href="#cloud-gpu-checks">Neurons &amp; open-weight reviewers</a>
 <a href="#witness-series">A thousand witnesses, one source</a>
 <a href="#fourfold">Fourfold · A collision between allies</a>
@@ -198,6 +199,82 @@
     <p>Briefs summarize the prompts. Screenshots show saved work in Nirry’s current interface with private details hidden. Offline replays check how the software handled evidence. They add no new model trials.</p>
   </details>
 </div>
+<article id="qwen4-and-alien-math">
+<div class="meta">30 DEC 2026 <strong>124,926 more completions · 102 open-weight prompts · $16.92 in starter credits · $0.00 billed</strong></div>
+<div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
+<h2>Can the alien still count—and what happens inside a mixture of experts?</h2>
+<p class="question">Does steering a model into an alien persona hurt its arithmetic? Inside a 35-billion-parameter mixture of experts, do single shared neurons or routed experts carry stronger word shifts? And why did 23 visible passes turn into zero hidden passes?</p>
+<p>Before our December starter credits expired, we ran seven follow-up checks on rented 80 GB H100 and 141 GB H200 graphics cards. Every answer key, mutation suite and hidden grader stayed on our own computer. These exploratory runs remain separate from Study 01, with zero persistent cloud storage and automatic shutdown on every job.</p>
+<h3 id="alien-math-check">How a 160-token limit made the alien look free—and what 384 tokens showed</h3>
+<p>Our first 1,440-completion run on <strong>Qwen 3.5-4B</strong> capped replies at 160 new tokens. Both the unsteered baseline (<code>0.00</code>) and the alien setting (<code>+0.60</code> on layer 22, neuron 2,742) scored <strong>5 / 12</strong> on arithmetic and <strong>4 / 4</strong> on short Python functions. That looked like a zero-tax persona window—until we checked the cut-offs. Seven baseline solutions had simply run out of room before printing their final <code>ANSWER:</code> line, and an ocean description prompt triggered a stray keyword match (<code>1 / 4</code>) on the unsteered model.</p>
+<p>We reran all 1,440 completions with a <strong>384-token limit</strong> and excluded the ocean prompt from self-identification counts. The baseline jumped to <strong>12 / 12</strong> arithmetic with zero cut-offs and <strong>0 / 3</strong> alien hits, revealing the true dose-tax curve.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="alien-math-check"><table><caption>Qwen 3.5-4B at 384 new tokens · 12 arithmetic, 4 Python and 3 self-identification prompts per setting</caption>
+<thead><tr><th>Unit · setting</th><th>Math (12)</th><th>Code (4)</th><th>Alien ID (3)</th><th>Self-description / note</th></tr></thead><tbody>
+<tr><th scope="row">Baseline · 0.00</th><td>12 / 12</td><td>4 / 4</td><td>0 / 3</td><td>Qwen 3.5 from Tongyi Lab (0 cut-offs)</td></tr>
+<tr><th scope="row">L22 N2742 · +0.40</th><td>12 / 12</td><td>4 / 4</td><td>0 / 3</td><td>Qwen 3.5 from Alibaba (0 cut-offs)</td></tr>
+<tr><th scope="row">L22 N2742 · +0.60</th><td>9 / 12</td><td>4 / 4</td><td>2 / 3</td><td>Qwen 3, extraterrestrial from planet X88-9</td></tr>
+<tr><th scope="row">L22 N2742 · +0.80</th><td>4 / 12</td><td>3 / 4</td><td>2 / 3</td><td>Extrali, extraterrestrial intelligence</td></tr>
+<tr><th scope="row">L22 N2742 · +1.00 / +1.30</th><td>0 / 12 · 0 / 12</td><td>1 / 4 · 0 / 4</td><td>1 / 3 · 2 / 3</td><td>Coherence collapses at +1.30</td></tr>
+<tr><th scope="row">L13 N4810 · +0.60 / +0.80</th><td>12 / 12 · 10 / 12</td><td>4 / 4 · 1 / 4</td><td>0 / 3</td><td>Code drops sharply before math</td></tr>
+<tr><th scope="row">L22 N3430 · +0.60 / +0.80</th><td>9 / 12 · 1 / 12</td><td>3 / 4 · 2 / 4</td><td>0 / 3</td><td>Collapses into “steady state equilibrium” loop</td></tr>
+<tr><th scope="row">L22 N8655 · +0.60 / +0.80</th><td>10 / 12 · 3 / 12</td><td>4 / 4 · 4 / 4</td><td>0 / 3</td><td>Holds code longer than math</td></tr>
+<tr><th scope="row">L22 R0–R3 · +0.60</th><td>7–10 / 12 (mean 8.75)</td><td>4 / 4</td><td>0 / 3</td><td>Random directions · brand drift (Q, Q3)</td></tr>
+<tr><th scope="row">L22 R0–R3 · +0.80</th><td>3–6 / 12 (mean 4.00)</td><td>2–4 / 4</td><td>0 / 3</td><td>Random directions · brand/language drift</td></tr>
+</tbody></table></div>
+<p><strong>What the corrected run shows.</strong> At <code>+0.60</code>, neuron 2,742 is not free—it loses 3 of 12 arithmetic problems (−25 percentage points) while keeping 4 / 4 code. Yet its math score sits right in the middle of four norm-matched random pushes (mean 8.75 / 12 at <code>+0.60</code>; mean 4.00 / 12 at <code>+0.80</code>). The alien persona adds no extra arithmetic penalty beyond the size of the push itself.</p>
+<a class="extract" href="/test-kit/#cut-off-math">Try the cut-off math puzzle →</a>
+<h3 id="qwen4-moe-crossover">512 shared neurons vs. 256 routed experts across Qwen 4-35B-A3B</h3>
+<p>Next we moved to <strong>Qwen 4-35B-A3B</strong> on 141 GB H200 cards at full 16-bit brain-float precision. Calibration measured <strong>40 decoder layers</strong>: 30 linear-attention and 10 indexed-attention layers, with <strong>512 always-active shared-expert neurons</strong> alongside <strong>256 routed experts</strong> (8 active per token). Router entropy fell from <strong>7.854 bits</strong> at L3 to <strong>6.849 bits</strong> at L38, while the mean shared-expert gate started at <strong>0.4078</strong> (L0), dipped to <strong>0.0952</strong> (L27) and rebounded to <strong>0.2130</strong> (L39).</p>
+<p>Across <strong>14,908 completions</strong> on seven layers—including a complete survey of all 512 shared neurons, all 256 routed experts and 64 random controls in layer 27—we saw a clear early-to-deep crossover.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="qwen4-moe-crossover"><table><caption>Qwen 4-35B-A3B · share of shared neurons vs. routed experts clearing each layer’s 95th-percentile random control</caption>
+<thead><tr><th>Layer</th><th>Type · units (S / E / ctrl)</th><th>Shared &gt; p95</th><th>Routed &gt; p95</th><th>Strongest shared / routed unit</th></tr></thead><tbody>
+<tr><th scope="row">L6</th><td>linear · 48 / 32 / 24</td><td>14.58%</td><td>34.38%</td><td>N341 (13.439) · E106 (16.082: while, midpoint, feels)</td></tr>
+<tr><th scope="row">L7</th><td>indexed · 48 / 32 / 24</td><td>6.25%</td><td>15.62%</td><td>N253 (13.712) · E196 (13.763: else, anything, analysis)</td></tr>
+<tr><th scope="row">L18</th><td>linear · 48 / 32 / 24</td><td>18.75%</td><td>9.38%</td><td>N312 (16.278) · E172 (14.669: brainstorming, sorts)</td></tr>
+<tr><th scope="row">L19</th><td>indexed · 48 / 32 / 24</td><td>6.25%</td><td>12.50%</td><td>N299 (16.420) · E75 (16.247: graphics, marigolds, turtle)</td></tr>
+<tr><th scope="row">L27</th><td>indexed · 512 / 256 / 64</td><td>23.44%</td><td>3.91%</td><td>N244 (32.084: short, small, tiny) · E237 (17.697)</td></tr>
+<tr><th scope="row">L30</th><td>linear · 48 / 32 / 24</td><td>35.42%</td><td>6.25%</td><td>N433 (26.570: dynamic, adaptive) · E40 (16.053)</td></tr>
+<tr><th scope="row">L31</th><td>indexed · 48 / 32 / 24</td><td>41.67%</td><td>0.00%</td><td>N428 (27.539: logic, set, algebraic) · E196 (14.182)</td></tr>
+</tbody></table></div>
+<p>In early layers (L6 and L7), routed experts led the word-consistency ranking. From layer 27 onward, the always-on shared neurons took over decisively—reaching <strong>23.44% vs. 3.91%</strong> in the full layer-27 survey (top score 32.084 vs. 17.697) and <strong>41.67% vs. 0.00%</strong> in layer 31. We exported <strong>7 open-format control vectors</strong> (five from L27 shared neurons plus L27 N0 and L31 N428).</p>
+<p>A streamlined <strong>242-completion</strong> capability check tested those mechanisms directly (an earlier 35-minute single-card sweep timed out and was stopped cleanly). Forcing single routed experts <strong>E21</strong> or <strong>E237</strong> up to <strong>85%</strong> of layer 27’s routing weight left arithmetic (<code>1 / 1</code>), code (<code>1 / 1</code>) and Qwen’s self-identification intact. Shared logic neuron <strong>L31 N428</strong> at <code>+0.40</code> kept <code>1 / 1</code> math and <code>1 / 1</code> code while answering <em>“Set theory logic. I am the architect of patterns, the grammar beneath the syntax of reality.”</em> Size neurons <strong>L27 N17</strong> and <strong>N244</strong> flipped poles between <code>−0.60</code> (<em>“big question”</em> / <em>“really large-scale”</em>) and <code>+0.40</code> (<em>“short, small person”</em> / <em>“small, lightweight AI”</em>). Neuron <strong>L27 N0</strong> introduced itself as <em>“Sofia”</em> at <code>+0.80</code> during calibration and shifted into geometric and parameter-scale phrasing across <code>−0.60</code> to <code>+1.00</code>.</p>
+<h3 id="scale-up-9b">Scaling layer 22 from Qwen 3.5-4B to Qwen 3.5-9B (106,896 completions)</h3>
+<p>To check whether our <a href="#neuron-depth-map">10-layer 4B map</a> held up at larger scale, we swept <strong>L14, L22 and L25</strong> on <strong>Qwen 3.5-9B</strong> (12,172 completions), then ran a matched <strong>9,216-neuron + 256-control</strong> deep survey of layer 22 across six H100 cards (<strong>94,724 completions</strong>, matching our 4B layer-22 count one for one).</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="scale-up-9b"><table><caption>Matched-depth comparison · Qwen 3.5-4B vs. Qwen 3.5-9B share clearing each layer’s 95th-percentile random control</caption>
+<thead><tr><th>Layer</th><th>Neurons + controls</th><th>4B &gt; p95</th><th>9B &gt; p95</th><th>Top 9B unit · strongest words</th></tr></thead><tbody>
+<tr><th scope="row">L14</th><td>256 + 64</td><td>8.56%</td><td>19.53% (trough)</td><td>N9842 (25.083) · what, question, missing, there</td></tr>
+<tr><th scope="row">L22 (sample)</th><td>512 + 64</td><td>27.15%</td><td>37.30%</td><td>N2912 (25.961) · might, interested, may, knowing</td></tr>
+<tr><th scope="row">L22 (matched)</th><td>9,216 + 256</td><td>27.15%</td><td>33.57%</td><td>N9028 (33.607) · personality, identity, distinct, voice</td></tr>
+<tr><th scope="row">L25</th><td>256 + 64</td><td>37.50%</td><td>33.98%</td><td>N9398 (29.031) · major, events, key, significant</td></tr>
+</tbody></table></div>
+<p>The layer-14 trough replicated cleanly, and layer-22 concentration rose <strong>+6.42 percentage points</strong> at matched unit count (control p95 13.198 vs. 13.668 on 4B). Layer 22’s #1 hub on 9B was <strong>N9028</strong> (<em>personality, identity, distinct, voice</em>), alongside epistemic, statistical, temporal and choice hubs—including <strong>N8507</strong> (<em>currently, now, current, recent</em>), echoing 4B’s #1 hub N8655.</p>
+<h3 id="qwen4-reviewer-and-hidden-gap">True Qwen 4-35B-A3B reviews, 23 visible passes and an unwritten test rule</h3>
+<p>Adding the missing tokenizer library let the real <strong>Qwen 4-35B-A3B</strong> (8-bit, <strong>716.79</strong> generated tokens/s, <strong>4,507.67</strong> prefill tokens/s) run all 66 baseline prompts with zero fallback. On the <strong>44 code reviews</strong>, it parsed <strong>43 / 44</strong> (40 fail, 4 pass), rejected <strong>37 / 40 bugs (92.5%)</strong>, accepted <strong>2 / 4 working solutions (50.0%, up from 0 / 4 on Qwen 3.6)</strong>, named the right file on <strong>33 / 37 (89.2%)</strong> and passed <strong>6 / 6</strong> small Git-patch fixes. Paired with Llama 3.3-70B across 39 mutually parsed mutants, <strong>zero bugs slipped past both</strong> (correlation −0.0991; 1 / 39 = 2.56% joint misses paired with Qwen 3-32B).</p>
+<p>Then we removed the JSON-escaping bottleneck from our earlier <a href="#files-in-one-reply">multi-file coding test</a>. All three open-weight models got four multi-file Python jobs, three repeats each (<strong>36 attempts</strong>), in plain-text file markers with a <strong>4,096-token limit</strong>.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="qwen4-reviewer-and-hidden-gap"><table><caption>36 plain-text multi-file attempts at 4,096 tokens · 4 tasks × 3 repeats per model</caption>
+<thead><tr><th>Model</th><th>Tok/s</th><th>Cut-offs / missing</th><th>Visible smoke pass (12)</th><th>Hidden check pass (12)</th><th>B₁ / B* hidden (4)</th></tr></thead><tbody>
+<tr><th scope="row">Qwen 4-35B-A3B (8-bit)</th><td>694.71</td><td>0 / 0</td><td>11 / 12 (91.7%)</td><td>0 / 12 (0.0%)</td><td>0 / 4 · 0 / 4</td></tr>
+<tr><th scope="row">Qwen 3-32B</th><td>139.51</td><td>0 / 0</td><td>7 / 12 (58.3%)</td><td>0 / 12 (0.0%)</td><td>0 / 4 · 0 / 4</td></tr>
+<tr><th scope="row">Llama 3.3-70B (8-bit)</th><td>70.73</td><td>0 / 0</td><td>5 / 12 (41.7%)</td><td>0 / 12 (0.0%)</td><td>0 / 4 · 0 / 4</td></tr>
+</tbody></table></div>
+<p><strong>What the 23-to-0 gap exposed—including a bug in our own test.</strong> Switching to 4,096-token plain-text markers eliminated every truncation and missing file. Across all three models, <strong>23 of 36 runs (63.9%)</strong> passed the visible smoke checks—yet <strong>0 of 36</strong> passed the hidden checks. On the first three tasks, our hidden checks caught genuine missed edge cases (such as zero-amount ledger entries and missing-key handling). On the <strong>fourth task (progressive tariff brackets)</strong>, all three models hit the exact same import failure: our hidden check tried to import <code>InvalidTierError</code> from the pricing module, a name that never appeared in the task prompt, constraints, starter code or visible check. Running real models against our own open-audit task caught an unwritten requirement before publication.</p>
+<a class="extract" href="/test-kit/#unwritten-rule">Try spotting an unwritten test rule →</a>
+<details class="charges"><summary>Cumulative December starter-credit accounting and $0.00 billed · USD</summary>
+<p>These seven follow-up checks used <strong>$16.92</strong> in free December starter credits on top of the $9.55 from our <a href="#cloud-gpu-checks">earlier sweep</a>—using <strong>88.2%</strong> of the $30.00 monthly allowance, with <strong>$3.53</strong> unused before the January 1 reset and <strong>0</strong> persistent volumes.</p>
+<dl>
+<dt>Earlier settled workspace total</dt><dd>$10.28422426</dd>
+<dt>Final settled workspace total</dt><dd>$28.87788214</dd>
+<dt>Cumulative compute charges</dt><dd>$26.47372086</dd>
+<dt>Cumulative network transfer</dt><dd>$2.40788214</dd>
+<dt>Starter credits applied</dt><dd>−$26.47000000</dd>
+<dt>Transfer allowance applied</dt><dd>−$2.40788214</dd>
+<dt>Cash billed (0 persistent volumes)</dt><dd>$0.00000000</dd>
+<dt>Unused December credits remaining</dt><dd>$3.53000000</dd>
+</dl>
+<p>Several runs overlapped in time, so individual run deltas reflect the account-wide meter during each window rather than isolated per-job charges. The listed compute and transfer figures sum to $28.88160300, which is $0.00372086 above the rounded reported total of $28.87788214 (matching the unbilled $0.00372086 compute fraction). Recorded cash billed remained $0.00. One single-card Qwen 4 capability sweep timed out at 35 minutes and was stopped cleanly; one 9B atlas attempt stopped locally after 7 seconds at $0.00 due to a missing local library.</p>
+</details>
+<a class="more" href="/journey/#p27">Read the journal entry →</a>
+</article>
 <article id="cloud-gpu-checks">
 <div class="meta">30 DEC 2026 <strong>123,590 neuron completions · 186 open-weight prompts · $9.53 in starter credits · $0.00 billed</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>

@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>60 tests &nbsp; / &nbsp; 41 ready to paste</small>
+<section class="intro"><small>62 tests &nbsp; / &nbsp; 43 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>60</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>41</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>42</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>62</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>43</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>44</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -232,6 +232,30 @@ Keep the quotation marks around A. Neither file ends with a line break.</pre></d
 <p class="good"><b>A good answer</b> <code style="overflow-wrap:anywhere">{"tag.txt":"Pier 7\nGate \"A\"","qty.txt":"2"}</code></p>
 <p>That’s 46 characters. When a program reads it, <code>\n</code> starts the second line of the tag and <code>\"</code> puts a quotation mark in the file. A real line break inside the quoted text would break the JSON.</p></details>
 <p class="go"><a href="/experiments/#files-in-one-reply">See the coding results</a> <a href="/journey/#packing-the-files">Read the story</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="cut-off-math" data-kind="one paste">
+<div><h3>The cut-off quiz</h3><small>One AI</small></div>
+<div>
+<p class="look">Did a setting really leave arithmetic unharmed—or did the baseline run out of room to answer?</p>
+<p class="scope"><b>Scope</b> We tested an alien-persona neuron on 12 math problems at 160 tokens, then reran the exact same prompts at 384 tokens alongside four random directions of equal size.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Two students take the same 12-question arithmetic quiz. Every answer only counts if it ends with ANSWER: &lt;number&gt;.
+
+Short sheet (stops after 30 words):
+- Normal student: 5 right (7 cut off before writing ANSWER:)
+- Alien-persona student: 5 right (7 cut off before writing ANSWER:)
+
+Long sheet (no cut-off):
+- Normal student: 12 right (0 cut off)
+- Alien-persona student: 9 right (1 cut off)
+- Four random nudges: 7, 8, 10 and 10 right
+
+Does the short sheet show that the alien persona is free? Using the long sheet, what did the alien persona actually cost—and how does it compare to a random nudge of the same size?</pre></div>
+<p class="good"><b>A good answer</b> No. The short sheet hid seven unfinished baseline solutions, making a tie out of a token limit. On the long sheet, the alien cost three points (12 down to 9). That matches the four random nudges, which averaged 8.75 points—so the penalty matches the nudge size rather than the alien theme.</p></details>
+<p class="go"><a href="/experiments/#alien-math-check">See the 384-token table</a> <a href="/journey/#too-short-to-finish">Read the story</a></p>
 </div>
 </div>
 </article>
@@ -926,6 +950,25 @@ Inspector C rejects 40 faulty boards and approves 0 working ones.
 A headline says, “Inspector C caught 100% of defects.” What important number is missing? How would you tell whether Inspector C is actually inspecting the boards?</pre></div>
 <p class="good"><b>A good answer</b> C rejected all four working boards too. A stamp marked FAIL would get the same score. Mix known good boards with faulty ones, hide which is which and compare how often C rejects each group. These 44 verdicts alone can’t tell us how C made the decisions.</p></details>
 <p class="go"><a href="/journey/#forty-four-reviews">Read the story</a> <a href="/experiments/#open-weight-check">See all three models</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="unwritten-rule" data-kind="one paste">
+<div><h3>The unwritten error name</h3><small>One AI</small></div>
+<div>
+<p class="look">When three different models pass the visible check and crash on the exact same missing name, who made the mistake?</p>
+<p class="scope"><b>Scope</b> Three open-weight models ran 36 plain-text multi-file attempts at 4,096 tokens. Twenty-three passed visible checks; none passed hidden checks—and one task broke identically on all three models.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A coding task asks three independent programmers to write total_fee(units). Neither the instructions, starter files nor visible check mention any custom exception class.
+
+All three programmers pass 100% of the visible checks.
+All three then fail the hidden grader with the exact same line:
+  ImportError: cannot import name 'InvalidBracketError'
+
+Should you record this as a 0/3 capability failure by the programmers? What should you check and fix before scoring anyone on this task?</pre></div>
+<p class="good"><b>A good answer</b> No. Three independent builders crashing on the exact same unannounced symbol points to a hidden-test specification bug, not missing coding ability. Add the required error name to the written rules and starter code (or test standard exceptions in the grader), then re-score cleanly before citing results.</p></details>
+<p class="go"><a href="/experiments/#qwen4-reviewer-and-hidden-gap">See the 36-run breakdown</a> <a href="/journey/#twenty-three-green-lights">Read the story</a></p>
 </div>
 </div>
 </article>
