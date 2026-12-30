@@ -70,6 +70,29 @@
 <script defer src="witness-series.js"></script>
 <script defer src="archive.js?order=1"></script>
 <style>
+/* Keep the model or layer visible when the results need more room. */
+#cloud-gpu-checks .scroll{container-type:inline-size;scrollbar-color:#455568 #0c121a}
+#cloud-gpu-checks table{min-width:620px;border-collapse:separate;border-spacing:0}
+#cloud-gpu-checks :is(th,td){white-space:normal;padding:10px 8px}
+#cloud-gpu-checks th:first-child{position:sticky;left:0;width:17%;box-shadow:1px 0 var(--rule)}
+#cloud-gpu-checks [aria-labelledby="neuron-depth-map"] th:first-child{width:9%}
+#cloud-gpu-checks td:last-child{width:22%}
+#cloud-gpu-checks [aria-labelledby="neuron-depth-map"] td:last-child{width:35%}
+#cloud-gpu-checks .scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@container (width < 620px){
+  #cloud-gpu-checks caption{width:100cqw;position:sticky;left:0}
+  #cloud-gpu-checks caption::after{content:"Scroll sideways for all columns →";display:block;color:var(--teal);margin-top:6px}
+}
+/* On phones, show whole columns at both ends of the swipe. */
+@container (width < 400px){
+  #cloud-gpu-checks table{--label:96px;width:calc(200cqw - var(--label));min-width:0;table-layout:fixed}
+  #cloud-gpu-checks :is(th,td){padding-inline:5px;overflow-wrap:anywhere}
+  #cloud-gpu-checks .scroll thead th:first-child{width:var(--label)}
+  #cloud-gpu-checks thead th:nth-last-child(-n+2){width:calc((100cqw - var(--label)) / 2)}
+  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] table{--label:56px}
+  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] thead th:nth-last-child(2){width:86px}
+  #cloud-gpu-checks [aria-labelledby="neuron-depth-map"] thead th:last-child{width:calc(100cqw - var(--label) - 86px)}
+}
 #fourfold .concord-watch{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;isolation:isolate;margin:23px 0 18px;min-height:clamp(220px,34vw,350px);padding:clamp(17px,3vw,32px);border:1px solid #45535b;border-radius:10px;overflow:hidden;background:#071420;text-decoration:none}
 #fourfold .concord-watch::before,#fourfold .concord-watch::after{content:"";position:absolute;inset:0;z-index:-1}
 #fourfold .concord-watch::before{background:center 40% / cover url(/fourfold/islands.webp)}
@@ -179,12 +202,13 @@
 <div class="meta">30 DEC 2026 <strong>123,590 neuron completions · 186 open-weight prompts · $9.53 in starter credits · $0.00 billed</strong></div>
 <div class="kinds"><span data-kind="model">Empirical study</span><span data-kind="instrument">Instrument calibration</span></div>
 <h2>An alien at rank 4,340 and a reviewer that failed everything</h2>
-<p class="question">Where does a dramatic personality neuron rank across an entire layer—and what happens when a code reviewer reports 100% recall?</p>
-<p>Before our expiring December cloud credits reset on 1 January 2027, we ran two clean-room checks on rented 80 GB H100 graphics cards under a $25 free-credit cap. No Study 01 tasks, hidden graders, gold solutions or private answer keys were uploaded. Every card shut down automatically, zero cloud volumes were kept and the cash bill was <strong>$0.00</strong>.</p>
+<p class="question">How often did the AI repeat the same words? Could a reviewer that rejected every broken program recognise a working one?</p>
+<p>We used rented 80 GB H100 graphics cards for two exploratory checks. We kept the answer keys and grading on our own computer. These practice tasks were separate from Study 01. The cards shut down automatically and we kept no cloud storage.</p>
 <h3 id="neuron-depth-map">123,590 completions across 10 layers of Qwen 3.5-4B</h3>
-<p>A single-card calibration pass ran at <strong>22.27 completions per second</strong> (1,883.6 tokens/s at batch 256, capped at 128 new tokens) and measured full-precision steering scales across all 32 layers of both Qwen 3.5-4B and Qwen 3.5-9B. On layer 22 neuron 2,742, a four-step dose check shifted the model’s self-introduction cleanly: <strong>−0.7</strong> produced <em>“Q” from DingAn Technology</em>, <strong>0.0</strong> gave <em>Qwen 3.5 from Tongyi Lab</em>, <strong>+0.5</strong> gave <em>Qwen 3.5 from Alibaba</em>, and <strong>+0.8</strong> produced <em>“Extrali,” an extraterrestrial intelligence from Xeno-888</em>.</p>
-<p>We then fanned out across six H100 cards to sweep all <strong>9,216 neurons</strong> (plus 256 random directions) in layer 22 and 256–258 neurons (plus 64 random directions) in nine more layers. Ranked by how strongly each neuron concentrated answers into consistent words, hero neuron 2,742 landed at <strong>rank 4,340 of 9,216</strong> (76.17th percentile against the 256 random controls). The strongest units in layer 22 tracked abstract state, time, boundary, decision and truth concepts instead.</p>
-<div class="scroll" tabindex="0"><table><caption>123,590 completions across 10 layers of Qwen 3.5-4B · share exceeding the 95th-percentile random control</caption>
+<p>We asked the model to introduce itself at four settings of a single neuron in layer 22. At <strong>−0.7</strong>, neuron 2,742 gave us <em>“Q” from DingAn Technology</em>. At <strong>0.0</strong> we got <em>Qwen 3.5 from Tongyi Lab</em>, at <strong>+0.5</strong> we got <em>Qwen 3.5 from Alibaba</em>, and at <strong>+0.8</strong> we met <em>“Extrali,” an extraterrestrial intelligence from Xeno-888</em>.</p>
+<p>On six H100 cards we tried all <strong>9,216 neurons</strong> in layer 22 and 256–258 neurons in each of nine other layers. For comparison we also tried 256 random directions in layer 22 and 64 in each of the other layers. We ranked the changes by how consistently particular words came up. Neuron 2,742 ranked <strong>4,340th of 9,216</strong> among its neighbours and at the <strong>76.17th percentile</strong> against the 256 random changes. A memorable introduction on one try tells us little about which words will recur.</p>
+<p>We set a separate bar for each layer at the 95th percentile of its random scores (p95 in the table). In layer 22, 27.15% of the neurons cleared that bar. Only layer 22 was tested in full.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="neuron-depth-map"><table><caption>123,590 completions across 10 layers of Qwen 3.5-4B · share exceeding the 95th-percentile random control</caption>
 <thead><tr><th>Layer</th><th>Neurons + controls</th><th>Control p95</th><th>Share &gt; p95</th><th>Top unit · strongest words</th></tr></thead><tbody>
 <tr><th scope="row">L4</th><td>256 + 64</td><td>12.245</td><td>23.83%</td><td>N1734 · describes, document, protocol, introduction</td></tr>
 <tr><th scope="row">L6</th><td>256 + 64</td><td>12.657</td><td>29.69%</td><td>N5854 · organization, all, processes, management</td></tr>
@@ -197,41 +221,63 @@
 <tr><th scope="row">L25</th><td>256 + 64</td><td>12.513</td><td>37.50% (peak)</td><td>N2639 · nascent, emerging, incipient, developing</td></tr>
 <tr><th scope="row">L28</th><td>256 + 64</td><td>13.263</td><td>17.97%</td><td>N5251 · deterministic, determinism, determin, deterministically</td></tr>
 </tbody></table></div>
-<h3 id="open-weight-check">Three 32B–70B open-weight models on 62 clean-room prompts each</h3>
-<p>Next we ran three open-weight models in parallel on three H100 cards (186 prompts total) and graded every answer locally on the PC: <strong>Qwen 3-32B</strong> (full precision, 142.19 output tok/s, 1,278.19 prefill tok/s), <strong>Llama 3.3-70B</strong> (8-bit floating point, 61.86 output tok/s, 705.47 prefill tok/s) and <strong>Qwen 3.6-35B-A3B</strong> (8-bit floating point, 824.20 output tok/s, 6,958.70 prefill tok/s).</p>
-<p>Two practical catches were worth keeping on the record. On our first three-card try, Llama 3.3-70B stopped before answering a prompt because setting a manual 94% memory cap withheld nearly 4 GiB and left 1.23 GiB of key-value cache memory against 2.5 GiB required for an 8,192-token context; letting the serving engine size memory natively with 16 simultaneous slots and eager mode fixed it cleanly. On the third card, our slim container lacked a slow-tokenizer library for Qwen 4-35B-A3B, logged the exact reason and fell back automatically to Qwen 3.6-35B-A3B.</p>
-<div class="scroll" tabindex="0"><table><caption>44 code-review prompts per model · 40 single-bug copies and 4 clean working solutions</caption>
+<p>We limited each reply to 128 new tokens and used 8-bit coordinates for the map. We measured repeated wording under these settings. A lasting change in personality would need a different test.</p>
+<details><summary>How we measured the usual range and speed</summary>
+<p>We measured the scale of the values at full precision across all 32 layers of Qwen 3.5-4B and Qwen 3.5-9B. The single-card calibration, with replies capped at 128 new tokens, produced <strong>22.27 completions per second</strong> (1,883.6 tokens per second in batches of 256). The ten-layer comparison above used the 4B model.</p>
+</details>
+<a class="extract" href="/test-kit/#one-dragon">Try a simpler ranking puzzle →</a>
+<h3 id="open-weight-check">Three AI reviewers, 44 programs each</h3>
+<p>We ran three open-weight models in parallel on three H100 cards. Each got 62 prompts, including the same 44 reviews. We graded all 186 replies locally. We recorded each verdict and checked which file the reviewer named when it reported a bug.</p>
+<p>We checked how many broken programs each reviewer rejected (recall) and how many working ones it accepted (specificity). The last column counts correct file names among the broken programs it rejected.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="open-weight-check"><table><caption>44 code-review prompts per model · 40 single-bug copies and 4 clean working solutions</caption>
 <thead><tr><th>Model</th><th>Parsed</th><th>Fail / pass</th><th>Bug recall (40)</th><th>Clean specificity (4)</th><th>File citation acc.</th></tr></thead><tbody>
 <tr><th scope="row">Qwen 3-32B</th><td>44 / 44</td><td>21 / 23</td><td>52.5% (21 / 40)</td><td>100.0% (4 / 4)</td><td>81.0% (17 / 21)</td></tr>
 <tr><th scope="row">Llama 3.3-70B (8-bit)</th><td>44 / 44</td><td>37 / 7</td><td>85.0% (34 / 40)</td><td>25.0% (1 / 4)</td><td>91.2% (31 / 34)</td></tr>
 <tr><th scope="row">Qwen 3.6-35B-A3B (8-bit)</th><td>44 / 44</td><td>44 / 0</td><td>100.0% (40 / 40)</td><td>0.0% (0 / 4)</td><td>75.0% (30 / 40)</td></tr>
 </tbody></table></div>
-<p><strong>Why clean controls decide the winner.</strong> Without the four working solutions, Qwen 3.6-35B-A3B would have looked unbeatable at 100% recall (+47.5 percentage points above Qwen 3-32B). The clean controls exposed it immediately as an always-“fail” predictor (44 of 44 fail verdicts). Between the two discriminating reviewers, Qwen 3-32B kept zero false alarms while Llama 3.3-70B caught more bugs (+32.5 percentage points, 95% bootstrap interval +20.0 to +47.5 points) and pointed to the right file 91.2% of the time; their missed-bug correlation was 0.4416, with <strong>6 of 40 bugs (15.0%)</strong> missed by both. Our first local scoring pass also tripped on our own wrapper format, marking all 44 replies unrecognized until we wrapped them in the batch envelope the scorer expected ($0 to re-score locally).</p>
-<div class="scroll" tabindex="0"><table><caption>6 small Git-patch tasks and 12 strict-JSON multi-file Python attempts per model</caption>
+<p><strong>What the four working programs revealed.</strong> Qwen 3.6-35B-A3B rejected all 44 programs. That gives it 100% recall on the broken copies and four false alarms on the four working ones. A rule that always says “fail” would match those verdicts. The model also named the right file in 30 of 40 cases, a separate check that a verdict alone misses. Four working examples are too few to estimate how often it would raise a false alarm elsewhere.</p>
+<p>Qwen 3-32B accepted all four working copies. Llama 3.3-70B accepted one but flagged 13 more broken copies, a gap of 32.5 percentage points in recall (95% bootstrap interval +20.0 to +47.5 points). <strong>Six of 40 bugs (15.0%)</strong> slipped past both reviewers. Their missed-bug correlation was 0.4416.</p>
+<p>Our own scorer initially marked 44 replies unreadable. We repackaged the saved replies in the format it expected and scored them locally at no extra charge.</p>
+<details><summary>Which models ran, what went wrong and how fast they were</summary>
+<p>Our first three-card attempt stopped before Llama answered. Our 94% memory cap kept nearly 4 GiB out of reach, leaving only 1.23 GiB of cache for an 8,192-token context that needed 2.5 GiB. The next run finished with automatic memory sizing, 16 simultaneous slots and eager mode.</p>
+<p>On the third card, a missing tokenizer library prevented Qwen 4-35B-A3B from loading. The system switched to Qwen 3.6-35B-A3B. All results here refer to the version that actually ran.</p>
+<ul>
+<li><strong>Qwen 3-32B</strong> (full precision) read 1,278.19 tokens per second and generated 142.19 per second.</li>
+<li><strong>Llama 3.3-70B</strong> (8-bit floating point) read 705.47 tokens per second and generated 61.86 per second.</li>
+<li><strong>Qwen 3.6-35B-A3B</strong> (8-bit floating point) read 6,958.70 tokens per second and generated 824.20 per second.</li>
+</ul>
+</details>
+<a class="extract" href="/test-kit/#every-bug">Try the reviewer puzzle →</a>
+<h3 id="files-in-one-reply">Six small fixes and 12 attempts at larger jobs per model</h3>
+<p>For the small fixes, we asked each model to send just the changes. For four larger Python jobs it had to fit several complete files into one JSON reply, with a limit of 2,048 tokens per attempt. We checked whether the reply could be read before testing the code.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="files-in-one-reply"><table><caption>6 small Git-patch tasks and 12 strict-JSON multi-file Python attempts per model</caption>
 <thead><tr><th>Model</th><th>Patch applies (6)</th><th>Checks passed (6)</th><th>No git index header</th><th>Multi-file hidden pass (12)</th><th>Why multi-file failed</th></tr></thead><tbody>
 <tr><th scope="row">Qwen 3-32B</th><td>4 / 6</td><td>4 / 6</td><td>6 / 6</td><td>0 / 12</td><td>7 truncated, 3 invalid JSON, 1 public fail, 1 20 s timeout</td></tr>
 <tr><th scope="row">Llama 3.3-70B (8-bit)</th><td>6 / 6</td><td>6 / 6</td><td>6 / 6</td><td>0 / 12</td><td>12 unescaped newlines inside JSON strings</td></tr>
 <tr><th scope="row">Qwen 3.6-35B-A3B (8-bit)</th><td>6 / 6</td><td>6 / 6</td><td>6 / 6</td><td>0 / 12</td><td>11 truncated at 2,048 tokens, 1 public fail</td></tr>
 </tbody></table></div>
-<p>The 0 of 12 multi-file score reflects our output format and 2,048-token cap rather than raw coding ability: Llama 3.3-70B finished every attempt cleanly but wrote literal newlines inside JSON strings, while both Qwen models ran past the 2,048-token cap on most multi-file replies. The 128-token rollout cap and 8-bit projected map coordinates in the neuron sweep carry similar scope limits—these are baseline instrument checks, separate from Study 01.</p>
+<p>None of the 36 larger attempts passed. The table records 18 cut-off replies, 15 with invalid JSON (including Llama’s 12 line-break errors), two that failed the visible checks and one timeout. Both the tasks and the reply format changed, so we can’t tell how much either contributed to the score.</p>
+<a class="extract" href="/test-kit/#two-files">Try sending two files on one line →</a>
 <details class="charges"><summary>Starter credit accounting and $0.00 billed · USD</summary>
-<p>Immediate per-run metered deltas were read right after each container stopped, before background meter settlement completed. The settled cumulative workspace total reflects exact cloud accounting.</p>
+<p>The $9.53 in the headline covers starter credits used for these checks. The workspace totals below include earlier use and a separate allowance for transfers.</p>
+<p>The meter was still updating when we recorded each run. The five early readings sum to $10.81122726. Adding them to the prior total would put us $0.54728830 above the reported final total.</p>
 <dl>
 <dt>Prior workspace total</dt><dd>$0.02028530</dd>
-<dt>Single-card calibration run</dt><dd>$0.40695997</dd>
-<dt>Aborted sweep attempt (local import)</dt><dd>$0.00000000</dd>
-<dt>10-layer sweep (6 H100 cards)</dt><dd>$5.09169887</dd>
-<dt>First 3-card attempt (memory-cap stop)</dt><dd>$2.66945057</dd>
-<dt>Completed 3-card run (186 prompts)</dt><dd>$2.64311785</dd>
+<dt>First reading · single-card calibration</dt><dd>$0.40695997</dd>
+<dt>First reading · aborted sweep (local import)</dt><dd>$0.00000000</dd>
+<dt>First reading · 10 layers (6 H100 cards)</dt><dd>$5.09169887</dd>
+<dt>First reading · 3 cards (memory stop)</dt><dd>$2.66945057</dd>
+<dt>First reading · 3 cards (186 prompts)</dt><dd>$2.64311785</dd>
 <dt>Settled workspace total</dt><dd>$10.28422426</dd>
-<dt>Ephemeral compute / network egress</dt><dd>$9.55027426 / $0.73422426</dd>
-<dt>Starter credits / egress allowance</dt><dd>−$9.55000000 / −$0.73422426</dd>
+<dt>Compute</dt><dd>$9.55027426</dd>
+<dt>Network transfer</dt><dd>$0.73422426</dd>
+<dt>Starter credits</dt><dd>−$9.55000000</dd>
+<dt>Transfer allowance</dt><dd>−$0.73422426</dd>
 <dt>Cash billed (0 persistent volumes)</dt><dd>$0.00000000</dd>
-<dt>Unused December starter credits</dt><dd>$20.45</dd>
 </dl>
+<p><strong>One small difference remains.</strong> The credits and transfer allowance cover the reported total of $10.28422426 exactly. The listed compute and transfer charges add to $10.28449852, which is $0.00027426 higher. The published readings don’t explain that difference. The recorded cash bill was $0.00.</p>
 </details>
 <a class="more" href="/journey/#p26">Read the journal entry →</a>
-<a class="more" href="/test-kit/#every-bug">Try the reviewer puzzle →</a>
 </article>
 <article id="witness-series">
  <div class="meta">27–29 DEC 2026 <strong>27 stages · 1,460 requests · $116.62 in Astra credits</strong></div>

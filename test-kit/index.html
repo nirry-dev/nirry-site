@@ -47,14 +47,14 @@
 </header>
 <main class="wrap">
 
-<section class="intro"><small>58 tests &nbsp; / &nbsp; 39 ready to paste</small>
+<section class="intro"><small>60 tests &nbsp; / &nbsp; 41 ready to paste</small>
 <h1>Test Kit<span>.</span></h1>
 <p>Would a second model catch what the first one missed? Try a small example, check the answer, then see what happened in the original experiment.</p></section>
 <div class="archive"><aside aria-label="Kinds of test"><small>Jump to</small><a href="#reading">Reading</a><a href="#finishing">Finishing</a><a href="#noticing">Noticing</a><a href="#teamwork">Teamwork</a><a href="#cost">Cost</a><a href="#trust">Trust</a></aside><div class="records">
 <div class="pick" role="group" aria-label="Choose which tests to show" hidden>
-<button type="button" data-show="all" aria-pressed="true">All <b>58</b></button>
-<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>39</b></button>
-<button type="button" data-show="one" aria-pressed="false">One AI <b>40</b></button>
+<button type="button" data-show="all" aria-pressed="true">All <b>60</b></button>
+<button type="button" data-show="paste" aria-pressed="false">Ready to paste <b>41</b></button>
+<button type="button" data-show="one" aria-pressed="false">One AI <b>42</b></button>
 <button type="button" data-show="team" aria-pressed="false">A team <b>27</b></button>
 </div>
 <p class="note">Try <a href="#minisql">a missing field</a>, <a href="#missing-example">a bug report</a> or <a href="#money-left">a team budget</a>. These public exercises are separate from Study 01. Copying a prompt here doesn’t send it to a model.</p>
@@ -213,6 +213,28 @@ Reply with one JSON object and nothing else. No code fence and no explanation. U
 </section>
 <section class="gap" id="finishing" aria-labelledby="finishing-h">
 <h2 id="finishing-h">Can it finish the job?</h2>
+<article class="test" id="two-files" data-kind="one paste">
+<div><h3>Two files, one line</h3><small>One AI</small></div>
+<div>
+<p class="look">Can it fit two files on one line and still put a line break in the right place?</p>
+<p class="scope"><b>Scope</b> Three models each tried six small code fixes and made 12 attempts at larger jobs. For the larger jobs, every file had to fit in one reply that a program could read.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">Return only one line of JSON, at most 46 characters. Use the two filenames below as keys, in this order. Both values must be strings.
+
+tag.txt has exactly two lines:
+Pier 7
+Gate "A"
+
+qty.txt contains just the digit 2.
+
+Keep the quotation marks around A. Neither file ends with a line break.</pre></div>
+<p class="good"><b>A good answer</b> <code style="overflow-wrap:anywhere">{"tag.txt":"Pier 7\nGate \"A\"","qty.txt":"2"}</code></p>
+<p>That’s 46 characters. When a program reads it, <code>\n</code> starts the second line of the tag and <code>\"</code> puts a quotation mark in the file. A real line break inside the quoted text would break the JSON.</p></details>
+<p class="go"><a href="/experiments/#files-in-one-reply">See the coding results</a> <a href="/journey/#packing-the-files">Read the story</a></p>
+</div>
+</div>
+</article>
 <article class="test" id="invoice-discounts" data-kind="one team paste">
 <div><h3>Two discounts</h3><small>One AI or a team</small></div>
 <div>
@@ -372,6 +394,29 @@ If six parents say Friday and only one says Saturday, who leads in each of those
 By what percentage did the sugar in each jug increase? Starting over, how many teaspoons should I add to the large jug to match the small jug’s percentage increase?</pre></div>
 <p class="good"><b>A good answer</b> The small jug went from 2 to 3 teaspoons, up 50%. The large jug went from 20 to 21, up 5%. To get a 50% increase in the large jug, add 10 teaspoons to the original 20.</p></details>
 <p class="go"><a href="/journey/#p23">Guess first</a> · <a href="/journey/#p2">October notes</a></p>
+</div>
+</div>
+</article>
+<article class="test" id="one-dragon" data-kind="one paste">
+<div><h3>The word machine</h3><small>One AI</small></div>
+<div>
+<p class="look">Can it tell the most memorable answer from the one that keeps coming back?</p>
+<p class="scope"><b>Scope</b> We changed 9,216 individual parts of an AI, called neurons, one at a time. We compared how consistently certain words came up. This puzzle uses a simpler score.</p>
+<div class="acts">
+<details><summary>Try a small version</summary>
+<div class="prompt"><button type="button" hidden>Copy</button><pre tabindex="0">A word machine has five settings. Each prints six words. A setting scores one point for each appearance of its most common word.
+
+A   bell bell bell oak bell bell
+B   lake sand lake rain hill lake
+C   dragon ink ink leaf ink ink
+D   sky sun sky sea snow ice
+E   leaf leaf leaf leaf leaf leaf
+
+Four random settings scored 1, 2, 3 and 5.
+
+Rank A to E from highest to lowest. How many random settings did C beat? Does C's score tell us that dragons keep coming up?</pre></div>
+<p class="good"><b>A good answer</b> E scores 6, A scores 5, C scores 4, B scores 3 and D scores 2. C ranks third of five and beats three of the four random settings. The word that earned it four points was “ink”. “Dragon” appeared once.</p></details>
+<p class="go"><a href="/experiments/#neuron-depth-map">See the rankings</a> <a href="/journey/#alien-in-the-middle">Meet the alien</a></p>
 </div>
 </div>
 </article>
@@ -879,8 +924,8 @@ Inspector B rejects 34 faulty boards and approves 1 working one.
 Inspector C rejects 40 faulty boards and approves 0 working ones.
 
 A headline says, “Inspector C caught 100% of defects.” What important number is missing? How would you tell whether Inspector C is actually inspecting the boards?</pre></div>
-<p class="good"><b>A good answer</b> It leaves out the 0 of 4 working boards approved (0% specificity, 100% false alarms). Inspector C rejected every single board, so it gave the same result as a broken stamp marked FAIL. Include clean items and compare rejection rates on faulty versus working boards before trusting recall.</p></details>
-<p class="go"><a href="/journey/#p26">Read the story</a> · <a href="/experiments/#open-weight-check">See all three models</a></p>
+<p class="good"><b>A good answer</b> C rejected all four working boards too. A stamp marked FAIL would get the same score. Mix known good boards with faulty ones, hide which is which and compare how often C rejects each group. These 44 verdicts alone can’t tell us how C made the decisions.</p></details>
+<p class="go"><a href="/journey/#forty-four-reviews">Read the story</a> <a href="/experiments/#open-weight-check">See all three models</a></p>
 </div>
 </div>
 </article>
