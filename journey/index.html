@@ -515,27 +515,27 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="read">
 <!-- 25 -->
 <section class="phase" id="p25">
-<p class="ph-k"><span class="n">25</span> Dec 29 · Lab infrastructure</p>
+<p class="ph-k"><span class="n">25</span> Dec 29 · Checking our tools</p>
 <h2>Outfitting the lab</h2>
-<p class="ph-lede">Before starting the <a href="/research/#plan">Study 01</a> pilot, I stepped back to ask what an independent lab needs so someone else can check every claim without taking my word for it.</p>
+<p class="ph-lede">My Mac and my Windows PC gave me the same answers. The PC took more than three times as long. Could I blame Windows?</p>
 <div class="entry" id="checkpoint-two">
-<p class="when">Dec 29 · Building around a frozen study</p>
+<p class="when">Dec 29 · Before the pilot</p>
 <h3>Ten small tools and a separate workbench</h3>
+<p>As I was planning <a href="/research/#plan">Study 01</a>, I wanted someone else to be able to check our work without taking my word for it.</p>
 <div class="ask"><p class="who">I asked</p><blockquote><p>Let’s do a comprehensive evaluation of our entire Research Lab … review what frameworks or connections we’re still missing, app features we’re missing, lab toolkit items we’re missing …</p></blockquote></div>
-<p>The first rule was keeping Study 01 completely frozen. Every new feature and reliability check happened in an isolated development copy with its own test data so nothing could disturb the sealed pilot.</p>
-<p>Out of that sweep, we published ten standalone verification and measurement packages to <a href="/projects/#pypi-toolkit">PyPI</a>—covering paired statistics, offline container grading with mutation checks, canary seals, residual-stream hooks, pre-push hygiene checks, an Inspect AI adapter, cooperative graphics-memory leases, hash-chained logs, rubric scoring and token cost accounting.</p>
-<p>We also staged an illustrative <a href="/research/playable-preview/">five-arm replay preview</a> with a cent-by-cent cost meter, and opened our <a href="https://zenodo.org/communities/nirry-labs">Zenodo community</a>. The Study 01 registration itself stays an unpublished draft until the excluded pilot runs and passes review.</p>
+<p>We left the study setup alone and worked on a separate copy of the software with its own practice data. I’m still revising the plan. Before I register it, I want to run a small pilot and review what happens. Those runs won’t count toward the main results.</p>
+<p>We published <a href="/projects/#pypi-toolkit">ten small tools on PyPI</a>. One checks whether the tests catch a bug someone put in a program on purpose. If the broken version passes too, how much did I learn from that green tick?</p>
+<p>We also opened our <a href="https://zenodo.org/communities/nirry-labs">Zenodo community</a>. You can <a href="/research/playable-preview/">step through the five setups</a> and watch the cost change a cent at a time. We made up the numbers for that example.</p>
 </div>
 <div class="entry" id="three-bench-catches">
 <p class="when">Dec 29 · Checking the instruments</p>
-<h3>Three catches before trusting the tools</h3>
-<p>Building tools in a day is easy. Checking them honestly is what turned up three real lessons before any study run began.</p>
+<h3>What the checks caught</h3>
 <ul>
-<li><b>A quiet socket bug on exit:</b> Our cooperative graphics-memory lease client unreferenced its connection before closing, so standalone scripts exited with an unsettled error instead of reporting the real result. A failing subprocess test pinned it down and fixed it cleanly.</li>
-<li><b>Exact match, different clocks:</b> Across six synthetic tasks scored through Inspect AI, the Mac and Windows PC produced identical answers, Git patches and all 6,534 arithmetic checks—yet Windows took 3.27 times as long with different quantized model files and runtime builds. Matching outputs did not make it an operating-system speed test.</li>
-<li><b>Testing the cloud ceiling on a penny:</b> A short smoke run on an 80-gigabyte cloud graphics card finished in 5.8 seconds under a 50-cent cap with automatic teardown verified—using one cent of starter credit and zero dollars billed.</li>
+<li><b>Two clocks.</b> We scored six practice tasks with Inspect AI. The Mac and the Windows PC matched on the answers, the code changes and all 6,534 arithmetic checks. The PC took 3.27 times as long as the Mac. The two computers used different model files and different software to run them. <a href="/test-kit/#two-clocks">Try a smaller timing puzzle.</a></li>
+<li><b>A missing result.</b> One tool helps programs share the memory on a graphics card. When we ran it on its own, it could quit before reporting the result. We wrote a test that made it fail, then fixed how it closed the connection.</li>
+<li><b>A one-cent job.</b> A practice job on a rented 80 GB graphics card took 5.8 seconds. We checked that the rental ended automatically. We’d set a 50¢ limit. The job used 1¢ of starter credit and the bill was $0.</li>
 </ul>
-<div class="learned">An instrument counts when you can point to the exact bug it caught, the limit it enforced and the conclusion you refused to draw.</div>
+<div class="learned">I can tell you which setup finished first. Too many things changed at once for me to say how much of the gap came from Windows, if any.</div>
 </div>
 </section>
 <!-- 24 -->
