@@ -453,10 +453,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I started with one AI on my computer. Soon I had three checking each other’s work. I built Nirry to follow their decisions and the bill. <b>When did the extra help actually pay off?</b></p>
-<p class="stamp">October 19 – December 29, 2026</p>
-<a class="latest" href="#p25">
-<span>Latest entry · Dec 29</span>
-<strong>Outfitting the lab</strong>
+<p class="stamp">October 19 – December 30, 2026</p>
+<a class="latest" href="#p26">
+<span>Latest entry · Dec 30</span>
+<strong>The reviewer who caught every bug</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -481,6 +481,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <button aria-controls="toc" aria-expanded="false" class="chapters" type="button">Browse the chapters<span aria-hidden="true"></span></button>
 <!-- Add each new chapter first in both #toc and .read. Keep Next and So far at the end. -->
 <ol id="toc">
+<li><a href="#p26"><span class="d">DEC 30</span>The reviewer who caught every bug</a></li>
 <li><a href="#p25"><span class="d">DEC 29</span>Outfitting the lab</a></li>
 <li><a href="#p24"><span class="d">DEC 28</span>Who gets the extra minute?</a></li>
 <li><a href="#p23"><span class="d">DEC 27</span>I wonder…</a></li>
@@ -513,6 +514,44 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 </ol>
 </aside>
 <div class="read">
+<!-- 26 -->
+<section class="phase" id="p26">
+<p class="ph-k"><span class="n">26</span> Dec 30 · Checking our baselines</p>
+<h2>The reviewer who caught every bug</h2>
+<p class="ph-lede">One open-weight model spotted all 40 bugs we hid in our practice programs. Why wasn’t it our best reviewer?</p>
+<div class="entry" id="alien-in-the-middle">
+<p class="when">Dec 30 · 123,590 answers</p>
+<h3>An alien in the middle of the pack</h3>
+<div class="ask"><p class="who">I wrote</p><blockquote><p>Let’s tackle … the full neuron sweep and open-weight baseline before the Jan 1, 2027 credit reset ($29.98 free December credits remaining).</p></blockquote></div>
+<p>Back in <a href="#p2">October</a>, we poked two numbers inside a small model and wondered why nothing moved. Later, in <a href="#p23">December</a>, I admitted my favorite part was making up characters. With expiring starter credits and a $25 cap, we finally rented 80 GB cloud graphics cards to ask that question across a whole layer.</p>
+<p>We collected <b>123,590 short answers</b> across ten layers of Qwen 3.5-4B, including all <b>9,216 neurons</b> in layer 22 beside 256 random directions. On a warm-up card, we also measured the full-precision steering scales across all 32 layers of both the 4B and 9B models so our local experiments wouldn’t have to guess what “plus one” meant.</p>
+<p>Neuron 2,742 in layer 22 put on a show. Left alone, the model introduced itself as Qwen 3.5 from Tongyi Lab. Turned down, it claimed to be “Q” from another company. Turned up, it became <b>Extrali</b>, an extraterrestrial intelligence from Xeno-888 who had been watching Earth for over 3,000 years.</p>
+<p>Then we ranked every neuron in layer 22 by how strongly it pulled answers toward the same cluster of words. That theatrical alien landed at <b>number 4,340 of 9,216</b>—right near the middle of the pack, ahead of about three quarters of our random directions. The strongest neurons weren’t characters at all. They tracked quiet ideas: <i>now and currently</i>, <i>steady state</i>, <i>upper and lower bounds</i>, <i>choices and decisions</i>, <i>pause and stop</i>, and <i>real and genuine</i>. Across all ten layers, layer 14 dipped to <b>8.6%</b> above our random bar (led by pivot words like <i>however, actually, wait</i> and <i>instead</i>) before climbing to <b>37.5%</b> at layer 25 (<a href="/experiments/#neuron-depth-map">see all ten layers</a>).</p>
+</div>
+<div class="entry" id="forty-four-reviews">
+<p class="when">Dec 30 · Three open-weight models</p>
+<h3>Forty broken programs and four good ones</h3>
+<p>Next we ran three larger open-weight models—<b>Qwen 3-32B</b>, <b>Llama 3.3-70B</b> and <b>Qwen 3.6-35B-A3B</b>—on three 80 GB cards at once. Only the questions left our desk. Every answer key and hidden test stayed on the PC.</p>
+<p>Two things went wrong before the scores even arrived. Our first three-card try stopped before the 70B model answered a single prompt, using $2.67 in free credits: telling the engine to stop at 94% of the 80 GB card kept nearly 4 GiB out of reach and left too little working memory. Removing our manual cap and reserving fewer simultaneous slots let all three finish on the next run. On the third card, our slim container lacked an extra text-splitting library for Qwen 4-35B-A3B, logged why, and fell back automatically to Qwen 3.6-35B-A3B.</p>
+<p>Once all 186 replies came back, we graded the 44 code-review checks first: 40 copies with one deliberate bug each, plus four clean working copies from practice tasks outside Study 01.</p>
+<figure class="finding">
+<figcaption>44 practice code reviews · three open-weight models</figcaption>
+<table aria-label="Open-weight reviewer recall and clean checks passed">
+<thead><tr><th scope="col">Model</th><th scope="col">Bugs caught</th><th scope="col">Clean copies passed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qwen 3-32B</th><td>21 of 40 (52.5%)</td><td>4 of 4</td></tr>
+<tr><th scope="row">Llama 3.3-70B</th><td>34 of 40 (85.0%)</td><td>1 of 4</td></tr>
+<tr><th scope="row">Qwen 3.6-35B-A3B</th><td>40 of 40 (100%)</td><td class="lost">0 of 4</td></tr>
+</tbody>
+</table>
+<small>Qwen 3.6-35B-A3B answered “fail” on all 44 items. Six of the 40 bugs slipped past both Qwen 3-32B and Llama 3.3-70B. Our own local scoring wrapper stumbled first too—marking all 44 replies unrecognized until we wrapped them in the batch envelope the scorer expected.</small>
+</figure>
+<p>Without those four clean copies, the model that failed everything would have looked like our champion. <a href="/test-kit/#every-bug">Try a small version of that trap in the Test Kit.</a></p>
+<p>The other two prompt sets told their own cautionary tale. On six small code-patch tasks, Llama 3.3-70B and Qwen 3.6-35B-A3B both solved <b>6 of 6</b>, and Qwen 3-32B solved <b>4 of 6</b>. Yet on four larger multi-file Python tasks (12 tries per model), all three scored <b>0 of 12</b>. We’d asked for every file inside one strict JSON reply capped at 2,048 tokens. Two models ran out of room on most attempts, and the 70B model put real line breaks inside its JSON strings on all twelve.</p>
+<p>Across the afternoon, every cloud card shut down automatically, we kept zero cloud storage, and we used <b>$9.53</b> in expiring December starter credits ($20.45 left unused). The bill was <b>$0.00</b>. <a href="/experiments/#cloud-gpu-checks">See the full tables and credit breakdown →</a></p>
+<div class="learned">An alarm that rings every time never misses a fire. Until I test it on a quiet room, I don’t know whether it’s watching for smoke or stuck on.</div>
+</div>
+</section>
 <!-- 25 -->
 <section class="phase" id="p25">
 <p class="ph-k"><span class="n">25</span> Dec 29 · Checking our tools</p>
@@ -525,7 +564,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <div class="ask"><p class="who">I asked</p><blockquote><p>Let’s do a comprehensive evaluation of our entire Research Lab … review what frameworks or connections we’re still missing, app features we’re missing, lab toolkit items we’re missing …</p></blockquote></div>
 <p>We left the study setup alone and worked on a separate copy of the software with its own practice data. I’m still revising the plan. Before I register it, I want to run a small pilot and review what happens. Those runs won’t count toward the main results.</p>
 <p>We published <a href="/projects/#pypi-toolkit">ten small tools on PyPI</a>. One checks whether the tests catch a bug someone put in a program on purpose. If the broken version passes too, how much did I learn from that green tick?</p>
-<p>We also opened our <a href="https://zenodo.org/communities/nirry-labs">Zenodo community</a>. You can <a href="/research/playable-preview/">step through the five setups</a> and watch the cost change a cent at a time. We made up the numbers for that example.</p>
+<p>We also opened our <a href="https://zenodo.org/communities/nirry-labs">Zenodo community</a>. You can <a href="/research/playable-preview/">step through the five setups</a> and watch the cost change a cent at a time. We made up the numbers for that example. On the separate Mac copy, we added a multi-provider price table that refuses models whose cost can’t be capped in advance, a sandboxed way to test outside coding tools against the same hidden checks, and an offline preview of the 900-cell study grid and “what-if” handoff branches—while leaving the Windows desktop closed so the PC stays dedicated to compute.</p>
 </div>
 <div class="entry" id="three-bench-catches">
 <p class="when">Dec 29 · Checking the instruments</p>
@@ -534,6 +573,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <li><b>Two clocks.</b> We scored six practice tasks with Inspect AI. The Mac and the Windows PC matched on the answers, the code changes and all 6,534 arithmetic checks. The PC took 3.27 times as long as the Mac. The two computers used different model files and different software to run them. <a href="/test-kit/#two-clocks">Try a smaller timing puzzle.</a></li>
 <li><b>A missing result.</b> One tool helps programs share the memory on a graphics card. When we ran it on its own, it could quit before reporting the result. We wrote a test that made it fail, then fixed how it closed the connection.</li>
 <li><b>A one-cent job.</b> A practice job on a rented 80 GB graphics card took 5.8 seconds. We checked that the rental ended automatically. We’d set a 50¢ limit. The job used 1¢ of starter credit and the bill was $0.</li>
+<li><b>Borrowing the graphics card.</b> Over an encrypted local link, the Mac sent a practice review to the PC at $0 in cloud spend. The PC borrowed 4 GiB of graphics memory, ran a small local model in 2.4 seconds with more than 11 GiB still free, and gave the memory back right away. Running our memory-sharing tests on Linux as well as Windows caught a connection closing a fraction too early on Linux, which we fixed before moving on.</li>
 </ul>
 <div class="learned">I can tell you which setup finished first. Too many things changed at once for me to say how much of the gap came from Windows, if any.</div>
 </div>
