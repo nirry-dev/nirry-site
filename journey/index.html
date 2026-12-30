@@ -454,9 +454,9 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I started with one AI on my computer. Soon I had three checking each other’s work. I built Nirry to follow their decisions and the bill. <b>When did the extra help actually pay off?</b></p>
 <p class="stamp">October 19 – December 30, 2026</p>
-<a class="latest" href="#p26">
+<a class="latest" href="#p27">
 <span>Latest entry · Dec 30</span>
-<strong>The reviewer who caught every bug</strong>
+<strong>Can the alien still count?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -481,6 +481,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <button aria-controls="toc" aria-expanded="false" class="chapters" type="button">Browse the chapters<span aria-hidden="true"></span></button>
 <!-- Add each new chapter first in both #toc and .read. Keep Next and So far at the end. -->
 <ol id="toc">
+<li><a href="#p27"><span class="d">DEC 30</span>Can the alien still count?</a></li>
 <li><a href="#p26"><span class="d">DEC 30</span>The reviewer who caught every bug</a></li>
 <li><a href="#p25"><span class="d">DEC 29</span>Outfitting the lab</a></li>
 <li><a href="#p24"><span class="d">DEC 28</span>Who gets the extra minute?</a></li>
@@ -514,6 +515,51 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 </ol>
 </aside>
 <div class="read">
+<!-- 27 -->
+<section class="phase" id="p27">
+<p class="ph-k"><span class="n">27</span> Dec 30 · Before the credits expired</p>
+<h2>Can the alien still count?</h2>
+<p class="ph-lede">Back in <a href="#can-the-pirate-count">a thought experiment</a> I wondered whether turning an AI into a pirate would hurt its arithmetic. With free December credits still on the clock, we asked the alien we met in <a href="#p26">layer 22</a>.</p>
+<div class="entry" id="too-short-to-finish">
+<p class="when">Dec 30 · 160 tokens vs. 384</p>
+<h3>When 5 out of 12 looked like a tie</h3>
+<div class="ask"><p class="who">I asked</p><blockquote><p>Can we do anything else with the Modal credits expiring? what about trying to do this with Qwen4?</p></blockquote></div>
+<p>We started with <b>Qwen 3.5-4B</b> and twelve word problems, four short coding tasks and four self-introductions. At 160 new tokens, the normal model got <b>5 of 12</b> math problems right. Turning neuron 2,742 up to +0.60 gave us an extraterrestrial from planet X88-9 who <i>also</i> got <b>5 of 12</b> math and <b>4 of 4</b> code.</p>
+<p>It looked like we’d found a free alien. Then we looked at the seven “misses” on the normal model. It hadn’t done bad arithmetic—it had run out of tokens halfway through explaining its work. One ocean description prompt had also triggered a stray keyword hit on the unsteered model.</p>
+<p>When we reran all 1,440 prompts with <b>384 tokens</b>, the normal model jumped to <b>12 of 12</b> math and <b>4 of 4</b> code. The alien at +0.60 scored <b>9 of 12</b> math and <b>4 of 4</b> code. Four random nudges of the exact same size averaged <b>8.75 of 12</b>. At +0.80 (<i>Extrali</i>), the alien dropped to <b>4 of 12</b>—right beside the random average of <b>4.0 of 12</b>.</p>
+<p>So the alien wasn’t free. It simply cost the same as bumping the model by that amount in any random direction. <a href="/test-kit/#cut-off-math">Try the cut-off math puzzle.</a></p>
+<div class="learned">When a baseline gets only five of twelve easy sums right, check whether it ran out of paper before celebrating a tie.</div>
+</div>
+<div class="entry" id="always-on-vs-specialists">
+<p class="when">Dec 30 · Qwen 4 &amp; Qwen 3.5-9B</p>
+<h3>One shared desk and 256 specialists</h3>
+<p>Then we took the same idea to <b>Qwen 4-35B-A3B</b> on 141 GB H200 cards. Unlike a dense model, Qwen 4 has <b>512 always-on shared neurons</b> and <b>256 routed specialists</b> at every layer, picking eight specialists per token. Think of one desk everyone walks past, plus 256 back-room offices.</p>
+<p>Across <b>14,908 answers</b> on seven layers—including a full survey of layer 27—the balance flipped with depth. Early on (layer 6), the routed specialists stood out more (<b>34.4%</b> clearing our random bar vs. <b>14.6%</b> for shared neurons). By layer 27, the shared desk dominated (<b>23.4% vs. 3.9%</b>), and by layer 31 it was <b>41.7% vs. 0.0%</b>.</p>
+<p>We saw the same split when we pushed them. Forcing a single specialist up to <b>85%</b> of layer 27’s routing weight left arithmetic, code and Qwen’s identity untouched. Nudging shared logic neuron 428 in layer 31 kept both math and code intact while Qwen introduced itself as <i>“Set theory logic. I am the architect of patterns.”</i> Two size neurons even inverted poles—talking about a <i>“big question”</i> and being <i>“really large-scale”</i> at −0.60, and a <i>“short, small person”</i> or <i>“lightweight AI”</i> at +0.40.</p>
+<p>Meanwhile, scaling our layer-22 sweep up to <b>Qwen 3.5-9B</b> (<b>94,724 answers</b> matching our 4B neuron count one for one) lifted the share clearing the random bar from <b>27.2% to 33.6%</b>. The #1 hub at 9B turned out to be neuron 9,028: <i>personality, identity, distinct, voice</i>.</p>
+</div>
+<div class="entry" id="twenty-three-green-lights">
+<p class="when">Dec 30 · 36 clean attempts</p>
+<h3>Twenty-three green lights and an unwritten rule</h3>
+<p>With the missing tokenizer library installed, we finally ran the real <b>Qwen 4-35B-A3B</b> on the 44 code reviews from <a href="#forty-four-reviews">earlier today</a>. Instead of failing all 44, it caught <b>37 of 40 bugs</b>, accepted <b>2 of 4 clean programs</b> and passed <b>6 of 6</b> small patches. Paired with Llama 3.3-70B, <b>not a single bug</b> slipped past both of them on the 39 mutants they both parsed.</p>
+<p>We also fixed the JSON line-break snag from <a href="#packing-the-files">our earlier coding run</a> by switching to plain-text file markers and <b>4,096 tokens</b>. Every single one of the 36 runs finished cleanly with zero missing files.</p>
+<figure class="finding">
+<figcaption>36 plain-text multi-file attempts (4,096 tokens)</figcaption>
+<table aria-label="Visible smoke checks passed versus hidden checks passed per model">
+<thead><tr><th scope="col">Model</th><th scope="col">Visible checks passed</th><th scope="col">Hidden checks passed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qwen 4-35B-A3B</th><td>11 of 12 (91.7%)</td><td class="lost">0 of 12</td></tr>
+<tr><th scope="row">Qwen 3-32B</th><td>7 of 12 (58.3%)</td><td class="lost">0 of 12</td></tr>
+<tr><th scope="row">Llama 3.3-70B</th><td>5 of 12 (41.7%)</td><td class="lost">0 of 12</td></tr>
+</tbody>
+</table>
+<small>Zero cut-offs and zero missing files across all 36 runs.</small>
+</figure>
+<p>If we had stopped at the visible checks, Qwen 4 would have looked like a <b>91.7%</b> winner. Underneath, three tasks failed on real edge cases. On the <b>fourth task</b>, all three models threw the exact same import error—because our hidden test asked for an error class name we had never written in the instructions, starter files or visible check. <a href="/test-kit/#unwritten-rule">Try spotting that mistake in a tiny puzzle.</a></p>
+<p>By the end of the day we’d used <b>$26.47</b> of our <b>$30.00</b> in free December credits (88.2%), leaving $3.53 unused and a cash bill of <b>$0.00</b>. <a href="/experiments/#qwen4-and-alien-math">See all tables, caveats and credit readings →</a></p>
+<div class="learned">When three completely different models pass the visible test and crash on the exact same missing name, check your own answer key first.</div>
+</div>
+</section>
 <!-- 26 -->
 <section class="phase" id="p26">
 <p class="ph-k"><span class="n">26</span> Dec 30 · What did we measure?</p>
