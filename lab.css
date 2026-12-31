@@ -155,9 +155,15 @@ html:has(.image-viewer[open]){overflow:hidden}
 }
 
 /* Public study and journal links */
-.study-link {border-top:1px solid var(--rule);padding:36px 0}
+.study-link {display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;border-top:1px solid var(--rule);padding:36px 0}
 .study-link h2 {font-size:clamp(30px,4vw,44px);margin:15px 0;max-width:25ch}
 .study-link p {margin:0;max-width:66ch}
+.study-link .journal-pick {display:block;border:1px solid #29434b;border-radius:9px;background:#0a121bec;padding:clamp(18px,2.2vw,28px)}
+.journal-pick:is(:hover,:focus-visible) {border-color:var(--teal)}
+.journal-pick h2 {font-size:clamp(25px,2.3vw,32px);text-wrap:balance}
+.journal-pick h2 span {white-space:nowrap}
+.journal-pick p {text-wrap:pretty}
+@media(max-width:760px){.study-link {grid-template-columns:1fr;gap:24px;padding:28px 0}}
 .trail {padding:20px 0;border-bottom:1px solid var(--rule)}
 .trail a {color:var(--teal)}
 .trail a:hover {text-decoration:underline}

@@ -74,8 +74,9 @@
 <nav class="sections" aria-label="Research sections">
   <a href="#plan">01 &nbsp; Study 01</a>
   <a href="#publications">02 &nbsp; Versions</a>
-  <a href="#prediction">03 &nbsp; Next question</a>
-  <a href="#practice">04 &nbsp; Lab practice</a>
+  <a href="#checking-the-score">03 &nbsp; Field notes</a>
+  <a href="#prediction">04 &nbsp; Next question</a>
+  <a href="#practice">05 &nbsp; Lab practice</a>
 </nav>
 <section class="paper" id="plan">
   <div class="margin">
@@ -86,7 +87,7 @@
   <div class="text">
     <h2>The economics of collaborative intelligence</h2>
     <p class="question">When does it pay to give a model a teammate instead of another try?</p>
-    <p>I’m still revising this proposal. The study hasn’t been registered, and neither the pilot nor the main study has started. The latest <a href="#draft-v0.2">published plan is v0.2</a>.</p>
+    <p><strong>As of <time datetime="2026-12-30">30 December 2026</time></strong>, the <a href="#draft-v0.2">latest published plan is v0.2</a>. The v0.5 overview describes proposed changes. The study hasn’t been registered. Neither the pilot nor the main study has started.</p>
     <p>In <a href="/experiments/#minisql">MiniSQL</a>, the solo model got an extra test. In a <a href="/experiments/#rehearsal-recheck">practice run</a>, reviewers found bugs our tests missed. So I want to give every setup a fair chance to repair its work and check its answer independently.</p>
     <dl class="design" aria-label="Proposed main study">
       <div><dt>Tasks</dt><dd>60</dd></div>
@@ -103,9 +104,9 @@
       <div><dt>E</dt><dd><strong>Reviewer from another family</strong>Only the reviewer changes. A model from a different family runs the checks. Its price per token, a small piece of text, is the same or lower.</dd></div>
     </dl>
     <p>Each setup gets the same task, files, tools and public checks. The whole team shares the time and budget one model gets alone. The clock keeps running through reviews, retries and waiting.</p>
-    <p>You can step through a synthetic five-arm run—with a cent-by-cent budget meter, prompt-cache bars and handoff comparison—in the <a href="playable-preview/">playable replay preview ↗</a> (illustration only; no Study 01 runs have started).</p>
+    <p><a href="playable-preview/">Step through a sample run ↗</a> to see what each model hands to the next one and how the bill changes. The numbers in the example are made up.</p>
     <h3>What counts as a solution?</h3>
-    <p>The work must arrive within both limits and pass independent checks that the models never see. A reviewer’s approval alone earns no credit. In a <a href="/experiments/#open-weight-check">44-item reviewer check</a> outside Study 01, one model flagged 100% of bugs only by rejecting all four clean solutions too—which is why clean controls matter before trusting any judge. In a follow-up <a href="/experiments/#qwen4-reviewer-and-hidden-gap">36-run open-weight check</a>, 23 submissions passed visible smoke checks while none passed hidden checks—and three identical import failures caught an unwritten error name in one practice hidden test before publication. If the grading software fails, I need to resolve that before I can score the answer.</p>
+    <p>The work must arrive within both limits and pass independent checks that the models never see. A reviewer’s approval alone earns no credit. If a check breaks, I need to find out why before I can score the answer. <a href="#checking-the-score">See what went wrong in three earlier tests.</a></p>
     <h3>Four comparisons</h3>
     <dl class="pairs" aria-label="Four primary comparisons of verified completion">
       <div><dt>E − A</dt><dd>Can the team beat a frontier model?</dd></div>
@@ -115,7 +116,7 @@
     </dl>
     <p>Each comparison asks how often a setup finishes correctly. A win for E over A alone can’t tell me whether teamwork helped. That’s why I’m also comparing the same affordable model with and without teammates.</p>
     <h3 id="cost-example">Would a tie count?</h3>
-    <p>For the price question, yes. The goal is for team E to solve at least as many tasks as model A at half the cost per verified solution or less. A tie on these tasks wouldn’t prove the two are equally capable on other jobs.</p>
+    <p>I’ll report whether team E solved at least as many tasks as model A at half the cost per verified solution or less. That describes what happened on these tasks. Even an exact tie here wouldn’t show that the two are equally capable on other jobs.</p>
     <figure class="example" aria-labelledby="example-label">
       <figcaption id="example-label">Illustration only <b>10 attempts each</b></figcaption>
       <div class="example-body">
@@ -203,28 +204,45 @@
     <p class="reading">Locked registrations and technical reports will be archived in the <a href="https://zenodo.org/communities/nirry-labs">Nirry Labs community on Zenodo ↗</a>. I’ll date revisions and link corrections to the affected version here and in the <a href="feed.xml">Atom feed</a>. <a href="/contact/">Report an error ↗</a></p>
   </div>
 </section>
+<section class="paper" id="checking-the-score" aria-labelledby="score-title">
+  <div class="margin">
+    <small>03 / Field notes</small><h3>Exploratory tests</h3>
+    <p><time datetime="2026-12-30">30 December 2026</time><br> Separate from Study 01</p>
+    <div class="resources"><a href="/journey/#p27">Read the journal ↗</a><a href="/experiments/#qwen4-and-alien-math">Results and costs ↗</a></div>
+  </div>
+  <div class="text">
+    <h2 id="score-title">What did the score count?</h2>
+    <p class="question">Before I can work out the cost of a correct answer, I have to know whether I can trust the count.</p>
+    <h3>Did the answer have room to finish?</h3>
+    <p>We tried Qwen with and without a change that made it introduce itself as an alien. Both times it got <strong>5 of 12</strong> sums right. At the usual setting, the other seven replies ended before the final answer. With more room, it scored <strong>12 on the usual setting and 9 on the alien setting</strong>. Four random changes scored 7 to 10. We still can’t tell whether the character itself mattered. <a href="/journey/#quiz-scores">Compare the two limits ↗</a></p>
+    <h3>Would the reviewer accept working code?</h3>
+    <p>One reviewer flagged <a href="/experiments/#open-weight-check">all 40 broken programs</a>. It also rejected all four that worked. A rule that always said “fail” would have matched every verdict. The reviewer did point to the right file in 30 of the 40 broken programs. That’s a different skill. <a href="/test-kit/#every-bug">Try the reviewer puzzle ↗</a></p>
+    <h3>Did the test get as far as running the code?</h3>
+    <p>Of <a href="/experiments/#plain-text-files">36 attempts across four jobs</a>, 23 passed the checks we showed the models. The hidden checks recorded zero passes. On three jobs they caught mistakes. On the fourth, our checker stopped because it expected a name we’d never specified. That zero leaves an open question about the code on that job. <a href="/test-kit/#unwritten-rule">Try judging the answers ↗</a></p>
+  </div>
+</section>
 <section class="paper" id="prediction">
-  <div class="margin"><small>03 / Next question</small><h3>Exploratory</h3></div>
+  <div class="margin"><small>04 / Next question</small><h3>Exploratory</h3></div>
   <div class="text">
     <h2>Can a team see trouble coming?</h2>
     <p>Imagine one model reports that its checks passed. The next model still can’t use the file. Was there an earlier clue that the work would stall?</p>
     <p>In <a href="/experiments/#rehearsal-recheck">one rehearsal</a>, two reviewers found problems. The next model heard that something was wrong but didn’t get the example that exposed it. Neither team changed the code.</p>
     <p>I’d like to test whether the record of a job so far predicts a failure better than its last check alone. I’d keep the prediction hidden from the team and count both false alarms and missed failures. Whether showing the team a warning helps is a separate question.</p>
     <p><a href="/test-kit/#missing-example">Try passing on a better bug report ↗</a></p>
-    <h3>A local sandbox in Lype and Orea</h3>
-    <p>While Study 01 stays focused on matched-budget coding teams, I’ve started exploring latent world models locally on a single graphics card using <a href="/projects/#lype">Lype</a> and <a href="/projects/#orea">Orea</a>—two persistent minds with 2,411 saved turns, 3D towns and 102 night-sealed letters between them. Offline replays showed that active correspondence sustained a far richer state space than solitary life, and caught both a small-batch collapse failure and a 3D camera mismatch before any live trial (<a href="/experiments/#lype-jepa">see the offline notes ↗</a>).</p>
-    <p>I’m now running local exploratory experiments with small groups of co-resident minds sharing that card at $0 in cloud spend. Any live conditions, intervention rules and evaluation checks that could become part of a future study stay private until a separate study plan is ready to register.</p>
+    <h3>What changed in two virtual towns?</h3>
+    <p>In a separate <a href="/experiments/#lype-jepa">replay of 2,411 saved turns</a>, Lype and Orea each chose a wider mix of actions during the period when they exchanged letters. The two periods also came at different times in their lives. We can’t tell from that comparison alone what caused the change.</p>
+    <p>For a closer look at what they build, visit <a href="/projects/#lype">Lype</a> and <a href="/projects/#orea">Orea</a>. Each project links to an object and the field notes behind it.</p>
   </div>
 </section>
 <section class="paper" id="practice">
-  <div class="margin"><small>04 / Lab practice</small><h3>Independent research</h3></div>
+  <div class="margin"><small>05 / Lab practice</small><h3>Independent research</h3></div>
   <div class="text">
     <h2>What I share</h2>
     <p>I run Nirry Labs independently. I want people with limited budgets to know when a second model is worth paying for and when one will do.</p>
     <p>I use AI assistants to help develop software, propose experiments and check analyses. I’m responsible for the work and any corrections.</p>
     <p>I publish <a href="/experiments/">early experiments and checks on my software</a> separately from formal studies. For Study 01 I’ll report the methods, model versions, costs, support received and limits of the evidence. I’ll include failed attempts, solo wins, ties and inconclusive comparisons.</p>
     <p>Nirry is my private research software. I keep the original conversations, evaluation files and hidden checks private. You can try smaller examples in the <a href="/test-kit/">Test Kit</a>.</p>
-    <p>To make our grading and statistics easy to check or reuse, I publish the standalone verification libraries—paired non-parametric tests, container grading with mutation checks, canary split seals, residual-stream hooks and an Inspect AI task adapter—openly on <a href="/projects/#tools">PyPI and GitHub ↗</a>.</p>
+    <p>I share <a href="/projects/#pypi-toolkit">tools for checking results</a> separately. For example, you can deliberately break a working program and see whether your tests catch the change.</p>
     <h3>Work with me</h3>
     <p>I welcome independent replications, critiques of the plan and proposals for funded evaluations. For corrections, please include the study and the result you want me to check.</p>
     <a class="cta" href="/contact/">Contact Nirry Labs →</a>

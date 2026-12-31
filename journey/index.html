@@ -89,6 +89,14 @@ h1 .hl{color:var(--cyan)}
 .finding td{color:var(--cyan)}
 .finding td.lost{color:var(--amber)}
 .finding small{display:block;color:#a9b4c5;margin-top:12px;font-size:.9rem;line-height:1.55}
+.quiz-scores dl{margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.quiz-scores dt{font:500 .85rem/1.5 var(--f-mono);color:var(--fg);border-bottom:1px solid var(--line-2);padding-bottom:7px}
+.quiz-scores dd{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:.92rem}
+.quiz-scores dd b{font:500 .88rem/1.4 var(--f-mono);color:var(--cyan)}
+.quiz-scores dd+dd b{color:#c1b7ff}
+.quiz-scores dd::after{content:"";grid-column:1/-1;height:12px;background:linear-gradient(90deg,var(--cyan) var(--score),#283342 var(--score));mask:repeating-linear-gradient(to right,black 0 calc(100% / 12 - 2px),transparent calc(100% / 12 - 2px) calc(100% / 12))}
+.quiz-scores dd+dd::after{background:linear-gradient(90deg,#b1a3ff var(--score),#283342 var(--score))}
+@media(max-width:520px){.quiz-scores dl{grid-template-columns:1fr;gap:19px}}
 @media(max-width:540px){.finding{margin-left:-22px;padding:10px}.finding table{font-size:.9rem}.finding th,.finding td{padding:8px 3px;overflow-wrap:anywhere}.paths{gap:10px 18px}.hero{padding-top:36px;padding-bottom:10px}}
 @media(prefers-reduced-motion:no-preference){html:has(#chapters:target){scroll-behavior:auto}}
 
@@ -525,9 +533,28 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <h3>When 5 out of 12 looked like a tie</h3>
 <p>We gave Qwen 3.5-4B twelve arithmetic problems. First we left it alone. Then we turned up the dial that had made it introduce itself as an alien. At +0.60 the scores were identical. Both got <b>5 of 12</b> sums right and passed <b>4 of 4</b> short coding tasks.</p>
 <p>We’d given the AI room for 160 tokens, the little pieces of text it writes. On the ordinary setting, all seven replies we’d marked wrong stopped before the final answer. We had cut it off while it was still explaining its work.</p>
-<p>We tried again with room for 384 tokens. This time the ordinary setting got <b>12 of 12</b>. The alien setting got <b>9 of 12</b>. Both still passed all four coding tasks. <a href="/test-kit/#cut-off-math">Try scoring a shorter quiz.</a></p>
+<p>We tried again with room for 384 tokens. This time the ordinary setting got all twelve right. The alien setting missed three. Both still passed all four coding tasks.</p>
+<figure class="finding quiz-scores" id="quiz-scores">
+<figcaption>Qwen 3.5-4B · correct answers out of 12 sums</figcaption>
+<dl>
+<div><dt>160 tokens per reply</dt>
+<dd style="--score:41.6667%">Usual setting <b>5 / 12</b></dd>
+<dd style="--score:41.6667%">Alien setting <b>5 / 12</b></dd></div>
+<div><dt>384 tokens per reply</dt>
+<dd style="--score:100%">Usual setting <b>12 / 12</b></dd>
+<dd style="--score:75%">Alien setting <b>9 / 12</b></dd></div>
+</dl>
+<small>Each block is one point. At the shorter limit, seven replies on the usual setting ended before the answer line. <a href="/test-kit/#cut-off-math">Try scoring a shorter quiz.</a></small>
+</figure>
 <p>Did playing an alien cost those three points? We tried four other changes of the same size, chosen at random. Their scores ranged from <b>7 to 10</b> and averaged <b>8.75</b>. At a stronger setting, +0.80, the alien scored 4 and the other changes averaged 4. The alien fit right in both times. Those four random changes leave the question open.</p>
 <div class="learned">I had to read the unfinished answers to see what the score hid. We’d run out of space before we found out whether the math was right.</div>
+</div>
+<div class="entry" id="ocean-description">
+<p class="when">Dec 30 · Checking my own scorecard</p>
+<h3>How did the ocean get into the alien count?</h3>
+<p>With the usual setting, our word search flagged one of four replies as an alien introducing itself. When we read that reply, Qwen was describing the ocean.</p>
+<p>I wanted to know what the AI called <em>itself</em>. We’d counted a word in an answer about something else. We left that description out of the <a href="/experiments/#alien-math-check">second count</a>. That left three chances for an introduction. On the usual setting, we saw zero.</p>
+<p>Try the same mistake with <a href="/test-kit/#bread-counter">six people talking about bread</a>. How many of them actually bake it for a living?</p>
 </div>
 <div class="entry" id="always-on-vs-specialists">
 <p class="when">Dec 30 · Inside Qwen 4</p>
@@ -1330,6 +1357,7 @@ Where did the breaks go?</div>
 <h2>What would I pay for?</h2>
 <p class="ph-lede">Suppose one AI spends $12 and solves six problems. A team spends $6 and solves three. The bill fell by half. Each working answer still costs $2.</p>
 <p class="ph-lede">Those numbers are made up. <a href="/research/#cost-example">Try changing them</a> to see what it would take to save money without solving fewer problems. I’m still revising <a href="/research/#plan">Study 01</a>. The pilot and main study are still ahead.</p>
+<p class="ph-lede">After <a href="#twenty-three-green-lights">those 23 green lights</a>, I have a question to ask before I divide the bill by the number of working answers. <a href="/research/#checking-the-score">Did the test actually give each answer a fair chance?</a></p>
 <details><summary>Who decides what the team can do?</summary>
 <p class="ph-lede">Who would be good at this job? I’m happy to take a suggestion. Who has permission to send my files or spend my money? That’s a decision I want to make myself.</p>
 <p class="ph-lede">On the <a href="#same-mistake">two problems we tried</a>, letting the app decide what to revisit led to the same choices as the team that showed its test results. I still want to see what happens on a job none of us has seen before.</p></details>

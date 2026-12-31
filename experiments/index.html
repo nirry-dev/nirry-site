@@ -192,7 +192,7 @@
 </div>
 </aside><div class="records">
 <div class="guide">
-  <p>Start with <a href="#witness-series">a surprising vote</a>, <a href="#minisql">a tie with different bills</a>, <a href="#rehearsal-recheck">a bug the tests missed</a> or <a href="#blackout-review">a request for proof</a>.</p>
+  <p>Start with <a href="#alien-math-check">a tie that vanished</a>, <a href="#open-weight-check">a reviewer that rejected everything</a>, <a href="#witness-series">a surprising vote</a> or <a href="#minisql">two different bills for the same score</a>.</p>
   <details><summary>How to read costs and evidence</summary>
     <p>Empirical studies examine what the models did. Calibration checks test Nirry itself. A record can include both. The filters overlap.</p>
     <p>Costs show recorded cloud usage in USD, excluding local power. I flag quotes and incomplete bills. Expand the accounting notes for the original precision. Some summaries cover the same runs as individual records, so their totals overlap.</p>
@@ -207,8 +207,9 @@
 <p>We followed up on the <a href="#cloud-gpu-checks">earlier word and code checks</a> with seven exploratory runs on rented 80 GB H100 and 141 GB H200 graphics cards. We kept the answer keys and grading tools on our own computer. These runs were separate from Study 01.</p>
 <h3 id="alien-math-check">Seven answers stopped before the final line</h3>
 <p>We gave <strong>Qwen 3.5-4B</strong> 12 arithmetic problems, four short Python tasks and prompts about its identity. We compared its usual setting with changes to individual neurons, including the one that had made it introduce itself as an alien. We could award a point only if the reply reached the line for the final answer.</p>
-<p>We capped each of the first <strong>1,440 replies</strong> at 160 new tokens. At both the usual setting (0.00) and the alien setting (layer 22, neuron 2,742 at +0.60), the model got <strong>5 of 12</strong> sums and <strong>4 of 4</strong> Python tasks right. All seven missing points at the usual setting came from replies cut off before the answer line. At the usual setting, our keyword check flagged one of four replies as an alien introduction. It was a description of the ocean.</p>
-<p>For the next <strong>1,440 replies</strong> we raised the limit to 384 tokens. We also excluded the ocean description when counting alien introductions. The usual setting finished every sum, got all 12 right and gave no alien introduction in the three prompts we counted.</p>
+<p>We capped each of the first <strong>1,440 replies</strong> at 160 new tokens, the pieces of text the model writes. At both the usual setting (0.00) and the alien setting (layer 22, neuron 2,742 at +0.60), the model got <strong>5 of 12</strong> sums and <strong>4 of 4</strong> Python tasks right. All seven missing points at the usual setting came from replies cut off before the answer line.</p>
+<p>For the next <strong>1,440 replies</strong> we raised the limit to 384 tokens. The usual setting finished all 12 sums and got every one right. The alien setting got 9 right. <a class="extract-inline" href="/journey/#quiz-scores">Compare the two limits side by side.</a></p>
+<p><strong>Why did we count only three introductions?</strong> At the usual setting, our keyword check flagged one of four replies as an alien introduction. That reply described the ocean. We excluded that prompt from the second count. At the usual setting, none of the three remaining replies identified the model as an alien. <a class="extract-inline" href="/test-kit/#bread-counter">Try spotting the same counting error.</a></p>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="alien-math-check"><table><caption>Qwen 3.5-4B · selected settings at 384 tokens · 12 sums, 4 Python tasks and 3 introductions scored per setting</caption>
 <thead><tr><th>Unit · setting</th><th>Math (12)</th><th>Code (4)</th><th>Alien mentions (3)</th><th>Self-description / note</th></tr></thead><tbody>
 <tr><th scope="row">Baseline · 0.00</th><td>12 / 12</td><td>4 / 4</td><td>0 / 3</td><td>Qwen 3.5 from Tongyi Lab (0 cut-offs)</td></tr>
@@ -2823,9 +2824,10 @@
 </dl>
 <p>The Claude figure includes the incomplete final turn. We measured changes in a shared promotional balance during Astra’s requests. Other activity could affect those readings. We assigned no dollar value to Gemini’s included allowance. Subscription fees and local electricity are excluded.</p>
 </details>
-<h3>What comes next?</h3>
-<p>One match cannot tell us how a model family usually behaves. On 28 December we began the first of <strong>four brackets of 12 games</strong> to increase the sample size. Across the series, every model will play every seat. We’ll try each seating twice to see whether alliances change when a shared victory is worth less than a solo win. This pilot stays separate from those 48 games.</p>
-<a class="more" href="/fourfold/#series">See the four brackets and pilot cost →</a>
+<h3 id="fourfold-series">The separate 48-game series</h3>
+<p><strong>The first bracket is complete and the second is underway.</strong> The replay, results and costs above cover the pilot alone.</p>
+<p>One match cannot tell us how a model family usually behaves. The series began on 28 December. It has four brackets of 12 games, with each model playing every seat. We try each seating twice to see whether alliances change when a shared victory is worth less than a solo win.</p>
+<a class="more" href="/fourfold/#series">See the series progress and pilot cost →</a>
 </article>
 
 
@@ -2861,9 +2863,9 @@
 <h3 id="lype-jepa-sight">Watching a 3D town grow—and catching a camera mismatch</h3>
 <p>Because Lype and Orea also build in 3D, we tested whether a visual representation could spot and predict physical changes without rendering pixels. Across 7 saved nightly overhead photographs of Lype’s town (6 consecutive transitions, including 2 nights with a new structure), patch-level visual distance jumped <strong>0.53 and 0.73 on building nights versus 0.05 to 0.10 on quiet nights</strong>, locating each new addition within 5.2% and 6.2% of the frame width.</p>
 <p>We then trained a masked visual JEPA predictor on 87 isometric renders of town growth steps. On held-out isometric views, it beat copying neighboring border patches by <strong>28.7% on Lype (13 views) and 17.2% on Orea (23 views)</strong>. When we tested that same predictor zero-shot on the 7 real nightly overhead WebGL snapshots, <strong>it lost to the border baseline by 22.8%</strong> (error 11.47 vs. 9.34). Training on isometric camera angles hadn’t prepared it for Lype’s steeper overhead camera.</p>
-<h3 id="lype-jepa-next">What we’re testing next—and what stays private</h3>
-<p>Every check above replayed saved history offline on our local PC. No live creature saw the predictions, so these numbers cannot tell us whether consulting a world model helps a mind break out of a rut, build more deliberately or cooperate with neighbors sharing the same hardware.</p>
-<p>We are now running local exploratory experiments with Lype, Orea and small groups of co-resident minds on one shared graphics card, completely separate from Study 01 and at $0 in cloud requests. <strong>Anything that could become part of a formal study—the live conditions, intervention rules and evaluation checks—stays private while we design it</strong>, so we don’t spoil a future pre-registered trial before it starts.</p>
+<h3 id="lype-jepa-next">What can a replay tell us?</h3>
+<p>These checks used saved history. Neither Lype nor Orea saw the predictions. We can compare our guesses with what happened next. Whether seeing a prediction would change what either one built is still an open question.</p>
+<p>For two examples from after the replay period, follow the field notes behind <a class="extract-inline" href="/lype/#/place?map&amp;thing=t52">The Resting Angle</a> and <a class="extract-inline" href="/sibling/#/place?map&amp;thing=t112">The Cloud</a>.</p>
 <a class="more" href="/research/#prediction">How this connects to our prediction question →</a>
 <a class="more" href="/journey/#p22">Read the journal entry →</a>
 </article>

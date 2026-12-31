@@ -3,17 +3,28 @@
   <id>https://nirry.net/research/</id>
   <title>Nirry Labs research</title>
   <subtitle>Study plans, findings and corrections from an independent AI lab.</subtitle>
-  <updated>2026-12-30T21:10:00Z</updated>
+  <updated>2026-12-31T04:03:41Z</updated>
   <author><name>Nirry</name><uri>https://nirry.net/</uri></author>
   <link rel="self" href="https://nirry.net/research/feed.xml"/>
   <link rel="alternate" href="https://nirry.net/research/"/>
   <entry>
+    <id>https://nirry.net/research/field-notes/2026-12-30/checking-the-score</id>
+    <title>What did the score count?</title>
+    <link rel="alternate" type="text/html" href="https://nirry.net/research/#checking-the-score"/>
+    <link rel="related" type="text/html" href="https://nirry.net/experiments/#cloud-gpu-checks"/>
+    <link rel="related" type="text/html" href="https://nirry.net/experiments/#qwen4-and-alien-math"/>
+    <updated>2026-12-31T04:03:41Z</updated>
+    <category term="exploratory"/>
+    <summary>Three lessons from the December 30 experiments. We cut off seven answers before the final line. One reviewer rejected all four working programs. On one coding job, a check stopped at a requirement we had left out. These notes explain the earlier scores. Study 01 has yet to begin.</summary>
+  </entry>
+  <entry>
     <id>https://nirry.net/experiments/qwen4-and-alien-math/2026-12-30</id>
     <title>Can the alien still count—and what happens inside a mixture of experts?</title>
     <link rel="alternate" type="text/html" href="https://nirry.net/experiments/#qwen4-and-alien-math"/>
-    <updated>2026-12-30T21:10:00Z</updated>
+    <published>2026-12-30T21:10:00Z</published>
+    <updated>2026-12-31T04:03:41Z</updated>
     <category term="exploratory"/>
-    <summary>We ran 124,926 more completions and 102 open-weight prompts across Qwen 3.5-4B, Qwen 3.5-9B, Qwen 3-32B, Llama 3.3-70B and Qwen 4-35B-A3B. Raising the limit from 160 to 384 tokens turned an apparently free alien persona into a normal-sized perturbation tax (9/12 vs. 8.75/12 random controls). Across Qwen 4’s layers, always-on shared neurons overtook routed experts from layer 27 onward (41.67% vs. 0.00% at layer 31). True Qwen 4 caught 37/40 review bugs with 2/4 clean passes and passed 11/12 visible plain-text coding checks—yet 0/36 runs cleared hidden checks, exposing an unwritten error name in one practice grader. Cumulative December starter credits totaled $26.47 of $30.00 with $0.00 cash billed.</summary>
+    <summary>With more room to finish, Qwen 3.5-4B got 12 of 12 sums right at its usual setting and 9 at the alien setting. Four random changes scored 7 to 10, too few to say why the score fell. In Qwen 4, a larger share of shared neurons than specialists cleared our threshold in the three deepest layers we tested. Across three models, 23 of 36 coding attempts passed visible checks and zero passed hidden checks. One job had a faulty check. The follow-up used $16.92 in starter credits with $0.00 billed.</summary>
   </entry>
   <entry>
     <id>https://nirry.net/experiments/cloud-gpu-checks/2026-12-30</id>

@@ -231,7 +231,7 @@ export function findings(){
   return `${summary}${reel()}
     ${last===15&&records[14].orders.rime.absent?`<p class="omitted">Fable reached its client limit in the final round. Its last turn had no orders, no payment and no forecasts. The result includes that failure.</p>`:''}
     ${records.at(-1).verdict?book('verdict','See the result and why it stood'):''}
-    ${records.at(-1).verdict?`<br>${book('series','Pilot cost and the next 48 games')}`:''}
+    ${records.at(-1).verdict?`<br>${book('series','Pilot cost and series progress')}`:''}
     <details class="access reading-index"><summary>Explore the findings ${icon('down')}</summary><div></div></details>
     ${last>=14?race():''}
     ${last>=10?divergence():''}

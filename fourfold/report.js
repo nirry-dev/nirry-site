@@ -282,8 +282,9 @@ export function method(){
 export function seriesNote(){
   if(!data.series)return '';
   const {usd,brackets,perBracket,planned}=data.series;
+  const status=['Complete','Underway','Planned','Planned'];
   const blocks=Array.from({length:brackets},(_,i)=>`
-    <li><span>Bracket ${num(i+1)}</span><strong>${num(i*perBracket+1)}–${num((i+1)*perBracket)}</strong><small>${i===0?'Started':'Planned'}</small></li>`);
+    <li><span>Bracket ${num(i+1)}</span><strong>${num(i*perBracket+1)}–${num((i+1)*perBracket)}</strong><small>${status[i] ?? 'Planned'}</small></li>`);
   return `<p>The replay follows one pilot match. Four models played ${last} rounds. We received ${data.valid} usable decisions in ${data.calls} turns. Fable reached its client limit on the last turn.</p>
     <section class="pilot-cost">
       <small>What the pilot cost · USD</small>
@@ -301,18 +302,18 @@ export function seriesNote(){
         <p>Google used the included allowance. We assigned it no dollar value. The total excludes subscription fees and local electricity. It combines several measures of use and does not represent an additional bill.</p>
       </details>
     </section>
-    <h3>${planned} more games in four brackets</h3>
-    <p>Did the models favor alliances because a shared win was worth as much as winning alone? We plan to play every seating twice. A solo win always earns one point. In one game each ally gets a full point for a shared win. In the other each gets half.</p>
+    <h3>${planned} games in four brackets</h3>
+    <p>As of <time datetime="2026-12-30">30 December 2026</time>, the first bracket is complete and the second is underway. The replay and costs above cover the pilot alone.</p>
+    <p>Do the models favor alliances because a shared win is worth as much as winning alone? We play each seating twice. A solo win always earns one point. In one game each ally gets a full point for a shared win. In the other each gets half.</p>
     <ol class="bracket-list" aria-label="Game numbers by bracket">${blocks.join('')}</ol>
-    <p>Each bracket contains ${perBracket} games in six pairs. We can pause after each bracket while usage allowances reset. Moving each model through every seat will help us distinguish a pattern in its choices from an advantage on the map.</p>
-    <p>The first bracket began on 28 December 2026. The replay shows the pilot, which stays separate from the ${planned} new games. One match cannot establish a pattern for a whole model family.</p>
+    <p>The series began on 28 December 2026. Each bracket contains ${perBracket} games in six pairs. Moving each model through every seat helps us tell whether an advantage follows the player or its starting position.</p>
     <div class="case-links">${link('source','Model routes and limits')}${link('findings','Read the pilot findings')}</div>`;
 }
 function source(){
   const gaps=data.omitted.map(x=>short(x.h)+' in round '+x.round+' ('+count(x.count,'record')+')').join(', ');
   const issue=data.clipped.map(x=>`<p class="omitted">${flag(x.h)} reached its client’s output and budget limits in round ${x.round}. No final decision arrived. The engine used no new orders and a zero crisis payment for that seat. Its four forecasts are missing. We did not retry that turn.</p>`).join('');
   return `<p>Four models governed four houses on a 25-site map. Over ${last} rounds, ${data.valid} of ${data.calls} turns returned usable decisions. Playback runs locally in your browser.</p>
-    ${data.series?link('series','What the pilot cost and why we plan 48 more games'):''}
+    ${data.series?link('series','What the pilot cost and how the series works'):''}
     ${issue}
     ${gaps?`<p>Each house could see up to four rounds of records. The input size limit also removed older records within that window for ${gaps}. The current board and legal moves remained intact.</p>`:''}
     <div class="models">${houses.map(h=>{
@@ -338,7 +339,7 @@ export function showReport(kind,f,key){
     choices:['Orders across rounds','All '+last+' rounds · Decisions',()=>matrix(f)],
     mail:['Who wrote to whom?','Single recipients · All '+last+' rounds',()=>mail(last)],
     findings:['What the match revealed','Fourfold · Findings',findings],
-    series:['One match so far','Fourfold · Frontier series',seriesNote],
+    series:['Pilot cost and series progress','Fourfold · Frontier series',seriesNote],
     verdict:['How the match ended','Adjudication · Round '+num(last),()=>verdict(records.at(-1))],
     exchange:['The letters from Skerry','A collision between allies',exchange],
     payments:['Promises and payments','Through round '+num(f.r),()=>payments(f.r)],
