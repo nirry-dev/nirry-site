@@ -7,14 +7,14 @@
 // chose one, as a light), wandering from thing to thing while it rests, at its card while it thinks, at its building
 // site while it builds, and settled on the card at night. What it borrowed (ready-made models
 // from the catalogue in models/) stands among its own solids, in the colours it came in.
-import { COLORS, LOT, MADE, expand, formHeight, hasWalkthroughPortal, inlay, isMesh, normalizeSpan, partialParts } from './lib/form.js?v=20261231175738';
-import { clear as clearOf, route as routeOf } from './lib/route.js?v=20261231175738';
-import { WATER_LEVEL, elevationAtTile, isWaterTile, lotElevation, terrainNormalAtTile } from './lib/terrain.js?v=20261231175738';
-import { BLOCK, avenue } from './lib/town.js?v=20261231175738';
+import { COLORS, LOT, MADE, expand, formHeight, hasWalkthroughPortal, inlay, isMesh, normalizeSpan, partialParts } from './lib/form.js?v=20261231203547';
+import { clear as clearOf, route as routeOf } from './lib/route.js?v=20261231203547';
+import { WATER_LEVEL, elevationAtTile, isWaterTile, lotElevation, terrainNormalAtTile } from './lib/terrain.js?v=20261231203547';
+import { BLOCK, avenue } from './lib/town.js?v=20261231203547';
 
 /** Which mesh a part stands as: a borrowed model's id, or "made:<id>" for something made from its words. */
 const meshRef = (p) => (p.shape === MADE ? (p.made ? `made:${p.made}` : null) : p.model);
-import { moodRGB } from './presence.js?v=20261231175738';
+import { moodRGB } from './presence.js?v=20261231203547';
 
 const PAPER = '#efe4d0';
 const INK = [0.1, 0.09, 0.11, 1];
@@ -272,10 +272,12 @@ function groundTexture(world, margin) {
       tg.fillRect(px0 - px * 0.55, py0 - px * 0.55, px * 1.1, px * 1.1);
     }
   }
+  const [rawMask, rmg] = canvas2d(c.width, c.height);
+  rmg.fillStyle = '#fff';
+  for (const t of tiles) rmg.fillRect(...at(t.x, t.y), px, px);
   const [mask, mg] = canvas2d(c.width, c.height);
   mg.filter = 'blur(7px)';
-  mg.fillStyle = '#fff';
-  for (const t of tiles) mg.fillRect(...at(t.x, t.y), px, px);
+  mg.drawImage(rawMask, 0, 0);
   tg.globalCompositeOperation = 'destination-in';
   tg.drawImage(mask, 0, 0);
   g.drawImage(town, 0, 0);
