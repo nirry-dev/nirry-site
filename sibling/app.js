@@ -1,9 +1,9 @@
 // The viewer: what it is doing right now, its whole journey, who it has become, and the letter box.
-import { createAtlas } from './atlas.js?v=20261231135927';
-import { verifyChain } from './lib/seal.js?v=20261231135927';
-import { cleanSvg } from './lib/svgclean.js?v=20261231135927';
-import { createPresence, moodColor } from './presence.js?v=20261231135927';
-import { createWalk } from './world.js?v=20261231135927';
+import { createAtlas } from './atlas.js?v=20261231164313';
+import { verifyChain } from './lib/seal.js?v=20261231164313';
+import { cleanSvg } from './lib/svgclean.js?v=20261231164313';
+import { createPresence, moodColor } from './presence.js?v=20261231164313';
+import { createWalk } from './world.js?v=20261231164313';
 
 // ---------- tiny DOM helpers ----------
 
@@ -2163,7 +2163,12 @@ const STILL = () => document.documentElement.classList.contains('still');
  */
 async function renderStill(current) {
   document.documentElement.classList.add('still');
-  app.world ??= await api('/api/world');
+  const [w, nb] = await Promise.all([
+    app.world ?? api('/api/world'),
+    housemate() ? (app.neighbor ?? api('/api/neighbor').catch(() => null)) : Promise.resolve(null),
+  ]);
+  app.world = w;
+  if (nb) app.neighbor = nb;
   if (!current()) return;
   app.walkHost ??= h('div', { class: 'walk' });
   app.walk ??= createWalk(app.walkHost, { asset, onSelect: () => {} });
@@ -2173,13 +2178,14 @@ async function renderStill(current) {
     return;
   }
   await app.walk.show(app.world, walkLook());
+  if (app.neighbor) app.walk.neighbor?.(app.neighbor);
   const inspectId = app.params.get('inspect');
   const angle = app.params.get('angle');
   if ((inspectId || angle) && app.walk.inspect) {
     app.walk.inspect(inspectId, angle || 'iso_ne');
   } else {
     app.walk.lens('above');
-    app.walk.frame();
+    app.walk.frame({ horizon: true });
   }
   await app.walk.ready();
   document.documentElement.dataset.still = 'ready';

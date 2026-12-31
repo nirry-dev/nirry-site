@@ -7,14 +7,14 @@
 // chose one, as a light), wandering from thing to thing while it rests, at its card while it thinks, at its building
 // site while it builds, and settled on the card at night. What it borrowed (ready-made models
 // from the catalogue in models/) stands among its own solids, in the colours it came in.
-import { COLORS, LOT, MADE, expand, formHeight, hasWalkthroughPortal, inlay, isMesh, normalizeSpan, partialParts } from './lib/form.js?v=20261231135927';
-import { clear as clearOf, route as routeOf } from './lib/route.js?v=20261231135927';
-import { WATER_LEVEL, elevationAtTile, isWaterTile, lotElevation, terrainNormalAtTile } from './lib/terrain.js?v=20261231135927';
-import { BLOCK, avenue } from './lib/town.js?v=20261231135927';
+import { COLORS, LOT, MADE, expand, formHeight, hasWalkthroughPortal, inlay, isMesh, normalizeSpan, partialParts } from './lib/form.js?v=20261231164313';
+import { clear as clearOf, route as routeOf } from './lib/route.js?v=20261231164313';
+import { WATER_LEVEL, elevationAtTile, isWaterTile, lotElevation, terrainNormalAtTile } from './lib/terrain.js?v=20261231164313';
+import { BLOCK, avenue } from './lib/town.js?v=20261231164313';
 
 /** Which mesh a part stands as: a borrowed model's id, or "made:<id>" for something made from its words. */
 const meshRef = (p) => (p.shape === MADE ? (p.made ? `made:${p.made}` : null) : p.model);
-import { moodRGB } from './presence.js?v=20261231135927';
+import { moodRGB } from './presence.js?v=20261231164313';
 
 const PAPER = '#efe4d0';
 const INK = [0.1, 0.09, 0.11, 1];
@@ -1106,7 +1106,8 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
   selfLabel.className = 'walk-label self';
   labels.append(selfLabel, sayLabel, neighborLabel);
 
-  const gl = canvas.getContext('webgl', { antialias: true, premultipliedAlpha: false, alpha: true });
+  const isStill = document.documentElement.classList.contains('still');
+  const gl = canvas.getContext('webgl', { antialias: !isStill, premultipliedAlpha: false, alpha: true });
   if (!gl) {
     host.classList.add('walk-unsupported');
     mini.remove();
@@ -1116,7 +1117,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
   // The sun's view of the place, redrawn each frame from what the frame before drew (a frame late, which can't be seen).
   const SHADOW = 2048;
   const depthProg = compile(gl, DEPTH_VS, DEPTH_FS, ['uModel', 'uLightVP']);
-  const shadow = (() => {
+  const shadow = isStill ? null : (() => {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHADOW, SHADOW, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -1220,7 +1221,10 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
           models.set(ref, { mesh: mesh(gl, v), colors, dims });
           refit();
         })
-        .catch(() => setTimeout(() => models.delete(ref), 60000)); // not made yet: an empty frame, and ask again later
+        .catch(() => {
+          models.set(ref, 'waiting');
+          setTimeout(() => models.delete(ref), 60000);
+        }); // not made yet: an empty frame, and ask again later
       return null;
     }
     if (!ref.includes('/')) {
@@ -1271,7 +1275,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
   const tex = { white: texture(white), glow: texture(glowTexture()), shadow: texture(shadowTexture()), ground: null };
   let valley = null; // { ground, water } 3D terrain relief meshes when world.terrain is active
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
   const MARGIN = 10;
   let world = null;
   let look = { mood: { lonely: 0.5, warm: 0.5 }, hour: 12, asleep: false, gpu: null };
@@ -1370,7 +1374,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
   }
 
   /** A solid: lit by the sun or moon and the sky. A borrowed model not here yet is a faint box where it will stand. */
-  function solid(shape, at, size, color, { yaw = 0, tilt = 0, glow = 0, alpha = 1, model = null, points = null } = {}) {
+  function solid(shape, at, size, color, { yaw = 0, tilt = 0, glow = 0, alpha = 1, model = null, points = null, castShadow = true, outline = true } = {}) {
     const m = isMesh(shape) ? modelFor(model) : null;
     if (isMesh(shape) && !m) {
       draw(mat.model(at, yaw, tilt, size), meshes.block, tex.white, [...color, 0.18 * alpha], { shade: 1, depthWrite: false });
@@ -1378,9 +1382,9 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
     }
     const placed = mat.model(at, yaw, tilt, size);
     const shaped = m ? m.mesh : meshFor(shape, points);
-    if (alpha >= 1) casting.push({ model: placed, mesh: shaped });
+    if (alpha >= 1 && castShadow) casting.push({ model: placed, mesh: shaped });
     draw(placed, shaped, tex.white, [...color, alpha], { shade: 1, glow, depthWrite: alpha >= 1, colors: m?.colors });
-    if (alpha >= 1 && !glow) inked.push({ at, yaw, tilt, size, mesh: shaped });
+    if (alpha >= 1 && !glow && outline) inked.push({ at, yaw, tilt, size, mesh: shaped });
   }
   /**
    * Its place drawn the way it draws: every solid outlined in ink, as on paper. Each is drawn once more, a hair larger,
@@ -1520,7 +1524,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
       spark(orbAt, 30, tint, 0.35);
       spark(orbAt, 7, [1, 1, 0.96], sun.day > 0.05 ? 0.95 : 0.75);
     }
-    const [fogNear, fogFar] = LENS[lens].fog || [cam.dist * 0.9, cam.dist * 3.2];
+    const [fogNear, fogFar] = LENS[lens].fog || [cam.dist * 0.95, neighbor ? Math.max(cam.dist * 3.6, 82) : cam.dist * 3.2];
     gl.uniform1f(prog.uFogNear, fogNear);
     gl.uniform1f(prog.uFogFar, fogFar);
 
@@ -1607,7 +1611,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
         for (const q of th.placed) {
           const at = [th.pos[0] + q.at[0], q.at[1], th.pos[2] + q.at[2]];
           const color = q.color.map((c) => c * 0.55 + 0.08);
-          solid(q.p.shape, at, q.size, color, { yaw: q.yaw, tilt: q.tilt, glow: q.glow || holds ? (holds ? 0.35 : 0) + night * 0.4 : 0, points: q.p.points });
+          solid(q.p.shape, at, q.size, color, { yaw: q.yaw, tilt: q.tilt, glow: q.glow || holds ? (holds ? 0.35 : 0) + night * 0.4 : 0, points: q.p.points, castShadow: false, outline: false });
         }
       }
       gl.uniform1f(prog.uLight, 1);
@@ -2730,14 +2734,23 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
       dirty = true;
       schedule();
     },
-    /** From above, its whole place in the middle of the view (for a still of it): its card and all it built. */
-    frame: () => {
+    /** From above or angled across its streets toward the horizon (for a still of it): its card and all it built. */
+    frame: ({ horizon = false } = {}) => {
       const xs = [0, ...things.map((th) => th.pos[0])];
       const zs = [0, ...things.map((th) => th.pos[2])];
       const half = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2;
-      cam.target = [(Math.max(...xs) + Math.min(...xs)) / 2, 0.4, (Math.max(...zs) + Math.min(...zs)) / 2];
-      cam.goal = null;
-      cam.dist = clamp(6 + half * 2.6, 8, 26);
+      const maxTop = Math.max(0.4, ...things.map((th) => th.top || 0));
+      if (horizon) {
+        cam.pitch = 0.28;
+        cam.yaw = neighbor ? -0.88 : 0.6;
+        cam.target = [(Math.max(...xs) + Math.min(...xs)) / 2, clamp(maxTop * 0.32, 0.4, 2.2), (Math.max(...zs) + Math.min(...zs)) / 2];
+        cam.goal = null;
+        cam.dist = clamp(5.5 + half * 1.85 + maxTop * 0.65, 8, 22);
+      } else {
+        cam.target = [(Math.max(...xs) + Math.min(...xs)) / 2, 0.4, (Math.max(...zs) + Math.min(...zs)) / 2];
+        cam.goal = null;
+        cam.dist = clamp(6 + half * 2.6, 8, 26);
+      }
       dirty = true;
       schedule();
     },
@@ -2779,6 +2792,7 @@ export function createWalk(host, { asset, onSelect, onLens = null, onArrive = nu
         front: { yaw: 0.0, pitch: 0.22, scale: 0.92 },
         above_close: { yaw: 0.6, pitch: 1.18, scale: 1.2 },
         above: { yaw: 0.6, pitch: 0.52, scale: 1.6 },
+        horizon: { yaw: neighbor ? -0.88 : 0.6, pitch: 0.28, scale: 1.45 },
       };
       const p = presets[angle] || presets.iso_ne;
       if (th) {
