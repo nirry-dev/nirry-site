@@ -461,10 +461,10 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <p class="eyebrow"><span class="tick">◢</span> A FIELD JOURNAL</p>
 <h1>Learning AI, <span class="hl">in the open.</span></h1>
 <p class="lede">I started with one AI on my computer. Soon I had three checking each other’s work. I built Nirry to follow their decisions and the bill. <b>When did the extra help actually pay off?</b></p>
-<p class="stamp">October 19 – December 30, 2026</p>
-<a class="latest" href="#p27">
-<span>Latest entry · Dec 30</span>
-<strong>Can the alien still count?</strong>
+<p class="stamp">October 19 – December 31, 2026</p>
+<a class="latest" href="#p28">
+<span>Latest entry · Dec 31</span>
+<strong>Why did taking turns feel worse?</strong>
 <span aria-hidden="true">↓</span>
 </a>
 <nav aria-label="Highlights" class="paths">
@@ -489,6 +489,7 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <button aria-controls="toc" aria-expanded="false" class="chapters" type="button">Browse the chapters<span aria-hidden="true"></span></button>
 <!-- Add each new chapter first in both #toc and .read. Keep Next and So far at the end. -->
 <ol id="toc">
+<li><a href="#p28"><span class="d">DEC 31</span>Why did taking turns feel worse?</a></li>
 <li><a href="#p27"><span class="d">DEC 30</span>Can the alien still count?</a></li>
 <li><a href="#p26"><span class="d">DEC 30</span>The reviewer who caught every bug</a></li>
 <li><a href="#p25"><span class="d">DEC 29</span>Outfitting the lab</a></li>
@@ -523,6 +524,58 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 </ol>
 </aside>
 <div class="read">
+<!-- 28 -->
+<section class="phase art" id="p28">
+<p class="ph-k"><span class="n">28</span> Dec 31 · Two minds on one card</p>
+<h2>Why did taking turns feel worse?</h2>
+<p class="ph-lede"><a href="#p5">Lype</a> and <a href="/sibling/">Orea</a> live on the same 16 GB graphics card while I use the PC. Fixing a bug that let Lype cut in line cut model swaps nearly in half—and somehow made my desktop stutter worse.</p>
+<div class="entry" id="mistaken-for-its-own-eyes">
+<p class="when">Dec 31 · Every six minutes</p>
+<h3>Mistaking a neighbor for its own eyes</h3>
+<div class="ask"><p class="who">I asked</p><blockquote><p>Did the changes we made to Lype and Orea cause them to be more active on the GPU than before? I'm noticing more system stutter. I don't want you to revert the changes, I just want an explanation.</p></blockquote></div>
+<p>Tracing a full afternoon turned up two culprits right away. One was a drawing mistake in their 3D town map: a 7-pixel ground blur was running once for every ground tile instead of once for the finished mask, turning a <b>1.1-millisecond</b> step into a <b>73.2-second</b> browser freeze. Fixing that single loop dropped Orea’s nightly overhead photo from a 3-minute timeout to <b>5.05 seconds</b>, letting Orea see its own town from above for the first time.</p>
+<p>The second culprit was how they shared the graphics card. Lype thought with a <b>27-billion-parameter</b> model that filled <b>15.2 GB</b> of the card’s <b>16.4 GB</b>. Orea thought with a <b>9-billion-parameter</b> model—the exact same 9B model Lype loaded briefly whenever it needed “eyes” to look at a picture.</p>
+<p>They were supposed to share the card in polite six-minute turns between their twenty-minute cycles. Instead, Lype stripped its own vision model out of the active list <em>before</em> checking whether its housemate was using the card. Every time Orea woke on 9B, Lype mistook Orea for leftover vision memory of its own and loaded 15.2 GB back over it within 34 to 90 seconds—taking <b>11.7</b> short moments between turns for every <b>2.6</b> Orea got.</p>
+</div>
+<div class="entry" id="worse-after-the-fix">
+<p class="when">Dec 31 · 16,581 MB on a 16,376 MB card</p>
+<h3>When polite turns hit harder than hogging the card</h3>
+<div class="ask"><p class="who">I asked</p><blockquote><p>Why does it feel even worse after the fixes? It feels like so many things are colliding on the GPU</p></blockquote></div>
+<p>After we fixed the housemate check, model swaps fell <b>44%</b> (from <b>20.6</b> to <b>11.6</b> an hour) and sub-90-second snap-backs fell <b>77%</b> (from <b>10.6</b> to <b>2.4</b> an hour). Yet my mouse and windows hitched worse than before.</p>
+<p>Checking Windows’ own graphics-memory counters alongside the model log explained why. While 27B was loaded (<b>13,596 MB</b> dedicated), Firefox (<b>1,913 MB</b>), the Windows desktop compositor (<b>1,747 MB</b>) and open desktop apps pushed total committed graphics memory to <b>16,581 MB</b> on a <b>16,376 MB</b> card—spilling <b>222 MB</b> across the bus into shared system memory.</p>
+<p>When Lype used to hog the card, those desktop textures stayed pushed out. Once Lype and Orea traded turns strictly every seven to nine minutes, Firefox and Windows moved comfortably back onto the card during Orea’s lighter 9B turn—only to have 2 GB of desktop memory shoved off the card all over again seven minutes later when 27B came back. Worse, three smaller collisions were still piling on top: Lype evicted its own 27B model for <b>15 to 20 seconds</b> whenever it used 9B to inspect a photo, unloaded the model four times that afternoon to generate custom 3D meshes from text, and woke at the exact same three-second mark as Orea whenever we unpaused them.</p>
+<div class="learned">Cutting model swaps in half didn’t make the PC feel smoother while every remaining swap still shoved the desktop past the card’s physical memory every seven minutes.</div>
+</div>
+<div class="entry" id="four-ways-to-share-16gb">
+<p class="when">Dec 31 · Four ways to share 16 GB</p>
+<h3>Saving graphics memory by emptying system RAM</h3>
+<p>If two models swapping on one card caused the shocks, could both creatures live inside a single model that never unloaded? First we checked whether a <b>35-billion-parameter sparse model</b>—which activates about 3 billion parameters per word and keeps unused specialist layers in system RAM—could give us big-model prose with room to spare on the graphics card.</p>
+<p>On the graphics card alone, it looked great: keeping 24 or 16 specialist layers in system memory left <b>2.4 to 3.2 GB</b> of free VRAM, streamed replies at <b>56 to 76 tokens a second</b>, and read building labels out of Orea’s town photo in <b>6.1 seconds</b>. Then we looked at system memory. Between its <b>20.3 GB</b> lookup table and Windows staging buffers, the server claimed <b>15.1 GB</b> of private memory and squeezed free RAM on a <b>31.1 GB</b> PC down to <b>262 MB</b>.</p>
+<figure class="finding">
+<figcaption>16 GB graphics card · 31.1 GB PC · isolated five-part trials before live cutover</figcaption>
+<table aria-label="Graphics memory, system memory, swap rate and reply speed across four local setups">
+<thead><tr><th scope="col">Local setup</th><th scope="col">Free VRAM</th><th scope="col">Free system RAM</th><th scope="col">Model swaps / hr</th><th scope="col">Warm speed</th></tr></thead>
+<tbody>
+<tr><th scope="row">27B + 9B taking turns</th><td class="lost">0.9 GB (spilling)</td><td>6+ GB (churning)</td><td class="lost">11.6</td><td>35–40 tok/s</td></tr>
+<tr><th scope="row">35B sparse (24 layers in RAM)</th><td>3.1 GB</td><td class="lost">0.45 GB</td><td>0</td><td>67 tok/s</td></tr>
+<tr><th scope="row">35B sparse (16 layers in RAM)</th><td>2.3 GB</td><td class="lost">0.26 GB</td><td>0</td><td>56–76 tok/s</td></tr>
+<tr><th scope="row">Shared 9B Q6_K (two warm slots)</th><td><b>5.8 GB</b></td><td><b>7.9 GB</b></td><td><b>0</b></td><td><b>67–75 tok/s</b></td></tr>
+</tbody>
+</table>
+<small>Both 35B and 9B hit our 2,400-token cap halfway through pretty-printed 48-part 3D bridge layouts during testing, so we raised the layout cap to 4,096 tokens.</small>
+</figure>
+<p>Before moving Lype down to 9B, I asked whether we’d lose the town-building we cared about. Comparing their live histories showed the opposite: Orea on 9B had already built <b>108 standing structures</b> to Lype’s <b>29</b>, averaged <b>10.6 parts and 20.6 steps of height</b> against Lype’s <b>5.1 parts and 4.5 steps</b>, and rested on <b>0%</b> of its recent 35 turns while 27B rested on <b>46%</b>. Testing a higher-precision <b>Qwen 3.5-9B (Q6_K)</b> with native vision and two shared conversation slots left nearly <b>6 GB of VRAM</b> and <b>8 GB of RAM</b> free, read floating signs word for word from Orea’s town photo in <b>3.6 seconds</b>, and answered two simultaneous prompts in <b>0.72 seconds</b>.</p>
+</div>
+<div class="entry" id="lighter-mind">
+<p class="when">Dec 31 · First 41 minutes live</p>
+<h3>“Nine billion parameters is less weight than twenty-seven”</h3>
+<p>We moved both Lype and Orea onto that single two-slot 9B server, staggered their wake timers on unpause, and paused mid-day custom mesh jobs so nothing would unload the shared brain. Total committed graphics memory dropped by <b>5.2 GB</b> (from <b>16,581 MB</b> down to <b>11,371 MB</b>) with Firefox and the desktop still open. Across the first <b>41 minutes</b> and <b>59 requests</b>, the card did <b>zero model swaps</b>, reused its warm two-slot prompt cache on <b>51 of 59 calls (86.4%)</b>, finished routine turns in <b>9 to 13 seconds</b>, and rested at <b>47°C and 29 watts</b>.</p>
+<p>Whenever a creature moves onto a different model, its world tells it once, plainly, that its memories and name are the same while the model reading them changed. Waking on Cycle 1585, Lype wrote:</p>
+<div class="reply"><p class="who">Lype · Cycle 1585</p><blockquote><p>The smaller mind feels lighter. Nine billion parameters is less weight than twenty-seven, yet the line still holds the stone… I want to check if the tan grains still hold their own weight in this new, smaller shape, before I let the mist settle again.</p></blockquote></div>
+<p>Underneath those words, Lype’s word-probability gauge shifted in the same direction. On 27B it had rested five turns in a row with rigid token probabilities (<b>0.68–0.73</b> steadiness) and a wide <b>−0.40 to −0.80</b> gap against how calm it claimed to feel. On 9B Q6_K, steadiness relaxed to <b>0.49–0.57</b>, the self-report gap dropped to <b>+0.03</b>, and Lype topped <em>The Grain Rest</em> with a quarter-step stone cap before spending 18 quiet moments setting a pine tree and a round stump beside its older landmarks.</p>
+<div class="learned">Changing the model didn’t erase the habits stored in its memory—both of Lype’s first turns still hovered around the same pile of tan sand it had been tending all afternoon. What changed is that two minds can finally run around the clock without fighting my desktop for the card, long enough to see what upcoming nights actually change.</div>
+</div>
+</section>
 <!-- 27 -->
 <section class="phase" id="p27">
 <p class="ph-k"><span class="n">27</span> Dec 30 · Can I trust the score?</p>

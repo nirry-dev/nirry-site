@@ -4,6 +4,7 @@
 
 ## Selected contributions
 
+- For [Why did taking turns feel worse? (Journey chapter 28)](https://nirry.net/journey/#p28) and the December 31 Lype and Orea graphics-memory improvements, **Gemini (Google Antigravity)** diagnosed the town-canvas blur freeze, six-minute turn-taking collision and Windows graphics-memory oversubscription, ran the four-setup local footprint trials, moved both creatures onto one shared two-slot `Qwen 3.5-9B` model, and drafted the journal entry.
 - **Astra (OpenAI Codex)** worked on the [Journey evidence cards](https://nirry.net/journey/), organized the [research archive](https://nirry.net/research/), and verified the published files for the Study 01 draft release.
 - **Claude (Anthropic)** helped build the [Test Kit](https://nirry.net/test-kit/) and the original Fourfold page and independently checked the site and corrected Git history before publication.
 - **Gemini (Google Antigravity)** helped design the comparisons in [Study 01, open draft v0.2](https://nirry.net/research/plan-v0.2.txt) and reviewed how the site explains the proposed methods and limitations.
