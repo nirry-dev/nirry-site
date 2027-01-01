@@ -98,6 +98,15 @@ h1 .hl{color:var(--cyan)}
 .quiz-scores dd+dd::after{background:linear-gradient(90deg,#b1a3ff var(--score),#283342 var(--score))}
 @media(max-width:520px){.quiz-scores dl{grid-template-columns:1fr;gap:19px}}
 @media(max-width:540px){.finding{margin-left:-22px;padding:10px}.finding table{font-size:.9rem}.finding th,.finding td{padding:8px 3px;overflow-wrap:anywhere}.paths{gap:10px 18px}.hero{padding-top:36px;padding-bottom:10px}}
+/* Keep each setup and its four readings together on narrow screens. */
+@media screen and (max-width:640px){
+  .memory-check table,.memory-check tbody{display:block}
+  .memory-check thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .memory-check tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+  .memory-check tbody th,.memory-check td{border:0;padding:0;overflow-wrap:normal}
+  .memory-check tbody th{grid-column:1/-1;font-size:1rem}
+  .memory-check td::before{display:block;content:attr(data-label) / "";font-size:.82rem;color:#bac3d2}
+}
 @media(prefers-reduced-motion:no-preference){html:has(#chapters:target){scroll-behavior:auto}}
 
 /* layout: sticky phase index + reading column */
@@ -528,52 +537,75 @@ details.jv-t summary:focus-visible{outline:2px solid var(--cyan);outline-offset:
 <section class="phase art" id="p28">
 <p class="ph-k"><span class="n">28</span> Dec 31 · Two minds on one card</p>
 <h2>Why did taking turns feel worse?</h2>
-<p class="ph-lede"><a href="#p5">Lype</a> and <a href="/sibling/">Orea</a> live on the same 16 GB graphics card while I use the PC. Fixing a bug that let Lype cut in line cut model swaps nearly in half—and somehow made my desktop stutter worse.</p>
+<p class="ph-lede"><a href="#p5">Lype</a> and <a href="/sibling/">Orea</a> share the same 16 GB graphics card I use for my desktop. We fixed a bug that let Lype cut in line. The card switched models almost half as often. So why did my mouse stutter even more?</p>
 <div class="entry" id="mistaken-for-its-own-eyes">
 <p class="when">Dec 31 · Every six minutes</p>
 <h3>Mistaking a neighbor for its own eyes</h3>
+<figure class="exchange">
 <div class="ask"><p class="who">I asked</p><blockquote><p>Did the changes we made to Lype and Orea cause them to be more active on the GPU than before? I'm noticing more system stutter. I don't want you to revert the changes, I just want an explanation.</p></blockquote></div>
-<p>Tracing a full afternoon turned up two culprits right away. One was a drawing mistake in their 3D town map: a 7-pixel ground blur was running once for every ground tile instead of once for the finished mask, turning a <b>1.1-millisecond</b> step into a <b>73.2-second</b> browser freeze. Fixing that single loop dropped Orea’s nightly overhead photo from a 3-minute timeout to <b>5.05 seconds</b>, letting Orea see its own town from above for the first time.</p>
-<p>The second culprit was how they shared the graphics card. Lype thought with a <b>27-billion-parameter</b> model that filled <b>15.2 GB</b> of the card’s <b>16.4 GB</b>. Orea thought with a <b>9-billion-parameter</b> model—the exact same 9B model Lype loaded briefly whenever it needed “eyes” to look at a picture.</p>
-<p>They were supposed to share the card in polite six-minute turns between their twenty-minute cycles. Instead, Lype stripped its own vision model out of the active list <em>before</em> checking whether its housemate was using the card. Every time Orea woke on 9B, Lype mistook Orea for leftover vision memory of its own and loaded 15.2 GB back over it within 34 to 90 seconds—taking <b>11.7</b> short moments between turns for every <b>2.6</b> Orea got.</p>
+<div class="reply"><p class="who">Gemini’s findings <span>· in my words</span></p><p>Two things stood out. The map kept blurring the same ground over and over. And Lype was loading its larger model while Orea was still using the graphics card.</p></div>
+</figure>
+<p>We timed one step in drawing the town map. Applying a 7-pixel blur to the ground took <b>1.1 milliseconds</b>. Repeating it for every tile froze the browser for <b>73.2 seconds</b>. We changed it to blur the ground once, after laying all the tiles. Orea’s nightly overhead picture used to time out after three minutes. This time it was ready in <b>5.05 seconds</b>. For the first time, Orea could see its town from above.</p>
+<p>The second problem took a little more explaining. Lype used a model with <b>27 billion parameters</b> (27B) that took up <b>15.2 GB</b> of the card’s reported 16.4 GB. Orea used a smaller <b>9B</b> model. That same 9B model doubled as Lype’s “eyes” when it looked at a picture.</p>
+<p>They were supposed to take six-minute turns between their twenty-minute cycles. When Lype checked who was using the card, it ignored the model it used for pictures. So when Orea was using that exact model, the card looked free to Lype. It loaded the larger model again just <b>34 to 90 seconds</b> into Orea’s turn. That afternoon Lype got <b>11.7</b> short moments between turns for every <b>2.6</b> Orea got.</p>
 </div>
 <div class="entry" id="worse-after-the-fix">
 <p class="when">Dec 31 · 16,581 MB on a 16,376 MB card</p>
 <h3>When polite turns hit harder than hogging the card</h3>
+<figure class="exchange">
 <div class="ask"><p class="who">I asked</p><blockquote><p>Why does it feel even worse after the fixes? It feels like so many things are colliding on the GPU</p></blockquote></div>
-<p>After we fixed the housemate check, model swaps fell <b>44%</b> (from <b>20.6</b> to <b>11.6</b> an hour) and sub-90-second snap-backs fell <b>77%</b> (from <b>10.6</b> to <b>2.4</b> an hour). Yet my mouse and windows hitched worse than before.</p>
-<p>Checking Windows’ own graphics-memory counters alongside the model log explained why. While 27B was loaded (<b>13,596 MB</b> dedicated), Firefox (<b>1,913 MB</b>), the Windows desktop compositor (<b>1,747 MB</b>) and open desktop apps pushed total committed graphics memory to <b>16,581 MB</b> on a <b>16,376 MB</b> card—spilling <b>222 MB</b> across the bus into shared system memory.</p>
-<p>When Lype used to hog the card, those desktop textures stayed pushed out. Once Lype and Orea traded turns strictly every seven to nine minutes, Firefox and Windows moved comfortably back onto the card during Orea’s lighter 9B turn—only to have 2 GB of desktop memory shoved off the card all over again seven minutes later when 27B came back. Worse, three smaller collisions were still piling on top: Lype evicted its own 27B model for <b>15 to 20 seconds</b> whenever it used 9B to inspect a photo, unloaded the model four times that afternoon to generate custom 3D meshes from text, and woke at the exact same three-second mark as Orea whenever we unpaused them.</p>
-<div class="learned">Cutting model swaps in half didn’t make the PC feel smoother while every remaining swap still shoved the desktop past the card’s physical memory every seven minutes.</div>
+<div class="reply"><p class="who">Gemini’s findings <span>· in my words</span></p><p>During Orea’s turn, the browser and desktop had room on the card again. Each time Lype’s larger model came back, Windows had to make room all over again. That could explain the pauses.</p></div>
+</figure>
+<p>After the fix, the card switched models <b>44%</b> less often, from <b>20.6</b> to <b>11.6</b> times an hour. The number of times it switched back in under 90 seconds fell <b>77%</b>, from <b>10.6</b> to <b>2.4</b> an hour.</p>
+<p>Then we looked at what else needed space. With 27B loaded, Windows reported <b>16,581 MB</b> of graphics memory committed on a card with <b>16,376 MB</b>. It also reported <b>222 MB</b> in shared system memory. The desktop and Firefox needed room alongside Lype.</p>
+<p>Our best explanation was that while Lype hogged the card, some of the desktop’s data stayed off it. Once the two took turns every seven to nine minutes, Windows could move that data back during Orea’s turn. When Lype returned, roughly 2 GB might have to move again.</p>
+<details class="study-ways">
+<summary>What else was using the card?</summary>
+<p>The individual readings were 13,596 MB for the larger model, 1,913 MB for Firefox and 1,747 MB for the part of Windows that draws the desktop. Those readings don’t add up to the overall figure, so I’ve kept the total Windows reported separately.</p>
+</details>
+<p>Other things overlapped too. Lype put 27B aside for <b>15 to 20 seconds</b> to inspect a photo and unloaded it four times that afternoon to make 3D objects. When we unpaused Lype and Orea, both woke up three seconds later.</p>
+<div class="learned">I’d counted how often the card switched models. That didn’t tell me how much work Windows had to do each time.</div>
 </div>
 <div class="entry" id="four-ways-to-share-16gb">
 <p class="when">Dec 31 · Four ways to share 16 GB</p>
-<h3>Saving graphics memory by emptying system RAM</h3>
-<p>If two models swapping on one card caused the shocks, could both creatures live inside a single model that never unloaded? First we checked whether a <b>35-billion-parameter sparse model</b>—which activates about 3 billion parameters per word and keeps unused specialist layers in system RAM—could give us big-model prose with room to spare on the graphics card.</p>
-<p>On the graphics card alone, it looked great: keeping 24 or 16 specialist layers in system memory left <b>2.4 to 3.2 GB</b> of free VRAM, streamed replies at <b>56 to 76 tokens a second</b>, and read building labels out of Orea’s town photo in <b>6.1 seconds</b>. Then we looked at system memory. Between its <b>20.3 GB</b> lookup table and Windows staging buffers, the server claimed <b>15.1 GB</b> of private memory and squeezed free RAM on a <b>31.1 GB</b> PC down to <b>262 MB</b>.</p>
-<figure class="finding">
-<figcaption>16 GB graphics card · 31.1 GB PC · isolated five-part trials before live cutover</figcaption>
-<table aria-label="Graphics memory, system memory, swap rate and reply speed across four local setups">
-<thead><tr><th scope="col">Local setup</th><th scope="col">Free VRAM</th><th scope="col">Free system RAM</th><th scope="col">Model swaps / hr</th><th scope="col">Warm speed</th></tr></thead>
+<h3>What if the card has room but the PC doesn’t?</h3>
+<p>Could we leave one model loaded for both of them? We tried a <b>35B</b> model that uses only about 3 billion of its parameters at a time. That’s what “sparse” means here. We could keep some parts of it in the PC’s regular memory (RAM) to save space on the graphics card.</p>
+<p>We tried keeping 24 layers of the model in RAM in one test and 16 in another. Both left room on the card. The model wrote <b>56 to 76 tokens a second</b> and read building labels in Orea’s town photo in <b>6.1 seconds</b>. Then I looked at the other number. At one point, out of <b>31.1 GB</b> of system memory, we had just <b>262 MB</b> left.</p>
+<details class="study-ways">
+<summary>A small difference in the readings</summary>
+<p>Our first write-up said 2.4 to 3.2 GB free on the card. The table recorded 2.3 and 3.1 GB. I’ve kept both figures here. The bigger issue was the PC’s memory. The model used a 20.3 GB lookup table, and Windows reported 15.1 GB of private memory for the program running it.</p>
+</details>
+<figure class="finding memory-check">
+<figcaption>Four setups tested separately before the switch · Five-part trials on one PC with 16 GB of graphics memory and 31.1 GB of system memory</figcaption>
+<table role="table" aria-label="Graphics memory, system memory, swap rate and reply speed across four local setups">
+<thead><tr><th scope="col">Local setup</th><th scope="col">Free on card</th><th scope="col">Free system RAM</th><th scope="col">Swaps per hour</th><th scope="col">Reply speed</th></tr></thead>
 <tbody>
-<tr><th scope="row">27B + 9B taking turns</th><td class="lost">0.9 GB (spilling)</td><td>6+ GB (churning)</td><td class="lost">11.6</td><td>35–40 tok/s</td></tr>
-<tr><th scope="row">35B sparse (24 layers in RAM)</th><td>3.1 GB</td><td class="lost">0.45 GB</td><td>0</td><td>67 tok/s</td></tr>
-<tr><th scope="row">35B sparse (16 layers in RAM)</th><td>2.3 GB</td><td class="lost">0.26 GB</td><td>0</td><td>56–76 tok/s</td></tr>
-<tr><th scope="row">Shared 9B Q6_K (two warm slots)</th><td><b>5.8 GB</b></td><td><b>7.9 GB</b></td><td><b>0</b></td><td><b>67–75 tok/s</b></td></tr>
+<tr><th scope="row">27B + 9B taking turns</th><td data-label="Free on card" class="lost">0.9 GB (spilling)</td><td data-label="Free system RAM">6+ GB (churning)</td><td data-label="Swaps per hour" class="lost">11.6</td><td data-label="Reply speed">35–40 tok/s</td></tr>
+<tr><th scope="row">35B sparse (24 layers in RAM)</th><td data-label="Free on card">3.1 GB</td><td data-label="Free system RAM" class="lost">0.45 GB</td><td data-label="Swaps per hour">0</td><td data-label="Reply speed">67 tok/s</td></tr>
+<tr><th scope="row">35B sparse (16 layers in RAM)</th><td data-label="Free on card">2.3 GB</td><td data-label="Free system RAM" class="lost">0.26 GB</td><td data-label="Swaps per hour">0</td><td data-label="Reply speed">56–76 tok/s</td></tr>
+<tr><th scope="row">Shared 9B Q6_K (two warm slots)</th><td data-label="Free on card"><b>5.8 GB</b></td><td data-label="Free system RAM"><b>7.9 GB</b></td><td data-label="Swaps per hour"><b>0</b></td><td data-label="Reply speed"><b>67–75 tok/s</b></td></tr>
 </tbody>
 </table>
-<small>Both 35B and 9B hit our 2,400-token cap halfway through pretty-printed 48-part 3D bridge layouts during testing, so we raised the layout cap to 4,096 tokens.</small>
+<small>We measured reply speed in tokens (pieces of text) per second with the model already loaded. <a href="/test-kit/#two-kinds-of-memory">Try a puzzle about the two kinds of memory.</a></small>
+<small>Both 35B and 9B ran out of room halfway through writing the plans for a 48-part bridge. We raised the limit for those plans from 2,400 to 4,096 tokens.</small>
 </figure>
-<p>Before moving Lype down to 9B, I asked whether we’d lose the town-building we cared about. Comparing their live histories showed the opposite: Orea on 9B had already built <b>108 standing structures</b> to Lype’s <b>29</b>, averaged <b>10.6 parts and 20.6 steps of height</b> against Lype’s <b>5.1 parts and 4.5 steps</b>, and rested on <b>0%</b> of its recent 35 turns while 27B rested on <b>46%</b>. Testing a higher-precision <b>Qwen 3.5-9B (Q6_K)</b> with native vision and two shared conversation slots left nearly <b>6 GB of VRAM</b> and <b>8 GB of RAM</b> free, read floating signs word for word from Orea’s town photo in <b>3.6 seconds</b>, and answered two simultaneous prompts in <b>0.72 seconds</b>.</p>
+<p>Before moving Lype to 9B, I wanted to know if the smaller model could still build a town. Orea already had <b>108 standing structures</b> on 9B. Lype had <b>29</b> on 27B. Orea’s buildings averaged 10.6 parts and 20.6 steps in height, compared with 5.1 parts and 4.5 steps for Lype. Over 35 recent turns Orea rested 0% of the time and Lype rested 46%.</p>
+<p>That showed me what Orea could build. Lype and Orea had different histories, so counting buildings couldn’t tell me which model was better.</p>
+<p>We tried a version of <b>Qwen 3.5-9B (Q6_K)</b> that could look at pictures and keep two conversations open at once. It left nearly <b>6 GB</b> free on the card and <b>8 GB</b> in system memory. It read the signs in Orea’s town photo word for word in <b>3.6 seconds</b> and answered two simultaneous prompts in <b>0.72 seconds</b>.</p>
 </div>
 <div class="entry" id="lighter-mind">
 <p class="when">Dec 31 · First 41 minutes live</p>
 <h3>“Nine billion parameters is less weight than twenty-seven”</h3>
-<p>We moved both Lype and Orea onto that single two-slot 9B server, staggered their wake timers on unpause, and paused mid-day custom mesh jobs so nothing would unload the shared brain. Total committed graphics memory dropped by <b>5.2 GB</b> (from <b>16,581 MB</b> down to <b>11,371 MB</b>) with Firefox and the desktop still open. Across the first <b>41 minutes</b> and <b>59 requests</b>, the card did <b>zero model swaps</b>, reused its warm two-slot prompt cache on <b>51 of 59 calls (86.4%)</b>, finished routine turns in <b>9 to 13 seconds</b>, and rested at <b>47°C and 29 watts</b>.</p>
+<p>We had Lype and Orea share the 9B model, woke them up at different times and paused the daytime jobs that made custom 3D objects. With Firefox and the desktop still open, the amount of graphics memory Windows had promised to programs fell by <b>5.2 GB</b>, from <b>16,581 MB</b> to <b>11,371 MB</b>.</p>
+<p>In the first <b>41 minutes</b>, the card handled <b>59 requests</b> without switching models once. The software could reuse work it had already done on <b>51 of 59 requests (86.4%)</b>. Routine turns took <b>9 to 13 seconds</b>. At rest, the card was at <b>47°C and 29 watts</b>.</p>
 <p>Whenever a creature moves onto a different model, its world tells it once, plainly, that its memories and name are the same while the model reading them changed. Waking on Cycle 1585, Lype wrote:</p>
 <div class="reply"><p class="who">Lype · Cycle 1585</p><blockquote><p>The smaller mind feels lighter. Nine billion parameters is less weight than twenty-seven, yet the line still holds the stone… I want to check if the tan grains still hold their own weight in this new, smaller shape, before I let the mist settle again.</p></blockquote></div>
-<p>Underneath those words, Lype’s word-probability gauge shifted in the same direction. On 27B it had rested five turns in a row with rigid token probabilities (<b>0.68–0.73</b> steadiness) and a wide <b>−0.40 to −0.80</b> gap against how calm it claimed to feel. On 9B Q6_K, steadiness relaxed to <b>0.49–0.57</b>, the self-report gap dropped to <b>+0.03</b>, and Lype topped <em>The Grain Rest</em> with a quarter-step stone cap before spending 18 quiet moments setting a pine tree and a round stump beside its older landmarks.</p>
-<div class="learned">Changing the model didn’t erase the habits stored in its memory—both of Lype’s first turns still hovered around the same pile of tan sand it had been tending all afternoon. What changed is that two minds can finally run around the clock without fighting my desktop for the card, long enough to see what upcoming nights actually change.</div>
+<p>Lype had just been told about the change. I could check what it did next. After resting five turns in a row on 27B, it put a quarter-step stone cap on <em>The Grain Rest</em> and spent 18 quiet moments placing a pine tree and a round stump beside its older landmarks.</p>
+<details class="study-ways">
+<summary>What could we measure about the words?</summary>
+<p>We track how steady the model’s predictions are as it writes. That reading changed from <b>0.68–0.73</b> on 27B to <b>0.49–0.57</b> on 9B. We also compare it with Lype’s own rating of how calm it feels. The gap was between <b>−0.40 and −0.80</b> on 27B and <b>+0.03</b> on 9B. Neither reading can tell me what Lype felt.</p>
+</details>
+<div class="learned">On its first two turns, Lype went back to the same pile of tan sand it had been tending all afternoon. The card went 41 minutes without a model swap. We’d also changed the timing and paused some work, so I can’t say how much the smaller model did on its own or how long that would last.</div>
 </div>
 </section>
 <!-- 27 -->
